@@ -2,7 +2,7 @@
 
 | Estado | Versión | Última actualización | Aprueba |
 |---|---|---|---|
-| En revisión | 0.4 | 19 nov 2026 | Sergio |
+| En revisión | 0.5 | 22 dic 2026 | Sergio |
 
 ---
 
@@ -160,7 +160,12 @@ Cada fase tiene una **puerta**: no se pasa a la siguiente sin esa aprobación.
 - [x] **Estilo visual vigente: estilo Kept unificado en sitio y panel** (D-164 a D-168, guía en `docs/sistema-de-diseno.md`; historial de lo descartado en `04-sistema-de-diseno.md` §13)
 - [ ] Microsoft Clarity: falta el ID del proyecto para encenderlo (D-132)
 - [x] Astro para las páginas web de clientes (D-171, cierra D-101)
+- [ ] Campaña de Meta después de noviembre: seguir con el precio normal o con otra oferta (`docs/campanas/meta-anuncios-paso-a-paso.md` §7)
+- [ ] Tiempo de entrega del Sitio Corporativo con Panel: 5 días hábiles o más (pendiente de D-175)
+- [ ] Testimonios reales (Caravana, Ipol) y cifras de resultado de los casos (`docs/portafolio.md`)
+- [ ] Revisión de la política de datos con un abogado (`07-medicion-lanzamiento.md` §5)
 - [ ] Blueprint consolidado
+- [ ] **Tarea final: rediseñar algunas secciones de la web** (pedido de Sergio, 22 dic 2026). Falta que Sergio diga cuáles y con qué referencia. Una sección a la vez: copy, diseño, su visto bueno y publicar; con `docs/sistema-de-diseno.md` y 90 o más en velocidad
 
 ---
 
