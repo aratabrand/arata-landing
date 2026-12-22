@@ -165,7 +165,8 @@ Cada fase tiene una **puerta**: no se pasa a la siguiente sin esa aprobación.
 - [ ] Testimonios reales (Caravana, Ipol) y cifras de resultado de los casos (`docs/portafolio.md`)
 - [ ] Revisión de la política de datos con un abogado (`07-medicion-lanzamiento.md` §5)
 - [ ] Blueprint consolidado
-- [ ] **Tarea final: rediseñar algunas secciones de la web** (pedido de Sergio, 22 dic 2026). Falta que Sergio diga cuáles y con qué referencia. Una sección a la vez: copy, diseño, su visto bueno y publicar; con `docs/sistema-de-diseno.md` y 90 o más en velocidad
+- [ ] Plan para que nos encuentren en Google y nos escriban: borrador por aprobar (`08-plan-seo-y-clientes.md`)
+- [ ] **Tarea final: rediseñar algunas secciones de la web** (pedido de Sergio, 22 dic 2026). Va después de la estrategia y los textos: es la fase 5 de `08-plan-seo-y-clientes.md`. Una sección a la vez: copy, diseño, su visto bueno y publicar; con `docs/sistema-de-diseno.md` y 90 o más en velocidad
 
 ---
 
