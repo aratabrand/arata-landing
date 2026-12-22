@@ -87,7 +87,7 @@ Recomiendo **A como mensaje principal**, con una página fuerte para B que recoj
 
 ## 5. Palabras clave y a qué página va cada una
 
-Salen de cómo titulan los competidores y de los resultados. **No tengo volumen de búsquedas:** se valida en la fase 1 con el Planificador de palabras clave de Google Ads antes de escribir. Regla: una intención, una página.
+Salen de cómo titulan los competidores y de los resultados. **No hay volumen de búsquedas:** se ajusta con Search Console después de publicar (D-211). Regla: una intención, una página.
 
 | Prioridad | Qué busca la persona | Palabras | Página |
 |---|---|---|---|
@@ -140,7 +140,7 @@ Para búsquedas locales Google mira [relevancia, distancia y qué tan conocido e
 
 | # | Fase | Qué sale | Puerta |
 |---|---|---|---|
-| 1 | **Datos** | Lectura de Analytics y Search Console, volumen de palabras, lista final | Sergio aprueba las palabras |
+| 1 | **Datos** | Lectura de Analytics y Search Console, lista final de palabras (sin volumen, D-211) | Sergio aprueba las palabras |
 | 2 | **Oferta y posición** | Posición, precios en pesos, por qué nosotros, garantía (skill `alex-hormozi-pitch`) | Sergio y Andrés |
 | 3 | **Estructura** | Páginas, direcciones, redirecciones y trabajo de cada sección | Sergio |
 | 4 | **Textos** | Sección por sección, con versiones para elegir: Tienda virtual → Páginas web → Inicio → las demás | Sergio aprueba cada página |
@@ -166,6 +166,6 @@ Las metas con número se ponen al cerrar la fase 1, con datos.
 - [x] WhatsApp como primer botón (D-210). ◻ Falta que Andrés confirme que contesta el mismo día
 - [x] Precios en pesos (D-210). ◻ Falta el IVA
 - [ ] Analytics, últimos 90 días: canales, páginas y el evento `agendar_paso`
-- [ ] Planificador de palabras clave de Google Ads: exportar las palabras de §5 (Colombia, español)
+- [ ] (Opcional, no frena nada) Planificador de palabras clave de Google Ads. Sergio no tiene el dato: se ajusta con Search Console (D-211)
 - [ ] Preguntas que más hacen los clientes antes de comprar (Andrés)
 - [ ] Reseñas o testimonios de Ipol, Caravana, Danrodedm y Boost Your Menu

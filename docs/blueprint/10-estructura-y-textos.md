@@ -2,7 +2,7 @@
 
 | Estado | Versión | Última actualización | Aprueba |
 |---|---|---|---|
-| **Borrador, por aprobar** | 0.1 | 22 dic 2026 | Sergio |
+| **Estructura y Tienda virtual, aprobadas (D-211).** Páginas web e Inicio, por aprobar | 0.2 | 22 dic 2026 | Sergio |
 
 Fases 3 y 4 de `08-plan-seo-y-clientes.md`, con la oferta aprobada en `09-oferta-y-mensaje.md` (D-210). ★ = recomendada · `◻` = falta un dato. Cuando se apruebe cada página, su texto pasa a `03-copy.md` y su estructura a `02-arquitectura.md`. El sitio no cambia todavía.
 
@@ -24,7 +24,7 @@ Fases 3 y 4 de `08-plan-seo-y-clientes.md`, con la oferta aprobada en `09-oferta
 
 **Menú:** Tienda virtual · Páginas web · Sistemas · Portafolio · Precios · botón «Cotizar por WhatsApp». «Empresas» va dentro de Páginas web.
 
-Las direcciones nuevas se confirman con el volumen real de búsquedas antes de construir: cambiarlas después cuesta posiciones.
+No hay volumen de búsquedas (Sergio, 22 dic): las direcciones salen de cómo titulan las páginas que ya aparecen en Google. A los 2 o 3 meses de publicar, Search Console dice con qué palabras nos muestran y se ajustan **títulos y textos**, no direcciones.
 
 ## 2. Estructura de cada página
 
@@ -42,7 +42,7 @@ Las direcciones nuevas se confirman con el volumen real de búsquedas antes de c
 
 ---
 
-## 3. Textos de `/tienda-virtual`
+## 3. Textos de `/tienda-virtual` — aprobados (D-211), título A
 
 ### 3.0 En Google
 
@@ -85,6 +85,7 @@ Las direcciones nuevas se confirman con el volumen real de búsquedas antes de c
 | Pedido directo a tu WhatsApp | Te llega ordenado, con productos y cantidades. |
 | Panel para tu tienda | Manejas productos y pedidos desde el celular. |
 | Inventario | Sabes cuánto te queda de cada producto. |
+| Un acceso para cada persona | Tú y tu equipo entran al panel, cada uno con su usuario. |
 | Tus primeros 30 productos | Los subimos nosotros. Tú nos mandas las fotos, los nombres y los precios. |
 | Código QR | Para tu local y tus empaques, listo para imprimir. |
 | Kit para compartirla | El mensaje para tu lista de difusión, el texto para tus estados y la frase para tu Instagram. |
@@ -140,16 +141,16 @@ Las direcciones nuevas se confirman con el volumen real de búsquedas antes de c
 
 | Pregunta | Respuesta |
 |---|---|
-| ¿Cuánto cuesta una tienda virtual? | Con nosotros, desde $ 2.800.000. Depende de cuántos productos tengas y de cómo vendas: solo al detal, por mayor o con varios vendedores. Te damos el precio exacto en la propuesta. |
-| ¿Mis clientes pueden pagar en línea? | Por ahora no. El cliente arma su pedido, te llega por WhatsApp y cobras como siempre. |
-| ¿Me cobran comisión por venta? | No. El pedido te llega directo y el pago lo recibes tú completo. |
+| ¿Cuánto cuesta una tienda virtual? | Con nosotros, desde $ 2.800.000. Depende de cuántos productos tengas y de si necesitas algo a tu medida. Te damos el precio exacto en la propuesta. |
+| ¿Mis clientes pueden pagar en línea? | Sí, se puede. La tienda viene con pedidos por WhatsApp y cobras como siempre. Si quieres recibir pagos en línea, lo vemos en la reunión y va en tu propuesta. |
+| ¿Me cobran comisión por venta? | Nosotros no. El pedido te llega directo a tu WhatsApp y le cobras tú a tu cliente. |
 | ¿Necesito saber de tecnología? | No. Te la entregamos funcionando y te enseñamos a manejarla desde el celular. |
 | ¿De verdad está en 5 días? | Sí, 5 días hábiles desde que apruebas la propuesta y nos mandas tu logo y los datos de tus primeros 30 productos. |
 | ¿Cuántos productos caben? | Más de 100, organizados por categorías. |
 | ¿Quién sube los productos? | Los primeros 30, nosotros. Los demás, tú desde tu panel. Te enseñamos en la capacitación. |
-| ¿Sirve si vendo al detal y por mayor? | Sí. En Ipol, los pedidos de mayoristas van aparte y con sus propios precios. ◻ *Decir si está incluido o suma al precio.* |
+| ¿Sirve si vendo al detal y por mayor? | Sí. Si necesitas pedidos y precios aparte para mayoristas, como en Ipol, lo hacemos a tu medida y va en la propuesta. |
 | ¿Hay que pagar algo cada mes? | No es obligatorio. El primer año, el dominio y el hosting van por nuestra cuenta; después los renuevas. El mantenimiento es opcional. |
-| ¿Trabajan fuera de Bogotá? | Sí. Todo se hace por videollamada y WhatsApp. ◻ *Confirmar.* |
+| ¿Trabajan fuera de Bogotá? | Sí. Por ejemplo, hicimos la página de Boost Your Menu, en New Jersey. |
 
 ### 3.9 Cierre
 
@@ -162,6 +163,138 @@ Las direcciones nuevas se confirman con el volumen real de búsquedas antes de c
 
 ---
 
+## 3B. Textos de `/paginas-web` — por aprobar
+
+### En Google
+
+- **Título:** «Diseño de páginas web en Bogotá, en 5 días | Arata San»
+- **Descripción:** «Hacemos la página web de tu negocio en 5 días hábiles: rápida, hecha para el celular y conectada a tu WhatsApp. Desde $ 1.400.000.»
+
+### 1. Primer pantallazo
+
+**Línea de arriba:** «Diseño de páginas web en Bogotá»
+
+| Versión | Título |
+|---|---|
+| A ★ | **Te hacemos la página web de tu negocio, lista en 5 días.** |
+| B | **Una página web para que te encuentren, te crean y te escriban.** |
+| C | **Tu negocio en internet, conectado a tu WhatsApp.** |
+
+**Texto:** «Hecha primero para el celular, rápida y lista para Google. Quien entra entiende qué haces y te escribe al WhatsApp con un toque.»
+**Botones:** «Cotizar por WhatsApp» · «Agendar reunión»
+**Debajo:** «Desde $ 1.400.000 · Pagas la mitad para arrancar · 5 días hábiles»
+
+### 2. Para quién es
+
+**Título:** «Es para ti si…»
+
+- Tu negocio vive del voz a voz o de Instagram y quieres que te encuentren en Google.
+- Tienes una página vieja que se ve mal en el celular.
+- Te piden la página de tu negocio y no tienes qué mandar.
+- Vendes algo que hay que explicar bien antes de que te compren.
+
+**Y debajo:** «¿Vendes muchos productos? Lo tuyo es una tienda virtual» → `/tienda-virtual`
+
+### 3. Qué incluye
+
+**Título:** «Todo lo que trae tu página web»
+
+| Punto | Texto |
+|---|---|
+| 5 secciones | Las que tu negocio necesita para explicar qué hace y llevar a la gente a escribirte. |
+| Conectada a tu WhatsApp | Te escriben con un toque, desde cualquier parte de la página. |
+| Hecha primero para el celular | Porque es donde te van a ver tus clientes. |
+| Rápida, garantizado | 90 o más en la medición de Google. Si no lo logra, la seguimos ajustando gratis. |
+| Lista para Google y la IA | Dejamos configurados Google y tu perfil de Google Business. |
+| Dominio y hosting | El primer año va por nuestra cuenta. |
+| 2 rondas de ajustes | Para que quede como la quieres. |
+| Capacitación | Te enseñamos a manejarla. |
+
+**Adicional:** «¿Quieres cambiar textos y fotos tú mismo? Te cotizamos un panel, que también te muestra las métricas de tu negocio.»
+
+### 4. Plantilla o página hecha contigo
+
+**Título:** A ★ «¿Y si la hago yo con una plantilla?» · B «¿Plantilla o página hecha para ti?»
+**Texto:** «Se puede. Si tienes tiempo y te gusta armarla, una plantilla te saca del apuro. Si prefieres que quede lista mientras tú atiendes tu negocio, la hacemos nosotros.»
+
+| | Plantilla que armas tú | Página con Arata San |
+|---|---|---|
+| Quién la arma | Tú | Nosotros |
+| Cuánto se demora | Lo que tardes en armarla | 5 días hábiles |
+| Diseño | El de la plantilla | Hecho para tu negocio |
+| Velocidad | La mides y la ajustas tú | 90 o más en Google, garantizado |
+| Si algo falla | Lo resuelves tú | Nos escribes |
+
+### 5. Casos
+
+**Título:** «Páginas que ya están trabajando»
+
+- **Danrodedm, maquinaria.** «De PDF interminables a un catálogo por líneas que lleva a pedir una reunión.»
+- **Boost Your Menu, New Jersey.** «Una página para presentar menús digitales a restaurantes.»
+
+### 6. Los 5 días
+
+**Título:** «Cómo son los 5 días»
+**Antes de empezar:** «Nos mandas tus textos, tu logo y tus fotos. Con eso listo, empieza a correr el plazo.»
+
+1. **Día 1:** organizamos tus textos en 5 secciones.
+2. **Días 2 y 3:** diseñamos y construimos tu página.
+3. **Día 4:** te la mostramos y hacemos tus ajustes.
+4. **Día 5:** la publicamos, la probamos contigo y te enseñamos a manejarla.
+
+### 7. Precio y garantías
+
+**Título:** «Tu página web, desde $ 1.400.000»
+**Texto:** «Arrancas con $ 700.000 y pagas el resto cuando te la entregamos funcionando.» ◻ *IVA*
+
+- **Te la dejamos funcionando.** «El día de la entrega probamos la página contigo: te escribimos desde ella y te llega a tu WhatsApp. Si algo no funciona, lo arreglamos sin costo antes de cobrarte el segundo 50 %.»
+- **Garantía de velocidad** y **mantenimiento opcional**, con el texto de la tienda.
+
+### 8. Preguntas
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿Cuánto cuesta una página web? | Con nosotros, desde $ 1.400.000 con 5 secciones. Si necesitas más, te damos el precio en la propuesta. |
+| ¿Qué son las 5 secciones? | Las partes de tu página: por ejemplo, inicio, qué ofreces, trabajos, preguntas y contacto. Las definimos contigo. |
+| ¿Tengo que escribir los textos? | Tú nos cuentas qué haces y qué ofreces, y nosotros lo organizamos para que se lea fácil. |
+| ¿Voy a salir de primero en Google? | Nadie te lo puede garantizar. Te la entregamos rápida, bien configurada y con tu perfil de Google Business, que es la base para que te encuentren. |
+| ¿Puedo pagar por partes? | Sí: 50 % para arrancar y 50 % cuando te entregamos. |
+| ¿Hay que pagar algo cada mes? | No es obligatorio. El primer año, el dominio y el hosting van por nuestra cuenta; después los renuevas. |
+| ¿Tienen sitios para empresas, con varias páginas y blog? | Sí, desde $ 2.450.000, con una página por servicio, blog y panel. → `/paginas-web-empresas` |
+| ¿Trabajan fuera de Bogotá? | Sí. Por ejemplo, hicimos la página de Boost Your Menu, en New Jersey, en inglés. |
+
+### 9. Cierre
+
+**Título:** A ★ «Cuéntanos qué haces y te decimos cómo quedaría tu página.» · B «Tu página puede estar publicada en 5 días hábiles.»
+**Texto y botones:** como en la tienda.
+
+---
+
+## 3C. Textos del Inicio — por aprobar
+
+**En Google:** «Páginas web y tiendas virtuales en Bogotá | Arata San» · «Hacemos páginas web y tiendas virtuales para negocios que venden por WhatsApp. Listas en 5 días hábiles, en pesos y con garantía. Cotiza por WhatsApp.»
+
+| # | Sección | Texto |
+|---|---|---|
+| 1 | Primer pantallazo (D-210) | **Vende por WhatsApp sin mandar foto por foto.** «Te hacemos una tienda o una página conectada a tu WhatsApp. Tus clientes ven todo con precio, arman su pedido y te llega ordenado. Lista en 5 días hábiles.» · Botones · «Páginas desde $ 1.400.000 · Tiendas desde $ 2.800.000 · Pagas la mitad al entregar» |
+| 2 | Logos | «Han confiado en nosotros» (ya aprobado). Reseñas de Google aquí cuando lleguen ◻ |
+| 3 | El problema | **¿Tu negocio vive en el chat?** (ya aprobado), con cuatro puntos: «Mandas foto por foto y respondes «¿precio?» todo el día» · «Los pedidos se pierden entre audios y mensajes» · «No sabes cuánto te queda ni qué se vende» · «Te buscan en Google y no apareces» |
+| 4 | Elige | **¿Qué necesitas?** «**Vender productos:** una tienda virtual con carrito, inventario y pedidos al WhatsApp. Desde $ 2.800.000» · «**Que te encuentren y te escriban:** una página web rápida y hecha para el celular. Desde $ 1.400.000» · «**Ordenar tu negocio:** reservas, menú digital o registro de clientes, a tu medida. Lo cotizamos contigo» |
+| 5 | Casos | **Negocios que ya trabajan así.** Ipol, Caravana (video), Danrodedm y Boost Your Menu |
+| 6 | Por qué nosotros | Título A ★ **«Tú vendes. Nosotros la montamos.»** · B «¿Por qué con nosotros?» — **Te la hacemos:** no armas nada, nos mandas tus fotos, textos y precios · **Se ajusta a cómo vendes:** con local, con bodega o con varias personas en el equipo · **Es tuya:** tu dominio y tu marca · **Hablas con nosotros:** una persona del equipo te responde y te enseña a manejarla |
+| 7 | Precios | **Precios claros, sin sorpresas** (ya aprobado), en pesos: página $ 1.400.000, empresas $ 2.450.000, tienda $ 2.800.000, sistema cotizado. Garantías «Te la dejamos funcionando» y velocidad |
+| 8 | Cómo trabajamos | **De la primera charla a la entrega.** Los 5 pasos de la tienda, sin nombrar solo productos |
+| 9 | Preguntas | ¿Página o tienda, cuál necesito? · ¿De verdad está en 5 días? · ¿Qué tengo que tener listo? · ¿Puedo pagar por partes? · ¿Qué pasa después de la entrega? · ¿Y si apenas empiezo? · ¿Trabajan fuera de Colombia? |
+| 10 | Cierre | A ★ **«Cuéntanos qué vendes y te decimos qué necesitas.»** · B «Este mes tomamos 4 proyectos nuevos.» |
+
+**Respuestas nuevas:**
+
+- **¿Página o tienda, cuál necesito?** «Si vendes productos y la gente te pide precio y fotos, una tienda. Si vendes un servicio o algo que se cierra hablando, una página. Si dudas, escríbenos y te decimos.»
+- **¿Y si apenas empiezo?** «Si tienes pocos productos y vendes solo, empieza con el catálogo gratis de WhatsApp Business. Cuando se te quede corto, hablamos.»
+- **¿Trabajan fuera de Colombia?** «Sí. La página arranca desde 400 USD. Hicimos la de Boost Your Menu, en New Jersey.»
+
+---
+
 ## 4. Lo que cambia por dentro al construir
 
 - Redirección permanente de `/catalogos-y-sistemas`; menú, pie, sitemap, `llms.txt`, datos estructurados (precio en pesos) e imagen para compartir, en el mismo cambio.
@@ -169,21 +302,16 @@ Las direcciones nuevas se confirman con el volumen real de búsquedas antes de c
 - La portada, los botones y el título de Google del Inicio salen de lo publicado en **Panel → Mi sitio** (D-117) si ya se publicó algo: hay que publicarlos también allá o el texto nuevo no se verá.
 - El mensaje de WhatsApp del sitio todavía dice «quiero agendar mi diagnóstico gratis»: se cambia por uno según la página, con un evento de medición propio.
 
-## 5. Un riesgo para decidir
+## 5. Pago en línea — decidido (D-211): se puede hacer y se habla en la reunión
 
-**Quien busca «tienda virtual» suele esperar pago en línea**, y la nuestra no lo tiene (D-048). Por eso el título dice de una vez que el pedido llega al WhatsApp.
-
-| Opción | Qué implica |
-|---|---|
-| A ★ | Salir así, con la respuesta clara en las preguntas, y anotar cuántos piden pago en línea |
-| B | Ofrecer pago en línea (Wompi) como adicional cotizado. Hay que definir precio y plazo antes de anunciarlo |
+No va en la lista de lo que incluye la tienda ni en el precio desde $ 2.800.000. La pregunta frecuente dice que se puede y que se ve en la reunión. ◻ Para Andrés: tener listos el costo y el plazo que suma, y recordar que la pasarela cobra su comisión.
 
 ## 6. Para aprobar
 
-| # | Decisión | Recomiendo |
+| # | Qué | Recomiendo |
 |---|---|---|
-| 1 | Páginas y menú (§1) | Como están, sujetas al volumen de búsquedas |
-| 2 | Título de la tienda (§3.1) | A |
-| 3 | Textos de la tienda (§3.2 a §3.9) | Aprobar o marcar cambios |
-| 4 | Pago en línea (§5) | A |
-| 5 | Pregunta de inversión en `/agendar` | Quitarla: el precio ya se ve en el sitio |
+| 1 | Páginas web (§3B), título A | Aprobar o marcar cambios |
+| 2 | Inicio (§3C), sección 6 y cierre A | Aprobar o marcar cambios |
+
+**Ya aprobado (D-211):** páginas y menú (§1), textos de la tienda (§3) con título A, y quitar la pregunta de inversión de `/agendar`.
+**Sigue:** diseño de Tienda virtual (fase 5) y textos de Sistemas, que se publica junto con ella.

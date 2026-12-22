@@ -114,7 +114,7 @@ La de velocidad se queda como segunda garantía. Aparte de lo que ofrezcamos exi
 | Kit para compartir | «¿Y si nadie entra?» | Muy bajo | Sí, fijo |
 | Ordenar los textos de la página | «No sé qué escribir» | Medio ◻ | Probar: el cliente responde 10 preguntas y nosotros redactamos. Hoy no está incluido (D-032) |
 
-Los tres primeros eran bonos de noviembre (D-201). Si pasan a ser fijos se llaman «incluido», nunca «bono por tiempo limitado». ◻ También falta definir si mayoristas y accesos por persona (Ipol) entran en «desde $ 2.800.000» o suben el precio.
+Los tres primeros eran bonos de noviembre (D-201). Si pasan a ser fijos se llaman «incluido», nunca «bono por tiempo limitado». Un acceso por persona va incluido; mayoristas y pago en línea van en la propuesta (D-211).
 
 ## 9. Botones
 
