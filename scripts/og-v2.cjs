@@ -43,6 +43,9 @@ h1{font-family:Funnel;font-weight:800;letter-spacing:-.04em;line-height:1;margin
 
 const pagina = (cuerpo) => `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body><div class="glow"></div><div class="grid"></div>${cuerpo}</body></html>`;
 
+// Imágenes nuevas: sin luz morada ni cuadrícula (docs/sistema-de-diseno.md §1)
+const LUZ_BLANCA = '<body><style>body{background:#020104}.grid{display:none}.glow{background:radial-gradient(closest-side,rgba(255,255,255,.10),transparent)}</style>';
+
 const conCaptura = ({ etiqueta, titulo, lima, pie, img, img2 }) =>
   pagina(`
   <div class="marco" style="right:-60px;top:150px;width:560px;transform:rotate(-4deg)"><img src="${img}"></div>
@@ -80,7 +83,7 @@ const piezas = [
         ${logo}
         <span class="badge"><span class="dot"></span>Tomamos 4 proyectos nuevos al mes</span>
         <h1 style="font-size:72px;width:720px">Tu página lista en 5 días. <span class="lime">Hecha para vender desde el celular.</span></h1>
-        <div class="pie"><span>Páginas · Catálogos · Sistemas · <b>desde 400 USD</b></span><b>aratasan.com</b></div>
+        <div class="pie"><span>Páginas · Catálogos · Sistemas · <b>desde $ 1.400.000</b></span><b>aratasan.com</b></div>
       </div>`),
   },
   {
@@ -89,7 +92,7 @@ const piezas = [
       etiqueta: "Página Lista en 5 Días",
       titulo: "Una página que trabaja por ti,",
       lima: "lista en 5 días.",
-      pie: "<b>Desde 400 USD</b> · Garantía de velocidad 90+",
+      pie: "<b>Desde $ 1.400.000</b> · Garantía de velocidad 90+",
       img: captura("boost-your-menu"),
       img2: captura("danrodedm"),
     }),
@@ -104,6 +107,28 @@ const piezas = [
       img: captura("caravana"),
       img2: captura("ipol"),
     }),
+  },
+  {
+    nombre: "og-tienda-virtual",
+    html: conCaptura({
+      etiqueta: "Tienda virtual",
+      titulo: "Te hacemos tu tienda virtual.",
+      lima: "Los pedidos te llegan al WhatsApp.",
+      pie: "<b>Desde $ 2.800.000</b> · Lista en 5 días hábiles",
+      img: captura("ipol"),
+      img2: captura("caravana"),
+    }).replace("<body>", LUZ_BLANCA),
+  },
+  {
+    nombre: "og-sistemas-a-medida",
+    html: conCaptura({
+      etiqueta: "Sistemas a la medida",
+      titulo: "Tu negocio en orden,",
+      lima: "sin cuadernos ni Excel.",
+      pie: "Inventario · Pedidos · Reservas · Clientes",
+      img: captura("ipol", 2),
+      img2: captura("caravana", 2),
+    }).replace("<body>", LUZ_BLANCA),
   },
   {
     nombre: "og-portafolio",
@@ -130,7 +155,9 @@ const piezas = [
 (async () => {
   const navegador = await chromium.launch();
   const page = await navegador.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-  for (const pz of piezas) {
+  // node scripts/og-v2.cjs og-tienda-virtual … → solo esas
+  const solo = process.argv.slice(2);
+  for (const pz of piezas.filter((p) => !solo.length || solo.includes(p.nombre))) {
     await page.setContent(pz.html, { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(300);

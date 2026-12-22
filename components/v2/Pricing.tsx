@@ -200,7 +200,21 @@ function MaintenanceIcon() {
   );
 }
 
+function PruebaIcon() {
+  // El pedido de prueba llega al chat: la burbuja sube y el doble chulo se marca (D-212).
+  return (
+    <svg viewBox="0 0 120 96" className="h-20 w-auto" aria-hidden>
+      <path d="M16 10 h88 a10 10 0 0 1 10 10 v44 a10 10 0 0 1 -10 10 h-62 l-16 14 v-14 h-10 a10 10 0 0 1 -10 -10 v-44 a10 10 0 0 1 10 -10 z" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.28)" strokeWidth="1.6" />
+      <rect x="20" y="26" width="58" height="6" rx="3" fill="rgba(255,255,255,0.75)" />
+      <rect x="20" y="39" width="42" height="5" rx="2.5" fill="rgba(255,255,255,0.3)" />
+      <rect x="20" y="50" width="30" height="5" rx="2.5" fill="rgba(255,255,255,0.3)" />
+      <path className="v2-draw" d="M74 56 l7 7 l14 -15 M88 60 l3 3 l14 -15" fill="none" stroke="#B6FF00" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" pathLength={100} strokeDasharray="100" strokeDashoffset="100" style={{ ["--to" as string]: 0 }} />
+    </svg>
+  );
+}
+
 const ICONOS_GLASS = {
+  funcionando: { Icon: PruebaIcon, glow: "rgba(182,255,0,0.13)" },
   velocidad: { Icon: GaugeIcon, glow: "rgba(182,255,0,0.13)" },
   pago: { Icon: SplitRingIcon, glow: "rgba(255,255,255,0.18)" },
   mantenimiento: { Icon: MaintenanceIcon, glow: "rgba(255,255,255,0.135)" },

@@ -12,10 +12,11 @@ Agencia digital en Bogotá, Colombia (`@arata.san.web`, sitio `aratasan.com`). D
 
 | Servicio | Paquete | Precio | Entrega |
 |---|---|---|---|
-| Páginas que venden | **Página Lista en 5 Días** (5 secciones, dominio y hosting el primer año, 2 rondas de ajustes, capacitación) | Desde 400 USD | 5 días hábiles |
-| Catálogos y sistemas a medida | **Tienda por WhatsApp en 5 Días** (catálogo con carrito, pedido ordenado al WhatsApp, panel, inventario) | Desde 800 USD | 5 días hábiles |
-| Catálogos y sistemas a medida | **Tu Negocio en Orden** (reservas, menú digital, registro de clientes/CRM) | Se cotiza | Según el sistema |
+| Páginas que venden | **Página Lista en 5 Días** (5 secciones, dominio y hosting el primer año, 2 rondas de ajustes, capacitación) | Desde $ 1.400.000 | 5 días hábiles |
+| Tienda virtual (`/tienda-virtual`) | **Tienda por WhatsApp en 5 Días** (catálogo con carrito, pedido ordenado al WhatsApp, panel, inventario, un acceso por persona, primeros 30 productos, código QR y kit) | Desde $ 2.800.000 | 5 días hábiles |
+| Sistemas a la medida (`/sistemas-a-medida`) | **Tu Negocio en Orden** (reservas, menú digital, registro de clientes/CRM) | Se cotiza | Según el sistema |
 
+- **Precios fijos en pesos, IVA incluido (D-210, D-212);** sitio corporativo desde $ 2.450.000. **Primer botón de las páginas de servicio: «Cotizar por WhatsApp»; segundo: «Agendar reunión»** (`lib/whatsapp.ts`).
 - **Garantía de velocidad:** 90 o más en PageSpeed móvil o se sigue ajustando gratis.
 - **Pago:** 50 % para arrancar y 50 % al entregar. **Mantenimiento opcional:** 15 % del valor del proyecto al mes (D-022). **Cupos:** 4 proyectos nuevos al mes, uno por semana (D-172).
 - **Adicional:** panel para editar la página y ver métricas (se cotiza aparte, D-034).
@@ -207,7 +208,7 @@ Estándar técnico para toda landing en Next.js. Todo esto quedó implementado y
 
 ## 11. Proyecto en curso — sitio de agencia v2 (desde nov 2026)
 
-La landing (secciones 9 y 10 = **v1**) se está reestructurando como **sitio de agencia** con un único objetivo: **agendar reuniones**. Servicios: (1) páginas que venden (landing desde 400 USD, 5 días hábiles), (2) catálogos y sistemas a medida (catálogo desde 800 USD, 5 días hábiles; sistemas cotizados). Promesa central: mobile-first y optimización. Estrategia de captación: método Hormozi. **Diseño v2: solo fondo oscuro, `#020104` (token `noche`, D-145; antes `#03010B`)** (reemplaza la alternancia blanco/oscuro de la v1) y **paquetes con precio visibles** (reemplaza "sin precios" de la v1).
+La landing (secciones 9 y 10 = **v1**) se está reestructurando como **sitio de agencia** con un único objetivo: **agendar reuniones**. Servicios: (1) páginas que venden (desde $ 1.400.000, 5 días hábiles), (2) tienda virtual (desde $ 2.800.000, 5 días hábiles), (3) sistemas a la medida (cotizados). Promesa central: mobile-first y optimización. Estrategia de captación: método Hormozi. **Diseño v2: solo fondo oscuro, `#020104` (token `noche`, D-145; antes `#03010B`)** (reemplaza la alternancia blanco/oscuro de la v1) y **paquetes con precio visibles** (reemplaza "sin precios" de la v1).
 
 - **Antes de trabajar en el sitio, lee [`docs/README.md`](docs/README.md)** y el plan maestro en `docs/blueprint/00-plan-maestro.md` (fase actual, decisiones pendientes).
 - Toda decisión nueva se registra en `docs/decisiones.md`. **Número único para todo el proyecto (D-194):** pídelo con `npx -y tsx scripts/prueba-decisiones.ts --siguiente` (mira también `main`) y corre la prueba sin `--siguiente` antes de unir a `main`; si choca, se renumera la rama. En el código se cita la decisión vigente; una archivada solo como historia.

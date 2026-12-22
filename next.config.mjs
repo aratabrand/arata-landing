@@ -103,6 +103,8 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/v2", destination: "/", permanent: true },
+      // D-211: una página por servicio
+      { source: "/catalogos-y-sistemas", destination: "/tienda-virtual", permanent: true },
       // D-208: caso oculto por ahora (temporal, para que Google no lo olvide)
       { source: "/portafolio/arata-print", destination: "/portafolio", permanent: false },
       ...redireccionesPanel(),

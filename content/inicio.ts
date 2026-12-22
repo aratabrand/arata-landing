@@ -12,7 +12,7 @@ export const PRECIOS = `${INICIO}#precios`;
 export const seoInicio = {
   titulo: "Arata San · Tu página lista en 5 días, hecha para vender desde el celular",
   descripcion:
-    "Diseñamos páginas, catálogos y sistemas para negocios que quieren clientes por internet. Listos en 5 días hábiles, desde 400 USD, con garantía de velocidad de 90 o más en Google.",
+    "Diseñamos páginas, catálogos y sistemas para negocios que quieren clientes por internet. Listos en 5 días hábiles, desde $ 1.400.000, con garantía de velocidad de 90 o más en Google.",
 };
 
 export const hero = {
@@ -61,7 +61,7 @@ export const servicios = {
       titulo: "Sitios y páginas",
       texto:
         "Una página clara, rápida y hecha para el celular, que lleva a la gente a escribirte o a agendar. O un sitio corporativo con contacto, burbuja de WhatsApp o formulario, blog y panel.",
-      etiqueta: "Página desde 400 USD · Sitio corporativo desde 700 USD",
+      etiqueta: "Página desde $ 1.400.000 · Sitio corporativo desde $ 2.450.000",
       boton: "Ver sitios y páginas",
       href: "/paginas-web",
     },
@@ -69,21 +69,21 @@ export const servicios = {
       titulo: "Catálogos y sistemas a medida",
       texto:
         "Tu catálogo con carrito, inventario y pedidos que te llegan por WhatsApp. O un sistema hecho para tu negocio: reservas, menús digitales o registro de clientes (CRM).",
-      etiqueta: "Tienda por WhatsApp en 5 Días · desde 800 USD",
-      boton: "Ver catálogos y sistemas",
-      href: "/catalogos-y-sistemas",
+      etiqueta: "Tienda por WhatsApp en 5 Días · desde $ 2.800.000",
+      boton: "Ver tienda virtual",
+      href: "/tienda-virtual",
     },
   ],
   // Bento de diagramas vivos (D-065). Textos tomados del copy aprobado;
   // `datos`: copy aprobado (D-100).
   bento: {
     catalogo: {
-      etiqueta: "Catálogos y sistemas a medida · desde 800 USD",
+      etiqueta: "Catálogos y sistemas a medida · desde $ 2.800.000",
       titulo: "Tienda por WhatsApp en 5 Días",
       texto:
         "Catálogo con carrito, inventario y un panel para manejar tu negocio desde el celular. El pedido te llega ordenado a tu WhatsApp.",
-      boton: "Ver catálogos y sistemas",
-      href: "/catalogos-y-sistemas",
+      boton: "Ver tienda virtual",
+      href: "/tienda-virtual",
     },
     sistema: {
       etiqueta: "Sistema a medida · lo cotizamos contigo",
@@ -91,7 +91,7 @@ export const servicios = {
       texto: "Reservas, menú digital o registro de clientes (CRM), hecho para cómo trabaja tu negocio.",
     },
     paginas: {
-      etiqueta: "Página Lista en 5 Días · desde 400 USD",
+      etiqueta: "Página Lista en 5 Días · desde $ 1.400.000",
       titulo: "Sitios y páginas",
       texto:
         "Una página clara, rápida y hecha para el celular, que lleva a la gente a escribirte o a agendar.",
@@ -157,7 +157,7 @@ export const precios = {
     {
       nombre: "Página Lista en 5 Días",
       icono: "capas",
-      precio: "Desde 400 USD",
+      precio: "Desde $ 1.400.000",
       incluye: [
         "5 secciones",
         "Diseño hecho primero para el celular",
@@ -176,7 +176,7 @@ export const precios = {
       // D-175: sitio corporativo con panel básico
       nombre: "Sitio Corporativo con Panel",
       icono: "edificio",
-      precio: "Desde 700 USD",
+      precio: "Desde $ 2.450.000",
       incluye: [
         "Inicio, Sobre nosotros y Contacto",
         "Una página por cada servicio",
@@ -195,7 +195,7 @@ export const precios = {
     {
       nombre: "Tienda por WhatsApp en 5 Días",
       icono: "tienda",
-      precio: "Desde 800 USD",
+      precio: "Desde $ 2.800.000",
       nota: "El precio depende del tamaño de tu tienda",
       incluye: [
         "Catálogo con carrito de compras",
@@ -301,7 +301,8 @@ export const footer = {
       titulo: "Servicios",
       links: [
         { label: "Sitios y páginas", href: "/paginas-web" },
-        { label: "Catálogos y sistemas", href: "/catalogos-y-sistemas" },
+        { label: "Tienda virtual", href: "/tienda-virtual" },
+        { label: "Sistemas a la medida", href: "/sistemas-a-medida" },
         { label: "Precios", href: PRECIOS },
       ],
     },
@@ -332,13 +333,19 @@ export const menu = {
   servicios: [
     {
       titulo: "Sitios y páginas",
-      texto: "Página desde 400 USD y sitio corporativo desde 700 USD.",
+      texto: "Página desde $ 1.400.000 y sitio corporativo desde $ 2.450.000.",
       href: "/paginas-web",
     },
     {
-      titulo: "Catálogos y sistemas",
-      texto: "Tienda por WhatsApp y sistemas a tu medida.",
-      href: "/catalogos-y-sistemas",
+      // D-211: una página por servicio
+      titulo: "Tienda virtual",
+      texto: "Con carrito, inventario y pedidos a tu WhatsApp.",
+      href: "/tienda-virtual",
+    },
+    {
+      titulo: "Sistemas a la medida",
+      texto: "Inventario, reservas, menú digital o clientes.",
+      href: "/sistemas-a-medida",
     },
     // D-207: el Portafolio ya no va dentro de Servicios; queda solo como opción del menú
   ],

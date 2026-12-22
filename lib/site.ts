@@ -2,7 +2,7 @@ import { CLARITY_ID } from "./clarity.mjs";
 import { PIXEL_ID } from "./pixel.mjs";
 
 const phone = "573134011189";
-const waMessage = "Hola Arata San, quiero agendar mi diagnóstico gratis.";
+const waMessage = "Hola, Arata. Vengo de su página y quiero cotizar: ";
 
 export const site = {
   name: "Arata San",

@@ -13,7 +13,7 @@ import { proyectos, type Proyecto } from "@/content/proyectos";
 import type { Incluye } from "@/content/servicios";
 import { cn } from "@/lib/utils";
 
-// Secciones de las páginas de servicio (/paginas-web y /catalogos-y-sistemas).
+// Secciones de las páginas de servicio (/paginas-web y la landing /lp/catalogos).
 // Todas son componentes de servidor: el texto llega en el HTML (SEO/GEO) y solo los
 // reveals y el spotlight hidratan. Estructura: 02-arquitectura.md §3.2 y §3.3.
 

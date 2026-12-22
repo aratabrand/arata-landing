@@ -30,10 +30,10 @@ export default function PaginasWeb() {
     <>
       <JsonLd
         data={[
-          servicio({ nombre: "Página Lista en 5 Días", tipo: "Diseño y desarrollo de páginas web", descripcion: c.meta.description, path: "/paginas-web", precioDesde: 400 }),
+          servicio({ nombre: "Página Lista en 5 Días", tipo: "Diseño y desarrollo de páginas web", descripcion: c.meta.description, path: "/paginas-web", precioDesde: 1_400_000, moneda: "COP" }),
           preguntas(c.faq.items),
           {
-            ...servicio({ nombre: "Sitio Corporativo con Panel", tipo: "Diseño y desarrollo de sitios web corporativos", descripcion: c.corporativo.intro.texto, path: "/paginas-web", precioDesde: 700 }),
+            ...servicio({ nombre: "Sitio Corporativo con Panel", tipo: "Diseño y desarrollo de sitios web corporativos", descripcion: c.corporativo.intro.texto, path: "/paginas-web", precioDesde: 2_450_000, moneda: "COP" }),
             "@id": `${site.url}/paginas-web#corporativo`,
           },
           migas([{ nombre: "Inicio", path: INICIO }, { nombre: "Sitios y páginas", path: "/paginas-web" }]),

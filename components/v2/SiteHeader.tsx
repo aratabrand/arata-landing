@@ -26,6 +26,7 @@ import { cn } from "@/lib/utils";
 // Vista previa de cada opción: una captura real del portafolio
 const previews = [
   proyectos.find((p) => p.slug === "boost-your-menu")!,
+  proyectos.find((p) => p.slug === "ipol")!,
   proyectos.find((p) => p.slug === "caravana")!,
 ];
 
@@ -208,7 +209,7 @@ export default function SiteHeader({ cta = { texto: menu.cta, enlace: AGENDAR } 
             {/* Capa 1 centra (translate); capa 2 anima (v2-pop usa transform propio) */}
             <div
               className={cn(
-                "absolute left-1/2 top-full w-[520px] -translate-x-1/2 pt-3",
+                "absolute left-1/2 top-full w-[760px] -translate-x-1/2 pt-3",
                 // Cerrado no recibe el mouse: antes esta zona invisible abría el menú
                 // al pasar el cursor por debajo de "Servicios".
                 mega ? "pointer-events-auto" : "pointer-events-none"
@@ -218,7 +219,7 @@ export default function SiteHeader({ cta = { texto: menu.cta, enlace: AGENDAR } 
                 id="mega-servicios"
                 aria-hidden={!mega}
                 className={cn(
-                  "v2-pop grid grid-cols-2 gap-3 rounded-card border border-white/8 bg-surface-1/95 p-3 shadow-2xl backdrop-blur-xl",
+                  "v2-pop grid grid-cols-3 gap-2 rounded-card border border-white/8 bg-surface-1/95 p-3 shadow-2xl backdrop-blur-xl",
                   mega && "is-open"
                 )}
               >
@@ -335,7 +336,7 @@ export default function SiteHeader({ cta = { texto: menu.cta, enlace: AGENDAR } 
 
           <ul className="mt-5">
             {menu.links.map((l, i) => (
-              <li key={l.label} className="v2-mnav-item border-b border-white/8 first:border-t" style={{ ["--d" as string]: i + 3 }}>
+              <li key={l.label} className="v2-mnav-item border-b border-white/8 first:border-t" style={{ ["--d" as string]: i + 4 }}>
                 <Link
                   href={l.href}
                   onClick={closeAll}
@@ -352,7 +353,7 @@ export default function SiteHeader({ cta = { texto: menu.cta, enlace: AGENDAR } 
         {/* Acción principal siempre a mano, en la zona del pulgar */}
         <div
           className="v2-mnav-item relative border-t border-white/8 bg-noche px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4"
-          style={{ ["--d" as string]: 5 }}
+          style={{ ["--d" as string]: 6 }}
         >
           <Button href={cta.enlace} external={ctaExterno} size="lg" arrow className="w-full" onClick={closeAll}>
             {cta.texto}

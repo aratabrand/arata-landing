@@ -2,7 +2,7 @@
 
 | Estado | Versión | Última actualización | Aprueba |
 |---|---|---|---|
-| **Estructura y Tienda virtual, aprobadas (D-211).** Páginas web e Inicio, por aprobar | 0.2 | 22 dic 2026 | Sergio |
+| **Aprobados: estructura y Tienda virtual (D-211), Páginas web e Inicio (D-212).** Sistemas (§3D), por aprobar | 0.3 | 22 dic 2026 | Sergio |
 
 Fases 3 y 4 de `08-plan-seo-y-clientes.md`, con la oferta aprobada en `09-oferta-y-mensaje.md` (D-210). ★ = recomendada · `◻` = falta un dato. Cuando se apruebe cada página, su texto pasa a `03-copy.md` y su estructura a `02-arquitectura.md`. El sitio no cambia todavía.
 
@@ -131,7 +131,7 @@ No hay volumen de búsquedas (Sergio, 22 dic): las direcciones salen de cómo ti
 ### 3.7 Precio y garantías
 
 **Título:** «Tu tienda virtual, desde $ 2.800.000»
-**Texto:** «Arrancas con $ 1.400.000 y pagas el resto cuando te la entregamos funcionando. El precio exacto depende de cuántos productos tengas y de cómo vendas.» ◻ *IVA*
+**Texto:** «Arrancas con $ 1.400.000 y pagas el resto cuando te la entregamos funcionando. El precio exacto depende de cuántos productos tengas y de cómo vendas.» *IVA incluido (D-212)*
 
 - **Te la dejamos funcionando.** «El día de la entrega hacemos contigo un pedido de prueba y te llega a tu WhatsApp. Si algo no funciona, lo arreglamos sin costo antes de cobrarte el segundo 50 %.»
 - **Garantía de velocidad.** «Si tu tienda no saca 90 o más en velocidad móvil de Google, la seguimos ajustando gratis hasta lograrlo.»
@@ -163,7 +163,7 @@ No hay volumen de búsquedas (Sergio, 22 dic): las direcciones salen de cómo ti
 
 ---
 
-## 3B. Textos de `/paginas-web` — por aprobar
+## 3B. Textos de `/paginas-web` — aprobados (D-212), título A
 
 ### En Google
 
@@ -245,7 +245,7 @@ No hay volumen de búsquedas (Sergio, 22 dic): las direcciones salen de cómo ti
 ### 7. Precio y garantías
 
 **Título:** «Tu página web, desde $ 1.400.000»
-**Texto:** «Arrancas con $ 700.000 y pagas el resto cuando te la entregamos funcionando.» ◻ *IVA*
+**Texto:** «Arrancas con $ 700.000 y pagas el resto cuando te la entregamos funcionando.» *IVA incluido (D-212)*
 
 - **Te la dejamos funcionando.** «El día de la entrega probamos la página contigo: te escribimos desde ella y te llega a tu WhatsApp. Si algo no funciona, lo arreglamos sin costo antes de cobrarte el segundo 50 %.»
 - **Garantía de velocidad** y **mantenimiento opcional**, con el texto de la tienda.
@@ -270,7 +270,7 @@ No hay volumen de búsquedas (Sergio, 22 dic): las direcciones salen de cómo ti
 
 ---
 
-## 3C. Textos del Inicio — por aprobar
+## 3C. Textos del Inicio — aprobados (D-212)
 
 **En Google:** «Páginas web y tiendas virtuales en Bogotá | Arata San» · «Hacemos páginas web y tiendas virtuales para negocios que venden por WhatsApp. Listas en 5 días hábiles, en pesos y con garantía. Cotiza por WhatsApp.»
 
@@ -295,6 +295,25 @@ No hay volumen de búsquedas (Sergio, 22 dic): las direcciones salen de cómo ti
 
 ---
 
+## 3D. Textos de `/sistemas-a-medida` — por aprobar
+
+Fuente viva: `content/sistemas.ts` (parte de «Tu Negocio en Orden», ya aprobado).
+
+| Sección | Texto |
+|---|---|
+| En Google | «Sistemas a la medida para negocios \| Arata San» |
+| Línea de arriba | «Sistemas a la medida para negocios» |
+| Título | «Tu negocio en orden, sin cuadernos ni Excel.» |
+| Texto | «Hacemos el sistema que necesitas para cómo trabajas hoy: inventario, pedidos, reservas o clientes, en un solo lugar y desde el celular.» |
+| Debajo de los botones | «Lo cotizamos contigo · Propuesta en 48 horas · Pagas la mitad para arrancar» |
+| ¿Qué quieres ordenar? | Inventario y pedidos · Reservas · Menú digital · Registro de clientes (CRM) · Ventas por mayor · O lo que tu negocio necesite |
+| Casos | «Negocios que ya se organizaron»: Ipol y Caravana |
+| Pasos | «Primero entendemos cómo trabajas», 5 pasos |
+| Preguntas | 6: precio, plazo, equipo, celular, si solo quiere vender por internet, pago por partes |
+| Cierre | «Cuéntanos qué se te enreda y te decimos cómo ordenarlo.» |
+
+---
+
 ## 4. Lo que cambia por dentro al construir
 
 - Redirección permanente de `/catalogos-y-sistemas`; menú, pie, sitemap, `llms.txt`, datos estructurados (precio en pesos) e imagen para compartir, en el mismo cambio.
@@ -310,8 +329,8 @@ No va en la lista de lo que incluye la tienda ni en el precio desde $ 2.800.000.
 
 | # | Qué | Recomiendo |
 |---|---|---|
-| 1 | Páginas web (§3B), título A | Aprobar o marcar cambios |
-| 2 | Inicio (§3C), sección 6 y cierre A | Aprobar o marcar cambios |
+| 1 | Sistemas (§3D) | Aprobar o marcar cambios |
+| 2 | Vista previa de Tienda virtual y Sistemas | Aprobar o marcar cambios |
 
 **Ya aprobado (D-211):** páginas y menú (§1), textos de la tienda (§3) con título A, y quitar la pregunta de inversión de `/agendar`.
 **Sigue:** diseño de Tienda virtual (fase 5) y textos de Sistemas, que se publica junto con ella.

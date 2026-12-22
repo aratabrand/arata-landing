@@ -44,10 +44,19 @@ export function FaqSection({
   );
 }
 
-type Cta = { titulo: string; texto: string; boton: string; nota?: string; href?: string };
+type Cta = { titulo: string; texto: string; boton?: string; nota?: string; href?: string };
 
 /** CTA final: tarjeta grande con collage de los trabajos tintado de morado (captura 04). */
-export function CtaCard({ cta = ctaFinal, antes }: { cta?: Cta; antes?: React.ReactNode } = {}) {
+export function CtaCard({
+  cta = ctaFinal,
+  antes,
+  botones,
+}: {
+  cta?: Cta;
+  antes?: React.ReactNode;
+  /** Botones propios en vez del de agendar (páginas de servicio, D-210). */
+  botones?: React.ReactNode;
+} = {}) {
   return (
     <section aria-labelledby="cta-final" className="pb-24 pt-8 sm:pb-32">
       <Container>
@@ -76,9 +85,11 @@ export function CtaCard({ cta = ctaFinal, antes }: { cta?: Cta; antes?: React.Re
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-v2-lead text-fog">{cta.texto}</p>
           <div className="mt-9 flex justify-center">
-            <Button href={cta.href ?? AGENDAR} size="lg" arrow>
-              {cta.boton}
-            </Button>
+            {botones ?? (
+              <Button href={cta.href ?? AGENDAR} size="lg" arrow>
+                {cta.boton}
+              </Button>
+            )}
           </div>
           {cta.nota && <p className="mt-4 text-sm text-fog-dim">{cta.nota}</p>}
         </div>

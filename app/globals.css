@@ -102,6 +102,10 @@
   .v2-destacada .v2-primario { background: #03010b; color: #fff; box-shadow: none; }
   .v2-destacada .v2-primario:hover { filter: none; background: #1c1830; }
   .v2-destacada svg { color: #03010b; }
+  .v2-destacada .v2-primario svg { color: #fff; }
+  /* Segundo botón dentro de la destacada: solo borde tinta (D-212) */
+  .v2-destacada .v2-segundo { background: transparent; border-color: rgba(3, 1, 11, 0.35); color: #03010b; }
+  .v2-destacada .v2-segundo:hover { background: rgba(3, 1, 11, 0.08); border-color: rgba(3, 1, 11, 0.55); }
 
   /* Píldora (sistema de diseño; nació en D-150, archivada): etiquetas como "Recomendado", "Casos de éxito", filtros. Negra, borde gris claro. */
   .v2-pildora {

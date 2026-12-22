@@ -576,7 +576,106 @@ function Inventario() {
   );
 }
 
+/* Tienda virtual (D-211) */
+
+/* Un acceso para cada persona: tres llaves de entrada que se encienden una por una */
+function Accesos() {
+  return (
+    <svg viewBox="0 0 220 120" className="h-full w-full" aria-hidden>
+      {["Dueño", "Vendedor", "Bodega"].map((t, k) => (
+        <g key={t} className="ib-rise" style={v(k)}>
+          <rect x="24" y={8 + k * 36} width="172" height="30" rx="15" fill={FILL} stroke={LINE} />
+          <circle cx="42" cy={23 + k * 36} r="8" fill={k === 0 ? L : "rgba(255,255,255,0.3)"} />
+          <text x="58" y={27 + k * 36} fontSize="11" fontWeight="600" fill="#FFFFFF" fontFamily="var(--font-sans)">
+            {t}
+          </text>
+          <path d={`M172 ${23 + k * 36} l4 4 l8 -8`} fill="none" stroke={L} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="ib-fade" style={v(k + 2)} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/* Tus primeros 30 productos: la vitrina se llena sola */
+function Productos() {
+  return (
+    <svg viewBox="0 0 220 120" className="h-full w-full" aria-hidden>
+      {Array.from({ length: 10 }, (_, k) => {
+        const x = 10 + (k % 5) * 30;
+        const y = 12 + Math.floor(k / 5) * 50;
+        return (
+          <g key={k} className="ib-fade" style={v(k * 0.4)}>
+            <rect x={x} y={y} width="25" height="44" rx="5" fill={FILL} stroke={LINE} />
+            <rect x={x + 4} y={y + 4} width="17" height="20" rx="3" fill="rgba(255,255,255,0.16)" />
+            <rect x={x + 4} y={y + 29} width="15" height="3" rx="1.5" fill="rgba(255,255,255,0.4)" />
+            <rect x={x + 4} y={y + 35} width="9" height="3" rx="1.5" fill={L} />
+          </g>
+        );
+      })}
+      <text x="188" y="72" textAnchor="middle" fontSize="36" fontWeight="800" fill={L} fontFamily="var(--font-display)">
+        30
+      </text>
+    </svg>
+  );
+}
+
+/* Código QR: patrón fijo y decorativo (no se puede escanear) */
+function Qr() {
+  const N = 13;
+  const t = 6.6;
+  const esquina = (x: number, y: number) => (x < 5 && y < 5) || (x > 7 && y < 5) || (x < 5 && y > 7);
+  const celdas: { x: number; y: number }[] = [];
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!esquina(x, y) && (x * 7 + y * 13 + x * y * 3) % 5 < 2) celdas.push({ x, y });
+  return (
+    <svg viewBox="0 0 220 120" className="h-full w-full" aria-hidden>
+      <rect x="58" y="8" width="104" height="104" rx="14" fill={FILL} stroke={LINE} />
+      <g transform="translate(67 17)">
+        {[
+          [0, 0],
+          [9, 0],
+          [0, 9],
+        ].map(([fx, fy]) => (
+          <g key={`${fx}-${fy}`} transform={`translate(${fx * t} ${fy * t})`}>
+            <rect x={t / 2} y={t / 2} width={t * 3} height={t * 3} rx="2.5" fill="none" stroke="#FFFFFF" strokeWidth={t * 0.8} />
+            <rect x={t * 1.45} y={t * 1.45} width={t * 1.1} height={t * 1.1} rx="1" fill={L} />
+          </g>
+        ))}
+        {celdas.map(({ x, y }) => (
+          <rect key={`${x}-${y}`} x={x * t + 0.5} y={y * t + 0.5} width={t - 1} height={t - 1} rx="1" fill="rgba(255,255,255,0.75)" className="ib-fade" style={v((x + y) * 0.15)} />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+/* Kit para compartirla: un enlace que sale a la lista, los estados y el perfil */
+function Kit() {
+  return (
+    <svg viewBox="0 0 220 120" className="h-full w-full" aria-hidden>
+      <g stroke="rgba(255,255,255,0.22)" strokeDasharray="3 4">
+        <line x1="62" y1="60" x2="128" y2="22" />
+        <line x1="62" y1="60" x2="128" y2="60" />
+        <line x1="62" y1="60" x2="128" y2="98" />
+      </g>
+      <circle cx="46" cy="60" r="22" fill={L} />
+      <path d="M41 65 l10 -10 M42.5 56.5 l3 -3 a6 6 0 0 1 8.5 8.5 l-3 3 M49.5 63.5 l-3 3 a6 6 0 0 1 -8.5 -8.5 l3 -3" fill="none" stroke="#03010B" strokeWidth="2.4" strokeLinecap="round" />
+      {["Difusión", "Estados", "Perfil"].map((t, k) => (
+        <g key={t} className="ib-rise" style={v(k + 1)}>
+          <rect x="128" y={9 + k * 38} width="82" height="26" rx="13" fill="#141417" stroke={LINE} />
+          <text x="169" y={26 + k * 38} textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#FFFFFF" fontFamily="var(--font-sans)">
+            {t}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 const ILUSTRACION: Record<string, () => ReactNode> = {
+  accesos: Accesos,
+  productos: Productos,
+  qr: Qr,
+  kit: Kit,
   carrito: Carrito,
   pedido: Pedido,
   panelTienda: PanelTienda,

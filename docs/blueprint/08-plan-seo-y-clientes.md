@@ -163,8 +163,8 @@ Las metas con número se ponen al cerrar la fase 1, con datos.
 ## 11. Qué falta de Sergio y Andrés
 
 - [x] Posición: A (D-209). Oferta y mensaje en `09-oferta-y-mensaje.md`
-- [x] WhatsApp como primer botón (D-210). ◻ Falta que Andrés confirme que contesta el mismo día
-- [x] Precios en pesos (D-210). ◻ Falta el IVA
+- [x] WhatsApp como primer botón (D-210). Andrés contesta el mismo día (D-212)
+- [x] Precios en pesos (D-210), con IVA incluido (D-212)
 - [ ] Analytics, últimos 90 días: canales, páginas y el evento `agendar_paso`
 - [ ] (Opcional, no frena nada) Planificador de palabras clave de Google Ads. Sergio no tiene el dato: se ajusta con Search Console (D-211)
 - [ ] Preguntas que más hacen los clientes antes de comprar (Andrés)

@@ -8,14 +8,14 @@ export type Incluye = { icono: string; titulo: string; texto: string };
 /* ── Sitios y páginas — /paginas-web (antes "Páginas que venden", D-176) ── */
 export const paginasWeb = {
   meta: {
-    title: "Sitios y páginas · Página lista en 5 días desde 400 USD · Arata San",
+    title: "Sitios y páginas · Página lista en 5 días desde $ 1.400.000 · Arata San",
     description:
-      "Una página diseñada primero para el celular, rápida y lista para Google. Lista en 5 días hábiles, desde 400 USD, con garantía de velocidad.",
+      "Una página diseñada primero para el celular, rápida y lista para Google. Lista en 5 días hábiles, desde $ 1.400.000, con garantía de velocidad.",
   },
   hero: {
     etiqueta: "Página Lista en 5 Días",
     titulo: "Una página que trabaja por ti, lista en 5 días.",
-    texto: "Diseñada primero para el celular, rápida y lista para que te encuentren en Google. Desde 400 USD.",
+    texto: "Diseñada primero para el celular, rápida y lista para que te encuentren en Google. Desde $ 1.400.000.",
     cta: "Agenda tu reunión gratis",
     ctaSecundario: "Ver trabajos",
     casos: ["boost-your-menu", "danrodedm"],
@@ -76,7 +76,7 @@ export const paginasWeb = {
   },
   precio: {
     paquete: "Página Lista en 5 Días",
-    precio: "Desde 400 USD",
+    precio: "Desde $ 1.400.000",
     pago: precios.pago,
     garantia: precios.garantia,
     mantenimiento: precios.mantenimiento,
@@ -89,7 +89,7 @@ export const paginasWeb = {
       { p: "¿Qué son las 5 secciones?", r: "Son las partes de tu página: por ejemplo, inicio, qué ofreces, trabajos o productos, preguntas y contacto. Las definimos contigo en la reunión." },
       { p: "¿Tengo que escribir los textos?", r: "Sí. Tú nos mandas los textos de tu negocio y nosotros los organizamos en el diseño para que se lean fácil." },
       { p: "¿Y si necesito más de 5 secciones?", r: "Se puede. Te damos el precio en la propuesta." },
-      { p: "¿Tienen sitios para empresas, con varias páginas y blog?", r: "Sí: el Sitio Corporativo con Panel, desde 700 USD. Trae inicio, sobre nosotros, una página por cada servicio, página de contacto con burbuja de WhatsApp o formulario, blog básico y un panel básico para cambiar textos y publicar en el blog. Además, todo lo de la página: hecho primero para el celular, velocidad garantizada, lista para Google y la IA, dominio y hosting el primer año, 2 rondas de ajustes y capacitación." },
+      { p: "¿Tienen sitios para empresas, con varias páginas y blog?", r: "Sí: el Sitio Corporativo con Panel, desde $ 2.450.000. Trae inicio, sobre nosotros, una página por cada servicio, página de contacto con burbuja de WhatsApp o formulario, blog básico y un panel básico para cambiar textos y publicar en el blog. Además, todo lo de la página: hecho primero para el celular, velocidad garantizada, lista para Google y la IA, dominio y hosting el primer año, 2 rondas de ajustes y capacitación." },
       { p: "¿Qué es el panel adicional?", r: "Un panel para que cambies textos y fotos tú mismo y veas las métricas de tu negocio. Lo cotizamos según las funciones que necesites." },
       { p: "¿Puedo pagar por partes?", r: "Sí: 50 % para arrancar y 50 % cuando te entregamos." },
       { p: "¿Incluye dominio y hosting?", r: "Sí, el primer año va incluido. Después lo renuevas tú o lo incluimos si tomas el mantenimiento." },
@@ -99,7 +99,7 @@ export const paginasWeb = {
   // D-176: sitio corporativo con panel, con los mismos componentes que la página de 5 secciones
   corporativo: {
     intro: {
-      etiqueta: "Sitio Corporativo con Panel · desde 700 USD",
+      etiqueta: "Sitio Corporativo con Panel · desde $ 2.450.000",
       titulo: "¿Tu empresa necesita más que una página?",
       texto:
         "Un sitio con inicio, sobre nosotros, una página por cada servicio, contacto con burbuja de WhatsApp o formulario, blog y un panel para manejarlo tú mismo. Con todo lo técnico de la página: rápido, hecho para el celular y listo para Google.",
@@ -130,7 +130,7 @@ export const paginasWeb = {
     },
     precio: {
       paquete: "Sitio Corporativo con Panel",
-      precio: "Desde 700 USD",
+      precio: "Desde $ 2.450.000",
       pago: precios.pago,
       boton: "Agenda tu reunión gratis",
       tipo: "pagina",
@@ -145,7 +145,7 @@ export const paginasWeb = {
   },
 };
 
-/* ── Catálogos y sistemas a medida — /catalogos-y-sistemas ─────────────── */
+/* ── Catálogos y sistemas a medida — solo la usa /lp/catalogos (D-211) ─────────────── */
 export const catalogos = {
   meta: {
     title: "Catálogos y sistemas a medida · Tienda por WhatsApp en 5 días · Arata San",

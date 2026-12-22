@@ -41,7 +41,7 @@ Y lo nuestro también tiene costos después del primer año (dominio y hosting).
 
 1. **Te la hacemos.** El dueño no arma nada: es la palanca de esfuerzo, la más fuerte aquí.
 2. **Se ajusta a cómo vende.** Ipol: un solo inventario para el local y la web, mayoristas aparte y un acceso para cada persona.
-3. **Es suya:** su dominio y su marca. ◻ *Confirmar por escrito qué se le entrega si no toma mantenimiento: dominio a su nombre, código, base de datos.*
+3. **Es suya:** su dominio y su marca. El dominio queda a su nombre (D-212).
 4. **Hay a quién llamar.** Una persona de Arata, no un tutorial.
 
 ## 3. La idea en una frase
@@ -102,14 +102,14 @@ La de velocidad se queda como segunda garantía. Aparte de lo que ofrezcamos exi
 
 - Misma cuenta de D-191 (TRM del 24 nov, $ 3.505,92), redondeada. En el sitio quedan **fijos en pesos**, sin moverse con el dólar; se revisan cada trimestre.
 - «¿Eres de fuera de Colombia? Desde 400 USD» queda en las preguntas.
-- ◻ **IVA:** el precio publicado debe ser el total que paga el cliente. Confirmar con el contador.
+- **IVA:** los precios publicados ya lo incluyen (D-212).
 - **No bajar precios** para competir con páginas de $ 399.000: otro cliente y otra cosa.
 
 ## 8. Qué sumar a la oferta
 
 | Idea | Objeción que quita | Costo para nosotros | Recomiendo |
 |---|---|---|---|
-| Subir los primeros 30 productos | «No tengo tiempo» | Horas de equipo en cada tienda ◻ | **Sí, fijo en la tienda.** Sin esto, «te la hacemos» queda a medias |
+| Subir los primeros 30 productos | «No tengo tiempo» | Horas de equipo en cada tienda; el equipo alcanza (D-212) | **Sí, fijo en la tienda.** Sin esto, «te la hacemos» queda a medias |
 | Código QR para local y empaques | «¿Cómo llevo a mis clientes?» | Muy bajo | Sí, fijo |
 | Kit para compartir | «¿Y si nadie entra?» | Muy bajo | Sí, fijo |
 | Ordenar los textos de la página | «No sé qué escribir» | Medio ◻ | Probar: el cliente responde 10 preguntas y nosotros redactamos. Hoy no está incluido (D-032) |

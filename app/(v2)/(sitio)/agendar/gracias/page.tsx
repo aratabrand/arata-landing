@@ -40,7 +40,7 @@ export default function Gracias() {
 
         <p className="mt-8 text-fog">
           {c.cambiar}{" "}
-          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="font-semibold text-white underline decoration-white/30 underline-offset-4 hover:text-lime">
+          <a href={`https://wa.me/${site.phone}?text=${encodeURIComponent("Hola, Arata. Necesito cambiar la hora de mi reunión.")}`} target="_blank" rel="noopener noreferrer" className="font-semibold text-white underline decoration-white/30 underline-offset-4 hover:text-lime">
             {c.cambiarLink}
           </a>
           .
