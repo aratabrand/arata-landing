@@ -2,7 +2,7 @@
 
 | Estado | Versión | Última actualización | Aprueba |
 |---|---|---|---|
-| **Borrador, por aprobar** | 0.1 | 22 dic 2026 | Sergio (copy y oferta) · Andrés (WhatsApp y capacidad) |
+| **Aprobado (D-210)**; faltan los datos marcados ◻ | 1.0 | 22 dic 2026 | Sergio (copy y oferta) · Andrés (WhatsApp y capacidad) |
 
 Fase 2 de `08-plan-seo-y-clientes.md`, con la skill `alex-hormozi-pitch` (Flujo A). Posición elegida: **A, páginas y tiendas para negocios que venden por WhatsApp (D-209)**. Nada de esto está en el sitio todavía. `◻` = falta un dato o una respuesta. ★ = la que recomiendo.
 
@@ -147,7 +147,7 @@ Andrés pregunta 3 cosas (qué vende, cuántos productos o servicios, para cuán
 
 Mensaje para pedir la reseña: «Hola, [nombre]. ¿Nos ayudas con una reseña en Google? Con contar cómo vendías antes y qué cambió nos sirve mucho. Te dejo el enlace: ». Sin ofrecer nada a cambio.
 
-## 12. Para aprobar
+## 12. Aprobado por Sergio, según lo recomendado (D-210)
 
 | # | Decisión | Recomiendo | Quién |
 |---|---|---|---|
