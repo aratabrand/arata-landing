@@ -1,11 +1,10 @@
 "use client";
 
 import { Button } from "./Button";
-import { MessageCircle } from "./iconos";
 import { medir } from "@/lib/medir";
 import { COTIZAR, enlaceWhatsapp, type PaginaWhatsapp } from "@/lib/whatsapp";
 
-/** Botón principal de las páginas de servicio (D-210): abre WhatsApp con el mensaje de la página. */
+/** Botón principal de las páginas de servicio (D-210): abre WhatsApp con el mensaje de la página. Solo texto, sin ícono (D-213). */
 export default function BotonWhatsapp({
   pagina,
   lugar,
@@ -23,7 +22,6 @@ export default function BotonWhatsapp({
 }) {
   return (
     <Button href={enlaceWhatsapp(pagina)} external size={size} className={className} onClick={() => medir("clic_whatsapp", { pagina, lugar })}>
-      <MessageCircle aria-hidden className="h-5 w-5" />
       {corto ?? COTIZAR}
     </Button>
   );

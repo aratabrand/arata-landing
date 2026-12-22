@@ -70,6 +70,9 @@ export function Acento({ texto }: { texto: ReactNode }) {
 }
 
 /** Encabezado de sección: título grande a la izquierda + subtítulo + acción a la derecha (ref. captura 01). */
+/** Enlace dentro de un párrafo. */
+export const ENLACE_TEXTO = "font-semibold text-white underline decoration-white/30 underline-offset-4 transition-colors hover:text-lime";
+
 export function SectionHeader({
   title,
   subtitle,

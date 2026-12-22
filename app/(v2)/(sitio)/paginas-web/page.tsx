@@ -2,27 +2,23 @@ import type { Metadata } from "next";
 import { StepsSection } from "@/components/v2/HomeSections";
 import { CtaCard, FaqSection } from "@/components/v2/Closing";
 import IncludesBento from "@/components/v2/IncludesBento";
-import {
-  AddonCallout,
-  CasesSection,
-  ForWhoSection,
-  NeedsSection,
-  PriceSection,
-  ServiceHero,
-} from "@/components/v2/ServiceSections";
-import { paginasWeb as c } from "@/content/servicios";
+import { Comparacion, DosBotones, DosTrabajos, HeroServicio, PrecioServicio } from "@/components/v2/Servicio";
+import { AddonCallout, CasesSection, ForWhoSection } from "@/components/v2/ServiceSections";
 import JsonLd from "@/components/JsonLd";
+import { INICIO } from "@/content/inicio";
+import { paginasWeb as c, PRECIO_PAGINA } from "@/content/paginas-web";
 import { paginaV2 } from "@/lib/seo";
 import { migas, preguntas, servicio } from "@/lib/schema";
-import { INICIO } from "@/content/inicio";
-import { site } from "@/lib/site";
 
-// Sitios y páginas (antes "Páginas que venden", D-176) — estructura 02-arquitectura.md §3.2, copy 03-copy.md (D-049 a D-051).
+// Páginas web (D-212). Copy: docs/blueprint/10-estructura-y-textos.md §3B. El sitio corporativo pasó a /paginas-web-empresas.
+const PATH = "/paginas-web";
+
 export const metadata: Metadata = paginaV2({
-  path: "/paginas-web",
+  path: PATH,
   title: c.meta.title,
   description: c.meta.description,
   image: "/og/og-paginas-web.png",
+  imageAlt: `${c.hero.titulo} ${c.hero.tituloSigue}`,
 });
 
 export default function PaginasWeb() {
@@ -30,32 +26,28 @@ export default function PaginasWeb() {
     <>
       <JsonLd
         data={[
-          servicio({ nombre: "Página Lista en 5 Días", tipo: "Diseño y desarrollo de páginas web", descripcion: c.meta.description, path: "/paginas-web", precioDesde: 1_400_000, moneda: "COP" }),
+          servicio({ nombre: "Página Lista en 5 Días", tipo: "Diseño y desarrollo de páginas web", descripcion: c.meta.description, path: PATH, precioDesde: PRECIO_PAGINA.numero, moneda: "COP" }),
           preguntas(c.faq.items),
-          {
-            ...servicio({ nombre: "Sitio Corporativo con Panel", tipo: "Diseño y desarrollo de sitios web corporativos", descripcion: c.corporativo.intro.texto, path: "/paginas-web", precioDesde: 2_450_000, moneda: "COP" }),
-            "@id": `${site.url}/paginas-web#corporativo`,
-          },
-          migas([{ nombre: "Inicio", path: INICIO }, { nombre: "Sitios y páginas", path: "/paginas-web" }]),
+          migas([{ nombre: "Inicio", path: INICIO }, { nombre: "Páginas web", path: PATH }]),
         ]}
       />
-      <ServiceHero {...c.hero} tipo="pagina" />
+      <HeroServicio {...c.hero} pagina="paginas" tipo="pagina">
+        <DosTrabajos slugs={c.hero.casos} />
+      </HeroServicio>
       <ForWhoSection {...c.paraQuien} />
-      <IncludesBento id="incluye" {...c.incluye} />
+      <IncludesBento
+        id="incluye"
+        {...c.incluye}
+        // 8 puntos en 4 columnas: los dos primeros ocupan media fila y la grilla queda completa
+        celdas={{ secciones: { clase: "sm:col-span-2", alto: "h-36" } }}
+      />
       <AddonCallout {...c.panel} />
+      <Comparacion {...c.comparacion} />
       <CasesSection {...c.casos} />
-      <NeedsSection {...c.necesitamos} />
       <StepsSection id="dias" {...c.dias} />
-      <PriceSection {...c.precio} />
-      {/* D-176: sitio corporativo con panel, con los mismos componentes de la página */}
-      <div id="corporativo" className="scroll-mt-20">
-        <AddonCallout {...c.corporativo.intro} />
-      </div>
-      <ForWhoSection {...c.corporativo.paraQuien} />
-      <IncludesBento id="incluye-corporativo" {...c.corporativo.incluye} />
-      <PriceSection {...c.corporativo.precio} />
+      <PrecioServicio {...c.precio} pagina="paginas" tipo="pagina" />
       <FaqSection titulo={c.faq.titulo} subtitulo="" items={c.faq.items} />
-      <CtaCard cta={c.cta} />
+      <CtaCard cta={c.cta} botones={<DosBotones pagina="paginas" tipo="pagina" lugar="cierre" />} />
     </>
   );
 }

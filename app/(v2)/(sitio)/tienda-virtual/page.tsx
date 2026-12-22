@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ProblemSection, StepsSection } from "@/components/v2/HomeSections";
 import { CtaCard, FaqSection } from "@/components/v2/Closing";
-import { CasoAncho, Comparacion, DosBotones, HeroServicio, PrecioServicio, TiendaYPedido } from "@/components/v2/Servicio";
+import { Comparacion, DosBotones, HeroServicio, PrecioServicio, TiendaYPedido } from "@/components/v2/Servicio";
 import CasosExito from "@/components/v2/CasosExito";
 import IncludesBento from "@/components/v2/IncludesBento";
 import JsonLd from "@/components/JsonLd";
@@ -47,7 +47,7 @@ export default function TiendaVirtual() {
         }}
       />
       <Comparacion {...c.comparacion} />
-      <CasosExito id="casos" servicio="catalogo" textos={c.casos} pie={<CasoAncho {...c.casos.ipol} />} />
+      <CasosExito id="casos" servicio="catalogo" textos={c.casos} />
       <StepsSection id="proceso" {...c.proceso} />
       <PrecioServicio {...c.precio} pagina="tienda" tipo="catalogo" />
       <FaqSection titulo={c.faq.titulo} subtitulo="" items={c.faq.items} />

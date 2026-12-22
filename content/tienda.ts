@@ -83,11 +83,6 @@ export const tienda = {
     eyebrow: "Casos reales",
     titulo: "Negocios que ya venden así",
     texto: "Caravana pasó de mandar fotos por WhatsApp a una tienda con inventario, pedidos y datos de venta.",
-    ipol: {
-      slug: "ipol",
-      texto: "El local y la tienda en línea con un solo inventario, y los pedidos de mayoristas aparte.",
-      boton: "Ver el caso de Ipol",
-    },
   },
   proceso: {
     titulo: "De tu WhatsApp a tu tienda, en 5 pasos",

@@ -133,8 +133,9 @@ type Paso = { titulo: string; texto: string; marca?: string };
 export function StepsSection({
   id = "como",
   titulo = pasos.titulo,
+  texto,
   items = pasos.items,
-}: { id?: string; titulo?: string; items?: Paso[] } = {}) {
+}: { id?: string; titulo?: string; texto?: string; items?: Paso[] } = {}) {
   const tramos = items.length - 1;
   // En escritorio la línea va del centro del primer círculo al del último.
   const largo = `calc(${((tramos / items.length) * 100).toFixed(2)}% + 0.6rem)`;
@@ -144,7 +145,7 @@ export function StepsSection({
     <section aria-labelledby={id} className="relative isolate py-20 sm:py-28">
       <GridBackground variant="lineas" orb="50% 60%" glow={0.1} />
       <Container>
-        <SectionHeader id={id} title={titulo} />
+        <SectionHeader id={id} title={titulo} subtitle={texto} />
         <ScrollPaint
           as="ol"
           className="relative mt-12 grid gap-8 lg:grid-flow-col lg:auto-cols-fr lg:gap-3"

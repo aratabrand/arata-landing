@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Plus } from "./iconos";
 import Logo from "@/components/Logo";
 import { Button } from "./Button";
-import { Container, Glow, Acento } from "./primitives";
+import { Container, Glow, Acento, ENLACE_TEXTO } from "./primitives";
 import ProjectPreview from "./ProjectPreview";
 import { AbrirPreferenciasCookies } from "@/components/CookieBanner";
 import { cookies } from "@/content/cookies";
@@ -11,7 +11,7 @@ import { proyectos } from "@/content/proyectos";
 
 // Cierre del Inicio: FAQ en dos columnas (captura 02), CTA en tarjeta grande con collage (captura 04) y footer.
 
-type Pregunta = { p: string; r: string };
+type Pregunta = { p: string; r: string; enlace?: { texto: string; href: string } };
 
 /** Preguntas frecuentes con <details>: funciona sin JavaScript. Cada página pasa las suyas. */
 export function FaqSection({
@@ -35,7 +35,17 @@ export function FaqSection({
                 {item.p}
                 <Plus aria-hidden className="v2-faq-icon h-5 w-5 shrink-0 text-fog transition-transform duration-200" />
               </summary>
-              <p className="pb-5 pr-10 text-fog">{item.r}</p>
+              <p className="pb-5 pr-10 text-fog">
+                {item.r}
+                {item.enlace && (
+                  <>
+                    {" "}
+                    <Link href={item.enlace.href} className={ENLACE_TEXTO}>
+                      {item.enlace.texto}
+                    </Link>
+                  </>
+                )}
+              </p>
             </details>
           ))}
         </div>

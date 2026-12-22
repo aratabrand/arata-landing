@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { MessageCircle } from "./iconos";
 import { agendar as c } from "@/content/agendar";
 import { site } from "@/lib/site";
 import { medir } from "@/lib/medir";
@@ -130,7 +129,6 @@ export default function Calendario({
           onClick={() => track("agendar_whatsapp", {})}
           className={cn("mt-5 w-full sm:w-auto", clasesBoton({ size: "lg" }))}
         >
-          <MessageCircle aria-hidden className="h-4 w-4" />
           {c.calendario.botonWhatsapp}
         </a>
       </div>
@@ -164,7 +162,6 @@ export default function Calendario({
                 onClick={() => track("agendar_whatsapp", { motivo: "calendario_lento" })}
                 className={cn("w-full sm:w-auto", clasesBoton({ variant: "secondary", size: "lg" }))}
               >
-                <MessageCircle aria-hidden className="h-4 w-4" />
                 {c.calendario.botonWhatsapp}
               </a>
             </div>

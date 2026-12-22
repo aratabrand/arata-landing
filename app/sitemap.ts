@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url(INICIO), lastModified: ahora, changeFrequency: "weekly", priority: 1 },
     { url: url("/paginas-web"), lastModified: ahora, changeFrequency: "monthly", priority: 0.9 },
     { url: url("/tienda-virtual"), lastModified: ahora, changeFrequency: "monthly", priority: 0.9 },
+    { url: url("/paginas-web-empresas"), lastModified: ahora, changeFrequency: "monthly", priority: 0.9 },
     { url: url("/sistemas-a-medida"), lastModified: ahora, changeFrequency: "monthly", priority: 0.8 },
     { url: url("/agendar"), lastModified: ahora, changeFrequency: "monthly", priority: 0.9 },
     { url: url("/portafolio"), lastModified: ahora, changeFrequency: "monthly", priority: 0.8 },

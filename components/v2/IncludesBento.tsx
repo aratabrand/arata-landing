@@ -162,7 +162,7 @@ function Google() {
         <rect x="16" y="43" width="70" height="4" rx="2" fill={L} />
         <rect x="16" y="50" width="96" height="3" rx="1.5" fill="rgba(255,255,255,0.35)" />
         <text x="186" y="51" textAnchor="end" fontSize="9" fontWeight="800" fill={L} fontFamily="var(--font-display)">
-          #1
+          Tú
         </text>
       </g>
       {/* IA */}
@@ -671,7 +671,63 @@ function Kit() {
   );
 }
 
+/* Páginas web (D-216) · Un toque en la burbuja de la página y el mensaje llega al chat */
+function Whatsapp() {
+  return (
+    <svg viewBox="0 0 360 130" className="h-full w-full" aria-hidden>
+      <rect x="10" y="6" width="150" height="118" rx="10" fill="rgba(255,255,255,0.02)" stroke={LINE} />
+      {[22, 31, 40].map((x) => (
+        <circle key={x} cx={x} cy="17" r="2.5" fill={LINE} />
+      ))}
+      <rect x="22" y="30" width="82" height="6" rx="3" fill="rgba(255,255,255,0.6)" />
+      <rect x="22" y="42" width="58" height="5" rx="2.5" fill="rgba(255,255,255,0.22)" />
+      <rect x="22" y="58" width="54" height="52" rx="6" fill={FILL} />
+      <rect x="82" y="58" width="36" height="52" rx="6" fill={FILL} />
+      <circle cx="140" cy="103" r="14" fill={L} />
+      <path d="M133.5 110 l1.8-5 a7 7 0 1 1 2.9 2.9 z" fill="none" stroke="#03010B" strokeWidth="1.6" strokeLinejoin="round" />
+      <circle cx="140" cy="103" r="14" fill="none" stroke={L} strokeWidth="1.5" className="ib-tap" />
+      <line x1="166" y1="66" x2="206" y2="66" stroke={LINE} strokeDasharray="2 4" />
+      <g className="ib-rise" style={v(2)}>
+        <rect x="212" y="24" width="138" height="38" rx="12" fill="rgba(182,255,0,0.1)" stroke={L} strokeOpacity="0.5" />
+        <text x="225" y="47" fontSize="10.5" fontWeight="600" fill="#FFFFFF" fontFamily="var(--font-sans)">
+          Hola, vi tu página
+        </text>
+      </g>
+      <g className="ib-rise" style={v(4)}>
+        <rect x="212" y="72" width="104" height="32" rx="12" fill={FILL} stroke={LINE} />
+        <rect x="225" y="82" width="70" height="4" rx="2" fill="rgba(255,255,255,0.45)" />
+        <rect x="225" y="91" width="44" height="4" rx="2" fill="rgba(255,255,255,0.2)" />
+      </g>
+    </svg>
+  );
+}
+
+/* Sitio para empresa (D-216) · Una página por cada servicio, hasta 4 */
+function Servicios() {
+  return (
+    <svg viewBox="0 0 360 130" className="h-full w-full" aria-hidden>
+      {[1, 2, 3, 4].map((n, k) => {
+        const x = 8 + k * 88;
+        return (
+          <g key={n} className="ib-rise" style={v(k)}>
+            <rect x={x} y="8" width="80" height="114" rx="9" fill={k === 0 ? "rgba(182,255,0,0.07)" : FILL} stroke={k === 0 ? L : LINE} strokeOpacity={k === 0 ? 0.6 : 1} />
+            <rect x={x + 9} y="18" width="62" height="36" rx="5" fill={k === 0 ? "rgba(182,255,0,0.2)" : "rgba(255,255,255,0.09)"} />
+            <text x={x + 9} y="72" fontSize="10" fontWeight="700" fill="#FFFFFF" fontFamily="var(--font-sans)">
+              Servicio {n}
+            </text>
+            <rect x={x + 9} y="81" width="58" height="4" rx="2" fill="rgba(255,255,255,0.25)" />
+            <rect x={x + 9} y="90" width="42" height="4" rx="2" fill="rgba(255,255,255,0.18)" />
+            <rect x={x + 9} y="102" width="34" height="10" rx="5" fill={k === 0 ? L : "rgba(255,255,255,0.14)"} />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 const ILUSTRACION: Record<string, () => ReactNode> = {
+  whatsapp: Whatsapp,
+  servicios: Servicios,
   accesos: Accesos,
   productos: Productos,
   qr: Qr,
@@ -703,6 +759,8 @@ const CELDA: Record<string, Celda> = {
   inventario: { clase: "", alto: "h-28" },
   secciones: { clase: "lg:col-span-2", alto: "h-36" },
   paginas: { clase: "lg:col-span-2", alto: "h-36" },
+  whatsapp: { clase: "sm:col-span-2", alto: "h-36" },
+  servicios: { clase: "sm:col-span-2", alto: "h-36" },
   blog: { clase: "", alto: "h-28" },
   panel: { clase: "", alto: "h-28" },
   contacto: { clase: "sm:col-span-2 lg:col-span-4", alto: "h-24" },

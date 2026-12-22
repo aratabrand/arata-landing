@@ -25,8 +25,8 @@ import { cn } from "@/lib/utils";
 
 // Vista previa de cada opción: una captura real del portafolio
 const previews = [
-  proyectos.find((p) => p.slug === "boost-your-menu")!,
   proyectos.find((p) => p.slug === "ipol")!,
+  proyectos.find((p) => p.slug === "boost-your-menu")!,
   proyectos.find((p) => p.slug === "caravana")!,
 ];
 

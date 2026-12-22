@@ -300,8 +300,9 @@ export const footer = {
     {
       titulo: "Servicios",
       links: [
-        { label: "Sitios y páginas", href: "/paginas-web" },
         { label: "Tienda virtual", href: "/tienda-virtual" },
+        { label: "Páginas web", href: "/paginas-web" },
+        { label: "Páginas para empresas", href: "/paginas-web-empresas" },
         { label: "Sistemas a la medida", href: "/sistemas-a-medida" },
         { label: "Precios", href: PRECIOS },
       ],
@@ -332,15 +333,15 @@ export const footer = {
 export const menu = {
   servicios: [
     {
-      titulo: "Sitios y páginas",
-      texto: "Página desde $ 1.400.000 y sitio corporativo desde $ 2.450.000.",
-      href: "/paginas-web",
-    },
-    {
       // D-211: una página por servicio
       titulo: "Tienda virtual",
       texto: "Con carrito, inventario y pedidos a tu WhatsApp.",
       href: "/tienda-virtual",
+    },
+    {
+      titulo: "Páginas web",
+      texto: "Rápidas, hechas para el celular y conectadas a tu WhatsApp.",
+      href: "/paginas-web",
     },
     {
       titulo: "Sistemas a la medida",

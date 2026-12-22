@@ -482,37 +482,6 @@
   .ib-down { transform: translateY(26px) !important; animation: none !important; }
 }
 
-/* ── Lista "Para entregarte en 5 días" (D-079) ───────────────────────────
-   Cada fila se marca en su turno (--d); al final el cronómetro gira y los
-   5 días se llenan. Solo transform/opacity. */
-.nd-fill { transform: scale(0); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.nd-check { stroke-dashoffset: 100; transition: stroke-dashoffset 0.35s ease 0.15s; }
-.nd-chip { opacity: 0; transform: translateX(6px); transition: opacity 0.3s ease, transform 0.3s ease; }
-.nd-row { transition: border-color 0.3s ease; }
-.is-visible .nd-row { border-color: rgba(182, 255, 0, 0.22); transition-delay: var(--d); }
-.is-visible .nd-fill { transform: scale(1); transition-delay: var(--d); }
-.is-visible .nd-check { stroke-dashoffset: 0; transition-delay: calc(var(--d) + 0.15s); }
-.is-visible .nd-chip { opacity: 1; transform: none; transition-delay: calc(var(--d) + 0.2s); }
-
-.nd-nota { color: rgba(184, 184, 190, 0.55); transition: color 0.4s ease; }
-.is-visible .nd-nota { color: #FFFFFF; transition-delay: var(--d); }
-.nd-plazo { transition: border-color 0.4s ease, background-color 0.4s ease; }
-.is-visible .nd-plazo { border-color: rgba(182, 255, 0, 0.3); background-color: rgba(182, 255, 0, 0.04); transition-delay: var(--d); }
-.nd-ring { stroke-dashoffset: 100; }
-.is-visible .nd-ring { animation: nd-ring 4s linear var(--d) both; }
-@keyframes nd-ring { to { stroke-dashoffset: 0; } }
-.nd-hand { transform-box: view-box; transform-origin: 16px 18px; }
-.is-visible .nd-hand { animation: v2-spin 1.6s linear var(--d) infinite; }
-.nd-day { transform-origin: left center; transform: scaleX(0); }
-.is-visible .nd-day { animation: ib-type 0.7s ease-out calc(var(--d) + var(--k) * 0.75s + 0.2s) both; }
-
-@media (prefers-reduced-motion: reduce) {
-  .nd-fill, .nd-day { transform: none !important; animation: none !important; transition: none !important; }
-  .nd-check, .nd-ring { stroke-dashoffset: 0 !important; animation: none !important; transition: none !important; }
-  .nd-chip { opacity: 1 !important; transform: none !important; }
-  .nd-hand { animation: none !important; }
-}
-
 /* Cápsula "Ver proyecto" que sigue al mouse (D-085). La capa externa solo se
    mueve (sin transición, para que no se atrase); la interna aparece con escala. */
 @media (hover: hover) and (pointer: fine) {

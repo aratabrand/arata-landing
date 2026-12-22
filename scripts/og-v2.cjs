@@ -89,13 +89,24 @@ const piezas = [
   {
     nombre: "og-paginas-web",
     html: conCaptura({
-      etiqueta: "Página Lista en 5 Días",
-      titulo: "Una página que trabaja por ti,",
+      etiqueta: "Páginas web en Bogotá",
+      titulo: "Te hacemos la página web de tu negocio,",
       lima: "lista en 5 días.",
       pie: "<b>Desde $ 1.400.000</b> · Garantía de velocidad 90+",
       img: captura("boost-your-menu"),
       img2: captura("danrodedm"),
-    }),
+    }).replace("<body>", LUZ_BLANCA),
+  },
+  {
+    nombre: "og-paginas-web-empresas",
+    html: conCaptura({
+      etiqueta: "Páginas web para empresas",
+      titulo: "El sitio web de tu empresa,",
+      lima: "con una página para cada servicio.",
+      pie: "<b>Desde $ 2.450.000</b> · Blog y panel incluidos",
+      img: captura("danrodedm"),
+      img2: captura("boost-your-menu"),
+    }).replace("<body>", LUZ_BLANCA),
   },
   {
     nombre: "og-catalogos-y-sistemas",

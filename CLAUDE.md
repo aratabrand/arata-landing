@@ -12,11 +12,11 @@ Agencia digital en Bogotá, Colombia (`@arata.san.web`, sitio `aratasan.com`). D
 
 | Servicio | Paquete | Precio | Entrega |
 |---|---|---|---|
-| Páginas que venden | **Página Lista en 5 Días** (5 secciones, dominio y hosting el primer año, 2 rondas de ajustes, capacitación) | Desde $ 1.400.000 | 5 días hábiles |
+| Páginas web (`/paginas-web`; empresas en `/paginas-web-empresas`) | **Página Lista en 5 Días** (5 secciones, dominio y hosting el primer año, 2 rondas de ajustes, capacitación) | Desde $ 1.400.000 | 5 días hábiles |
 | Tienda virtual (`/tienda-virtual`) | **Tienda por WhatsApp en 5 Días** (catálogo con carrito, pedido ordenado al WhatsApp, panel, inventario, un acceso por persona, primeros 30 productos, código QR y kit) | Desde $ 2.800.000 | 5 días hábiles |
 | Sistemas a la medida (`/sistemas-a-medida`) | **Tu Negocio en Orden** (reservas, menú digital, registro de clientes/CRM) | Se cotiza | Según el sistema |
 
-- **Precios fijos en pesos, IVA incluido (D-210, D-212);** sitio corporativo desde $ 2.450.000. **Primer botón de las páginas de servicio: «Cotizar por WhatsApp»; segundo: «Agendar reunión»** (`lib/whatsapp.ts`).
+- **Precios fijos en pesos, IVA incluido (D-210, D-212);** sitio para empresa (`/paginas-web-empresas`) desde $ 2.450.000, con hasta 4 servicios, en 10 días hábiles (D-215). **Primer botón de las páginas de servicio: «Cotizar por WhatsApp»; segundo: «Agendar reunión»** (`lib/whatsapp.ts`).
 - **Garantía de velocidad:** 90 o más en PageSpeed móvil o se sigue ajustando gratis.
 - **Pago:** 50 % para arrancar y 50 % al entregar. **Mantenimiento opcional:** 15 % del valor del proyecto al mes (D-022). **Cupos:** 4 proyectos nuevos al mes, uno por semana (D-172).
 - **Adicional:** panel para editar la página y ver métricas (se cotiza aparte, D-034).

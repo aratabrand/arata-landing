@@ -2,7 +2,7 @@
 
 | Estado | Versión | Última actualización | Aprueba |
 |---|---|---|---|
-| **Aprobados: estructura y Tienda virtual (D-211), Páginas web e Inicio (D-212), Sistemas (D-214), Empresas (D-215).** Las dos guías (§3F y §3G), por aprobar | 0.5 | 22 dic 2026 | Sergio |
+| **Aprobados: estructura y Tienda virtual (D-211), Páginas web e Inicio (D-212), Sistemas (D-214), Empresas (D-215) y las dos guías (D-216).** Sigue el diseño | 0.6 | 22 dic 2026 | Sergio |
 
 Fases 3 y 4 de `08-plan-seo-y-clientes.md`, con la oferta aprobada en `09-oferta-y-mensaje.md` (D-210). ★ = recomendada · `◻` = falta un dato. Cuando se apruebe cada página, su texto pasa a `03-copy.md` y su estructura a `02-arquitectura.md`. El sitio no cambia todavía.
 
@@ -429,7 +429,7 @@ Ninguno de los dos es un sitio corporativo con blog y panel, así que el título
 
 ---
 
-## 3F. Guía «Cuánto cuesta una página web en Colombia» — por aprobar
+## 3F. Guía «Cuánto cuesta una página web en Colombia» — aprobada (D-216)
 
 **Dirección:** `/guias/cuanto-cuesta-una-pagina-web`
 
@@ -510,7 +510,7 @@ Ninguno de los dos es un sitio corporativo con blog y panel, así que el título
 
 ---
 
-## 3G. Guía «Cuánto cuesta una tienda virtual en Colombia» — por aprobar
+## 3G. Guía «Cuánto cuesta una tienda virtual en Colombia» — aprobada (D-216)
 
 **Dirección:** `/guias/cuanto-cuesta-una-tienda-virtual`
 
@@ -613,9 +613,7 @@ No va en la lista de lo que incluye la tienda ni en el precio desde $ 2.800.000.
 
 ## 6. Para aprobar
 
-| # | Qué | Recomiendo |
-|---|---|---|
-| 1 | Las dos guías de precio (§3F y §3G) | Aprobar o marcar cambios |
+Todos los textos están aprobados. Falta que Sergio vea el diseño de cada página antes de publicarla y confirmar en su fuente los precios de terceros de las guías.
 
 **Ya aprobado (D-211):** páginas y menú (§1), textos de la tienda (§3) con título A, y quitar la pregunta de inversión de `/agendar`.
 **Sigue:** el diseño (fase 5, pendientes en `08-plan-seo-y-clientes.md` §9). Tienda virtual y Sistemas se publican juntas.

@@ -1,9 +1,8 @@
-import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { GridBackground } from "@/components/ui/grid-background";
 import BotonWhatsapp from "./BotonWhatsapp";
 import { Button } from "./Button";
-import { ArrowRight, Check, MessageCircle } from "./iconos";
+import { Check, MessageCircle } from "./iconos";
 import { Assurances } from "./Pricing";
 import { Badge, Container, Glow, SectionHeader } from "./primitives";
 import ProjectPreview from "./ProjectPreview";
@@ -12,7 +11,7 @@ import { proyectos, type Proyecto } from "@/content/proyectos";
 import { AGENDAR_REUNION, type PaginaWhatsapp } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
-// Secciones de las páginas por servicio (D-210, D-211): /tienda-virtual y /sistemas-a-medida.
+// Secciones de las páginas por servicio (D-210, D-211): tienda, páginas web, empresas y sistemas.
 // Dos botones en cada llamado: «Cotizar por WhatsApp» (principal, lima) y «Agendar reunión» (secundario).
 // Componentes de servidor; solo el botón de WhatsApp hidrata (para medir el clic).
 
@@ -150,10 +149,11 @@ export function DosTrabajos({ slugs }: { slugs: string[] }) {
   );
 }
 
-/* ── App gratis o tienda propia ───────────────────────────────────────── */
+/* ── Comparación (la última columna es la nuestra) ────────────────────── */
 
 export function Comparacion({
   titulo,
+  texto,
   empiezas,
   creces,
   columnas,
@@ -161,25 +161,30 @@ export function Comparacion({
   nota,
 }: {
   titulo: string;
-  empiezas: { titulo: string; texto: string };
-  creces: { titulo: string; texto: string };
+  texto?: string;
+  /** Dos respuestas cortas antes de la tabla (tienda virtual). */
+  empiezas?: { titulo: string; texto: string };
+  creces?: { titulo: string; texto: string };
   columnas: string[];
   filas: { que: string; valores: string[] }[];
-  nota: string;
+  nota?: string;
 }) {
   const nuestra = columnas.length - 1;
+  const respuestas = [empiezas, creces].filter((x) => x !== undefined);
   return (
     <section aria-labelledby="comparacion" className="py-20 sm:py-28">
       <Container>
-        <SectionHeader id="comparacion" title={titulo} />
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 sm:gap-10">
-          {[empiezas, creces].map((x) => (
-            <div key={x.titulo}>
-              <h3 className="font-display text-lg font-bold tracking-heading text-white">{x.titulo}</h3>
-              <p className="mt-1.5 max-w-md leading-relaxed text-fog">{x.texto}</p>
-            </div>
-          ))}
-        </div>
+        <SectionHeader id="comparacion" title={titulo} subtitle={texto} />
+        {respuestas.length > 0 && (
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 sm:gap-10">
+            {respuestas.map((x) => (
+              <div key={x.titulo}>
+                <h3 className="font-display text-lg font-bold tracking-heading text-white">{x.titulo}</h3>
+                <p className="mt-1.5 max-w-md leading-relaxed text-fog">{x.texto}</p>
+              </div>
+            ))}
+          </div>
+        )}
 
         {/* Una sola tabla: en celular cada fila se abre en bloque, con el nombre de la opción al lado del dato */}
         <Reveal className="mt-10">
@@ -227,49 +232,10 @@ export function Comparacion({
               </tbody>
             </table>
           </div>
-          <p className="mt-4 text-sm text-fog-dim">{nota}</p>
+          {nota && <p className="mt-4 text-sm text-fog-dim">{nota}</p>}
         </Reveal>
       </Container>
     </section>
-  );
-}
-
-/* ── Caso destacado ───────────────────────────────────────────────────── */
-
-export function CasoAncho({ slug, texto, boton }: { slug: string; texto: string; boton: string }) {
-  const p = porSlug(slug);
-  const datos = [
-    p.ficha.duracion && { valor: p.ficha.duracion, texto: "de principio a fin" },
-    p.puntajes?.mostrar === "todo" && { valor: String(p.puntajes.celular.rendimiento), texto: "en velocidad (celular)" },
-  ].filter(Boolean) as { valor: string; texto: string }[];
-  return (
-    <Reveal>
-      <article className="v2-card grid gap-6 p-2 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-10">
-        <div className="v2-frame aspect-[16/10]">
-          <ProjectPreview proyecto={p} captura={1} sizes="(min-width: 1024px) 600px, 92vw" />
-        </div>
-        <div className="px-4 pb-5 lg:py-6 lg:pl-0 lg:pr-8">
-          <p className="text-sm text-fog-dim">{[p.ficha.sector, p.ficha.ciudad].filter(Boolean).join(" · ")}</p>
-          <h3 className="mt-1.5 font-display text-v2-h3 font-bold tracking-heading text-white">{p.nombre}</h3>
-          <p className="mt-3 text-fog">{texto}</p>
-          <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
-            {datos.map((d) => (
-              <div key={d.texto} className="flex flex-col-reverse">
-                <dt className="mt-1 text-sm text-fog-dim">{d.texto}</dt>
-                <dd className="font-display text-3xl font-extrabold leading-none tracking-display text-lime">{d.valor}</dd>
-              </div>
-            ))}
-          </dl>
-          <Link
-            href={`/portafolio/${p.slug}`}
-            className="group mt-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-white transition-colors hover:text-lime"
-          >
-            {boton}
-            <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </div>
-      </article>
-    </Reveal>
   );
 }
 
