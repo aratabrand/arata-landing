@@ -182,9 +182,9 @@ const todos: Proyecto[] = [
   },
   {
     slug: "ipol",
-    // Datos del repositorio y de la tienda en vivo (22 dic 2026). ◻ Copy por aprobar (D-208).
-    // Sin duración ni proceso propio hasta que Sergio los cuente: sale el proceso estándar.
-    ficha: { sector: "Accesorios de tecnología", ciudad: "Bogotá", servicios: "Catálogo + panel de tienda" },
+    // Datos del repositorio y de la tienda en vivo (22 dic 2026). Copy, permiso y duración confirmados por Sergio (D-208).
+    // Sin proceso propio hasta que Sergio lo cuente: sale el proceso estándar.
+    ficha: { sector: "Accesorios de tecnología", ciudad: "Bogotá", servicios: "Catálogo + panel de tienda", duracion: "5 días" },
     servicio: "catalogo",
     puntajes: { celular: { rendimiento: 92, accesibilidad: 100, buenasPracticas: 100, seo: 100 }, escritorio: { rendimiento: 100 }, abreEnCelular: "3,3 s", fecha: FECHA_MEDICION_DIC, mostrar: "todo" },
     nombre: "Ipol",

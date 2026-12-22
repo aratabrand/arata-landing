@@ -49,10 +49,11 @@ Fuente de verdad del contenido del portafolio. Cada caso sigue el formato **prob
 ## Ipol — tienda de accesorios con un solo inventario
 
 - **Cliente:** tienda de accesorios de tecnología con local en el centro de Bogotá; vende al detal y por mayor.
-- **Problema:** Ipol vende accesorios de tecnología en su local del centro de Bogotá, al detal y por mayor. Necesitaba vender también por internet sin llevar dos inventarios ni mezclar los pedidos de la tienda con los de mayoristas. *(◻ redacción por confirmar con Sergio)*
+- **Problema:** Ipol vende accesorios de tecnología en su local del centro de Bogotá, al detal y por mayor. Necesitaba vender también por internet sin llevar dos inventarios ni mezclar los pedidos de la tienda con los de mayoristas.
 - **Solución:** Una tienda en línea que cierra la venta por WhatsApp y un panel donde el equipo maneja los productos, los pedidos y el inventario del local y de la web.
 - **Resultado:** *(pendiente: la tienda acaba de salir)*
-- **Falta:** cuántos días tomó, cómo fue el proceso, permiso del cliente y capturas con productos cuando suban el catálogo.
+- **Duración:** 5 días. **Permiso del cliente:** sí (Sergio, 22 dic 2026).
+- **Falta:** cómo fue el proceso y capturas con productos cuando suban el catálogo.
 - **Qué prueba:** un mismo sistema sirve para el local, la web y los mayoristas, con permisos para cada persona del equipo.
 
 ## Caravana — catálogo de tecnología con panel de tienda

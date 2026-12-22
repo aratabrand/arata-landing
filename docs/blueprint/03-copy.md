@@ -126,7 +126,7 @@
 |---|---|
 | Danrodedm | De PDF interminables a un catálogo de maquinaria que lleva a agendar. |
 | Boost Your Menu | Una landing para vender menús digitales en New Jersey. |
-| Ipol ◻ | El local y la tienda en línea, con un solo inventario. |
+| Ipol | El local y la tienda en línea, con un solo inventario. |
 | Caravana | De la galería de fotos a una tienda con inventario y panel. |
 
 **Botón:** Ver todo el portafolio
@@ -534,7 +534,7 @@ Sección oculta hasta tener testimonios reales (Arata Print, Caravana).
 | Proyecto | Frase |
 |---|---|
 | Caravana | De la galería de fotos a una tienda con inventario, pedidos, datos de venta y su equipo dentro del panel. |
-| Ipol ◻ | Una tienda en línea y un panel con un solo inventario para el local y la web. |
+| Ipol | Una tienda en línea y un panel con un solo inventario para el local y la web. |
 | Danrodedm | De PDF interminables a un catálogo de maquinaria organizado por línea. |
 
 **Botón:** Ver todo el portafolio
@@ -632,7 +632,7 @@ Sección oculta hasta tener testimonios reales (Arata Print, Caravana).
 |---|---|---|---|
 | Danrodedm | Catálogo | De PDF interminables a un catálogo de maquinaria que lleva a agendar. | Ver caso |
 | Boost Your Menu | Página | Una landing para vender menús digitales en New Jersey. | Ver caso |
-| Ipol ◻ | Catálogo · Sistema | El local y la tienda en línea, con un solo inventario. | Ver caso |
+| Ipol | Catálogo · Sistema | El local y la tienda en línea, con un solo inventario. | Ver caso |
 | Caravana | Catálogo · Sistema | De la galería de fotos a una tienda con inventario y panel. | Ver caso |
 
 ### 3. CTA
@@ -682,7 +682,7 @@ Sección oculta hasta tener testimonios reales (Arata Print, Caravana).
 
 **El resultado.** Se reemplaza por **"Qué logra la página"** (D-100: no se esperan cifras).
 
-### Ipol — `/portafolio/ipol` ◻ por aprobar (D-208)
+### Ipol — `/portafolio/ipol` ✅ aprobado (D-208)
 
 > Etiqueta: **Catálogo · Sistema · Accesorios**
 > # El local y la tienda en línea, con un solo inventario.
