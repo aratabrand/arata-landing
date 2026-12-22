@@ -2,7 +2,7 @@
 
 | Estado | Versión | Última actualización | Aprueba |
 |---|---|---|---|
-| **Borrador, por aprobar** | 0.1 | 22 dic 2026 | Sergio |
+| **Posición aprobada (D-209); lo demás, por aprobar** | 0.2 | 22 dic 2026 | Sergio |
 
 Orden: **datos → oferta y posición → palabras clave y estructura → textos → diseño → contenido y reseñas**. El rediseño de secciones (tarea final de `00-plan-maestro.md` §9) es la fase 5 de este plan.
 
@@ -75,7 +75,7 @@ Leído de los resultados de búsqueda; la red de la sesión no dejó abrir las p
 1. **«5 días» ya no nos diferencia solo.** Hay varios que lo prometen, y más baratos: nuestros 400 USD son unos $ 1.400.000 (con la misma cuenta de la landing: 800 USD = $ 2.800.000).
 2. **La tienda compite con herramientas gratis.** Hay que explicar por qué pagar $ 2.800.000 una vez en vez de una mensualidad pequeña: te la montamos, es tuya, lleva tu marca y se adapta a cómo vendes (mostrador, mayoristas, inventario).
 
-## 4. Posición propuesta (elegir una)
+## 4. Posición: A, elegida por Sergio (D-209)
 
 | | Idea | A favor | En contra |
 |---|---|---|---|
@@ -162,7 +162,7 @@ Las metas con número se ponen al cerrar la fase 1, con datos.
 
 ## 11. Qué falta de Sergio y Andrés
 
-- [ ] Posición: A, B o C (§4)
+- [x] Posición: A (D-209). Oferta y mensaje en `09-oferta-y-mensaje.md`
 - [ ] ¿WhatsApp como segundo botón principal? ¿Quién contesta y en cuánto tiempo?
 - [ ] ¿Precios en pesos en el sitio?
 - [ ] Analytics, últimos 90 días: canales, páginas y el evento `agendar_paso`
