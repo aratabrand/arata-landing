@@ -101,7 +101,12 @@ const nextConfig = {
   },
   // Lanzamiento v2 (D-091): la muestra /v2 pasó a ser el Inicio.
   async redirects() {
-    return [{ source: "/v2", destination: "/", permanent: true }, ...redireccionesPanel()];
+    return [
+      { source: "/v2", destination: "/", permanent: true },
+      // D-208: caso oculto por ahora (temporal, para que Google no lo olvide)
+      { source: "/portafolio/arata-print", destination: "/portafolio", permanent: false },
+      ...redireccionesPanel(),
+    ];
   },
   async headers() {
     return [

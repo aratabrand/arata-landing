@@ -60,7 +60,7 @@
 
 ### 2. Prueba (franja de nombres)
 
-> Han confiado en nosotros: **Danrodedm · Boost Your Menu · Arata Print · Caravana**
+> Han confiado en nosotros: **Danrodedm · Boost Your Menu · Ipol · Caravana**
 
 ✅ Permiso confirmado (D-042).
 
@@ -126,7 +126,7 @@
 |---|---|
 | Danrodedm | De PDF interminables a un catálogo de maquinaria que lleva a agendar. |
 | Boost Your Menu | Una landing para vender menús digitales en New Jersey. |
-| Arata Print | Del chat de WhatsApp a un catálogo con los datos del negocio. |
+| Ipol | El local y la tienda en línea, con un solo inventario. |
 | Caravana | De la galería de fotos a una tienda con inventario y panel. |
 
 **Botón:** Ver todo el portafolio
@@ -534,7 +534,7 @@ Sección oculta hasta tener testimonios reales (Arata Print, Caravana).
 | Proyecto | Frase |
 |---|---|
 | Caravana | De la galería de fotos a una tienda con inventario, pedidos, datos de venta y su equipo dentro del panel. |
-| Arata Print | Del chat de WhatsApp a un catálogo con línea de producción de pedidos y datos de qué compran sus clientes. |
+| Ipol | Una tienda en línea y un panel con un solo inventario para el local y la web. |
 | Danrodedm | De PDF interminables a un catálogo de maquinaria organizado por línea. |
 
 **Botón:** Ver todo el portafolio
@@ -632,7 +632,7 @@ Sección oculta hasta tener testimonios reales (Arata Print, Caravana).
 |---|---|---|---|
 | Danrodedm | Catálogo | De PDF interminables a un catálogo de maquinaria que lleva a agendar. | Ver caso |
 | Boost Your Menu | Página | Una landing para vender menús digitales en New Jersey. | Ver caso |
-| Arata Print | Catálogo · Sistema | Del chat de WhatsApp a un catálogo con los datos del negocio. | Ver caso |
+| Ipol | Catálogo · Sistema | El local y la tienda en línea, con un solo inventario. | Ver caso |
 | Caravana | Catálogo · Sistema | De la galería de fotos a una tienda con inventario y panel. | Ver caso |
 
 ### 3. CTA
@@ -682,7 +682,24 @@ Sección oculta hasta tener testimonios reales (Arata Print, Caravana).
 
 **El resultado.** Se reemplaza por **"Qué logra la página"** (D-100: no se esperan cifras).
 
-### Arata Print — `/portafolio/arata-print`
+### Ipol — `/portafolio/ipol` ✅ aprobado (D-208)
+
+> Etiqueta: **Catálogo · Sistema · Accesorios**
+> # El local y la tienda en línea, con un solo inventario.
+
+**El problema.** Ipol vende accesorios de tecnología en su local del centro de Bogotá, al detal y por mayor. Necesitaba vender también por internet sin llevar dos inventarios ni mezclar los pedidos de la tienda con los de mayoristas.
+
+**Lo que hicimos.** Una tienda en línea que cierra la venta por WhatsApp y un panel donde el equipo maneja los productos, los pedidos y el inventario del local y de la web.
+
+- Catálogo con carrito y pedido por WhatsApp
+- Un solo inventario para el local y la web
+- Pedidos de mayoristas aparte, con sus propios precios
+- Un acceso para cada persona: dueño, vendedor y bodega
+- Los productos más vendidos de cada mes
+
+**Qué logra la página.** El cliente arma su pedido y lo recoge en el local o lo recibe en su casa. El equipo ve cada pedido por etapas y el inventario se descuenta solo.
+
+### Arata Print — `/portafolio/arata-print` (oculto por ahora, D-208)
 
 > Etiqueta: **Catálogo · Sistema**
 > # Del chat de WhatsApp a un negocio con datos.

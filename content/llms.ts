@@ -43,7 +43,7 @@ El objetivo del sitio es agendar una reunión de 30 minutos, sin costo, en la qu
 
 - [Danrodedm](https://www.aratasan.com/portafolio/danrodedm): maquinaria de electroerosión en Bogotá. De PDF interminables a un catálogo que lleva a agendar. Hecho en 5 días.
 - [Boost Your Menu](https://www.aratasan.com/portafolio/boost-your-menu): menús digitales para restaurantes en New Jersey, EE. UU. Landing hecha en 3 días.
-- [Arata Print](https://www.aratasan.com/portafolio/arata-print): camisetas estampadas bajo pedido en Bogotá. Del chat de WhatsApp a un catálogo con línea de producción de pedidos y datos de venta. Hecho en 5 días.
+- [Ipol](https://www.aratasan.com/portafolio/ipol): accesorios de tecnología en Bogotá, al detal y por mayor. Tienda en línea con pedido por WhatsApp y un panel con un solo inventario para el local y la web. Hecho en 5 días.
 - [Caravana](https://www.aratasan.com/portafolio/caravana): tecnología y accesorios en Bogotá. De la galería de fotos a una tienda con inventario, pedidos, datos de venta y equipo en el panel. Hecho en 5 días.
 
 ## Enlaces

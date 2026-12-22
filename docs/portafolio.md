@@ -2,7 +2,7 @@
 
 | Estado | Versión | Última actualización | Aprueba |
 |---|---|---|---|
-| En revisión | 0.1 | 7 nov 2026 | Sergio |
+| En revisión | 0.2 | 22 dic 2026 | Sergio |
 
 Fuente de verdad del contenido del portafolio. Cada caso sigue el formato **problema → solución → resultado**. Este texto todavía no es copy final: el copy se escribe y aprueba en la Fase 2.
 
@@ -16,8 +16,9 @@ Fuente de verdad del contenido del portafolio. Cada caso sigue el formato **prob
 |---|---|---|---|---|
 | **Danrodedm** | Catálogo web (maquinaria) | Páginas web · Catálogos | https://danrodedm.com/ | No |
 | **Boost Your Menu** | Landing | Páginas web | https://boostyourmenu.com/ | No |
-| **Arata Print** | Catálogo + sistema (pedidos y datos) | Catálogos y sistemas | https://arata-print.vercel.app/ | Posible — pendiente |
-| **Caravana** | Catálogo + panel de tienda | Catálogos y sistemas | https://caravana-ruddy.vercel.app/ | Posible — pendiente |
+| **Ipol** | Catálogo + panel de tienda (local, web y mayoristas) | Catálogos y sistemas | https://www.ipol-accesorios.app/ | Pendiente |
+| **Arata Print** (oculto por ahora, D-208) | Catálogo + sistema (pedidos y datos) | Catálogos y sistemas | https://arata-print.vercel.app/ | Posible — pendiente |
+| **Caravana** | Catálogo + panel de tienda | Catálogos y sistemas | https://e-caravana.com/ | Posible — pendiente |
 
 ---
 
@@ -45,6 +46,16 @@ Fuente de verdad del contenido del portafolio. Cada caso sigue el formato **prob
 - **Resultado:** mejores decisiones de negocio (en qué invertir) y una compra más fácil para sus clientes.
 - **Qué prueba:** un catálogo puede ser un **sistema** para el negocio, no solo una vitrina.
 
+## Ipol — tienda de accesorios con un solo inventario
+
+- **Cliente:** tienda de accesorios de tecnología con local en el centro de Bogotá; vende al detal y por mayor.
+- **Problema:** Ipol vende accesorios de tecnología en su local del centro de Bogotá, al detal y por mayor. Necesitaba vender también por internet sin llevar dos inventarios ni mezclar los pedidos de la tienda con los de mayoristas.
+- **Solución:** Una tienda en línea que cierra la venta por WhatsApp y un panel donde el equipo maneja los productos, los pedidos y el inventario del local y de la web.
+- **Resultado:** *(pendiente: la tienda acaba de salir)*
+- **Duración:** 5 días. **Permiso del cliente:** sí (Sergio, 22 dic 2026).
+- **Falta:** cómo fue el proceso y capturas con productos cuando suban el catálogo.
+- **Qué prueba:** un mismo sistema sirve para el local, la web y los mayoristas, con permisos para cada persona del equipo.
+
 ## Caravana — catálogo de tecnología con panel de tienda
 
 - **Cliente:** locales y emprendedores que venden tecnología.
@@ -61,4 +72,4 @@ Fuente de verdad del contenido del portafolio. Cada caso sigue el formato **prob
 - [ ] Cifras de resultado si existen: solicitudes antes y después (Danrodedm), interesados (Boost Your Menu), pedidos o ventas (Arata Print, Caravana).
 - [ ] Videos en loop de cada proyecto (formato en `04-sistema-de-diseno.md`).
 - [ ] Confirmar permiso de cada cliente para mostrar su proyecto.
-- [ ] Caravana y Arata Print están en subdominios `vercel.app`: ¿tienen dominio propio para mostrar?
+- [ ] Caravana ya está en `e-caravana.com`, pero sigue cerrada a Google (`noindex` en su `src/app/layout.tsx`): abrirla cuando el cliente dé el visto bueno.
