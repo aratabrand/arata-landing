@@ -2,7 +2,7 @@
 
 | Estado | Versión | Última actualización | Aprueba |
 |---|---|---|---|
-| **Aprobados: estructura y Tienda virtual (D-211), Páginas web e Inicio (D-212), Sistemas (D-214).** Empresas (§3E), por aprobar | 0.4 | 22 dic 2026 | Sergio |
+| **Aprobados: estructura y Tienda virtual (D-211), Páginas web e Inicio (D-212), Sistemas (D-214), Empresas (D-215).** Las dos guías (§3F y §3G), por aprobar | 0.5 | 22 dic 2026 | Sergio |
 
 Fases 3 y 4 de `08-plan-seo-y-clientes.md`, con la oferta aprobada en `09-oferta-y-mensaje.md` (D-210). ★ = recomendada · `◻` = falta un dato. Cuando se apruebe cada página, su texto pasa a `03-copy.md` y su estructura a `02-arquitectura.md`. El sitio no cambia todavía.
 
@@ -314,11 +314,11 @@ Fuente viva: `content/sistemas.ts` (parte de «Tu Negocio en Orden», ya aprobad
 
 ---
 
-## 3E. Textos de `/paginas-web-empresas` — por aprobar
+## 3E. Textos de `/paginas-web-empresas` — aprobados (D-215), título A y cierre A
 
-Paquete: Sitio Corporativo con Panel (D-175 a D-177), desde $ 2.450.000 con IVA. Todo lo que dice sale de lo que ya se ofrece. `◻` = lo decide Sergio.
+Paquete: Sitio Corporativo con Panel (D-175 a D-177), desde $ 2.450.000 con IVA. Todo lo que dice sale de lo que ya se ofrece. Entrega en 10 días hábiles y hasta 4 servicios (D-215).
 
-**Qué se ve en el mercado** (22 dic 2026, resultados de búsqueda, lo que cada empresa dice): Cangrejo Digital habla de $ 3.500.000 a $ 8.000.000 y de 3 a 6 semanas para un sitio corporativo ([precios](https://cangrejodigital.com/diseno-web/cuanto-cuesta-pagina-web-colombia/)); Adictiva Media, $ 3.690.000. Lo que todas incluyen: inicio, servicios, nosotros, blog y contacto. Nuestro precio está por debajo; lo distinto es la velocidad garantizada, el panel y que se prueba antes del segundo pago.
+**Qué se ve en el mercado** (22 dic 2026, lo que cada agencia publica, fuentes en §3G): desde $ 1.300.000 (Altavista), $ 2.000.000 (Pixel), $ 2.320.000 (Codwelt) y $ 3.690.000 (Adictiva Media). **El nuestro está en la mitad, no por debajo.** Lo distinto es la velocidad garantizada, el panel, el IVA incluido y que se prueba antes del segundo pago.
 
 ### En Google
 
@@ -337,7 +337,7 @@ Paquete: Sitio Corporativo con Panel (D-175 a D-177), desde $ 2.450.000 con IVA.
 
 **Texto:** «Tus clientes entienden qué haces, ven quiénes son y te escriben. Tú cambias los textos y publicas noticias desde tu panel, sin llamar a nadie.»
 **Botones:** «Cotizar por WhatsApp» · «Agendar reunión»
-**Debajo:** «Desde $ 2.450.000 · Pagas la mitad para arrancar · ◻ plazo»
+**Debajo:** «Desde $ 2.450.000 · Pagas la mitad para arrancar · 10 días hábiles»
 **Mensaje de WhatsApp:** «Hola, Arata. Quiero cotizar el sitio de mi empresa: »
 
 ### 2. Para quién es
@@ -357,7 +357,7 @@ Paquete: Sitio Corporativo con Panel (D-175 a D-177), desde $ 2.450.000 con IVA.
 
 | Punto | Texto |
 |---|---|
-| Una página por cada servicio | Cada uno bien explicado, para que tu cliente lo entienda y Google lo encuentre. ◻ *hasta cuántos* |
+| Una página por cada servicio | Cada uno bien explicado, para que tu cliente lo entienda y Google lo encuentre. Van hasta 4; si tienes más, te los cotizamos. |
 | Inicio, Sobre nosotros y Contacto | Quiénes son, qué hacen y cómo escribirles. |
 | WhatsApp o formulario | Te escriben con un toque o te dejan sus datos, como prefieras. |
 | Blog | Para publicar noticias y artículos de tu empresa. |
@@ -378,7 +378,7 @@ Paquete: Sitio Corporativo con Panel (D-175 a D-177), desde $ 2.450.000 con IVA.
 | Cómo es | Una página con 5 secciones | Varias páginas, una por cada servicio |
 | Blog | No | Sí |
 | Cambiar textos tú mismo | Con el panel adicional | Incluido |
-| Entrega | 5 días hábiles | ◻ |
+| Entrega | 5 días hábiles | 10 días hábiles |
 | Precio | Desde $ 1.400.000 | Desde $ 2.450.000 |
 | Te conviene si | Ofreces una sola cosa o apenas empiezas | Tienes varios servicios o publicas noticias |
 
@@ -404,7 +404,7 @@ Ninguno de los dos es un sitio corporativo con blog y panel, así que el título
 ### 7. Precio y garantías
 
 **Título:** «El sitio de tu empresa, desde $ 2.450.000» · «IVA incluido»
-**Texto:** «Arrancas con $ 1.225.000 y pagas el resto cuando te lo entregamos funcionando. El precio exacto depende de cuántos servicios tengas.»
+**Texto:** «Arrancas con $ 1.225.000 y pagas el resto cuando te lo entregamos funcionando. Incluye hasta 4 servicios; si tienes más, te los cotizamos.»
 
 - **Te lo dejamos funcionando.** «El día de la entrega probamos el sitio contigo: el mensaje te llega y publicas tu primera entrada en el blog. Si algo no funciona, lo arreglamos sin costo antes de cobrarte el segundo 50 %.»
 - **Garantía de velocidad** y **mantenimiento opcional**, con el texto de la tienda.
@@ -413,8 +413,8 @@ Ninguno de los dos es un sitio corporativo con blog y panel, así que el título
 
 | Pregunta | Respuesta |
 |---|---|
-| ¿Cuánto cuesta una página web para empresa? | Con nosotros, desde $ 2.450.000, IVA incluido. Depende de cuántos servicios tengas. Te damos el precio exacto en la propuesta. |
-| ¿Cuánto se demora? | ◻ Mientras tanto: «La fecha de entrega va en tu propuesta, según cuántas páginas lleve.» |
+| ¿Cuánto cuesta una página web para empresa? | Con nosotros, desde $ 2.450.000, IVA incluido, con hasta 4 servicios. Si tienes más, el precio sube. Te damos el precio exacto en la propuesta. |
+| ¿Cuánto se demora? | 10 días hábiles desde que apruebas la propuesta y nos mandas la información de tu empresa. |
 | ¿Qué puedo cambiar yo? | Los textos del sitio y las entradas del blog, desde tu panel. Te enseñamos a hacerlo. |
 | ¿Quién escribe los textos? | Tú nos mandas la información de tu empresa y de cada servicio, y nosotros la organizamos para que se lea fácil. |
 | ¿Ya tenemos dominio, sirve? | Sí, usamos el que ya tienen. |
@@ -426,6 +426,177 @@ Ninguno de los dos es un sitio corporativo con blog y panel, así que el título
 
 **Título:** A ★ «Cuéntanos qué hace tu empresa y te decimos qué páginas necesita.» · B «Tu empresa ya es buena. Que se note en internet.»
 **Texto y botones:** como en la tienda.
+
+---
+
+## 3F. Guía «Cuánto cuesta una página web en Colombia» — por aprobar
+
+**Dirección:** `/guias/cuanto-cuesta-una-pagina-web`
+
+### En Google
+
+- **Título:** «¿Cuánto cuesta una página web en Colombia en 2026? | Arata San»
+- **Descripción:** «Precios reales en pesos: página sencilla, sitio para empresa y tienda virtual. Qué hace subir el precio, qué se paga cada año y qué preguntar antes de contratar.»
+
+### 1. Respuesta corta
+
+**Título de la página:** ¿Cuánto cuesta una página web en Colombia?
+
+> Una página web sencilla cuesta entre $ 400.000 y $ 1.500.000 con una agencia que publica sus precios. Un sitio para empresa, entre $ 1.300.000 y $ 3.700.000 en su versión básica. Una tienda virtual arranca entre $ 1.700.000 y $ 3.500.000. Aparte se pagan cada año el dominio y el hosting.
+
+**Firma:** «Escrita por Sergio, de Arata San · Precios revisados en diciembre de 2026»
+
+### 2. Precios por tipo de página
+
+| Qué necesitas | Lo que publican otras agencias, desde | Con Arata San, desde |
+|---|---|---|
+| Página sencilla, para presentar tu negocio | $ 399.000 a $ 1.490.000 | $ 1.400.000 |
+| Sitio para empresa, con varias páginas | $ 1.300.000 a $ 3.690.000 | $ 2.450.000 |
+| Tienda virtual | $ 1.700.000 a $ 3.500.000 | $ 2.800.000 |
+| Sistema a la medida | Se cotiza | Se cotiza |
+
+**Debajo:** «Son precios "desde" que cada agencia publica en su página. No todos incluyen lo mismo, y algunos no incluyen el IVA. Los nuestros sí.»
+
+### 3. Por qué una cuesta $ 400.000 y otra $ 3.000.000
+
+- **Plantilla o diseño propio.** Cambiarle el logo a una plantilla toma horas. Diseñar para tu negocio toma días.
+- **Cuántas páginas.** No es igual una sola página que una por cada servicio.
+- **Quién hace el trabajo de organizar.** En algunas tú entregas todo listo; en otras te ayudan a ordenarlo.
+- **Lo que hace.** Carrito, inventario, reservas o pagos cuestan más que mostrar información.
+- **Qué pasa después.** Pregunta quién responde si algo falla al mes siguiente.
+
+### 4. Lo que se paga cada año
+
+| Gasto | Cuánto | ¿Obligatorio? |
+|---|---|---|
+| Dominio y hosting | Entre $ 150.000 y $ 500.000 al año para una página pequeña | Sí |
+| Mantenimiento | Depende de la agencia. El nuestro es el 15 % del valor del proyecto al mes | No |
+
+**Ojo con el primer año:** «Muchos precios de dominio son una promoción. Pregunta cuánto cuesta renovarlo.»
+
+### 5. Qué preguntar antes de contratar
+
+1. ¿El precio incluye IVA?
+2. ¿El dominio queda a mi nombre?
+3. ¿Cuánto pago el segundo año?
+4. ¿Cuántos cambios puedo pedir?
+5. ¿Qué tan rápido abre en el celular? Pide que te lo midan en PageSpeed, la prueba gratis de Google.
+6. ¿Puedo ver páginas que ya hicieron, funcionando?
+7. ¿Cuándo pago la última parte?
+
+### 6. ¿Y si la hago yo?
+
+«Si apenas empiezas y tienes tiempo, un creador de páginas con plantilla te sirve para arrancar. Págale a alguien cuando el tiempo que le dedicas valga más que el precio, o cuando ya estés perdiendo clientes porque no te encuentran.»
+
+### 7. Un ejemplo nuestro
+
+«Boost Your Menu, en New Jersey, necesitaba explicar su menú digital a restaurantes. Su página estuvo lista en 3 días.» → «Ver el caso»
+
+### 8. Preguntas
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿Cuánto cuesta una página web al mes? | Si la pagas completa, solo renuevas dominio y hosting cada año. Algunas agencias trabajan por suscripción: vimos una desde $ 233.000 al mes. Pregunta qué pasa con tu página si dejas de pagar. |
+| ¿Cuánto se demora? | Una página sencilla, con nosotros, 5 días hábiles. Un sitio para empresa, 10. |
+| ¿Es mejor una página o Instagram? | Sirven para cosas distintas. En Instagram te ven los que te siguen; en Google te encuentra quien ya está buscando lo que vendes. |
+| ¿Por qué hay páginas gratis? | Porque traen la marca de la plataforma, una dirección que no es tuya o menos funciones. Para probar, alcanzan. |
+
+### 9. Cierre
+
+**Título:** «Cuéntanos qué necesitas y te damos el precio exacto.»
+**Botones:** «Cotizar por WhatsApp» · «Agendar reunión»
+**Mensaje:** «Hola, Arata. Leí la guía de precios y quiero cotizar: »
+**Enlaces:** Páginas web · Sitios para empresas · Guía de tiendas virtuales
+
+---
+
+## 3G. Guía «Cuánto cuesta una tienda virtual en Colombia» — por aprobar
+
+**Dirección:** `/guias/cuanto-cuesta-una-tienda-virtual`
+
+### En Google
+
+- **Título:** «¿Cuánto cuesta una tienda virtual en Colombia en 2026? | Arata San»
+- **Descripción:** «Compara en pesos: catálogo gratis, app, Tiendanube, Shopify o tienda hecha por una agencia. Mensualidades, comisiones y cuál te conviene.»
+
+### 1. Respuesta corta
+
+**Título de la página:** ¿Cuánto cuesta una tienda virtual en Colombia?
+
+> Depende de quién la arme. Si la armas tú, va de gratis a unos $ 250.000 al mes. Si te la hace una agencia, arranca entre $ 1.700.000 y $ 3.500.000. Y si recibes pagos en línea, la pasarela cobra una comisión por cada venta.
+
+**Firma:** igual que la otra guía.
+
+### 2. Las opciones, de la más barata a la más completa
+
+| Opción | Cuánto cuesta | Te conviene si |
+|---|---|---|
+| Catálogo de WhatsApp Business | Gratis, hasta 500 productos | Apenas empiezas y vendes solo |
+| App de catálogo | Gratis con pocos productos; vimos planes pagos de $ 299.000 al año a $ 79.900 al mes | Quieres armarla tú, con carrito y enlace |
+| Tiendanube | $ 33.900, $ 74.900 o $ 249.900 al mes | Quieres armarla tú y recibir pagos en línea |
+| Shopify | Desde unos USD 25 al mes ◻, más 2 % por venta en el plan básico si cobras con una pasarela externa | Vendes bastante y manejas varios canales |
+| Tienda hecha por una agencia | Desde $ 1.700.000 a $ 3.500.000 | Quieres que quede lista sin armarla tú |
+
+### 3. Haz la cuenta a un año
+
+| | Primer año |
+|---|---|
+| Tiendanube, plan de $ 74.900 | $ 898.800, y la armas tú |
+| App de $ 79.900 al mes | $ 958.800, y la armas tú |
+| Tienda con Arata San | $ 2.800.000, te la hacemos y el segundo año solo renuevas dominio y hosting |
+
+**Debajo:** «Si solo miras el precio, una plataforma sale más barata al principio. La diferencia está en quién la arma, quién sube los productos y qué tanto se ajusta a tu forma de vender.»
+
+### 4. La comisión de los pagos en línea
+
+«Las pasarelas cobran por cada venta. Wompi publica 2,65 % más $ 700 más IVA en su plan Avanzado. En una venta de $ 100.000 son unos $ 4.000. Si el cliente te paga por Nequi o transferencia directo a ti, esa comisión no existe.»
+
+### 5. Qué hace subir el precio
+
+- Cuántos productos tienes y cuántas tallas o colores.
+- Si manejas inventario entre el local y la tienda.
+- Precios aparte para mayoristas.
+- Pagos en línea, envíos o facturación electrónica.
+- Quién sube los productos y toma las fotos.
+
+### 6. ¿Pago en línea o pedidos por WhatsApp?
+
+«Si tus clientes ya te preguntan por chat y te pagan por Nequi o contra entrega, empieza con pedidos por WhatsApp: es más simple y no pagas comisión. Si vendes a otras ciudades y la gente compra sin preguntar, el pago en línea te ayuda. También puedes empezar con uno y agregar el otro después.»
+
+### 7. Un ejemplo nuestro
+
+«Ipol vende accesorios al detal y por mayor en Bogotá. Hoy el local y la tienda en línea usan un solo inventario, y los pedidos de mayoristas van aparte. La hicimos en 5 días.» → «Ver el caso»
+
+### 8. Preguntas
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿Cuánto cuesta una tienda con ustedes? | Desde $ 2.800.000, IVA incluido, con tus primeros 30 productos montados. |
+| ¿Puedo empezar gratis? | Sí. Con pocos productos y vendiendo solo, el catálogo de WhatsApp Business te sirve. |
+| ¿Necesito Cámara de Comercio para vender por internet? | Una tienda virtual es un negocio como cualquier otro. Revisa tu caso con tu contador o en la Cámara de Comercio de tu ciudad. |
+| ¿Cuánto se demora? | La nuestra, 5 días hábiles desde que apruebas y nos mandas la información de tus primeros 30 productos. |
+
+### 9. Cierre
+
+**Título:** «Cuéntanos qué vendes y te decimos cuál te conviene.»
+**Botones y mensaje:** como en la otra guía.
+**Enlaces:** Tienda virtual · Sistemas · Guía de páginas web
+
+### Fuentes de las dos guías (22 dic 2026)
+
+Vistas en resultados de búsqueda; la red de la sesión no deja abrir las páginas. **Antes de publicar se abre cada una y se confirma la cifra.** En la guía se enlazan las plataformas (Tiendanube, Shopify, Wompi, WhatsApp); las agencias quedan como rango, sin nombre, para no mandarles clientes.
+
+| Dato | Fuente |
+|---|---|
+| Página sencilla | [Nova Web](https://novawebcolombia.com/precio-pagina-web) $ 399.000 · [Altavista](https://altavistadigital.com/) $ 700.000 · [Codwelt](https://codwelt.com/paginas-web-en-bogota/) $ 905.000 · [Zcalaris](https://zcalaris.com/diseno-de-paginas-web) $ 1.000.000 · [Pixel](https://www.agenciadigitalpixel.com/paginas-web-en-bogota/) $ 1.200.000 · [Adictiva Media](https://adictivamedia.com/diseno-de-paginas-web-bogota) $ 1.490.000 |
+| Sitio para empresa | Altavista $ 1.300.000 · Pixel $ 2.000.000 · Codwelt $ 2.320.000 · Adictiva Media $ 3.690.000 |
+| Tienda virtual | [Codwelt](https://codwelt.com/diseno-de-tiendas-virtuales-en-bogota/) $ 1.700.000 (en otra página dice $ 1.600.000) · [ToGrow](https://togrowagencia.com/diseno-de-tiendas-online/) $ 2.490.000 + IVA · Altavista $ 2.500.000 · [Zcalaris](https://zcalaris.com/tienda-virtual) $ 3.500.000 |
+| Suscripción | [Creativos Web](https://creativosweb.com.co/diseno-de-paginas-web-bogota/) $ 233.000 al mes |
+| Dominio y hosting | [Vokko](https://vokkoagency.com/blog/cuanto-cuesta-mantener-una-pagina-web-en-colombia/) |
+| Tiendanube | [Tiendanube](https://www.tiendanube.com/blog/tiendanube-costos/) |
+| Shopify | ◻ USD 25 según varias guías para Colombia ([Skytienda](https://www.skytienda.co/blog/shopify-colombia)); la [página general](https://www.shopify.com/pricing) dice USD 39. La comisión del 2 % sí coincide |
+| Wompi | [Orbit Lab](https://orbitlabco.com/recursos/cuanto-cuesta-shopify-colombia/); confirmar en wompi.co |
+| Catálogo de WhatsApp | [Ayuda de WhatsApp](https://faq.whatsapp.com/493359721245754/?locale=es_ES) |
 
 ---
 
@@ -444,9 +615,7 @@ No va en la lista de lo que incluye la tienda ni en el precio desde $ 2.800.000.
 
 | # | Qué | Recomiendo |
 |---|---|---|
-| 1 | Empresas (§3E), título A y cierre A | Aprobar o marcar cambios |
-| 2 | Plazo del sitio para empresa | 10 días hábiles, el doble de la página sencilla, si el equipo lo cumple |
-| 3 | Cuántos servicios entran en $ 2.450.000 | Hasta 4; desde el quinto se cotiza |
+| 1 | Las dos guías de precio (§3F y §3G) | Aprobar o marcar cambios |
 
 **Ya aprobado (D-211):** páginas y menú (§1), textos de la tienda (§3) con título A, y quitar la pregunta de inversión de `/agendar`.
-**Sigue:** las dos guías de precio y, al final, el diseño (fase 5, pendientes en `08-plan-seo-y-clientes.md` §9). Tienda virtual y Sistemas se publican juntas.
+**Sigue:** el diseño (fase 5, pendientes en `08-plan-seo-y-clientes.md` §9). Tienda virtual y Sistemas se publican juntas.
