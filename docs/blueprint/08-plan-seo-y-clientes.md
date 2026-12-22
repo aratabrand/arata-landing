@@ -32,10 +32,10 @@ Con 11 visitas, que nadie agende es lo esperable. **Falta ver Google Analytics:*
 
 | # | Hallazgo | Por qué importa |
 |---|---|---|
-| 1 | **«página web», «diseño web», «tienda virtual» y «tienda online» no aparecen ni una vez** en ninguna página del sitemap | Son las palabras que usa la gente. Nosotros decimos «sitios y páginas», «catálogos y sistemas» |
+| 1 | **«página web», «sitio web», «diseño web», «tienda virtual» y «tienda online» no aparecen ni una vez** en el texto visible de las páginas del sitemap. Solo está «Diseño de páginas web» en los datos estructurados y «tienda en línea» en catálogos, portafolio y dos casos | Son las palabras que usa la gente. Nosotros decimos «sitios y páginas», «catálogos y sistemas» |
 | 2 | Títulos con nombres nuestros: «Sitios y páginas · Página lista en 5 días…» | Google no sabe para qué búsqueda mostrarnos |
 | 3 | `/catalogos-y-sistemas` mezcla dos servicios distintos | Quien busca una tienda y quien busca un sistema de reservas no buscan lo mismo |
-| 4 | «Bogotá» casi no aparece (0 veces en `/paginas-web`) | Los competidores tienen una página para «diseño de páginas web en Bogotá» |
+| 4 | «Bogotá» casi no aparece (en `/paginas-web`, solo en el pie de página) | Los competidores tienen una página para «diseño de páginas web en Bogotá» |
 | 5 | Precios en dólares (D-028) | Las agencias colombianas revisadas publican en pesos |
 | 6 | Un solo camino: agendar. WhatsApp está una vez por página y no entre los botones principales | Es un paso grande para alguien que apenas nos conoce: 3 preguntas, datos y calendario. Casi todas las agencias dejan cotizar por WhatsApp |
 | 7 | Sin testimonios ni reseñas de Google a la vista | Hay competidores que muestran 36 y 124 reseñas |
@@ -154,7 +154,7 @@ Se publica por página, sin esperar a que esté todo. Posicionar en Google toma 
 | Orden | Qué miramos | Hoy |
 |---|---|---|
 | 1 | Impresiones en búsquedas sin nuestro nombre | Casi solo «web development» (35 en 3 meses) |
-| 2 | Clics en esas búsquedas | 0 visibles |
+| 2 | Clics en esas búsquedas | 0 visibles (Google oculta parte de las búsquedas) |
 | 3 | Contactos: WhatsApp + citas confirmadas | Falta el dato |
 | 4 | Clientes que llegaron por Google (origen en el panel) | Falta el dato |
 
