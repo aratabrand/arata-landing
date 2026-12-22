@@ -9,7 +9,7 @@ import { sistemas as c } from "@/content/sistemas";
 import { paginaV2 } from "@/lib/seo";
 import { migas, preguntas, servicio } from "@/lib/schema";
 
-// Sistemas a la medida (D-211): sale de /catalogos-y-sistemas. ◻ Copy por aprobar (10-estructura-y-textos.md §3D).
+// Sistemas a la medida (D-211): sale de /catalogos-y-sistemas. Copy aprobado (D-214, 10-estructura-y-textos.md §3D).
 const PATH = "/sistemas-a-medida";
 
 export const metadata: Metadata = paginaV2({

@@ -1,5 +1,5 @@
 // /sistemas-a-medida — sale de la segunda mitad de /catalogos-y-sistemas (D-211).
-// ◻ Copy POR APROBAR: docs/blueprint/10-estructura-y-textos.md §3D. Parte del texto ya aprobado de «Tu Negocio en Orden».
+// Copy APROBADO (D-214): docs/blueprint/10-estructura-y-textos.md §3D. Parte del texto ya aprobado de «Tu Negocio en Orden».
 export const sistemas = {
   meta: {
     title: "Sistemas a la medida para negocios | Arata San",

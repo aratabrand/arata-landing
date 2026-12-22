@@ -2,7 +2,7 @@
 
 | Estado | Versión | Última actualización | Aprueba |
 |---|---|---|---|
-| **Aprobados: estructura y Tienda virtual (D-211), Páginas web e Inicio (D-212).** Sistemas (§3D), por aprobar | 0.3 | 22 dic 2026 | Sergio |
+| **Aprobados: estructura y Tienda virtual (D-211), Páginas web e Inicio (D-212), Sistemas (D-214).** Empresas (§3E), por aprobar | 0.4 | 22 dic 2026 | Sergio |
 
 Fases 3 y 4 de `08-plan-seo-y-clientes.md`, con la oferta aprobada en `09-oferta-y-mensaje.md` (D-210). ★ = recomendada · `◻` = falta un dato. Cuando se apruebe cada página, su texto pasa a `03-copy.md` y su estructura a `02-arquitectura.md`. El sitio no cambia todavía.
 
@@ -295,7 +295,7 @@ No hay volumen de búsquedas (Sergio, 22 dic): las direcciones salen de cómo ti
 
 ---
 
-## 3D. Textos de `/sistemas-a-medida` — por aprobar
+## 3D. Textos de `/sistemas-a-medida` — aprobados (D-214)
 
 Fuente viva: `content/sistemas.ts` (parte de «Tu Negocio en Orden», ya aprobado).
 
@@ -314,6 +314,121 @@ Fuente viva: `content/sistemas.ts` (parte de «Tu Negocio en Orden», ya aprobad
 
 ---
 
+## 3E. Textos de `/paginas-web-empresas` — por aprobar
+
+Paquete: Sitio Corporativo con Panel (D-175 a D-177), desde $ 2.450.000 con IVA. Todo lo que dice sale de lo que ya se ofrece. `◻` = lo decide Sergio.
+
+**Qué se ve en el mercado** (22 dic 2026, resultados de búsqueda, lo que cada empresa dice): Cangrejo Digital habla de $ 3.500.000 a $ 8.000.000 y de 3 a 6 semanas para un sitio corporativo ([precios](https://cangrejodigital.com/diseno-web/cuanto-cuesta-pagina-web-colombia/)); Adictiva Media, $ 3.690.000. Lo que todas incluyen: inicio, servicios, nosotros, blog y contacto. Nuestro precio está por debajo; lo distinto es la velocidad garantizada, el panel y que se prueba antes del segundo pago.
+
+### En Google
+
+- **Título:** «Página web para empresas en Bogotá, con blog y panel | Arata San»
+- **Descripción:** «Hacemos el sitio web de tu empresa: una página por cada servicio, blog y un panel para manejarlo tú. Rápido y listo para Google. Desde $ 2.450.000.»
+
+### 1. Primer pantallazo
+
+**Línea de arriba:** «Páginas web para empresas en Bogotá»
+
+| Versión | Título | Por qué |
+|---|---|---|
+| A ★ | **El sitio web de tu empresa, con una página para cada servicio.** | Dice qué es y qué lo hace distinto de una página sencilla |
+| B | **Que tu empresa se vea en internet tan seria como es.** | Habla de lo que le duele al dueño, pero no dice qué recibe |
+| C | **Un sitio para tu empresa que manejas tú mismo.** | Se apoya en el panel |
+
+**Texto:** «Tus clientes entienden qué haces, ven quiénes son y te escriben. Tú cambias los textos y publicas noticias desde tu panel, sin llamar a nadie.»
+**Botones:** «Cotizar por WhatsApp» · «Agendar reunión»
+**Debajo:** «Desde $ 2.450.000 · Pagas la mitad para arrancar · ◻ plazo»
+**Mensaje de WhatsApp:** «Hola, Arata. Quiero cotizar el sitio de mi empresa: »
+
+### 2. Para quién es
+
+**Título:** «Es para tu empresa si…»
+
+- Tienes varios servicios y cada uno se explica distinto.
+- Tus clientes te revisan en internet antes de pedirte una cotización.
+- Quieres contar quiénes son, su historia y su equipo.
+- Quieres publicar noticias o artículos y cambiar textos sin depender de nadie.
+
+**Y debajo:** «¿Solo necesitas presentar tu negocio y que te escriban? Te alcanza con una página de 5 secciones, desde $ 1.400.000» → `/paginas-web`
+
+### 3. Qué incluye
+
+**Título:** «Todo lo que trae el sitio de tu empresa»
+
+| Punto | Texto |
+|---|---|
+| Una página por cada servicio | Cada uno bien explicado, para que tu cliente lo entienda y Google lo encuentre. ◻ *hasta cuántos* |
+| Inicio, Sobre nosotros y Contacto | Quiénes son, qué hacen y cómo escribirles. |
+| WhatsApp o formulario | Te escriben con un toque o te dejan sus datos, como prefieras. |
+| Blog | Para publicar noticias y artículos de tu empresa. |
+| Panel para manejarlo | Cambias textos y publicas en el blog tú mismo. |
+| Hecho primero para el celular | Y también se ve bien en el computador, donde lo abren muchas empresas. |
+| Rápido, garantizado | 90 o más en la medición de Google. Si no lo logra, lo seguimos ajustando gratis. |
+| Listo para Google y la IA | Dejamos configurados Google y tu perfil de Google Business. |
+| Dominio y hosting | El primer año va por nuestra cuenta, y el dominio queda a tu nombre. |
+| 2 rondas de ajustes | Para que quede como lo quieren. |
+| Capacitación | Le enseñamos a tu equipo a manejar el sitio y el panel. |
+
+### 4. ¿Página o sitio para empresa?
+
+**Título:** «¿Cuál necesitas?»
+
+| | Página web | Sitio para empresa |
+|---|---|---|
+| Cómo es | Una página con 5 secciones | Varias páginas, una por cada servicio |
+| Blog | No | Sí |
+| Cambiar textos tú mismo | Con el panel adicional | Incluido |
+| Entrega | 5 días hábiles | ◻ |
+| Precio | Desde $ 1.400.000 | Desde $ 2.450.000 |
+| Te conviene si | Ofreces una sola cosa o apenas empiezas | Tienes varios servicios o publicas noticias |
+
+### 5. Casos
+
+**Título:** «Empresas con las que hemos trabajado»
+
+- **Danrodedm, maquinaria en Bogotá.** «De PDF interminables a un catálogo por líneas que lleva a pedir una reunión.»
+- **Boost Your Menu, New Jersey.** «Una página para presentar menús digitales a restaurantes.»
+
+Ninguno de los dos es un sitio corporativo con blog y panel, así que el título no lo dice. Cuando haya uno, va de primero.
+
+### 6. Cómo trabajamos
+
+**Título:** «De la primera conversación a tu sitio publicado»
+
+1. **Nos escribes o agendas.** Nos cuentas qué hace tu empresa y qué servicios ofrece.
+2. **Te mandamos la propuesta.** Después de la reunión, en 48 horas: las páginas que lleva, el precio y la fecha de entrega.
+3. **Apruebas y arrancamos.** Pagas la mitad y nos mandas el logo, las fotos y la información de cada servicio.
+4. **Lo construimos y lo revisas.** Te lo mostramos y hacemos tus ajustes.
+5. **Lo probamos contigo y lo publicamos.** Le enseñamos a tu equipo a manejarlo y pagas la otra mitad.
+
+### 7. Precio y garantías
+
+**Título:** «El sitio de tu empresa, desde $ 2.450.000» · «IVA incluido»
+**Texto:** «Arrancas con $ 1.225.000 y pagas el resto cuando te lo entregamos funcionando. El precio exacto depende de cuántos servicios tengas.»
+
+- **Te lo dejamos funcionando.** «El día de la entrega probamos el sitio contigo: el mensaje te llega y publicas tu primera entrada en el blog. Si algo no funciona, lo arreglamos sin costo antes de cobrarte el segundo 50 %.»
+- **Garantía de velocidad** y **mantenimiento opcional**, con el texto de la tienda.
+
+### 8. Preguntas
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿Cuánto cuesta una página web para empresa? | Con nosotros, desde $ 2.450.000, IVA incluido. Depende de cuántos servicios tengas. Te damos el precio exacto en la propuesta. |
+| ¿Cuánto se demora? | ◻ Mientras tanto: «La fecha de entrega va en tu propuesta, según cuántas páginas lleve.» |
+| ¿Qué puedo cambiar yo? | Los textos del sitio y las entradas del blog, desde tu panel. Te enseñamos a hacerlo. |
+| ¿Quién escribe los textos? | Tú nos mandas la información de tu empresa y de cada servicio, y nosotros la organizamos para que se lea fácil. |
+| ¿Ya tenemos dominio, sirve? | Sí, usamos el que ya tienen. |
+| ¿El sitio va a salir de primero en Google? | Nadie te lo puede garantizar. Te lo entregamos rápido y bien configurado, y con una página por servicio tienes más formas de que te encuentren. |
+| ¿Hay que pagar algo cada mes? | No es obligatorio. El primer año, el dominio y el hosting van por nuestra cuenta; después los renuevas. El mantenimiento es opcional. |
+| ¿Pueden hacer algo más grande, con inventario o reservas? | Sí, eso es un sistema a la medida y lo cotizamos contigo. → `/sistemas-a-medida` |
+
+### 9. Cierre
+
+**Título:** A ★ «Cuéntanos qué hace tu empresa y te decimos qué páginas necesita.» · B «Tu empresa ya es buena. Que se note en internet.»
+**Texto y botones:** como en la tienda.
+
+---
+
 ## 4. Lo que cambia por dentro al construir
 
 - Redirección permanente de `/catalogos-y-sistemas`; menú, pie, sitemap, `llms.txt`, datos estructurados (precio en pesos) e imagen para compartir, en el mismo cambio.
@@ -329,8 +444,9 @@ No va en la lista de lo que incluye la tienda ni en el precio desde $ 2.800.000.
 
 | # | Qué | Recomiendo |
 |---|---|---|
-| 1 | Sistemas (§3D) | Aprobar o marcar cambios |
-| 2 | Vista previa de Tienda virtual y Sistemas | Aprobar o marcar cambios |
+| 1 | Empresas (§3E), título A y cierre A | Aprobar o marcar cambios |
+| 2 | Plazo del sitio para empresa | 10 días hábiles, el doble de la página sencilla, si el equipo lo cumple |
+| 3 | Cuántos servicios entran en $ 2.450.000 | Hasta 4; desde el quinto se cotiza |
 
 **Ya aprobado (D-211):** páginas y menú (§1), textos de la tienda (§3) con título A, y quitar la pregunta de inversión de `/agendar`.
-**Sigue:** diseño de Tienda virtual (fase 5) y textos de Sistemas, que se publica junto con ella.
+**Sigue:** las dos guías de precio y, al final, el diseño (fase 5, pendientes en `08-plan-seo-y-clientes.md` §9). Tienda virtual y Sistemas se publican juntas.
