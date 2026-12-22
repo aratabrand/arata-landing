@@ -1,6 +1,6 @@
 // Genera las imágenes para compartir (Open Graph 1200×630) del sitio v2 (Fase 5, D-087).
 // Uso:  node scripts/og-v2.cjs   → escribe public/og/*.png
-// Render con Playwright (Chromium) y las fuentes locales de app/fonts en base64
+// Render con Playwright (Chromium) y las fuentes de @fontsource en base64
 // (sin red). Se usa en vez de next/og porque falla en Windows con espacios en la
 // ruta (CLAUDE.md §10). Sergio puede reemplazar cualquier PNG con un export de Figma
 // del mismo nombre.
@@ -12,7 +12,7 @@ const sharp = require("sharp");
 const raiz = path.join(__dirname, "..");
 const b64 = (f) => fs.readFileSync(path.join(raiz, f)).toString("base64");
 const fuente = (fam, peso, f) =>
-  `@font-face{font-family:'${fam}';font-weight:${peso};src:url(data:font/woff2;base64,${b64("app/fonts/" + f)}) format('woff2')}`;
+  `@font-face{font-family:'${fam}';font-weight:${peso};src:url(data:font/woff2;base64,${b64(`node_modules/@fontsource/${f}`)}) format('woff2')}`;
 const captura = (slug, n = 1) => `data:image/webp;base64,${b64(`public/portafolio/capturas/${slug}-${n}.webp`)}`;
 
 // Logo desde el componente (mismo dibujo, en blanco)
@@ -23,9 +23,9 @@ const paths = [...logoTsx.matchAll(/<path[^>]*\/>/g)]
 const logo = `<svg viewBox="0 0 680 119" width="194" height="34" style="align-self:flex-start;flex:none" xmlns="http://www.w3.org/2000/svg">${paths}</svg>`;
 
 const css = `
-${fuente("Funnel", 800, "funnel-display-latin-800-normal.woff2")}
-${fuente("Jakarta", 500, "plus-jakarta-sans-latin-500-normal.woff2")}
-${fuente("Jakarta", 700, "plus-jakarta-sans-latin-700-normal.woff2")}
+${fuente("Funnel", 800, "funnel-display/files/funnel-display-latin-800-normal.woff2")}
+${fuente("Jakarta", 500, "plus-jakarta-sans/files/plus-jakarta-sans-latin-500-normal.woff2")}
+${fuente("Jakarta", 700, "plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2")}
 *{margin:0;box-sizing:border-box}
 body{width:1200px;height:630px;overflow:hidden;background:#03010B;color:#fff;font-family:Jakarta,sans-serif;position:relative}
 .grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 30% 40%,#000 30%,transparent 100%)}
@@ -59,7 +59,7 @@ const { proyectos } = (() => {
   const src = fs.readFileSync(path.join(raiz, "content/proyectos.ts"), "utf8");
   // Solo campos del primer nivel del proyecto (4 espacios), no los de `proceso` o `ficha`
   const campo = (bloque, k) => (bloque.match(new RegExp(`^    ${k}: "([^"]+)"`, "m")) || [])[1];
-  const bloques = src.split(/\n  \{\n/).slice(1);
+  const bloques = src.split(/\n  \{\n/).slice(1).filter((b) => !/^    oculto: true/m.test(b));
   return {
     proyectos: bloques.map((b) => ({
       slug: campo(b, "slug"),
@@ -75,10 +75,10 @@ const piezas = [
     nombre: "og-v2",
     html: pagina(`
       <div class="marco" style="right:-40px;top:120px;width:500px;transform:rotate(-5deg)"><img src="${captura("caravana")}"></div>
-      <div class="marco" style="right:250px;top:330px;width:340px;transform:rotate(4deg)"><img src="${captura("arata-print")}"></div>
+      <div class="marco" style="right:250px;top:330px;width:340px;transform:rotate(4deg)"><img src="${captura("ipol")}"></div>
       <div class="wrap">
         ${logo}
-        <span class="badge"><span class="dot"></span>Tomamos 3 proyectos nuevos al mes</span>
+        <span class="badge"><span class="dot"></span>Tomamos 4 proyectos nuevos al mes</span>
         <h1 style="font-size:72px;width:720px">Tu página lista en 5 días. <span class="lime">Hecha para vender desde el celular.</span></h1>
         <div class="pie"><span>Páginas · Catálogos · Sistemas · <b>desde 400 USD</b></span><b>aratasan.com</b></div>
       </div>`),
@@ -102,7 +102,7 @@ const piezas = [
       lima: "Los pedidos te llegan al WhatsApp.",
       pie: "<b>Desde 800 USD</b> · Sistemas a medida",
       img: captura("caravana"),
-      img2: captura("arata-print"),
+      img2: captura("ipol"),
     }),
   },
   {

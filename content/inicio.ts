@@ -35,7 +35,7 @@ export const prueba = {
   // D-094: logos reales que entregó Sergio. Boost Your Menu no va en la franja (D-100).
   // ancho/alto = proporción del SVG (para reservar el espacio y que no salte nada).
   logos: [
-    { nombre: "Arata Print", src: "/logos/arata-print.svg", ancho: 361, alto: 168 },
+    { nombre: "Ipol", src: "/logos/ipol.svg", ancho: 384, alto: 160 },
     { nombre: "Caravana", src: "/logos/caravana.svg", ancho: 794, alto: 220 },
     { nombre: "Danrodedm", src: "/logos/danrodedm.svg", ancho: 850, alto: 195 },
   ],

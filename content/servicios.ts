@@ -158,7 +158,7 @@ export const catalogos = {
     texto: "Catálogo con carrito, inventario y un panel para manejar tu negocio desde el celular. Desde 800 USD.",
     cta: "Agenda tu reunión gratis",
     ctaSecundario: "Ver trabajos",
-    casos: ["caravana", "arata-print"],
+    casos: ["caravana", "ipol"],
   },
   problema: {
     titulo: "Si vendes por WhatsApp, esto te suena",
@@ -209,7 +209,7 @@ export const catalogos = {
     boton: "Ver todo el portafolio",
     items: [
       { slug: "caravana", frase: "De la galería de fotos a una tienda con inventario, pedidos, datos de venta y su equipo dentro del panel." },
-      { slug: "arata-print", frase: "Del chat de WhatsApp a un catálogo con línea de producción de pedidos y datos de qué compran sus clientes." },
+      { slug: "ipol", frase: "Una tienda en línea y un panel con un solo inventario para el local y la web." },
       { slug: "danrodedm", frase: "De PDF interminables a un catálogo de maquinaria organizado por línea." },
     ],
   },

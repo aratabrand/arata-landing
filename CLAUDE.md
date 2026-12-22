@@ -19,7 +19,7 @@ Agencia digital en Bogotá, Colombia (`@arata.san.web`, sitio `aratasan.com`). D
 - **Garantía de velocidad:** 90 o más en PageSpeed móvil o se sigue ajustando gratis.
 - **Pago:** 50 % para arrancar y 50 % al entregar. **Mantenimiento opcional:** 15 % del valor del proyecto al mes (D-022). **Cupos:** 4 proyectos nuevos al mes, uno por semana (D-172).
 - **Adicional:** panel para editar la página y ver métricas (se cotiza aparte, D-034).
-- Portafolio real: Danrodedm, Boost Your Menu, Arata Print y Caravana (`docs/portafolio.md`).
+- Portafolio real: Danrodedm, Boost Your Menu, Ipol y Caravana (`docs/portafolio.md`; Arata Print oculto por ahora, D-208).
 
 ### Equipo
 

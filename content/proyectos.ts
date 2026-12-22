@@ -11,7 +11,7 @@ export type VideoProyecto = {
 };
 
 export type Puntajes = {
-  /** seo = null si el sitio aún está en un dominio de prueba cerrado a Google (noindex): ese número no dice nada. */
+  /** seo = null si el sitio aún está cerrado a Google (noindex): ese número no dice nada. */
   celular: { rendimiento: number; accesibilidad: number; buenasPracticas: number; seo: number | null };
   escritorio: { rendimiento: number };
   /** Tiempo en que se ve lo principal en celular (LCP), ej. "2,1 s". */
@@ -33,9 +33,13 @@ export type PasoProyecto = { titulo: string; texto: string; marca?: string };
 
 // Medición real: Lighthouse 12.6 móvil (3 corridas, mediana) y escritorio (2 corridas), 9 nov 2026.
 const FECHA_MEDICION = "noviembre de 2026";
+// Ipol y Caravana: mismo método, 22 dic 2026.
+const FECHA_MEDICION_DIC = "diciembre de 2026";
 
 export type Proyecto = {
   slug: string;
+  /** true = no sale en ninguna parte del sitio (los datos se guardan para volver a mostrarlo). */
+  oculto?: boolean;
   nombre: string;
   tipos: TipoProyecto[];
   etiqueta: string; // texto corto que va sobre el título del caso
@@ -62,7 +66,7 @@ export type Proyecto = {
   capturas: { src: string; alt: string }[];
 };
 
-export const proyectos: Proyecto[] = [
+const todos: Proyecto[] = [
   {
     slug: "danrodedm",
     // Datos de Sergio (9 nov 2026). Pasos: redacción de Claude a partir de su relato, aprobada (D-100)
@@ -140,6 +144,7 @@ export const proyectos: Proyecto[] = [
   },
   {
     slug: "arata-print",
+    oculto: true, // D-208: fuera del portafolio por ahora. Al volver: quitar esta línea y la redirección de next.config.mjs
     // Datos de Sergio (9 nov 2026). Pasos: redacción de Claude a partir de su relato, aprobada (D-100)
     ficha: { sector: "Camisetas estampadas bajo pedido", ciudad: "Bogotá", servicios: "Catálogo + sistema a medida", duracion: "5 días" },
     proceso: [
@@ -176,6 +181,39 @@ export const proyectos: Proyecto[] = [
     ],
   },
   {
+    slug: "ipol",
+    // Datos del repositorio y de la tienda en vivo (22 dic 2026). ◻ Copy por aprobar (D-208).
+    // Sin duración ni proceso propio hasta que Sergio los cuente: sale el proceso estándar.
+    ficha: { sector: "Accesorios de tecnología", ciudad: "Bogotá", servicios: "Catálogo + panel de tienda" },
+    servicio: "catalogo",
+    puntajes: { celular: { rendimiento: 92, accesibilidad: 100, buenasPracticas: 100, seo: 100 }, escritorio: { rendimiento: 100 }, abreEnCelular: "3,3 s", fecha: FECHA_MEDICION_DIC, mostrar: "todo" },
+    nombre: "Ipol",
+    tipos: ["Catálogo", "Sistema"],
+    etiqueta: "Catálogo · Sistema · Accesorios",
+    frase: "El local y la tienda en línea, con un solo inventario.",
+    titulo: "El local y la tienda en línea, con un solo inventario.",
+    url: "https://www.ipol-accesorios.app/",
+    problema:
+      "Ipol vende accesorios de tecnología en su local del centro de Bogotá, al detal y por mayor. Necesitaba vender también por internet sin llevar dos inventarios ni mezclar los pedidos de la tienda con los de mayoristas.",
+    solucion:
+      "Una tienda en línea que cierra la venta por WhatsApp y un panel donde el equipo maneja los productos, los pedidos y el inventario del local y de la web.",
+    funciones: [
+      "Catálogo con carrito y pedido por WhatsApp",
+      "Un solo inventario para el local y la web",
+      "Pedidos de mayoristas aparte, con sus propios precios",
+      "Un acceso para cada persona: dueño, vendedor y bodega",
+      "Los productos más vendidos de cada mes",
+    ],
+    resultado: undefined, // la tienda acaba de salir: todavía no hay resultado que contar
+    logra:
+      "El cliente arma su pedido y lo recoge en el local o lo recibe en su casa. El equipo ve cada pedido por etapas y el inventario se descuenta solo.",
+    acento: "#F3BC09",
+    capturas: [
+      { src: "/portafolio/capturas/ipol-1.webp", alt: "Inicio de la tienda de Ipol, accesorios de tecnología en Bogotá" },
+      { src: "/portafolio/capturas/ipol-2.webp", alt: "Portada de accesorios con el local de Ipol en Bogotá" },
+    ],
+  },
+  {
     slug: "caravana",
     // Datos de Sergio (9 nov 2026): "igual que Arata Print" (ciudad, duración y proceso). Pasos aprobados (D-100)
     ficha: { sector: "Tecnología y accesorios", ciudad: "Bogotá", servicios: "Catálogo + panel de tienda", duracion: "5 días" },
@@ -187,13 +225,13 @@ export const proyectos: Proyecto[] = [
       { titulo: "Entrega", texto: "Lista en 5 días." },
     ],
     servicio: "catalogo",
-    puntajes: { celular: { rendimiento: 99, accesibilidad: 98, buenasPracticas: 100, seo: null }, escritorio: { rendimiento: 100 }, abreEnCelular: "2,0 s", fecha: FECHA_MEDICION, mostrar: "todo" },
+    puntajes: { celular: { rendimiento: 92, accesibilidad: 98, buenasPracticas: 100, seo: null }, escritorio: { rendimiento: 99 }, abreEnCelular: "3,4 s", fecha: FECHA_MEDICION_DIC, mostrar: "todo" },
     nombre: "Caravana",
     tipos: ["Catálogo", "Sistema"],
     etiqueta: "Catálogo · Sistema · Tecnología",
     frase: "De la galería de fotos a una tienda con inventario y panel.",
     titulo: "De la galería de fotos a una tienda con panel.",
-    url: "https://caravana-ruddy.vercel.app/",
+    url: "https://e-caravana.com/",
     problema:
       "Muchos locales y emprendedores que venden tecnología no sabían cómo organizar su mercancía: mandaban fotos por WhatsApp en una galería sin fin.",
     solucion: "Un catálogo con los productos organizados y un panel para la tienda.",
@@ -206,11 +244,14 @@ export const proyectos: Proyecto[] = [
     resultado: "Toda la mercancía organizada y la operación de la tienda en un solo lugar.",
     acento: "#D3FF5C",
     capturas: [
-      { src: "/portafolio/capturas/caravana-1.webp", alt: "Inicio de la tienda de Caravana, tecnología y gadgets" },
-      { src: "/portafolio/capturas/caravana-2.webp", alt: "Productos y pasos para pedir en la tienda de Caravana" },
+      { src: "/portafolio/capturas/caravana-1.webp", alt: "Inicio de la tienda de Caravana, tecnología gamer" },
+      { src: "/portafolio/capturas/caravana-2.webp", alt: "Categorías y novedades en la tienda de Caravana" },
     ],
   },
 ];
+
+/** Los que se muestran en el sitio. */
+export const proyectos = todos.filter((p) => !p.oculto);
 
 /** Capturas de todos los proyectos intercaladas (una de cada uno, luego la segunda de cada uno). */
 export function capturasIntercaladas() {
@@ -225,7 +266,7 @@ export const portafolioPagina = {
   meta: {
     title: "Portafolio · Páginas, catálogos y sistemas reales · Arata San",
     description:
-      "Trabajos reales para negocios reales: Danrodedm, Boost Your Menu, Arata Print y Caravana. Mira qué problema resolvió cada proyecto.",
+      "Trabajos reales para negocios reales: Danrodedm, Boost Your Menu, Ipol y Caravana. Mira qué problema resolvió cada proyecto.",
   },
   titulo: "Trabajos reales, negocios reales.",
   texto: "Cada proyecto resolvió un problema concreto de un negocio. Mira cómo.",
@@ -263,7 +304,7 @@ export const casoTextos = {
     seo: "SEO",
     abre: "Se ve lo principal en",
     medido: "Medido en",
-    sinSeo: "Este sitio aún está en un dominio de prueba, cerrado a Google; por eso no mostramos su SEO.",
+    sinSeo: "Este sitio todavía está cerrado a Google; por eso no mostramos su SEO.",
   },
   siguiente: "Siguiente proyecto",
   cta: {
