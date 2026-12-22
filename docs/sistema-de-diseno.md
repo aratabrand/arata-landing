@@ -106,7 +106,7 @@ Las tres fuentes van auto-hospedadas con `next/font/local`, recortadas a los car
 
 | Componente | Cómo es | Sitio | Panel |
 |---|---|---|---|
-| **Botón principal** | Píldora **lima con texto tinta**. Dentro de una tarjeta lima, **negro** con texto blanco. Uno por vista | `Button` / `.v2-primario` | `.pn-primario`, `BotonPrincipal` |
+| **Botón principal** | Píldora **lima con texto tinta**. Dentro de una tarjeta lima, **negro** con texto blanco. Uno por vista. **Solo texto, sin íconos** (D-213) | `Button` / `.v2-primario` | `.pn-primario`, `BotonPrincipal` |
 | **Botón secundario** | Píldora de superficie con borde fino: oscura en oscuro, blanca en claro | `variant="secondary"` | `.pn-secundario`, `BotonSecundario` |
 | Botón de texto | Texto con flecha | `variant="ghost"` | enlaces |
 | **Opción elegida** (selector 7/30/90 días, filtros, pestañas, opciones del formulario, interruptor) | **Lima sólido** con texto tinta | `BookingFlow`, cookies | `.pn-pildora-activa`, `Segmentado` |

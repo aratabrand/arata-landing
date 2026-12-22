@@ -149,6 +149,12 @@ Para búsquedas locales Google mira [relevancia, distancia y qué tan conocido e
 
 Se publica por página, sin esperar a que esté todo. Posicionar en Google toma meses; mientras tanto, los primeros clientes salen de Meta, prospectos por WhatsApp y referidos, que llegan a estas mismas páginas mejoradas.
 
+### Pendientes de diseño (fase 5, al final; Sergio, 22 dic, D-213)
+
+- [ ] **Botones sin íconos.** Quitar el de WhatsApp de «Cotizar por WhatsApp» y de la barra del celular en Tienda virtual y Sistemas (`components/v2/BotonWhatsapp.tsx`). Revisar también los demás botones del sitio: `/agendar` tiene el de WhatsApp y varios llevan flecha ◻ confirmar si la flecha también se va.
+- [ ] **Quitar la tarjeta de Ipol** de «Negocios que ya venden así» en Tienda virtual (`CasoAncho` en `components/v2/Servicio.tsx`): no va con el resto del diseño. La explicación queda en «Ver caso».
+- [ ] **Poner a Ipol en el mismo bloque de video de Caravana**, con las flechas para pasar de un negocio a otro (`content/casos-exito.ts`; las flechas salen solas con 2 casos). ◻ Falta el video de Ipol, que tiene Sergio.
+
 ## 10. Cómo sabremos que funciona (cada mes)
 
 | Orden | Qué miramos | Hoy |
