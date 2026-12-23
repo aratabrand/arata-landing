@@ -615,6 +615,7 @@ Enfoque: agencia de diseño web y desarrollo de aplicaciones. Ya está puesto en
 | Sección | Título | Qué dice |
 |---|---|---|
 | Problema | ¿Te suena alguna de estas? | No apareces en Google · página vieja o lenta · vendes foto por foto · cuadernos y Excel |
+| Cifras (D-222) | — | 48 horas para la propuesta, después de la reunión · 5 días hábiles para la página o la tienda · 90+ en velocidad de Google · 1 año de dominio y hosting |
 | Servicios | Lo que hacemos | Tiendas virtuales · Diseño de páginas web · Aplicaciones a la medida |
 | Nosotros | Un solo equipo diseña, programa y te acompaña | Diseño hecho para ti · Lo programamos nosotros · Queda a tu nombre · Te enseñamos a manejarlo |
 | Paso 4 | Diseñamos y programamos | Página y tienda: 5 días hábiles. Sitio para empresa: 10. Aplicación: el plazo de tu propuesta |

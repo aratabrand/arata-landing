@@ -39,8 +39,7 @@ export default function Hero({ textos = textosBase.portada }: { textos?: TextosS
             {textos.secundario.texto}
           </Button>
         </div>
-        <DatosClave items={hero.datos} />
-        <p className="mt-3 text-sm text-fog-dim">{hero.badge}</p>
+        <DatosClave items={[...hero.datos, hero.badge]} />
       </Container>
 
       {/* Banda curva con capturas reales del portafolio */}
@@ -77,7 +76,7 @@ export default function Hero({ textos = textosBase.portada }: { textos?: TextosS
 
       {/* Pruebas rápidas, debajo de las capturas */}
       <Container className="relative pb-16 sm:pb-24">
-        <dl className="mx-auto mt-4 grid max-w-3xl grid-cols-3 gap-x-4 sm:gap-x-10 lg:max-w-5xl">
+        <dl className="mx-auto mt-4 grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-x-10 lg:grid-cols-4">
           {hero.pruebas.map((p) => (
             <div key={p.texto} className="border-t border-white/12 pt-4 sm:pt-5">
               <dt className="sr-only">{p.texto}</dt>

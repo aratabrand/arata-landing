@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import CasosReel, { type CasoReel } from "./CasosReel";
 import { Container } from "./primitives";
 import Reveal from "@/components/Reveal";
+import Titulo from "@/components/v2/Titulo";
 import { casosExito, casosVisibles, datosDelCaso } from "@/content/casos-exito";
 import { proyectos } from "@/content/proyectos";
 import { cn } from "@/lib/utils";
@@ -57,12 +58,10 @@ export default function CasosExito({
     >
       <Container className="relative">
         {!sinTitulo && (
-          <Reveal className="max-w-2xl">
-            <h2 id={`${id}-titulo`} className="text-v2-h2 text-white">
-              {textos?.titulo ?? casosExito.titulo}
-            </h2>
+          <div className="max-w-2xl">
+            <Titulo id={`${id}-titulo`} texto={textos?.titulo ?? casosExito.titulo} />
             <p className="mt-3 max-w-xl text-v2-lead text-fog">{textos?.texto ?? casosExito.texto}</p>
-          </Reveal>
+          </div>
         )}
 
         <Reveal className={sinTitulo ? undefined : "mt-14 sm:mt-16"} variant="scale">

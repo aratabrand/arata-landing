@@ -10,6 +10,7 @@ import JsonLd from "@/components/JsonLd";
 import { paginaV2 } from "@/lib/seo";
 import { preguntas } from "@/lib/schema";
 import { faq, INICIO, nosotros } from "@/content/inicio";
+import { escenasNosotros } from "@/content/escenas";
 import { textosSitio } from "@/lib/sitio-textos";
 
 // Inicio. Estructura y copy (D-221): docs/blueprint/10-estructura-y-textos.md §3H, en content/inicio.ts. Es el Inicio desde el lanzamiento (D-091).
@@ -30,7 +31,7 @@ export default async function InicioV2() {
       <ServicesSection />
       <PortfolioShowcase />
       <CasosExito sinTitulo />
-      <PuntosConFoto id="nosotros" {...nosotros} />
+      <PuntosConFoto id="nosotros" {...nosotros} escenas={escenasNosotros} />
       <PricingSection />
       <StepsSection />
       <FaqSection />

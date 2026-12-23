@@ -2,7 +2,7 @@
 
 | Estado | Versión | Última actualización | Aprueba |
 |---|---|---|---|
-| Vigente (hasta D-221) | 2.2 | 23 dic 2026 | Sergio |
+| Vigente (hasta D-222) | 2.3 | 23 dic 2026 | Sergio |
 
 **Es la fuente única para todos los productos de Arata San**: el sitio (aratasan.com) y el panel (`panel.aratasan.com`). Todo producto nuevo arranca de aquí. Este documento dice **solo lo que está vigente**; las decisiones reemplazadas están en [`decisiones-archivo.md`](decisiones-archivo.md).
 
@@ -137,8 +137,12 @@ Todas las letras van auto-hospedadas con `next/font/local`. Los campos de formul
 | **Recuadro interno** | Superficie 2 suave con borde fino (formularios dentro de una tarjeta) | — | `.pn-interno` |
 | **Título de sección con número** | Punto (`dato`, o ámbar si hay que atender) + título + número en píldora | — | Interesados |
 | **Cifras grandes** | Panel: **lima** en oscuro, tinta en claro. Sitio: blanco; lima solo en datos cortos | precios, cifras | `.pn-cifra` |
-| **Tabla** | Marco gris `#17171A` de 20 px con franja (título a la izquierda, dato corto a la derecha) y cuerpo negro `#0A0A0C` de 15 px; filas con líneas muy finas; nuestro dato en ficha con borde. En celular cada fila se abre en bloque (D-221) | `.v2-tabla`, `.v2-tabla-franja`, `.v2-tabla-cuerpo`, `.v2-ficha` | — |
-| **Carrusel de tarjetas** | Foto a sangre, pieza de vidrio arriba, título y texto abajo; dos anchos (22 y 36 rem). Se desliza con el dedo o con dos flechas en computador, que aquí sí llevan ícono porque no tienen texto (D-221) | `Tarjetas`, `Carrusel`, `content/tarjetas.ts` | — |
+| **Tabla** | Marco gris `#17171A` de 20 px con franja (título a la izquierda, dato corto a la derecha) y cuerpo negro `#0A0A0C` de 15 px; filas con líneas muy finas; **nuestra columna va entera en lima con texto tinta** (en celular, nuestro renglón; D-222). En celular cada fila se abre en bloque (D-221) | `.v2-tabla`, `.v2-tabla-franja`, `.v2-tabla-cuerpo`, `.v2-ficha` | — |
+| **Carrusel de tarjetas** | Dos líneas que avanzan despacio en sentido contrario, sin fin. Foto a sangre, pieza de vidrio arriba, título y texto abajo; dos anchos (20 y 30 rem; 17 y 21 en celular). Se mueve con el dedo, arrastrando, con el teclado o con dos flechas en computador, que aquí sí llevan ícono porque no tienen texto. Se detiene al pasar por encima: borde lima y la foto se acerca un 7 %; en celular lo hace la tarjeta que pasa por el centro (D-222) | `components/v2/Tarjetas.tsx`, `Carrusel.tsx` | — |
+| **Lista con foto** | Se toca un punto: línea de abajo lima de 2 px que se dibuja de izquierda a derecha, y la foto cambia. Sobre la foto, un aviso de vidrio arriba y un dato en tarjeta blanca abajo; debajo, «Fotos y datos de ejemplo» (D-222) | `components/v2/PuntosInteractivos.tsx`, `content/escenas.ts` | — |
+| **Datos de portada** | Cajitas de vidrio de 14 px con chulo lima. No son píldora porque no se tocan (D-222) | `DatosClave` | — |
+| **Título de sección** | Se despliega letra por letra al llegar (45 ms entre letras, un segundo como máximo). El `h1` no se anima. Todo `h2` va con este componente (D-222) | `components/v2/Titulo.tsx` | — |
+| **Gráfico** | ActivityRibbon: curva y punto en lima sobre líneas punteadas, número grande que rueda. Datos inventados siempre con la palabra «Ejemplo» (D-222) | `components/ui/activity-ribbon.tsx` | — |
 | **Vidrio** | Oscuro al 50 % con desenfoque de 16 px y borde al 18 %. Solo sobre una foto o una pantalla | `.v2-vidrio` | — |
 | **Fotos** | Un solo estilo: documental, luz cálida, sombras profundas, sin caras, textos ni marcas. Las hechas con IA solo ambientan: nunca se presentan como cliente, equipo o testimonio (D-221) | `public/tarjetas/` | — |
 | Lista | Título y texto separados por **líneas finas**, sin tarjetas ni números (D-220). Los números solo van en pasos | Problema, para quién es, por qué nosotros | — |

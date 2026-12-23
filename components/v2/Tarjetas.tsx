@@ -103,22 +103,24 @@ function PiezaVista({ p }: { p: Pieza }) {
 function Tarjeta({ titulo, texto, v }: { titulo: string; texto: string; v: Visual }) {
   return (
     <li
+      data-tarjeta
       className={cn(
-        "relative isolate flex h-[29rem] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-foto border border-white/10 bg-surface-1 sm:h-[33rem]",
-        v.ancha ? "w-[84vw] max-w-[36rem] sm:w-[36rem]" : "w-[74vw] max-w-[22rem] sm:w-[22rem]"
+        "v2-pasa relative isolate flex h-[23rem] shrink-0 flex-col justify-between overflow-hidden rounded-foto border border-white/10 bg-surface-1 sm:h-[25rem]",
+        v.ancha ? "w-[21rem] sm:w-[30rem]" : "w-[17rem] sm:w-[20rem]"
       )}
     >
       <Image
         src={v.src}
         alt={v.alt ?? ""}
         fill
-        sizes={v.ancha ? "(min-width: 640px) 576px, 84vw" : "(min-width: 640px) 396px, 88vw"}
+        sizes={v.ancha ? "(min-width: 640px) 480px, 336px" : "(min-width: 640px) 320px, 276px"}
+        draggable={false}
         className="-z-10 object-cover"
         style={{ objectPosition: v.foco }}
       />
-      <span aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-3/5 bg-gradient-to-t from-noche via-noche/80 to-transparent" />
-      <div className="p-4 sm:p-5">{v.pieza && <PiezaVista p={v.pieza} />}</div>
-      <div className="p-5 sm:p-6">
+      <span aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-t from-noche via-noche/80 to-transparent" />
+      <div className="p-4">{v.pieza && <PiezaVista p={v.pieza} />}</div>
+      <div className="p-5">
         <h3 className="text-v2-h3 text-white">{titulo}</h3>
         <p className="mt-1.5 max-w-sm text-fog">{texto}</p>
       </div>
@@ -139,11 +141,8 @@ export default function Tarjetas({
   servicio: keyof typeof tarjetas;
   items: { icono: string; titulo: string; texto: string }[];
 }) {
-  return (
-    <Carrusel id={id} titulo={titulo} texto={texto} nota={notaTarjetas}>
-      {items.map((it) => (
-        <Tarjeta key={it.titulo} titulo={it.titulo} texto={it.texto} v={tarjetas[servicio][it.icono]} />
-      ))}
-    </Carrusel>
-  );
+  const mitad = Math.ceil(items.length / 2);
+  const fila = (parte: typeof items) =>
+    parte.map((it) => <Tarjeta key={it.titulo} titulo={it.titulo} texto={it.texto} v={tarjetas[servicio][it.icono]} />);
+  return <Carrusel id={id} titulo={titulo} texto={texto} nota={notaTarjetas} filas={[fila(items.slice(0, mitad)), fila(items.slice(mitad))]} />;
 }

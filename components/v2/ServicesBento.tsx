@@ -5,44 +5,16 @@
 // solo fondo oscuro, marca geométrica de Arata, lima para el movimiento y morado para los brillos.
 //  1. Vender productos (ancha): clientes → tu catálogo → pedidos que llegan ordenados al WhatsApp.
 //  2. Que te encuentren: tu página conectada a Google, Google Business, la IA y WhatsApp.
-//  3. Ordenar tu negocio: datos en el panel (gráfica que se recorre con el mouse; marcada como ejemplo).
+//  3. Ordenar tu negocio: ventas por semana en el gráfico ActivityRibbon de React Bits (D-222; marcado como ejemplo).
 // Sin dependencias ni imágenes. Respeta prefers-reduced-motion.
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type PointerEvent } from "react";
-import { ArrowRight } from "./iconos";
+import { useEffect, useId, useRef, useState } from "react";
+import ActivityRibbon from "@/components/ui/activity-ribbon";
 import { onInView } from "@/lib/inview";
 import { servicios } from "@/content/inicio";
 
 /* ───────────────────────────── utilidades ───────────────────────────── */
-
-function clamp(v: number, a: number, b: number) {
-  return Math.min(b, Math.max(a, v));
-}
-
-// Curva suave + área cerrada a través de los valores, dentro de una caja w×h.
-function chartPaths(values: number[], w: number, h: number, pad: number) {
-  const n = values.length;
-  const lo = Math.min(...values);
-  const hi = Math.max(...values);
-  const span = hi - lo || 1;
-  const pts = values.map(
-    (v, i) =>
-      [pad + (n < 2 ? 0 : (i / (n - 1)) * (w - pad * 2)), h - pad - ((v - lo) / span) * (h - pad * 2)] as [number, number]
-  );
-  let line = "";
-  pts.forEach(([x, y], i) => {
-    if (i === 0) {
-      line = `M${x.toFixed(1)},${y.toFixed(1)}`;
-      return;
-    }
-    const [px, py] = pts[i - 1];
-    const cx = (px + x) / 2;
-    line += ` C${cx.toFixed(1)},${py.toFixed(1)} ${cx.toFixed(1)},${y.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}`;
-  });
-  const area = `${line} L${pts[n - 1][0].toFixed(1)},${h - pad} L${pts[0][0].toFixed(1)},${h - pad} Z`;
-  return { line, area, points: pts };
-}
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(false);
@@ -66,6 +38,8 @@ function useInView<T extends Element>(threshold = 0.2) {
   }, [threshold]);
   return [ref, inView] as const;
 }
+
+const VENTAS = servicios.bento.sistema.valores.map((value, i) => ({ label: `Semana ${i + 1}`, value }));
 
 /* ───────────────────────────── piezas ───────────────────────────── */
 
@@ -438,64 +412,12 @@ function ConnectionsCard({ reduced }: { reduced: boolean }) {
 
 /* ───────────────── 3. Ordenar tu negocio: datos en el panel ───────────────── */
 
-function DataCard({ uid, reduced }: { uid: string; reduced: boolean }) {
-  const [ref, inView] = useInView<HTMLDivElement>(0.3);
-  const [hover, setHover] = useState(-1);
-  const c = servicios.bento.sistema;
-  const W = 300;
-  const H = 130;
-  const vals = c.valores;
-  const { line, area, points } = chartPaths(vals, W, H, 14);
-  const fill = `${uid}area`;
-  const last = points[points.length - 1];
-  const i = hover >= 0 ? hover : points.length - 1;
-  const p = points[i];
-  const pct = Math.round(((vals[i] - vals[0]) / (vals[0] || 1)) * 100);
-  const onMove = (e: PointerEvent<SVGSVGElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - r.left) / r.width) * W;
-    let best = 0;
-    points.forEach((q, k) => {
-      if (Math.abs(q[0] - x) < Math.abs(points[best][0] - x)) best = k;
-    });
-    setHover(best);
-  };
+function DataCard() {
   return (
-    <div className="ab-frame ab-frame-hover" ref={ref} data-in={inView}>
+    <div className="ab-frame ab-frame-hover">
       <Brackets />
       <div className="ab-card">
-        <svg
-          className="ab-diagram ab-chart"
-          viewBox={`0 0 ${W} ${H + 6}`}
-          onPointerMove={onMove}
-          onPointerLeave={() => setHover(-1)}
-          role="img"
-          aria-label="Ejemplo de gráfica de ventas por semana en tu panel"
-        >
-          <defs>
-            <linearGradient id={fill} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#FFFFFF" stopOpacity=".12" />
-              <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <text x="14" y="10" fontSize="7" fill="#8E8E96" fontFamily="var(--font-body)">
-            Ejemplo: ventas por semana
-          </text>
-          {[0.3, 0.55, 0.8].map((g) => (
-            <line key={g} x1="14" x2={W - 14} y1={H * g} y2={H * g} stroke="var(--ab-line)" />
-          ))}
-          <path d={area} fill={`url(#${fill})`} />
-          <path d={line} fill="none" stroke="#E4E4E7" strokeWidth="1.6" pathLength={1} className="ab-line-draw" />
-          {hover >= 0 && <line x1={p[0]} x2={p[0]} y1="14" y2={H - 14} stroke="#FFFFFF" strokeOpacity=".3" />}
-          {!reduced && hover < 0 && <circle cx={last[0]} cy={last[1]} r="7" fill="#B6FF00" opacity=".25" className="ab-glow" />}
-          <circle cx={p[0]} cy={p[1]} r="3.4" fill="#B6FF00" stroke="#0B0B0D" strokeWidth="1.5" />
-          <g transform={`translate(${clamp(p[0], 40, W - 40)},${p[1] < 34 ? p[1] + 22 : p[1] - 12})`}>
-            <rect x="-30" y="-11" width="60" height="15" rx="3" fill="#B6FF00" />
-            <text x="0" y="-1" textAnchor="middle" fontSize="7.5" fill="#03010B" fontFamily="var(--font-body)">
-              {`Semana ${i + 1}`}
-            </text>
-          </g>
-        </svg>
+        <ActivityRibbon label="Ejemplo: ventas por semana" unit="ventas" data={VENTAS} />
         <div className="mt-auto">
           <Camino {...servicios.bento.sistema} />
         </div>
@@ -515,7 +437,7 @@ export default function ServicesBento() {
       <style>{AB_CSS}</style>
       <FlowCard uid={uid} reduced={reduced} inView={inView} />
       <ConnectionsCard reduced={reduced} />
-      <DataCard uid={uid} reduced={reduced} />
+      <DataCard />
     </div>
   );
 }
@@ -551,13 +473,10 @@ const AB_CSS = `
 .ab-tool{cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
 .ab-tool:hover,.ab-tool-on{transform:translateY(-2px)}
 .ab-tool-on rect.ab-node{stroke:#B6FF00}
-.ab-chart{cursor:crosshair}
-.ab-line-draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.4,.1,.2,1)}
-[data-in="true"] .ab-line-draw{stroke-dashoffset:0}
 .ab-glow{animation:ab-pulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes ab-dash{to{stroke-dashoffset:-14}}
 @keyframes ab-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.35)}}
 @keyframes ab-sheet-in{from{opacity:0;transform:translate(14px,-10px) rotate(4deg)}to{opacity:1;transform:none}}
 .ab-root :focus-visible{outline:2px solid #B6FF00;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.ab-dash,.ab-presence,.ab-glow,.ab-sheet-new{animation:none}.ab-line-draw{transition:none;stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.ab-dash,.ab-presence,.ab-glow,.ab-sheet-new{animation:none}}
 `;

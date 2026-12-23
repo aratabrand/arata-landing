@@ -1,0 +1,116 @@
+/* ActivityRibbon de React Bits con los colores de Arata (D-222). Sin caja propia: va dentro de una tarjeta. */
+.activity-ribbon {
+  --ac-muted: #ababb2;
+  --ac-base: #0f0f12;
+  color: #f3f3f5;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+.activity-ribbon__header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.activity-ribbon__label { font-size: 14px; font-weight: 500; line-height: 22px; }
+.activity-ribbon__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: -0.01em;
+  color: #ababb2;
+  background: rgba(255, 255, 255, 0.08);
+}
+.activity-ribbon__delta[data-up="true"] { color: #b6ff00; background: rgba(182, 255, 0, 0.1); }
+.activity-ribbon__line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 6px 0 22px; }
+.activity-ribbon__number { display: inline-grid; white-space: pre; font-size: 34px; font-weight: 500; line-height: 40px; letter-spacing: -0.055em; }
+.activity-ribbon__number::before { content: attr(data-measure); visibility: hidden; grid-area: 1/1; }
+.activity-ribbon__digits {
+  display: flex;
+  grid-area: 1/1;
+  margin: -4px -6px;
+  padding: 4px 6px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 21%, #000 81%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 21%, #000 81%, transparent);
+}
+.activity-ribbon__glyph { position: relative; }
+.activity-ribbon__digit { display: block; }
+.activity-ribbon__ghost { position: absolute; top: 0; left: 0; }
+.activity-ribbon__ghost::before { content: attr(data-in); }
+.activity-ribbon__unit { color: var(--ac-muted); font-size: 14px; }
+.activity-ribbon__chart { display: flex; gap: 13px; margin-bottom: 35px; font-size: 12px; line-height: 14px; letter-spacing: -0.01em; }
+.activity-ribbon__plot {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  touch-action: pan-y;
+  cursor: crosshair;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 4px;
+}
+.activity-ribbon__plot:focus { outline: none; }
+.activity-ribbon__plot:focus-visible { outline: 2px solid #b6ff00; outline-offset: 5px; }
+.activity-ribbon__curve { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.activity-ribbon__guide {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  opacity: 0.13;
+  background: repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 7px);
+}
+.activity-ribbon__scale { display: flex; flex-direction: column; justify-content: space-between; margin-block: -7px; text-align: end; color: var(--ac-muted); }
+.activity-ribbon__hairline {
+  position: absolute;
+  top: -5px;
+  bottom: -6px;
+  left: var(--ac-x);
+  width: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(transparent, var(--ac-ink) 32%, var(--ac-ink) 68%, transparent);
+  opacity: 0.64;
+  pointer-events: none;
+}
+.activity-ribbon__point {
+  position: absolute;
+  left: var(--ac-x);
+  top: var(--ac-y);
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--ac-ink);
+  box-shadow: 0 0 0 2px var(--ac-base), 0 0 0 6px rgba(182, 255, 0, 0.18);
+  transition: scale 0.18s ease-out;
+  pointer-events: none;
+}
+.activity-ribbon__plot[data-engaged="true"] .activity-ribbon__point { scale: 1.2; }
+.activity-ribbon__tick,
+.activity-ribbon__stamp {
+  position: absolute;
+  top: calc(100% + 13px);
+  padding-block: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.activity-ribbon__tick { max-width: 30%; color: var(--ac-muted); }
+.activity-ribbon__stamp {
+  left: clamp(12px, var(--ac-x), 100% - 12px);
+  min-width: 49px;
+  max-width: 42%;
+  padding-inline: 7px;
+  transform: translateX(-50%);
+  border-radius: 7px;
+  color: #03010b;
+  background: #f3f3f5;
+  font-weight: 500;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .activity-ribbon__point { transition: none; }
+}

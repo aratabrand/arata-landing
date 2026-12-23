@@ -1,7 +1,9 @@
-import Reveal from "@/components/Reveal";
 import { Container, SectionHeader } from "./primitives";
 import ScrollPaint from "./ScrollPaint";
+import PuntosInteractivos, { type Punto } from "./PuntosInteractivos";
 import ServicesBento from "./ServicesBento";
+import Titulo from "./Titulo";
+import { escenasInicio, notaEscenas, type Escena } from "@/content/escenas";
 import { pasos, problema, prueba, servicios } from "@/content/inicio";
 
 // Secciones del Inicio v2.
@@ -51,35 +53,30 @@ export function ProofStrip() {
 }
 
 
-type ProblemaItem = { icono: string; titulo?: string; texto: string };
-
-/** Problema (D-220): título a la izquierda y la lista con líneas finas; sin tarjetas ni números. */
+/** Problema (D-220, D-222): se toca cada punto y cambia la foto de la derecha. */
 export function ProblemSection({
   id = "problema",
   titulo = problema.titulo,
   cierre = problema.cierre,
   items = problema.items,
-}: { id?: string; titulo?: string; cierre?: string; items?: ProblemaItem[] } = {}) {
+  escenas = escenasInicio,
+}: { id?: string; titulo?: string; cierre?: string; items?: Punto[]; escenas?: Record<string, Escena> } = {}) {
   return (
     <section aria-labelledby={id} className="py-20 sm:py-28">
-      <Container className="grid gap-10 lg:grid-cols-2 lg:gap-20">
-        <Reveal>
-          <h2 id={id} className="text-v2-h2 text-white">
-            {titulo}
-          </h2>
-          {cierre && <p className="mt-4 max-w-md text-v2-lead text-fog">{cierre}</p>}
-        </Reveal>
-
-        <Reveal variant="right">
-          <ul className="border-t border-white/12">
-            {items.map((item) => (
-              <li key={item.texto} className="border-b border-white/12 py-5">
-                {item.titulo && <h3 className="text-v2-h3 text-white">{item.titulo}</h3>}
-                <p className={item.titulo ? "mt-1.5 text-fog" : "text-v2-lead text-white"}>{item.texto}</p>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+      <Container>
+        <PuntosInteractivos
+          id={id}
+          fotoDerecha
+          items={items}
+          escenas={escenas}
+          nota={notaEscenas}
+          encabezado={
+            <>
+              <Titulo id={id} texto={titulo} />
+              {cierre && <p className="mt-4 max-w-md text-v2-lead text-fog">{cierre}</p>}
+            </>
+          }
+        />
       </Container>
     </section>
   );

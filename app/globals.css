@@ -93,16 +93,40 @@
     backdrop-filter: blur(16px) saturate(1.25);
   }
 
-  /* Tira del carrusel: la primera tarjeta queda alineada con el contenido y la tira llega a los bordes. */
+  /* Línea del carrusel (D-222): la primera tarjeta arranca alineada con el contenido y la tira llega a los bordes. */
   .v2-tira {
     --lado: max(1rem, calc((100vw - 1200px) / 2 + 2rem));
     padding-inline: var(--lado);
-    scroll-padding-inline: var(--lado);
-    scroll-snap-type: x mandatory;
     scrollbar-width: none;
     overscroll-behavior-x: contain;
   }
   .v2-tira::-webkit-scrollbar { display: none; }
+  @media (hover: hover) {
+    .v2-tira { cursor: grab; }
+    .v2-tira:active { cursor: grabbing; user-select: none; }
+  }
+  /* Tarjeta del carrusel al pasar por encima (o al pasar por el centro en celular): borde lima y la foto se acerca. */
+  .v2-pasa { transition: border-color 0.35s ease; }
+  .v2-pasa img { transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+  .v2-pasa:hover, .v2-pasa[data-activa] { border-color: #b6ff00; }
+  .v2-pasa:hover img, .v2-pasa[data-activa] img { transform: scale(1.07); }
+  @media (prefers-reduced-motion: reduce) { .v2-pasa img { transition: none; } }
+
+  /* Títulos que se despliegan (D-222, FoldText de React Bits) */
+  .fold-text-word { display: inline-block; white-space: nowrap; }
+  .fold-text-segment { display: inline-block; perspective: var(--fold-perspective, 700px); vertical-align: baseline; }
+  .fold-text-piece { position: relative; display: inline-block; backface-visibility: hidden; }
+  .fold-text-piece::after {
+    content: attr(data-fold-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    color: transparent;
+    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0.22) 42%, rgba(255, 255, 255, 0.26) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    opacity: var(--fold-crease, 0);
+  }
   @media (min-width: 640px) and (max-width: 1263px) {
     .v2-tira { --lado: 1.5rem; }
   }
@@ -127,14 +151,6 @@
     overflow: hidden;
     border-radius: 15px;
     background: #0a0a0c;
-  }
-  .v2-ficha {
-    display: inline-block;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(255, 255, 255, 0.07);
-    padding: 0.15rem 0.6rem;
-    color: #f3f3f5;
   }
 
   /* Destacada (paquete recomendado, precio de cada servicio): LIMA LISO con texto tinta

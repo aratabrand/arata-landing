@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { escenasTienda } from "@/content/escenas";
 import { ProblemSection, StepsSection } from "@/components/v2/HomeSections";
 import { CtaCard, FaqSection } from "@/components/v2/Closing";
 import { Comparacion, DosBotones, HeroServicio, PrecioServicio, TiendaYPedido } from "@/components/v2/Servicio";
@@ -34,7 +35,7 @@ export default function TiendaVirtual() {
       <HeroServicio {...c.hero} pagina="tienda" tipo="catalogo">
         <TiendaYPedido slug="ipol" pedido={c.hero.pedido} />
       </HeroServicio>
-      <ProblemSection id="problema-tienda" titulo={c.problema.titulo} cierre="" items={c.problema.items} />
+      <ProblemSection id="problema-tienda" titulo={c.problema.titulo} cierre="" items={c.problema.items} escenas={escenasTienda} />
       <Tarjetas servicio="tienda" {...c.incluye} />
       <Comparacion {...c.comparacion} />
       <CasosExito id="casos" servicio="catalogo" textos={c.casos} />

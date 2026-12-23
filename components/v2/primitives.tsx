@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import Titulo from "./Titulo";
 
 // Piezas pequeñas del sistema v2 (04-sistema-de-diseno.md §5).
 
@@ -41,9 +42,13 @@ export function SectionHeader({
   return (
     <div className={cn("flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between", className)}>
       <div className="max-w-2xl">
-        <h2 id={id} className="text-v2-h2 text-white">
-          {title}
-        </h2>
+        {typeof title === "string" ? (
+          <Titulo id={id} texto={title} />
+        ) : (
+          <h2 id={id} className="text-v2-h2 text-white">
+            {title}
+          </h2>
+        )}
         {subtitle && <p className="mt-3 max-w-xl text-v2-lead text-fog">{subtitle}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}

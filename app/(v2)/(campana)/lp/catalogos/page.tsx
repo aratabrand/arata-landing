@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { escenasTienda } from "@/content/escenas";
 import { ProblemSection, StepsSection } from "@/components/v2/HomeSections";
 import { CtaCard, FaqSection } from "@/components/v2/Closing";
 import { CasesSection, PriceBar, ServiceHero } from "@/components/v2/ServiceSections";
@@ -37,7 +38,7 @@ export default function LandingCatalogos() {
       cinta={conOferta ? <CintaOferta enlace={AGENDAR_LP} /> : undefined}
     >
       <ServiceHero {...c.hero} tipo="catalogo" enlace={AGENDAR_LP} />
-      <ProblemSection id="problema-catalogo" titulo={c.problema.titulo} cierre={c.problema.cierre} items={c.problema.items} />
+      <ProblemSection id="problema-catalogo" titulo={c.problema.titulo} cierre={c.problema.cierre} items={c.problema.items} escenas={escenasTienda} />
       <CasosExito id="casos-catalogo" servicio="catalogo" sinEnlaces textos={c.casosExito} />
       {/* D-198, D-201: primero todo lo que recibe (pila de valor), después los bonos, el precio y las garantías */}
       <IncludesBento

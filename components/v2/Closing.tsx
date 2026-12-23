@@ -3,6 +3,7 @@ import { Plus } from "./iconos";
 import Logo from "@/components/Logo";
 import { Button } from "./Button";
 import { Container, ENLACE_TEXTO } from "./primitives";
+import Titulo from "./Titulo";
 import ProjectPreview from "./ProjectPreview";
 import { AbrirPreferenciasCookies } from "@/components/CookieBanner";
 import { cookies } from "@/content/cookies";
@@ -23,9 +24,7 @@ export function FaqSection({
     <section aria-labelledby="faq" className="py-20 sm:py-28">
       <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
-          <h2 id="faq" className="text-v2-h2 text-white">
-            {titulo}
-          </h2>
+          <Titulo id="faq" texto={titulo} />
           {subtitulo && <p className="mt-4 max-w-sm text-fog">{subtitulo}</p>}
         </div>
         <div className="border-t border-white/8">
@@ -87,9 +86,7 @@ export function CtaCard({
           <div aria-hidden className="absolute inset-0 -z-10 bg-[#060607]/85" />
 
           {antes}
-          <h2 id="cta-final" className="mx-auto max-w-3xl text-v2-h2 text-white">
-            {cta.titulo}
-          </h2>
+          <Titulo id="cta-final" className="mx-auto max-w-3xl text-v2-h2 text-white" texto={cta.titulo} />
           <p className="mx-auto mt-5 max-w-xl text-v2-lead text-fog">{cta.texto}</p>
           <div className="mt-9 flex justify-center">
             {botones ?? (

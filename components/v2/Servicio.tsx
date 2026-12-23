@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import BotonWhatsapp from "./BotonWhatsapp";
 import { Button } from "./Button";
@@ -6,6 +5,9 @@ import { Check, MessageCircle } from "./iconos";
 import { Assurances } from "./Pricing";
 import { Container, Entrada, SectionHeader } from "./primitives";
 import ProjectPreview from "./ProjectPreview";
+import PuntosInteractivos, { type Punto } from "./PuntosInteractivos";
+import Titulo from "./Titulo";
+import { notaEscenas, type Escena } from "@/content/escenas";
 import { agendarCon } from "./ServiceSections";
 import { proyectos, type Proyecto } from "@/content/proyectos";
 import { AGENDAR_REUNION, type PaginaWhatsapp } from "@/lib/whatsapp";
@@ -29,13 +31,13 @@ export function DosBotones({ pagina, tipo, lugar, className }: { pagina: PaginaW
   );
 }
 
-/** Precio, forma de pago y plazo, con chulo: debajo de los botones de la portada. */
+/** Precio, forma de pago y plazo en cajitas de vidrio, debajo de los botones de la portada (D-222). */
 export function DatosClave({ items, className }: { items: string[]; className?: string }) {
   return (
-    <ul className={cn("mx-auto mt-6 flex w-fit flex-col items-start gap-x-4 gap-y-2 text-sm text-fog sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center", className)}>
+    <ul className={cn("mx-auto mt-6 grid max-w-md grid-cols-2 gap-2 text-left text-sm sm:flex sm:max-w-none sm:flex-wrap sm:justify-center", className)}>
       {items.map((d, i) => (
-        <li key={d} className={cn("flex items-center gap-2", i === 0 && "font-medium text-white")}>
-          <Check aria-hidden className="h-4 w-4 text-lime" />
+        <li key={d} className={cn("v2-vidrio flex items-center gap-2 rounded-[14px] px-3.5 py-2.5 text-white/85 max-sm:last:odd:col-span-2", i === 0 && "font-medium text-white")}>
+          <Check aria-hidden className="h-4 w-4 shrink-0 text-lime" />
           {d}
         </li>
       ))}
@@ -188,11 +190,11 @@ export function Comparacion({
                 <caption className="sr-only">{titulo}</caption>
                 <thead className="sr-only sm:not-sr-only sm:table-header-group">
                   <tr className="text-sm text-fog">
-                    <th scope="col" className="w-[24%] px-5 py-4 font-medium">
+                    <th scope="col" className="w-[22%] px-5 py-4 font-medium">
                       Qué cambia
                     </th>
                     {columnas.map((c, i) => (
-                      <th key={c} scope="col" className={cn("px-5 py-4 font-medium", i === nuestra && "text-lime")}>
+                      <th key={c} scope="col" className={cn("px-5 py-4 font-medium", i === nuestra && "w-[32%] bg-lime text-base text-ink sm:px-7")}>
                         {c}
                       </th>
                     ))}
@@ -205,11 +207,16 @@ export function Comparacion({
                         {f.que}
                       </th>
                       {f.valores.map((v, i) => (
-                        <td key={i} className="grid grid-cols-[9.4rem_1fr] items-baseline gap-2 py-1.5 text-fog sm:table-cell sm:px-5 sm:py-5 sm:align-top">
-                          <span aria-hidden className={cn("whitespace-nowrap text-sm sm:hidden", i === nuestra ? "text-lime" : "text-fog-dim")}>
+                        <td key={i} className={cn(
+                            "grid grid-cols-[9.4rem_1fr] items-baseline gap-2 py-1.5 text-fog sm:table-cell sm:px-5 sm:py-5 sm:align-top",
+                            // Nuestra columna va entera en lima; en celular, el renglón
+                            i === nuestra && "-mx-2 mt-2 rounded-[12px] bg-lime px-2 py-2.5 font-medium text-ink sm:rounded-none sm:px-7"
+                          )}
+                        >
+                          <span aria-hidden className={cn("whitespace-nowrap text-sm sm:hidden", i !== nuestra && "text-fog-dim")}>
                             {columnas[i]}
                           </span>
-                          {i === nuestra ? <span className="v2-ficha w-fit">{v}</span> : <span>{v}</span>}
+                          <span>{v}</span>
                         </td>
                       ))}
                     </tr>
@@ -267,28 +274,24 @@ export function PrecioServicio({
   );
 }
 
-/* ── Por qué nosotros (Inicio): foto a la izquierda y los puntos con líneas finas ─────────────────────────── */
+/* ── Por qué nosotros (Inicio): se toca cada punto y cambia la foto (D-222) ───────────────────────────────── */
 
-export function PuntosConFoto({ id, titulo, texto, foto, items }: { id: string; titulo: string; texto?: string; foto: { src: string; foco?: string }; items: { titulo: string; texto: string }[] }) {
+export function PuntosConFoto({ id, titulo, texto, items, escenas }: { id: string; titulo: string; texto?: string; items: Punto[]; escenas: Record<string, Escena> }) {
   return (
     <section aria-labelledby={id} className="py-20 sm:py-28">
-      <Container className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-        <Reveal className="relative aspect-[4/5] overflow-hidden rounded-foto max-lg:aspect-[4/3]">
-          {/* Escena de ambiente, sin personas identificables: no es una foto del equipo */}
-          <Image src={foto.src} alt="" fill sizes="(min-width: 1024px) 500px, 92vw" className="object-cover" style={{ objectPosition: foto.foco }} />
-        </Reveal>
-        <div>
-          <h2 id={id} className="text-v2-h2 text-white">{titulo}</h2>
-          {texto && <p className="mt-4 max-w-lg text-v2-lead text-fog">{texto}</p>}
-          <ul className="mt-8 border-t border-white/12">
-            {items.map((it) => (
-              <li key={it.titulo} className="border-b border-white/12 py-5">
-                <h3 className="text-v2-h3 text-white">{it.titulo}</h3>
-                <p className="mt-1.5 max-w-lg text-fog">{it.texto}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <Container>
+        <PuntosInteractivos
+          id={id}
+          items={items}
+          escenas={escenas}
+          nota={notaEscenas}
+          encabezado={
+            <>
+              <Titulo id={id} texto={titulo} />
+              {texto && <p className="mt-4 max-w-lg text-v2-lead text-fog">{texto}</p>}
+            </>
+          }
+        />
       </Container>
     </section>
   );

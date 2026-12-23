@@ -35,9 +35,11 @@ export const hero = {
     "Somos una agencia de diseño web y desarrollo de aplicaciones en Bogotá. Diseñamos y programamos la página, la tienda o el sistema que necesitas, hecho primero para el celular.",
   datos: [`Páginas desde ${cop("1.400.000")}`, `Tiendas desde ${cop("2.800.000")}`, "Pagas la mitad al entregar"],
   pruebas: [
-    { valor: 5, sufijo: " días", texto: "hábiles para entregar" },
+    // D-222: compromisos que cumplimos con todos, no cuántos clientes tenemos
+    { valor: 48, sufijo: " horas", texto: "después de la reunión, tu propuesta con precio y fecha" },
+    { valor: 5, sufijo: " días", texto: "hábiles para entregar tu página o tienda" },
     { valor: 90, sufijo: "+", texto: "en velocidad de Google, garantizado" },
-    { valor: 3, sufijo: "", texto: "negocios ya trabajando con lo que hicimos" },
+    { valor: 1, sufijo: " año", texto: "de dominio y hosting incluido" },
   ],
 };
 
@@ -116,13 +118,12 @@ export const velocidad = {
 /** Por qué nosotros. */
 export const nosotros = {
   titulo: "Un solo equipo diseña, programa y te acompaña",
-  // Escena de ambiente (hecha con IA, sin caras): no se presenta como foto del equipo.
-  foto: { src: "/tarjetas/bosquejo.webp", foco: "50% 40%" },
+  // Las fotos de cada punto están en content/escenas.ts, por `icono`.
   items: [
-    { titulo: "Diseño hecho para ti", texto: "Partimos de tu marca y de cómo vendes. No es una plantilla con tu logo encima." },
-    { titulo: "Lo programamos nosotros", texto: "Quien diseña y quien programa trabajan juntos, así lo que apruebas es lo que recibes." },
-    { titulo: "Queda a tu nombre", texto: "El dominio y la marca son tuyos." },
-    { titulo: "Te enseñamos a manejarlo", texto: "La capacitación va incluida y te responde una persona del equipo." },
+    { icono: "diseno", titulo: "Diseño hecho para ti", texto: "Partimos de tu marca y de cómo vendes. No es una plantilla con tu logo encima." },
+    { icono: "programar", titulo: "Lo programamos nosotros", texto: "Quien diseña y quien programa trabajan juntos, así lo que apruebas es lo que recibes." },
+    { icono: "nombre", titulo: "Queda a tu nombre", texto: "El dominio y la marca son tuyos." },
+    { icono: "capacitacion", titulo: "Te enseñamos a manejarlo", texto: "La capacitación va incluida y te responde una persona del equipo." },
   ],
 };
 
