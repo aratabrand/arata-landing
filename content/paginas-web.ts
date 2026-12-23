@@ -27,6 +27,7 @@ export const paginasWeb = {
   },
   paraQuien: {
     titulo: "Es para ti si…",
+    foto: { src: "/bento/negocio.webp" },
     items: [
       "Tu negocio vive del voz a voz o de Instagram y quieres que te encuentren en Google.",
       "Tienes una página vieja que se ve mal en el celular.",

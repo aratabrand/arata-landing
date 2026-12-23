@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "./iconos";
 import Reveal from "@/components/Reveal";
@@ -83,15 +84,26 @@ export function ServiceHero({
   );
 }
 
-/* ── Para quién es ────────────────────────────────────────────────────── */
+/* ── Para quién es: bento con foto (D-224, referencia de Sergio) ──────── */
+
+// Una lima y una blanca en diagonal; las otras dos, oscuras
+const TONOS = [
+  { caja: "bg-lime text-ink", raya: "bg-ink" },
+  { caja: "v2-card text-white", raya: "bg-lime" },
+  { caja: "v2-card text-white", raya: "bg-lime" },
+  { caja: "bg-white text-ink", raya: "bg-ink" },
+];
 
 export function ForWhoSection({
   titulo,
   items,
+  foto,
   pie,
 }: {
   titulo: string;
+  /** Cuatro frases, una por cuadro. */
   items: string[];
+  foto: { src: string; foco?: string };
   /** Para quien no es: lo lleva al servicio que sí le sirve. */
   pie?: { texto: string; enlace: string; href: string };
 }) {
@@ -99,13 +111,24 @@ export function ForWhoSection({
     <section aria-labelledby="para-quien" className="py-20 sm:py-24">
       <Container>
         <SectionHeader id="para-quien" title={titulo} />
-        <ul className="mt-10 grid gap-x-16 border-b border-white/12 sm:grid-cols-2">
-          {items.map((t, i) => (
-            <Reveal as="li" key={t} delay={i * 70} className="border-t border-white/12 py-5 text-v2-lead text-white">
-              {t}
-            </Reveal>
-          ))}
-        </ul>
+        <div className="mt-10 grid gap-3 sm:gap-4 lg:grid-cols-2">
+          <Reveal className="relative aspect-[4/3] overflow-hidden rounded-card bg-surface-1 lg:aspect-auto lg:min-h-[31rem]">
+            <Image src={foto.src} alt="" fill sizes="(min-width: 1024px) 560px, 92vw" className="object-cover" style={{ objectPosition: foto.foco }} />
+          </Reveal>
+          <ul className="grid gap-3 min-[380px]:grid-cols-2 sm:gap-4">
+            {items.map((t, i) => (
+              <Reveal
+                as="li"
+                key={t}
+                delay={i * 70}
+                className={cn("flex min-h-[9rem] flex-col justify-between gap-6 rounded-card p-4 sm:min-h-[14rem] sm:p-6", TONOS[i % TONOS.length].caja)}
+              >
+                <span aria-hidden className={cn("block h-[3px] w-7 rounded-full", TONOS[i % TONOS.length].raya)} />
+                <p className="text-pretty text-base sm:text-v2-lead">{t}</p>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
         {pie && (
           <p className="mt-6 text-fog">
             {pie.texto}{" "}

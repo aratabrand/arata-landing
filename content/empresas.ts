@@ -27,6 +27,7 @@ export const empresas = {
   },
   paraQuien: {
     titulo: "Es para tu empresa si…",
+    foto: { src: "/bento/empresa.webp" },
     items: [
       "Tienes varios servicios y cada uno se explica distinto.",
       "Tus clientes te revisan en internet antes de pedirte una cotización.",

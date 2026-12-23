@@ -21,7 +21,7 @@ Este folder documenta **todo** el proceso de construcción del sitio de agencia 
 | [`blueprint/07-medicion-lanzamiento.md`](blueprint/07-medicion-lanzamiento.md) | Estado del lanzamiento, eventos que envía el sitio, **guía para instalar GA4 en GTM** y qué mirar cada semana | 6 |
 | [`blueprint/08-plan-seo-y-clientes.md`](blueprint/08-plan-seo-y-clientes.md) | **Plan para conseguir clientes por Google** (borrador): diagnóstico, competencia, palabras clave, estructura, botones, fases y cómo se mide | 8 |
 | [`blueprint/09-oferta-y-mensaje.md`](blueprint/09-oferta-y-mensaje.md) | **Oferta y mensaje** para negocios que venden por WhatsApp (aprobado, D-210): cliente, comparación, titulares, garantía, precios en pesos y objeciones | 9 |
-| [`blueprint/10-estructura-y-textos.md`](blueprint/10-estructura-y-textos.md) | **Estructura del sitio y textos nuevos** (estructura y Tienda virtual aprobadas, D-211; Páginas web e Inicio por aprobar) | 10 |
+| [`blueprint/10-estructura-y-textos.md`](blueprint/10-estructura-y-textos.md) | **Estructura del sitio y textos nuevos** (todo aprobado, D-211 a D-224) | 10 |
 | [`portafolio.md`](portafolio.md) | Casos de estudio: problema → solución → resultado de cada proyecto | 0–2 |
 | [`campanas/auditoria-oferta-2026-11-24.md`](campanas/auditoria-oferta-2026-11-24.md) | **Auditoría de la oferta** con el método Hormozi (skill `alex-hormozi-pitch`): puntaje, fugas, riesgos y mejoras por prioridad | Campañas |
 | [`campanas/meta-tienda-whatsapp.md`](campanas/meta-tienda-whatsapp.md) | **Campaña de Meta** de Tienda por WhatsApp: pruebas de la landing `/lp/catalogos`, dolores del comerciante, ángulos de anuncio, mejoras por prioridad y copy para aprobar | Campañas |

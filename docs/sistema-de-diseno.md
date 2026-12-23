@@ -2,7 +2,7 @@
 
 | Estado | Versión | Última actualización | Aprueba |
 |---|---|---|---|
-| Vigente (hasta D-223) | 2.4 | 23 dic 2026 | Sergio |
+| Vigente (hasta D-224) | 2.5 | 23 dic 2026 | Sergio |
 
 **Es la fuente única para todos los productos de Arata San**: el sitio (aratasan.com) y el panel (`panel.aratasan.com`). Todo producto nuevo arranca de aquí. Este documento dice **solo lo que está vigente**; las decisiones reemplazadas están en [`decisiones-archivo.md`](decisiones-archivo.md).
 
@@ -13,7 +13,18 @@
 
 ## 1. La idea
 
-Limpio, premium y hecho a mano (referencia: **Kept**, D-164). **Un solo estilo por componente**: el mismo en el sitio y en el panel, y en modo oscuro y claro. Por modo solo cambian el fondo, el texto y los bordes, para que todo se lea. Hay **tres excepciones** que pidió Sergio para el modo oscuro del panel:
+Limpio, premium y hecho a mano. **Un solo estilo por componente** dentro de cada producto.
+
+| | Sitio (D-220 a D-224) | Panel (D-164 a D-168) |
+|---|---|---|
+| Para qué | Que un negocio confíe y escriba | Que el equipo trabaje rápido |
+| Se apoya en | Letra grande, fotos, transparencias y movimiento con el scroll | Cifras, listas y estados |
+| Modo | Solo oscuro | Oscuro y claro |
+| Letra | Albert Sans | Funnel Display, Plus Jakarta Sans |
+| Tarjetas | Translúcidas | Lisas |
+| Referencias | Akila, Obsydiq, Morse, Dot Studio, Sizzle | Kept |
+
+En el panel, por modo solo cambian el fondo, el texto y los bordes. Hay **tres excepciones** que pidió Sergio para su modo oscuro:
 
 - El menú elegido y la cuenta van en lima (D-167).
 - Los avisos van al revés del fondo (D-168).
@@ -24,7 +35,7 @@ Limpio, premium y hecho a mano (referencia: **Kept**, D-164). **Un solo estilo p
 | Color | Para qué |
 |---|---|
 | **Lima** | Actuar, elegir y destacar |
-| **Morado** | Datos y gráficas |
+| **Morado** | Datos y gráficas del panel. En el sitio, solo dentro del fondo de la portada |
 | **Blanco, grises y negro** | Todo lo demás |
 
 **No se usa:**
@@ -32,14 +43,14 @@ Limpio, premium y hecho a mano (referencia: **Kept**, D-164). **Un solo estilo p
 - Dos estilos para el mismo componente.
 - Botones morados.
 - Bloques morados con texto blanco.
-- Tarjetas blancas sobre oscuro.
+- Tarjetas blancas sobre oscuro, salvo un cuadro del bento (D-224) y los datos cortos que van sobre una foto (D-222).
 - Tarjetas con humo.
 - Luces moradas.
 - Cuadrícula de fondo.
 - Cuadritos con ícono en cada tarjeta.
 - Íconos de Lucide.
 - Grano, brillos que recorren los botones y sombras de color. Vidrio borroso solo en lo que flota sobre una foto (D-221).
-- En el sitio (D-220; la única excepción de fondo es la portada del Inicio, §5): luces o brillos detrás de títulos, pasos y tarjetas; palabra en cursiva o de otro color en un título; etiqueta en píldora encima del título; punto que titila; tarjeta dentro de tarjeta; `01`, `02`… en listas que no son pasos; flechas en botones y enlaces; cifras inventadas en gráficas de ejemplo.
+- En el sitio (D-220; la única excepción de fondo es la portada del Inicio, §5): luces o brillos detrás de títulos, pasos y tarjetas; palabra en cursiva o de otro color en un título; etiqueta en píldora encima del título; punto que titila; tarjeta dentro de tarjeta; `01`, `02`… en listas que no son pasos; flechas en botones y enlaces; cifras inventadas en gráficas de ejemplo; fotos en las portadas (D-223); nuestra columna de la tabla en lima (D-223).
 - Naranja.
 
 ---
@@ -51,7 +62,7 @@ Limpio, premium y hecho a mano (referencia: **Kept**, D-164). **Un solo estilo p
 | Token | Valor | Uso |
 |---|---|---|
 | `lime` (lima) | `#B6FF00` | Botón principal y opción elegida (con texto `ink`), tarjeta destacada (lisa en el sitio, en degradado en el panel), ícono del menú elegido, contadores, interruptores encendidos, cifras en oscuro. **Nunca como texto sobre blanco** |
-| `brand` (morado) | `#7D53FF` | Gráficas (barras, líneas, anillos) y el dato en claro (`#6D45F0`). **No va en botones** |
+| `brand` (morado) | `#7D53FF` | Gráficas del panel (barras, líneas, anillos) y el dato en claro (`#6D45F0`). En el sitio solo en el degradado del fondo de la portada. **No va en botones** |
 | `ink` (tinta) | `#03010B` | Texto sobre lima; menú elegido y cuenta en claro; avisos en claro |
 
 ### 2.2 Oscuro (sitio y panel)
@@ -147,13 +158,28 @@ Todas las letras van auto-hospedadas con `next/font/local`. Los campos de formul
 | **Título de sección** | Se despliega letra por letra al llegar (45 ms entre letras, un segundo como máximo). El `h1` no se anima. Todo `h2` va con este componente (D-222) | `components/v2/Titulo.tsx` | — |
 | **Gráfico** | ActivityRibbon: curva y punto en lima sobre líneas punteadas, número grande que rueda. Datos inventados siempre con la palabra «Ejemplo» (D-222) | `components/ui/activity-ribbon.tsx` | — |
 | **Vidrio** | Oscuro al 50 % con desenfoque de 16 px y borde al 18 %. Solo sobre una foto o una pantalla | `.v2-vidrio` | — |
-| **Fotos** | Un solo estilo: documental, luz cálida, sombras profundas, sin caras, textos ni marcas. Las hechas con IA solo ambientan: nunca se presentan como cliente, equipo o testimonio (D-221) | `public/tarjetas/` | — |
-| Lista | Título y texto separados por **líneas finas**, sin tarjetas ni números (D-220). Los números solo van en pasos | Problema, para quién es, por qué nosotros | — |
+| **Fotos** | Un solo estilo: documental, luz cálida, sombras profundas, sin caras, textos ni marcas. Las hechas con IA solo ambientan: nunca se presentan como cliente, equipo o testimonio (D-221) | `public/tarjetas/` (carrusel), `public/escenas/` (listas), `public/bento/`, `public/equipo/` (reales) | — |
+| **Bento con foto** | «Es para ti si…»: foto a la izquierda y cuatro cuadros a la derecha, en dos columnas. Uno lima y uno blanco en diagonal; los otros dos, `.v2-card`. Cada cuadro: raya corta de 28 × 3 px arriba (tinta sobre lima y blanco, lima sobre oscuro) y la frase abajo en `text-v2-lead`. Sin números, íconos ni cifras. En celular la foto va arriba y los cuadros de a dos; por debajo de 380 px, de a uno (D-224) | `ForWhoSection` en `ServiceSections.tsx`, fotos en `public/bento/` | — |
+| Lista | Título y texto separados por **líneas finas**, sin tarjetas ni números (D-220). Los números solo van en pasos | Lo que resuelve la tienda, pasos, preguntas | — |
 | Pantalla de un trabajo | La captura sola, con esquina de 12 px. Sin marco de tarjeta ni inclinación | `.v2-frame` | — |
 | Íconos | **Phosphor** `light`, solo los que cumplen una función | `components/v2/iconos.tsx` | `components/panel/iconos.tsx` |
 | Íconos de marca | SVG propio en grises, solo en algunas tarjetas | `IconosMarca.tsx` (paquetes); chulos de lo que incluye en círculo lima (D-176) | `IconosMarca.tsx` (tarjetas de proyecto) |
 | Campo | 44 px, radio 12 px, borde fino, foco con halo | `BookingFlow` | `.pn-input` |
 | Logo | Sitio: marca lima y texto blanco. Panel: **de un solo color** (blanco en oscuro, tinta en claro), 24 px | `Logo` | `LogoPanel` |
+
+### 4.1 Cómo se arma una página del sitio
+
+| Página | Orden |
+|---|---|
+| Inicio | Portada con fondo animado y tarjeta de datos → cifras → trabajos → problema (lista con foto) → servicios → portafolio → casos → un solo equipo (lista con foto) → equipo → precios → pasos → preguntas → cierre |
+| Páginas web | Portada con tarjeta de datos → trabajos → bento con foto → carrusel → adicional con ejemplo que se edita → tabla → casos → pasos → precio → preguntas → cierre |
+| Páginas web para empresas | Igual a Páginas web, sin el adicional |
+| Tienda virtual | Portada con tarjeta de datos → tienda y pedido → problema (lista con foto) → carrusel → tabla → casos → pasos → precio → preguntas → cierre |
+| Aplicaciones | Portada con tarjeta de datos → trabajos → carrusel → casos → pasos → preguntas → cierre |
+
+- **Portada del Inicio:** título centrado arriba, el fondo se ve en el centro y abajo van el párrafo a la izquierda y los botones con la tarjeta de datos a la derecha. Sin fotos (D-223).
+- **Fotos y dibujos en equilibrio:** dos secciones seguidas no usan el mismo recurso.
+- **Una foto no se repite** en la misma página.
 
 Las piezas que existen en los dos productos están **copiadas, no compartidas**: el panel no importa piezas del sitio (D-115, D-135). Si se cambia una pieza común, se cambia en los dos lados.
 
@@ -170,6 +196,10 @@ Las piezas que existen en los dos productos están **copiadas, no compartidas**:
 
 ## 6. Gráficos
 
+**Sitio:** curva y punto en lima sobre líneas punteadas (`ActivityRibbon`); si el dato no es real, lleva la palabra «Ejemplo» y no promete resultados.
+
+**Panel:**
+
 - SVG propio, sin librerías.
 - La serie va en **morado** en los dos modos; las barras apagadas, al 9 %.
 - El dato que hay que mirar (último punto, primer lugar) va en `dato`: lima en oscuro, morado en claro.
@@ -180,10 +210,19 @@ Las piezas que existen en los dos productos están **copiadas, no compartidas**:
 
 ## 7. Movimiento
 
-- Solo se anima `transform` y `opacity`.
+- Solo se anima `transform` y `opacity`. Excepciones: colores de borde y texto al tocar o pasar el mouse.
 - **Siempre** se respeta `prefers-reduced-motion`.
 - El título principal (LCP) no se anima.
 - Los detalles arrancan después de abrir la página.
+- Lo que se mueve solo (carrusel, tarjeta de datos) se detiene con el mouse encima, con el foco del teclado o al usarlo.
+
+| Movimiento del sitio | Dónde | Cómo |
+|---|---|---|
+| Entrada con el scroll | Todas las secciones | CSS `animation-timeline: view()`; de ida y vuelta. En Firefox entra una sola vez (D-223) |
+| Título que se despliega | Todo `h2` | FoldText, con `gsap`, que se pide al acercarse al primero (D-222) |
+| Carrusel en dos líneas | «Lo que incluye» | Sentidos contrarios; se arrastra o se mueve con el dedo (D-222) |
+| Fondo de la portada | Inicio | «Gradient Blinds» en WebGL: `#B6FF00` y `#7D53FF`, ángulo 20, 16 franjas (D-223) |
+| Foto que sigue el cursor | Equipo | Solo con mouse (D-223) |
 
 ---
 
@@ -195,6 +234,8 @@ Las piezas que existen en los dos productos están **copiadas, no compartidas**:
 - Íconos: la versión SSR de Phosphor, importada por nombre.
 - Imágenes: `sizes` con el ancho real y carruseles que montan solo la imagen que se ve (D-157).
 - Fuentes: una variable por familia, recortada al español y precargada (D-156, D-158). Nunca un archivo por peso.
+- Fondos en WebGL: se piden después de `load`, a resolución 1 en celular, se detienen al salir de pantalla y, sin tarjeta gráfica, van en imagen fija (D-223). Dibujarlos con el procesador bajó el Inicio de 96 a 81.
+- Fotos de ambiente: WebP de máximo 1.400 px de ancho y por debajo de 200 KB; `next/image` entrega el tamaño de cada pantalla.
 - Meta: PageSpeed móvil ≥ 90 en la URL publicada. Más reglas en [`blueprint/04-sistema-de-diseno.md`](blueprint/04-sistema-de-diseno.md) §12.
 
 ---
@@ -216,6 +257,10 @@ Las piezas que existen en los dos productos están **copiadas, no compartidas**:
 
 | Versión | Fecha | Qué |
 |---|---|---|
+| 2.5 | 23 dic 2026 | Bento con foto en «Es para ti si…» (D-224), orden de cada página (§4.1), diferencias entre sitio y panel (§1) y tabla de movimiento (§7). Rediseño aprobado por Sergio |
+| 2.4 | 23 dic 2026 | Portada sin fotos con «Gradient Blinds», tarjeta de datos, equipo, tabla sobria y entradas con el scroll (D-223) |
+| 2.3 | 23 dic 2026 | Listas que se tocan, carrusel en dos líneas, títulos que se despliegan y gráfico en lima (D-222) |
+| 2.2 | 23 dic 2026 | Tarjetas translúcidas, vidrio sobre fotos, carrusel de tarjetas y tablas con marco gris (D-221) |
 | 2.1 | 23 dic 2026 | Sitio: limpieza con la auditoría de hallmark y letra nueva (D-220). El panel no cambia |
 | 2.0 | 23 nov 2026 | Reescrito con lo vigente: estilo Kept, un solo estilo por componente (D-161 a D-168), sitio corporativo (D-176). Las reglas viejas (morado en botones, tarjetas con humo, píldora activa morada…) salieron; están en [`decisiones-archivo.md`](decisiones-archivo.md) y en el historial de git |
 | 1.0–1.6 | 20 nov 2026 | Sistema único para el sitio y el panel (D-145 a D-158) |

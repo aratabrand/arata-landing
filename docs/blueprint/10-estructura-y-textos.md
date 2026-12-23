@@ -2,7 +2,7 @@
 
 | Estado | Versión | Última actualización | Aprueba |
 |---|---|---|---|
-| **Aprobados: estructura y Tienda virtual (D-211), Páginas web e Inicio (D-212), Sistemas (D-214), Empresas (D-215) y las dos guías (D-216).** Por aprobar: texto nuevo del Inicio (§3H, D-221) | 0.7 | 23 dic 2026 | Sergio |
+| **Aprobados: estructura y Tienda virtual (D-211), Páginas web e Inicio (D-212), Sistemas (D-214), Empresas (D-215), las dos guías (D-216) y el texto nuevo del Inicio (§3H, D-224).** | 0.8 | 23 dic 2026 | Sergio |
 
 Fases 3 y 4 de `08-plan-seo-y-clientes.md`, con la oferta aprobada en `09-oferta-y-mensaje.md` (D-210). ★ = recomendada · `◻` = falta un dato. Cuando se apruebe cada página, su texto pasa a `03-copy.md` y su estructura a `02-arquitectura.md`. El sitio no cambia todavía.
 
@@ -598,9 +598,9 @@ Vistas en resultados de búsqueda; la red de la sesión no deja abrir las págin
 
 ---
 
-## 3H. Textos nuevos del Inicio — POR APROBAR (D-221)
+## 3H. Textos nuevos del Inicio — APROBADOS, título A (D-221, D-224)
 
-Enfoque: agencia de diseño web y desarrollo de aplicaciones. Ya está puesto en la vista previa con ★. Fuente: `content/inicio.ts`.
+Enfoque: agencia de diseño web y desarrollo de aplicaciones. ★ = el que quedó. Fuente: `content/inicio.ts`.
 
 **En Google:** «Agencia de diseño web y desarrollo de aplicaciones en Bogotá | Arata San». Descripción: «Diseñamos páginas web y tiendas virtuales y desarrollamos aplicaciones a la medida para negocios. Páginas listas en 5 días hábiles, en pesos y con garantía.»
 
@@ -640,7 +640,7 @@ No va en la lista de lo que incluye la tienda ni en el precio desde $ 2.800.000.
 
 ## 6. Para aprobar
 
-Falta aprobar el texto nuevo del Inicio (§3H); los demás están aprobados. Falta que Sergio vea el diseño de cada página antes de publicarla y confirmar en su fuente los precios de terceros de las guías.
+Textos y diseño aprobados (D-224). Falta confirmar en su fuente los precios de terceros de las guías.
 
 **Ya aprobado (D-211):** páginas y menú (§1), textos de la tienda (§3) con título A, y quitar la pregunta de inversión de `/agendar`.
 **Sigue:** el diseño (fase 5, pendientes en `08-plan-seo-y-clientes.md` §9). Tienda virtual y Sistemas se publican juntas.
