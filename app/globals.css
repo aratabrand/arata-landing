@@ -15,20 +15,18 @@
   body {
     background-color: #ffffff;
     color: #03010b;
-    font-synthesis: none;
+    font-feature-settings: "ss01", "cv01";
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  /* Títulos: mismo tipo de letra que el cuerpo, un peso más (D-220). El panel trae su --font-display. */
+  /* Titulares y números en Funnel Display: apretados y con carácter */
   h1, h2, h3 {
-    font-family: var(--font-display, var(--font-body)), system-ui, sans-serif;
-    font-weight: var(--h-peso, 500);
+    font-family: var(--font-display), system-ui, sans-serif;
     letter-spacing: -0.02em;
-    line-height: var(--h-linea, 1.2);
+    line-height: 1.02;
     text-wrap: balance;
   }
-
 
   ::selection {
     background: #b6ff00;
@@ -82,21 +80,32 @@
   /* Tarjeta (D-164, estilo Kept): LISA, sin humo, igual que la del panel. Borde blanco al 13 % y filo de luz arriba */
   .v2-card {
     background: #0f0f12;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 24px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   }
 
-  /* Destacada (precio de cada servicio, paquete cotizado): D-220, un paso más clara que la tarjeta y con el
-     único botón lima del bloque. Antes era un degradado lima (D-164); el panel lo conserva. */
-  .v2-destacada { background: #16161a; border: 1px solid rgba(255, 255, 255, 0.16); }
-
-
-  /* Las piezas sobre las fotos llegan una tras otra al entrar en pantalla. Sin JS o con movimiento
-     reducido se ven desde el principio. */
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal .v2-llega { opacity: 0; }
-    .reveal.is-visible .v2-llega { animation: v2-llega 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 0.35s + 0.35s) both; }
+  /* Destacada (paquete recomendado, precio de cada servicio): DEGRADADO LIMA con brillo blanco y texto
+     tinta (D-164, referencia Kept), igual que la destacada del panel. Una o dos por página. */
+  .v2-destacada {
+    background:
+      radial-gradient(70% 60% at 92% 100%, rgba(255, 255, 255, 0.5), transparent 65%),
+      radial-gradient(60% 70% at 0% 0%, rgba(255, 255, 255, 0.3), transparent 60%),
+      linear-gradient(135deg, #e3ff8a 0%, #c8f53a 48%, #a8e33a 100%);
+    border: 1px solid rgba(120, 170, 0, 0.45);
+    color: #03010b;
+    box-shadow: 0 18px 40px -24px rgba(182, 255, 0, 0.5);
   }
+  .v2-destacada .text-white, .v2-destacada .text-lime { color: #03010b; }
+  .v2-destacada .text-fog { color: rgba(3, 1, 11, 0.72); }
+  .v2-destacada .text-fog-dim { color: rgba(3, 1, 11, 0.62); }
+  .v2-destacada .v2-primario { background: #03010b; color: #fff; box-shadow: none; }
+  .v2-destacada .v2-primario:hover { filter: none; background: #1c1830; }
+  .v2-destacada svg { color: #03010b; }
+  .v2-destacada .v2-primario svg { color: #fff; }
+  /* Segundo botón dentro de la destacada: solo borde tinta (D-212) */
+  .v2-destacada .v2-segundo { background: transparent; border-color: rgba(3, 1, 11, 0.35); color: #03010b; }
+  .v2-destacada .v2-segundo:hover { background: rgba(3, 1, 11, 0.08); border-color: rgba(3, 1, 11, 0.55); }
 
   /* Píldora (sistema de diseño; nació en D-150, archivada): etiquetas como "Recomendado", "Casos de éxito", filtros. Negra, borde gris claro. */
   .v2-pildora {
@@ -113,14 +122,70 @@
   /* Botón principal = .pn-primario del panel (D-164, referencia Kept): LIMA con texto tinta (17:1).
      Igual en el sitio y en el panel, en oscuro y en claro. Dentro de la tarjeta destacada (lima) va negro. */
   .v2-primario {
-    background: #b6ff00; /* liso, sin degradado ni brillo (D-220) */
+    background: linear-gradient(180deg, #ccff3d, #b6ff00);
     color: #03010b;
-    transition: background-color 0.2s, transform 0.15s;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 24px -14px rgba(182, 255, 0, 0.55);
+    transition: filter 0.2s, transform 0.15s;
   }
-  .v2-primario:hover { background: #c8ff3d; }
+  .v2-primario:hover { filter: brightness(0.95); }
   .v2-primario:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   .v2-primario:active { transform: translateY(1px); }
-  .v2-primario:disabled { opacity: 0.5; cursor: not-allowed; }
+  .v2-primario:disabled { opacity: 0.5; cursor: not-allowed; filter: none; }
+
+  /* Haz de luz que baja por una línea del fondo (D-145). Va dentro de <GridBackground haces>.
+     Solo transform; con movimiento reducido no se muestra. */
+  .v2-haz {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    overflow: hidden;
+  }
+  .v2-haz::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 22%;
+    background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.25) 70%, rgba(255, 255, 255, 0.8));
+    transform: translateY(-100%);
+    animation: v2-haz 7.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    animation-delay: calc(var(--d, 0s) + 1.5s);
+  }
+  @keyframes v2-haz {
+    0% { transform: translateY(-100%); opacity: 0; }
+    10% { opacity: 1; }
+    70% { transform: translateY(460%); opacity: 1; }
+    80%, 100% { transform: translateY(460%); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .v2-haz { display: none; }
+  }
+
+  /* Fondo continuo de toda la página (D-147): una línea vertical de 1 px cada 80 px, centradas,
+     blancas al 4,5 %; se desvanecen hacia los lados. Fijo detrás del contenido. */
+  .v2-fondo {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    /* Sin mask-image (más barato de pintar): los lados se desvanecen con una capa del color del fondo */
+    background-image:
+      linear-gradient(90deg, #020104, rgba(2, 1, 4, 0) 12%, rgba(2, 1, 4, 0) 88%, #020104),
+      linear-gradient(
+        90deg,
+        transparent calc(50% - 0.5px),
+        rgba(255, 255, 255, 0.045) calc(50% - 0.5px),
+        rgba(255, 255, 255, 0.045) calc(50% + 0.5px),
+        transparent calc(50% + 0.5px)
+      );
+    background-size: 100% 100%, 80px 100%;
+    background-repeat: no-repeat, repeat-x;
+    background-position: 0 0, center top;
+  }
+
 
   /* Cuadrito con ícono (igual que .pn-icono del panel) */
   .v2-icono {
@@ -191,6 +256,47 @@
     transform: translateX(120%);
   }
 
+  /* Luces de fondo (atmósfera). Gradiente radial sin filter:blur → barato. */
+  .v2-glow {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 9999px;
+    /* D-146: luz BLANCA muy suave (antes morada): da profundidad sin el "look de IA" */
+    background: radial-gradient(
+      closest-side,
+      rgba(255, 255, 255, 0.065),
+      rgba(255, 255, 255, 0.022) 45%,
+      transparent 100%
+    );
+  }
+  /* D-163: dentro de cada luz, un degradado LIMA muy tenue que se mueve despacio (referencia Kept).
+     Solo transform y opacity (lo pinta la tarjeta gráfica, sin JavaScript); quieto con movimiento reducido. */
+  .v2-glow::after {
+    content: "";
+    position: absolute;
+    inset: 10% 20%;
+    border-radius: inherit;
+    background: radial-gradient(closest-side, rgba(182, 255, 0, 0.11), rgba(182, 255, 0, 0.04) 50%, transparent 100%);
+    animation: v2-lima 24s ease-in-out infinite alternate;
+    will-change: transform, opacity;
+  }
+  @keyframes v2-lima {
+    0% { transform: translate3d(-16%, -6%, 0) scale(0.9); opacity: 0.7; }
+    50% { transform: translate3d(8%, 10%, 0) scale(1.08); opacity: 1; }
+    100% { transform: translate3d(18%, -4%, 0) scale(0.94); opacity: 0.8; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .v2-glow::after { animation: none; }
+  }
+
+  /* Rejilla muy sutil para superficies */
+  .v2-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
   /* Acordeón con <details>: el ícono gira (transform) */
   .v2-faq summary::-webkit-details-marker {
     display: none;
@@ -198,9 +304,56 @@
   .v2-faq[open] .v2-faq-icon {
     transform: rotate(45deg);
   }
+
+  /* Barra de progreso segmentada del carrusel */
+  .v2-progress-fill {
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  .v2-progress-fill.is-active {
+    animation: v2-progress var(--dur, 6s) linear forwards;
+  }
+  .v2-progress-fill.is-done {
+    transform: scaleX(1);
+  }
 }
 
-@keyframes v2-llega { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+@keyframes v2-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Problema (D-066): el resaltado recorre las tarjetas una por una.
+   Cada tarjeta ocupa 1/n del ciclo → solo una encendida a la vez. Solo opacidad. */
+.v2-problem-hl {
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  opacity: 0;
+  animation: v2-problem-cycle calc(var(--n, 5) * 2.2s) infinite;
+  animation-delay: calc(var(--i, 0) * 2.2s);
+}
+.v2-problem-icon {
+  animation: v2-problem-icon calc(var(--n, 5) * 2.2s) infinite;
+  animation-delay: calc(var(--i, 0) * 2.2s);
+}
+.v2-problem:hover .v2-problem-hl {
+  animation: none;
+  opacity: 1;
+}
+@keyframes v2-problem-cycle {
+  0% { opacity: 0; }
+  4%, 16% { opacity: 1; }
+  20%, 100% { opacity: 0; }
+}
+@keyframes v2-problem-icon {
+  0% { color: rgba(255, 255, 255, 0.78); }
+  4%, 16% { color: #b6ff00; }
+  20%, 100% { color: rgba(255, 255, 255, 0.78); }
+}
 
 /* Tarjetas glass de garantía, pago y mantenimiento (D-068).
    Los SVG se dibujan al entrar en vista (clase .is-visible que pone <Reveal>). */
@@ -209,9 +362,10 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
   background: #0f0f12;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 .v2-draw {
   transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
@@ -374,6 +528,18 @@
 .v2l-cuenta::after { content: counter(v2l); }
 @keyframes v2l-cuenta { to { --v2l-n: 100; } }
 @media (prefers-reduced-motion: reduce) { .v2l { display: none; } }
+
+/* Franja de logos (D-094): bucle continuo con bordes difuminados contra el fondo */
+.v2-marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+.v2-marquee-track { animation: v2-marquee 32s linear infinite; will-change: transform; }
+.v2-marquee:hover .v2-marquee-track { animation-play-state: paused; }
+@keyframes v2-marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .v2-marquee-track { animation: none; }
+}
 
 /* Sin scroll horizontal de página en celular (D-097). Se recorta SOLO el contenedor
    principal y SOLO en celular: lo que se salga por los lados (luces, bandas 3D que Safari
@@ -695,6 +861,22 @@
 }
 .cx-flecha:hover { background: #b6ff00; border-color: #b6ff00; color: #03010b; }
 .cx-flecha:active { transform: scale(0.92); }
+
+/* Anillos y luz detrás del celular (dato visual, no tapa nada) */
+.cx-anillos {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--w) * 1.9);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background:
+    radial-gradient(closest-side, rgba(255, 255, 255, 0.06), transparent 70%),
+    radial-gradient(closest-side, transparent 64%, rgba(255, 255, 255, 0.06) 64.4%, transparent 65%),
+    radial-gradient(closest-side, transparent 86%, rgba(255, 255, 255, 0.045) 86.3%, transparent 86.8%);
+  pointer-events: none;
+}
 
 /* Datos del caso: en fila debajo del celular (nunca tapan el video ni sus subtítulos); cambian con el caso */
 .cx-datos { position: relative; z-index: 2; display: grid; margin-top: 22px; pointer-events: none; }

@@ -1,44 +1,40 @@
-import Image from "next/image";
-import Link from "next/link";
+import CountUp from "@/components/CountUp";
+import { GridBackground } from "@/components/ui/grid-background";
+import { TiltedGridHero } from "@/components/ui/tilted-grid-hero";
 import BotonWhatsapp from "./BotonWhatsapp";
 import { Button } from "./Button";
-import { Portada } from "./Portada";
-import { hero, portafolio } from "@/content/inicio";
-import { proyectos, type Proyecto } from "@/content/proyectos";
+import { Badge, Container, Glow } from "./primitives";
+import { DatosClave } from "./Servicio";
+import { hero } from "@/content/inicio";
 import { esExterno, textosBase, type TextosSitio } from "@/lib/sitio-textos";
 import { esWhatsapp } from "@/lib/whatsapp";
-import { cn } from "@/lib/utils";
+import { capturasIntercaladas } from "@/content/proyectos";
 
-// Portada del Inicio (D-220): el texto y, de una vez, los tres trabajos. Antes los trabajos iban en otra
-// sección más abajo y la portada llevaba una imagen de ambiente.
-
-function Trabajo({ p, className, alto, sizes }: { p: Proyecto; className?: string; alto: string; sizes: string }) {
-  return (
-    <li className={className}>
-      <Link href={`/portafolio/${p.slug}`} className="group block">
-        <div className={cn("relative overflow-hidden rounded-foto border border-white/10 bg-surface-2 transition-colors duration-300 group-hover:border-white/30", alto)}>
-          {/* En celular se ve la versión de celular del sitio: la de computador quedaba ilegible */}
-          <Image src={p.capturas[0].src} alt={p.capturas[0].alt} fill sizes={sizes} className={cn("object-cover object-left-top", p.movil && "max-sm:hidden")} />
-          {p.movil && <Image src={p.movil} alt={`${p.nombre} en el celular`} fill sizes="92vw" className="object-cover object-top sm:hidden" />}
-        </div>
-        <h3 className="mt-4 text-base text-white">{p.nombre}</h3>
-        <p className="text-fog">{p.frase}</p>
-      </Link>
-    </li>
-  );
-}
-
+// Hero v2 (copy D-038). Debajo del texto, una banda curva con las capturas
+// reales de los proyectos pasando (TiltedGridHero, D-064).
+// Rendimiento: el <h1> NO se anima (es el LCP); las capturas bajan con prioridad baja.
 export default function Hero({ textos = textosBase.portada }: { textos?: TextosSitio["portada"] }) {
-  const [a, b, c] = portafolio.orden.flatMap((slug) => proyectos.filter((p) => p.slug === slug));
+  const imagenes = capturasIntercaladas();
   return (
-    <Portada
-      forma="abajo"
-      titulo={textos.titulo}
-      sigue={textos.tituloSigue}
-      texto={textos.subtitulo}
-      datos={[...hero.datos, hero.badge]}
-      botones={
-        <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+    <section className="relative isolate overflow-hidden pt-28 sm:pt-32">
+      <Glow className="left-1/2 top-[-18rem] h-[44rem] w-[64rem] -translate-x-1/2" />
+      {/* D-145: solo líneas verticales (sin cuadrícula) y haces de luz que bajan por algunas */}
+      <GridBackground mascara="radial-gradient(ellipse 75% 70% at 50% 0%, #000 35%, transparent 100%)" />
+
+      <Container className="relative text-center">
+        <div className="animate-fade-up">
+          <Badge live>{hero.badge}</Badge>
+        </div>
+
+        <h1 className="mx-auto mt-6 max-w-6xl font-display text-v2-hero font-extrabold tracking-display text-white">
+          {textos.titulo}{textos.tituloSigue && <> <span className="font-acento font-normal italic tracking-normal text-lime lg:block">{textos.tituloSigue}</span></>}
+        </h1>
+
+        <p className="mx-auto mt-6 max-w-2xl animate-fade-up text-v2-lead text-fog [animation-delay:80ms]">
+          {textos.subtitulo}
+        </p>
+
+        <div className="mt-8 flex animate-fade-up flex-col items-stretch justify-center gap-3 [animation-delay:140ms] sm:flex-row sm:items-center">
           {esWhatsapp(textos.principal.enlace) ? (
             <BotonWhatsapp pagina="inicio" lugar="inicio" enlace={textos.principal.enlace} corto={textos.principal.texto} />
           ) : (
@@ -50,20 +46,64 @@ export default function Hero({ textos = textosBase.portada }: { textos?: TextosS
             {textos.secundario.texto}
           </Button>
         </div>
-      }
-      vista={
-        <div id="trabajos" className="scroll-mt-24">
-          <h2 className="sr-only">{portafolio.titulo}</h2>
-          <ul className="grid gap-x-4 gap-y-12 sm:gap-x-5 lg:grid-cols-12">
-            {a && <Trabajo p={a} className="lg:col-span-7" alto="aspect-[4/5] sm:aspect-[16/10] lg:aspect-auto lg:h-[27rem]" sizes="(min-width: 1024px) 660px, 92vw" />}
-            {b && <Trabajo p={b} className="lg:col-span-5" alto="aspect-[4/5] sm:aspect-[16/10] lg:aspect-auto lg:h-[27rem]" sizes="(min-width: 1024px) 700px, 92vw" />}
-            {c && <Trabajo p={c} className="lg:col-span-12" alto="aspect-[4/5] sm:aspect-[16/10] lg:aspect-[16/8]" sizes="(min-width: 1200px) 1136px, 92vw" />}
-          </ul>
-          <Button href="/portafolio" variant="secondary" size="lg" className="mt-12 max-sm:w-full">
-            {portafolio.boton}
-          </Button>
-        </div>
-      }
-    />
+        <DatosClave items={hero.datos} />
+      </Container>
+
+      {/* Banda curva con capturas reales del portafolio */}
+      <div className="relative mt-8 sm:mt-10">
+        <Glow className="left-1/2 top-1/2 h-[26rem] w-[60rem] -translate-x-1/2 -translate-y-1/2 opacity-70" />
+        {/* Celular y escritorio con proporción fija → la curva se pinta correcta desde el servidor (D-064).
+            Las capturas se pintan como fondo de cada franja: el <h1> sigue siendo el LCP. */}
+        <TiltedGridHero
+          images={imagenes}
+          ratio={0.62}
+          aspectRatio={16 / 10}
+          tileHeight={72}
+          axis={50}
+          curve={62}
+          gap={5}
+          fade={8}
+          speed={4.5}
+          tileWidth={220}
+          className="w-full md:hidden"
+        />
+        <TiltedGridHero
+          images={imagenes}
+          ratio={0.33}
+          aspectRatio={16 / 10}
+          tileHeight={66}
+          axis={50}
+          curve={62}
+          gap={5}
+          fade={10}
+          speed={4.5}
+          tileWidth={500}
+          className="hidden w-full md:block"
+        />
+      </div>
+
+      {/* Pruebas rápidas, debajo de las capturas */}
+      <Container className="relative pb-16 sm:pb-24">
+        {/* D-145: tarjetas más transparentes, sin íconos y más grandes en escritorio */}
+        <dl className="mx-auto mt-2 grid max-w-3xl grid-cols-3 gap-2 sm:gap-4 lg:max-w-5xl lg:gap-5">
+          {hero.pruebas.map((p) => (
+            <div
+              key={p.texto}
+              className="v2-card !rounded-frame px-3 py-4 sm:px-5 sm:py-5 lg:px-8 lg:py-7"
+            >
+              <dt className="sr-only">{p.texto}</dt>
+              <dd>
+                <CountUp
+                  value={p.valor}
+                  suffix={p.sufijo}
+                  className="block font-display text-2xl font-extrabold tracking-heading text-white sm:text-4xl lg:text-5xl"
+                />
+                <span className="mt-1 block text-[0.72rem] leading-snug text-fog-dim sm:text-sm lg:mt-2 lg:text-base">{p.texto}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Container>
+    </section>
   );
 }

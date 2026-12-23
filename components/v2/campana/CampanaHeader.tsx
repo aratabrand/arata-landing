@@ -25,7 +25,7 @@ export default function CampanaHeader({ cta, cinta }: { cta?: Boton; cinta?: Rea
       <header
         className={cn(
           "transition-colors duration-300",
-          scrolled ? "border-b border-white/6 bg-noche/95 backdrop-blur-xl" : "border-b border-transparent bg-transparent"
+          scrolled ? "border-b border-white/6 bg-noche/80 backdrop-blur-xl" : "border-b border-transparent bg-transparent"
         )}
       >
         <div className="mx-auto flex h-16 w-full max-w-v2 items-center justify-between px-4 sm:px-6 lg:px-8">

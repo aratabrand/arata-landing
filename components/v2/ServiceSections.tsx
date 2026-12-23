@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "./iconos";
 import Reveal from "@/components/Reveal";
+import { GridBackground } from "@/components/ui/grid-background";
 import { Button } from "./Button";
-import { Badge, Container, Eyebrow, SectionHeader, Acento, ENLACE_TEXTO } from "./primitives";
-import { TarjetaProyecto } from "./PortfolioShowcase";
+import { Badge, Container, Eyebrow, Glow, SectionHeader, Acento, ENLACE_TEXTO } from "./primitives";
 import ProjectPreview from "./ProjectPreview";
 import Spotlight from "./Spotlight";
 import HoverCapsule from "./HoverCapsule";
@@ -47,13 +47,14 @@ export function ServiceHero({
   const [a, b] = casos.map(porSlug);
   return (
     <section className="relative overflow-hidden pb-16 pt-28 sm:pb-24 sm:pt-32">
+      <Glow className="left-1/2 top-[-18rem] h-[44rem] w-[64rem] -translate-x-1/2" />
       <Container className="relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
         <div className="text-center lg:text-left">
           <div className="animate-fade-up">
             <Badge live>{etiqueta}</Badge>
           </div>
           {/* El h1 no se anima: es el LCP (04-sistema-de-diseno.md §12) */}
-          <h1 className="mx-auto mt-6 max-w-2xl font-display text-v2-hero text-white lg:mx-0">
+          <h1 className="mx-auto mt-6 max-w-2xl font-display text-[clamp(2rem,6.4vw,3.6rem)] font-extrabold leading-[1.02] tracking-display text-white lg:mx-0">
             {titulo}
           </h1>
           <p className="mx-auto mt-6 max-w-xl animate-fade-up text-v2-lead text-fog [animation-delay:80ms] lg:mx-0">{texto}</p>
@@ -69,6 +70,7 @@ export function ServiceHero({
 
         {/* Dos trabajos reales del servicio, enmarcados y superpuestos */}
         <div className="relative mx-auto w-full max-w-xl animate-fade-up [animation-delay:120ms] lg:max-w-none">
+          <Glow className="left-1/2 top-1/2 h-[24rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 opacity-80" />
           <div className="relative pb-[18%] pr-[14%]">
             <div className="v2-card relative p-1.5 shadow-2xl">
               <div className="v2-frame aspect-[16/10]">
@@ -107,11 +109,14 @@ export function ForWhoSection({
     <section aria-labelledby="para-quien" className="py-20 sm:py-24">
       <Container>
         <SectionHeader id="para-quien" title={titulo} />
-        <ul className="mt-10 grid sm:mt-14 sm:grid-cols-2 sm:gap-x-14">
-          {items.map((t) => (
-            <li key={t} className="border-t border-white/12 py-6 text-v2-lead text-white">
-              {t}
-            </li>
+        <ul className="mt-10 grid gap-3 sm:grid-cols-2">
+          {items.map((t, i) => (
+            <Reveal as="li" key={t} delay={i * 70} className="h-full">
+              <div className="v2-card flex h-full gap-4 !rounded-frame p-5">
+                <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-white/60" />
+                <p className="leading-relaxed text-white">{t}</p>
+              </div>
+            </Reveal>
           ))}
         </ul>
         {pie && (
@@ -135,14 +140,17 @@ export function IncludesSection({
   titulo,
   items,
   pie,
+  conRejilla = false,
 }: {
   id: string;
   titulo: string;
   items: Incluye[];
   pie?: React.ReactNode;
+  conRejilla?: boolean;
 }) {
   return (
     <section aria-labelledby={id} className="relative isolate py-20 sm:py-28">
+      {conRejilla && <GridBackground orb="50% 45%" />}
       <Container>
         <SectionHeader id={id} title={titulo} />
         {/* 8 ítems → 4 columnas; 10 → 5 (sin filas a medias) */}
@@ -155,11 +163,11 @@ export function IncludesSection({
                   className={cn("h-full p-5", clave && "border-lime/30")}
                 >
                   {/* D-147: número en vez de ícono */}
-                  <span aria-hidden className={cn("font-display text-sm font-medium tabular-nums", clave ? "text-lime" : "text-fog-dim")}>
+                  <span aria-hidden className={cn("font-display text-sm font-bold tabular-nums", clave ? "text-lime" : "text-fog-dim")}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-3 text-v2-h3 text-white">{it.titulo}</h3>
-                  <p className="mt-1.5 text-sm text-fog">{it.texto}</p>
+                  <h3 className="mt-3 font-display text-lg font-bold tracking-heading text-white">{it.titulo}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-fog">{it.texto}</p>
                 </Spotlight>
               </Reveal>
             );
@@ -194,12 +202,12 @@ export function PriceBar({
   return (
     <div className="mt-6 flex flex-col gap-5 v2-destacada rounded-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
       <div>
-        <p className="font-display text-[2rem] font-medium leading-none tracking-display text-lime">
+        <p className="font-display text-[2rem] font-extrabold leading-none tracking-display text-lime">
           {precio}{" "}
           {antes && (
             <>
               <span className="sr-only">, antes </span>
-              <s className="font-sans text-lg font-medium tracking-normal text-fog-dim">{antes}</s>{" "}
+              <s className="font-sans text-lg font-semibold tracking-normal text-fog-dim">{antes}</s>{" "}
             </>
           )}
           <span className="font-sans text-base font-normal tracking-normal text-fog">· {nota}</span>
@@ -226,7 +234,7 @@ export function AddonCallout({ etiqueta, titulo, texto }: { etiqueta: string; ti
           >
             <div className="flex-1">
               <Eyebrow>{etiqueta}</Eyebrow>
-              <h2 id="adicional" className="mt-3 font-display text-v2-h3 text-white">
+              <h2 id="adicional" className="mt-3 font-display text-v2-h3 font-bold tracking-heading text-white">
                 {titulo}
               </h2>
               <p className="mt-2 max-w-2xl text-fog">{texto}</p>
@@ -275,11 +283,11 @@ export function CaseCard({
         <div className="v2-frame relative aspect-[16/10]">{vista}</div>
       )}
       <div className="flex flex-1 flex-col px-3 pb-3 pt-4">
-        <p className="text-xs font-medium text-fog">{proyecto.etiqueta}</p>
-        <Titulo className="mt-1.5 text-v2-h3 text-white">{proyecto.nombre}</Titulo>
-        <p className="mt-1.5 flex-1 text-sm text-fog">{frase ?? proyecto.frase}</p>
+        <p className="text-xs font-semibold text-fog">{proyecto.etiqueta}</p>
+        <Titulo className="mt-1.5 font-display text-xl font-bold tracking-heading text-white">{proyecto.nombre}</Titulo>
+        <p className="mt-1.5 flex-1 text-sm leading-relaxed text-fog">{frase ?? proyecto.frase}</p>
         {enlace && (
-          <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-white transition-colors group-hover:text-lime">
+          <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-white transition-colors group-hover:text-lime">
             Ver caso
             <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </span>
@@ -326,10 +334,11 @@ export function CasesSection({
             )
           }
         />
-        {/* D-219: una debajo de otra, a todo el ancho; antes iban en columnas y las capturas se veían pequeñas */}
-        <div className="mt-10 grid gap-16 sm:mt-14 sm:gap-24">
-          {items.map((c) => (
-            <TarjetaProyecto key={c.slug} proyecto={porSlug(c.slug)} frase={c.frase} enlace={!sinEnlaces} />
+        <div className={cn("mt-10 grid gap-4", items.length > 1 ? "sm:grid-cols-2" : "max-w-3xl", items.length > 2 && "lg:grid-cols-3")}>
+          {items.map((c, i) => (
+            <Reveal key={c.slug} delay={i * 80} className="h-full">
+              <CaseCard proyecto={porSlug(c.slug)} frase={c.frase} enlace={!sinEnlaces} sizes={items.length > 1 ? undefined : "(min-width: 800px) 750px, 100vw"} />
+            </Reveal>
           ))}
         </div>
       </Container>
@@ -362,12 +371,12 @@ export function CustomSystemSection({
         <div className="grid gap-10 rounded-[28px] border border-white/8 bg-surface-1 p-6 sm:p-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
           <Reveal>
             <Eyebrow>{etiqueta}</Eyebrow>
-            <h2 id="sistema" className="mt-3 font-display text-v2-h2 text-white">
+            <h2 id="sistema" className="mt-3 font-display text-v2-h2 font-bold tracking-heading text-white">
               <Acento texto={titulo} />
             </h2>
             <p className="mt-4 text-v2-lead text-fog">{intro}</p>
             <p className="mt-8 text-fog">
-              <strong className="font-medium text-white">{cierreFuerte}</strong> {cierre}
+              <strong className="font-semibold text-white">{cierreFuerte}</strong> {cierre}
             </p>
             <div className="mt-8">
               <Button href={agendarCon("sistema")} size="lg" variant="secondary" arrow>
@@ -381,7 +390,7 @@ export function CustomSystemSection({
                 <li key={it.titulo} className="flex items-start gap-4 rounded-frame border border-white/6 bg-noche/60 p-4">
                   <Check className="mt-0.5 h-5 w-5 shrink-0 text-fog" />
                   <p className="text-fog">
-                    <span className="font-medium text-white">{it.titulo}</span>
+                    <span className="font-semibold text-white">{it.titulo}</span>
                     {it.texto && `: ${it.texto}`}
                   </p>
                 </li>

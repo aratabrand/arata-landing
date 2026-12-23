@@ -18,7 +18,7 @@ export default function Privacidad() {
   return (
     <section className="pb-24 pt-28 sm:pt-32">
       <Container className="max-w-3xl">
-        <h1 className="font-display text-v2-hero text-white">
+        <h1 className="font-display text-[clamp(2rem,6vw,3.25rem)] font-extrabold leading-[1.05] tracking-display text-white">
           {c.titulo}
         </h1>
         <p className="mt-5 text-v2-lead text-fog">{c.intro}</p>
@@ -43,7 +43,7 @@ export default function Privacidad() {
         <div className="mt-12 space-y-10">
           {c.secciones.map((s, i) => (
             <section key={s.titulo} id={"id" in s ? s.id : undefined} aria-labelledby={`pol-${i}`} className="scroll-mt-24">
-              <h2 id={`pol-${i}`} className="font-display text-xl font-medium tracking-heading text-white">
+              <h2 id={`pol-${i}`} className="font-display text-xl font-bold tracking-heading text-white">
                 {s.titulo}
               </h2>
               {s.lista && (

@@ -83,17 +83,17 @@ function Aviso() {
           <div className="rounded-[22px] border border-white/10 bg-surface-1 p-5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)]">
             <div>
               <div>
-                <h2 id="cookies-titulo" className="font-display text-base font-medium text-white">
+                <h2 id="cookies-titulo" className="font-display text-base font-bold text-white">
                   {t.titulo}
                 </h2>
                 <p className="mt-1.5 text-[0.82rem] leading-relaxed text-fog">{textoAviso(CLARITY_ACTIVO, PIXEL_ACTIVO)}</p>
               </div>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-2">
-              <button type="button" onClick={() => decidir(true, true, true)} className="v2-primario h-11 rounded-full text-sm font-medium">
+              <button type="button" onClick={() => decidir(true, true, true)} className="v2-primario h-11 rounded-full text-sm font-semibold">
                 {t.aceptar}
               </button>
-              <button type="button" onClick={() => decidir(false, false, false)} className="h-11 rounded-full border border-white/15 bg-surface-2 text-sm font-medium text-white transition-colors hover:border-white/30">
+              <button type="button" onClick={() => decidir(false, false, false)} className="h-11 rounded-full border border-white/15 bg-surface-2 text-sm font-semibold text-white transition-colors hover:border-white/30">
                 {t.rechazar}
               </button>
               <div className="col-span-2 flex items-center justify-center gap-4 text-sm">
@@ -125,7 +125,7 @@ function Aviso() {
       >
         <div className="max-h-[85dvh] overflow-y-auto p-5 sm:p-7">
           <div className="flex items-start justify-between gap-4">
-            <h2 id="cookies-pref-titulo" className="font-display text-xl font-medium">
+            <h2 id="cookies-pref-titulo" className="font-display text-xl font-bold">
               {t.prefTitulo}
             </h2>
             <button
@@ -142,8 +142,8 @@ function Aviso() {
           <ul className="mt-6 space-y-3">
             <li className="rounded-frame border border-white/8 bg-noche/50 p-4">
               <div className="flex items-center justify-between gap-4">
-                <h3 className="font-medium">{t.necesarias.titulo}</h3>
-                <span className="shrink-0 rounded-full bg-white/8 px-2.5 py-1 text-xs font-medium text-fog">{t.necesarias.estado}</span>
+                <h3 className="font-semibold">{t.necesarias.titulo}</h3>
+                <span className="shrink-0 rounded-full bg-white/8 px-2.5 py-1 text-xs font-semibold text-fog">{t.necesarias.estado}</span>
               </div>
               <p className="mt-2 text-sm leading-relaxed text-fog">{t.necesarias.texto}</p>
             </li>
@@ -157,10 +157,10 @@ function Aviso() {
           </ul>
 
           <div className="mt-6 grid gap-2 sm:grid-cols-2">
-            <button type="button" onClick={() => decidir(medicion, navegacion, publicidad)} className="h-11 rounded-full border border-white/15 bg-surface-2 text-sm font-medium transition-colors hover:border-white/30">
+            <button type="button" onClick={() => decidir(medicion, navegacion, publicidad)} className="h-11 rounded-full border border-white/15 bg-surface-2 text-sm font-semibold transition-colors hover:border-white/30">
               {t.guardar}
             </button>
-            <button type="button" onClick={() => decidir(true, true, true)} className="v2-primario h-11 rounded-full text-sm font-medium">
+            <button type="button" onClick={() => decidir(true, true, true)} className="v2-primario h-11 rounded-full text-sm font-semibold">
               {t.aceptarTodas}
             </button>
           </div>
@@ -191,7 +191,7 @@ function Opcion({ id, titulo, texto, activo, onCambiar }: { id: string; titulo: 
   return (
     <li className="rounded-frame border border-white/8 bg-noche/50 p-4">
       <div className="flex items-center justify-between gap-4">
-        <h3 id={id} className="font-medium">
+        <h3 id={id} className="font-semibold">
           {titulo}
         </h3>
         <button

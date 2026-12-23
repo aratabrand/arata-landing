@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check } from "@/components/v2/iconos";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "@/components/v2/iconos";
 import Ring from "@/components/Ring";
 import Reveal from "@/components/Reveal";
+import { GridBackground } from "@/components/ui/grid-background";
 import { CtaCard, FaqSection } from "@/components/v2/Closing";
 import { StepsSection } from "@/components/v2/HomeSections";
-import { Container, Acento } from "@/components/v2/primitives";
+import { Container, Eyebrow, Glow, Acento } from "@/components/v2/primitives";
 import { clasesBoton } from "@/components/v2/Button";
-import { TituloPortada } from "@/components/v2/Portada";
-import { VistaProyecto } from "@/components/v2/PortfolioShowcase";
+import ProjectPreview from "@/components/v2/ProjectPreview";
 import { cn } from "@/lib/utils";
 import { casoTextos as t, proyectos } from "@/content/proyectos";
 import { paginasWeb } from "@/content/paginas-web";
@@ -75,6 +74,7 @@ export default async function Caso({ params }: Props) {
       />
       {/* Hero del caso */}
       <section className="relative overflow-hidden pb-12 pt-28 sm:pb-16 sm:pt-32">
+        <Glow className="left-1/2 top-[-18rem] h-[40rem] w-[60rem] -translate-x-1/2" />
         <Container className="relative">
           {/* Volver: flecha visible (no todos usan la miga de pan) */}
           <Link
@@ -86,38 +86,64 @@ export default async function Caso({ params }: Props) {
             </span>
             {t.volver}
           </Link>
-          <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_22rem] lg:items-end lg:gap-16">
-            <div>
-              <TituloPortada titulo={p.titulo} />
-              <a href={p.url} target="_blank" rel="noopener noreferrer" className={cn("mt-8", clasesBoton({ variant: "secondary", size: "lg" }))}>
-                {t.verSitio}
-              </a>
-            </div>
-            {/* Datos del cliente: nombre, sector, ciudad, servicios y duración */}
-            <dl className="border-t border-white/12">
-              {[["Cliente", p.nombre], ...ficha].map(([k, val]) => (
-                <div key={k} className="grid grid-cols-[6.5rem_1fr] gap-4 border-b border-white/12 py-3">
-                  <dt className="text-fog-dim">{k}</dt>
-                  <dd className="text-white">{val}</dd>
-                </div>
-              ))}
-            </dl>
+          <Eyebrow className="mt-6">{p.etiqueta}</Eyebrow>
+          <h1 className="mt-3 max-w-4xl font-display text-[clamp(2rem,6.4vw,3.75rem)] font-extrabold leading-[1.03] tracking-display text-white">
+            {p.titulo}
+          </h1>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <a
+              href={p.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={clasesBoton({ variant: "secondary", size: "lg" })}
+            >
+              {t.verSitio}
+              <ArrowUpRight aria-hidden className="h-4 w-4" />
+            </a>
+            <span className="text-sm text-fog-dim">{p.nombre}</span>
           </div>
 
-          {/* La página en computador y, encima, en el celular y al lado, en el celular (D-220) */}
-          <VistaProyecto proyecto={p} priority className="mt-14" />
+          {/* Datos del cliente (Sector · Ciudad · Servicios · Duración) */}
+          <dl
+            className={cn(
+              "mt-10 grid grid-cols-2 overflow-hidden rounded-card border border-white/8 bg-surface-1",
+              ficha.length === 4 ? "lg:grid-cols-4" : ficha.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2"
+            )}
+          >
+            {ficha.map(([k, val], n) => (
+              <div
+                key={k}
+                className={cn(
+                  "border-white/8 p-5",
+                  n % 2 === 1 && "border-l",
+                  n >= 2 && "border-t lg:border-t-0",
+                  n >= 1 && "lg:border-l"
+                )}
+              >
+                <dt className="text-[0.7rem] font-medium uppercase tracking-[0.14em] text-fog-dim">{k}</dt>
+                <dd className="mt-2 font-semibold leading-snug text-white">{val}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="v2-card mt-6 p-2 shadow-2xl">
+            <div className="v2-frame aspect-[16/10]">
+              <ProjectPreview proyecto={p} priority sizes="(min-width: 1200px) 1150px, calc(100vw - 3.25rem)" />
+            </div>
+          </div>
         </Container>
       </section>
 
       {/* Problema → solución → resultado */}
       <section aria-label="El caso" className="relative isolate py-16 sm:py-24">
+        <GridBackground orb="30% 40%" />
         <Container className="grid gap-12 lg:grid-cols-3 lg:gap-8">
           <Reveal>
-            <h2 className="text-v2-h3 text-white">{t.problema}</h2>
+            <h2 className="font-display text-v2-h3 font-bold tracking-heading text-white">{t.problema}</h2>
             <p className="mt-3 leading-relaxed text-fog">{p.problema}</p>
           </Reveal>
           <Reveal delay={80}>
-            <h2 className="text-v2-h3 text-white">{t.solucion}</h2>
+            <h2 className="font-display text-v2-h3 font-bold tracking-heading text-white">{t.solucion}</h2>
             <p className="mt-3 leading-relaxed text-fog">{p.solucion}</p>
             <ul className="mt-5 space-y-2.5">
               {p.funciones.map((f) => (
@@ -131,7 +157,7 @@ export default async function Caso({ params }: Props) {
           {(p.resultado || p.logra) && (
             <Reveal delay={160}>
               <div className="v2-glass h-full p-6" style={{ ["--glow" as string]: "rgba(182,255,0,0.12)" }}>
-                <h2 className="text-v2-h3 text-white">
+                <h2 className="font-display text-v2-h3 font-bold tracking-heading text-white">
                   {p.resultado ? t.resultado : t.logra}
                 </h2>
                 <p className="mt-3 leading-relaxed text-white">{p.resultado ?? p.logra}</p>
@@ -150,7 +176,7 @@ export default async function Caso({ params }: Props) {
           <Container>
             <div className="grid gap-8 rounded-[28px] border border-white/8 bg-surface-1 p-6 sm:p-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-12">
               <div>
-                <h2 id="puntajes" className="text-v2-h2 text-white">
+                <h2 id="puntajes" className="font-display text-v2-h2 font-bold tracking-heading text-white">
                   <Acento texto={t.puntajes.titulo} />
                 </h2>
                 <p className="mt-4 text-fog">{t.puntajes.texto}</p>
@@ -158,7 +184,7 @@ export default async function Caso({ params }: Props) {
                   {completo && (
                     <div className="rounded-frame border border-white/8 bg-noche/50 p-4">
                       <dt className="text-xs text-fog-dim">{t.puntajes.abre}</dt>
-                      <dd className="mt-1 text-v2-h3 text-white">{p.puntajes.abreEnCelular}</dd>
+                      <dd className="mt-1 font-display text-3xl font-extrabold tracking-heading text-lime">{p.puntajes.abreEnCelular}</dd>
                       <dd className="text-xs text-fog-dim">{t.puntajes.celular.toLowerCase()}</dd>
                     </div>
                   )}
@@ -166,9 +192,9 @@ export default async function Caso({ params }: Props) {
                     <dt className="text-xs text-fog-dim">
                       {t.puntajes.rendimiento} · {t.puntajes.escritorio.toLowerCase()}
                     </dt>
-                    <dd className="mt-1 text-v2-h3 text-white">
+                    <dd className="mt-1 font-display text-3xl font-extrabold tracking-heading text-white">
                       {p.puntajes.escritorio.rendimiento}
-                      <span className="text-base font-medium text-fog-dim">/100</span>
+                      <span className="text-base font-bold text-fog-dim">/100</span>
                     </dd>
                   </div>
                 </dl>
@@ -177,7 +203,7 @@ export default async function Caso({ params }: Props) {
                 </p>
               </div>
               <div>
-                <p className="text-sm font-medium text-fog">{t.puntajes.celular}</p>
+                <p className="text-sm font-semibold text-fog">{t.puntajes.celular}</p>
                 <div className="mt-4 flex flex-wrap justify-around gap-6">
                   {(
                     [
@@ -211,7 +237,7 @@ export default async function Caso({ params }: Props) {
       <FaqSection titulo={p.servicio === "pagina" ? t.faqPagina : t.faqCatalogo} subtitulo="" items={faq} />
 
       {/* Siguiente proyecto */}
-      <section aria-label={t.siguiente} className="py-16 sm:py-20">
+      <section aria-label={t.siguiente} className="pb-8">
         <Container>
           <Link
             href={`/portafolio/${sig.slug}`}
@@ -219,12 +245,12 @@ export default async function Caso({ params }: Props) {
           >
             <span>
               <span className="block text-sm text-fog-dim">{t.siguiente}</span>
-              <span className="mt-1 block text-2xl font-medium tracking-heading text-white">{sig.nombre}</span>
+              <span className="mt-1 block font-display text-2xl font-bold tracking-heading text-white">{sig.nombre}</span>
               <span className="mt-1 block text-sm text-fog">{sig.frase}</span>
             </span>
             <span className="hidden w-40 shrink-0 sm:block">
-              <span className="v2-frame relative block aspect-[16/10]">
-                <Image src={sig.capturas[0].src} alt="" fill sizes="160px" className="object-cover object-top" />
+              <span className="v2-frame block aspect-[16/10]">
+                <ProjectPreview proyecto={sig} sizes="160px" />
               </span>
             </span>
             <ArrowRight aria-hidden className="h-6 w-6 shrink-0 text-fog transition-transform group-hover:translate-x-1 group-hover:text-lime" />

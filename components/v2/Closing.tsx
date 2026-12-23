@@ -2,12 +2,14 @@ import Link from "next/link";
 import { Plus } from "./iconos";
 import Logo from "@/components/Logo";
 import { Button } from "./Button";
-import { Container, ENLACE_TEXTO } from "./primitives";
+import { Container, Glow, Acento, ENLACE_TEXTO } from "./primitives";
+import ProjectPreview from "./ProjectPreview";
 import { AbrirPreferenciasCookies } from "@/components/CookieBanner";
 import { cookies } from "@/content/cookies";
 import { AGENDAR, ctaFinal, faq, footer } from "@/content/inicio";
+import { proyectos } from "@/content/proyectos";
 
-// Cierre del Inicio: FAQ en dos columnas (captura 02), cierre y footer.
+// Cierre del Inicio: FAQ en dos columnas (captura 02), CTA en tarjeta grande con collage (captura 04) y footer.
 
 type Pregunta = { p: string; r: string; enlace?: { texto: string; href: string } };
 
@@ -21,8 +23,8 @@ export function FaqSection({
     <section aria-labelledby="faq" className="py-20 sm:py-28">
       <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
-          <h2 id="faq" className="text-v2-h2 text-white">
-            {titulo}
+          <h2 id="faq" className="font-display text-v2-h2 font-bold tracking-heading text-white">
+            <Acento texto={titulo} />
           </h2>
           {subtitulo && <p className="mt-4 max-w-sm text-fog">{subtitulo}</p>}
         </div>
@@ -54,7 +56,7 @@ export function FaqSection({
 
 type Cta = { titulo: string; texto: string; boton?: string; nota?: string; href?: string };
 
-/** Cierre (D-220): solo letra, sin foto detrás. La línea de arriba lo separa de las preguntas. */
+/** CTA final: tarjeta grande con collage de los trabajos tintado de morado (captura 04). */
 export function CtaCard({
   cta = ctaFinal,
   antes,
@@ -66,26 +68,40 @@ export function CtaCard({
   botones?: React.ReactNode;
 } = {}) {
   return (
-    <section aria-labelledby="cta-final" className="py-20 sm:py-28">
+    <section aria-labelledby="cta-final" className="pb-24 pt-8 sm:pb-32">
       <Container>
-        <div className="border-t border-white/12 pt-14 sm:pt-20">
-          {antes}
-          <h2 id="cta-final" className="max-w-[60rem] text-v2-hero text-white">
-            {cta.titulo}
-          </h2>
-          <div className="mt-8 flex flex-col gap-8 lg:mt-12 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <p className="max-w-xl text-v2-lead text-fog">{cta.texto}</p>
-              {cta.nota && <p className="mt-2 text-sm text-fog-dim">{cta.nota}</p>}
-            </div>
-            <div className="w-full shrink-0 sm:w-auto">
-              {botones ?? (
-                <Button href={cta.href ?? AGENDAR} size="lg" className="max-sm:w-full">
-                  {cta.boton}
-                </Button>
-              )}
-            </div>
+        <div className="relative isolate overflow-hidden rounded-[28px] border border-white/15 bg-[#060607] px-6 py-20 text-center sm:py-28">
+          {/* Collage de trabajos al fondo */}
+          <div aria-hidden className="absolute inset-0 -z-10 grid grid-cols-2 gap-3 p-3 opacity-45 sm:grid-cols-4">
+            {proyectos.map((p, i) => (
+              <div
+                key={p.slug}
+                className="v2-frame h-full"
+                style={{ transform: `translateY(${i % 2 === 0 ? "-8%" : "10%"}) rotate(${i % 2 === 0 ? -3 : 3}deg)` }}
+              >
+                <ProjectPreview proyecto={p} captura={i % 2} sizes="(min-width: 640px) 300px, 50vw" />
+              </div>
+            ))}
           </div>
+          {/* Tinte morado plano sobre el collage + luz */}
+          <div aria-hidden className="absolute inset-0 -z-10 bg-[#060607]/85" />
+          {/* Humo blanco suave (nació en D-150, archivada). ◻ D-164 pide tarjetas lisas: revisar si se quita */}
+          <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(45%_60%_at_70%_60%,rgba(255,255,255,0.08),transparent_70%),radial-gradient(35%_45%_at_15%_100%,rgba(255,255,255,0.06),transparent_70%)]" />
+          <Glow className="left-1/2 top-1/2 -z-10 h-[34rem] w-[60rem] -translate-x-1/2 -translate-y-1/2" />
+
+          {antes}
+          <h2 id="cta-final" className="mx-auto max-w-3xl font-display text-v2-h2 font-bold tracking-heading text-white">
+            <Acento texto={cta.titulo} />
+          </h2>
+          <p className="mx-auto mt-5 max-w-xl text-v2-lead text-fog">{cta.texto}</p>
+          <div className="mt-9 flex justify-center">
+            {botones ?? (
+              <Button href={cta.href ?? AGENDAR} size="lg" arrow>
+                {cta.boton}
+              </Button>
+            )}
+          </div>
+          {cta.nota && <p className="mt-4 text-sm text-fog-dim">{cta.nota}</p>}
         </div>
       </Container>
     </section>
@@ -105,7 +121,7 @@ export function SiteFooter() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             {footer.columnas.map((col) => (
               <div key={col.titulo}>
-                <p className="text-sm font-medium text-white">{col.titulo}</p>
+                <p className="text-sm font-semibold text-white">{col.titulo}</p>
                 <ul className="mt-3 space-y-0.5 lg:mt-4 lg:space-y-2.5">
                   {col.links.map((l) => {
                     const externo = l.href.startsWith("http");

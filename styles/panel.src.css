@@ -94,9 +94,6 @@
   color-scheme: light;
 }
 
-/* D-220: los títulos del sitio cambiaron de peso e interlineado (app/globals.css); el panel conserva los suyos. */
-.pn-root { --h-peso: 400; --h-linea: 1.02; font-feature-settings: "ss01", "cv01"; }
-
 /* ── Base visual del panel (D-136 → D-149: mismo sistema que el sitio) ─────
    Tarjetas transparentes en oscuro (blancas en claro), bordes finos, sin luces de color.
    El morado es solo para botones y lo que actúa como botón; el lima, solo para datos. */

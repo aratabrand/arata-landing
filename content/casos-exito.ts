@@ -20,7 +20,7 @@ export type CasoExito = {
   slug: Proyecto["slug"]; // enlaza con el caso de /portafolio/[slug]
   video: {
     mp4: string; // H.264, vertical 9:19.5, sin barras
-    poster: string; // WebP, un cuadro que muestre la tienda (no el primero, que es casi negro)
+    poster: string; // WebP, primer cuadro
     /** El video tiene voz o música: muestra el botón de sonido. */
     audio: boolean;
     /**

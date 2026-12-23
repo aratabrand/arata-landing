@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import Reveal from "@/components/Reveal";
+import { GridBackground } from "@/components/ui/grid-background";
 import { Container, SectionHeader } from "./primitives";
 import type { Incluye } from "@/content/servicios";
 import { cn } from "@/lib/utils";
@@ -789,6 +790,7 @@ export default function IncludesBento({
 }) {
   return (
     <section aria-labelledby={id} className="relative isolate py-20 sm:py-28">
+      <GridBackground orb="50% 45%" />
       <Container>
         <SectionHeader id={id} title={titulo} />
         <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-flow-dense lg:grid-cols-4">
@@ -805,8 +807,8 @@ export default function IncludesBento({
                   )}
                 >
                   <div className={cn("flex flex-1 items-center justify-center", celda.alto)}>{Ilus ? <Ilus /> : null}</div>
-                  <h3 className="mt-4 text-v2-h3 text-white">{it.titulo}</h3>
-                  <p className="mt-1.5 text-sm text-fog">{it.texto}</p>
+                  <h3 className="mt-4 font-display text-lg font-bold tracking-heading text-white">{it.titulo}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-fog">{it.texto}</p>
                 </article>
               </Reveal>
             );

@@ -2,7 +2,7 @@
 
 | Estado | Versión | Última actualización | Aprueba |
 |---|---|---|---|
-| Vigente. **Sitio: 3.0 (D-219), en la rama, por aprobar.** Panel: 2.0, sin cambios | 3.0 | 23 dic 2026 | Sergio |
+| Vigente (hasta D-168 y D-176) | 2.0 | 23 nov 2026 | Sergio |
 
 **Es la fuente única para todos los productos de Arata San**: el sitio (aratasan.com) y el panel (`panel.aratasan.com`). Todo producto nuevo arranca de aquí. Este documento dice **solo lo que está vigente**; las decisiones reemplazadas están en [`decisiones-archivo.md`](decisiones-archivo.md).
 
@@ -27,27 +27,12 @@ Limpio, premium y hecho a mano (referencia: **Kept**, D-164). **Un solo estilo p
 | **Morado** | Datos y gráficas |
 | **Blanco, grises y negro** | Todo lo demás |
 
-### El sitio desde la 3.0 (D-219)
-
-Manda sobre el resto del documento cuando hable del sitio. El **panel no cambia**.
-
-| Regla | Cómo |
-|---|---|
-| **Fotos, no ilustraciones** | Foto grande `rounded-foto` (28–48 px) con **una** pieza real de interfaz encima (`Foto`). Los únicos vectores animados son los de «¿Qué necesitas?» y las garantías |
-| **Claro y oscuro alternados** | Oscuro `#020104`; claro `#F4F4F1` (`.v2-clara`) con texto tinta y grafito `#55555D`. Nunca más de tres oscuras seguidas |
-| **Fondo liso** | Sin líneas, haces, halos ni luces |
-| **Títulos de una sola manera** | Funnel Display, alineados a la izquierda, sin palabra en cursiva ni etiqueta en píldora. En la portada de cada página, la segunda frase va en lima |
-| **Listas con líneas** | Antes que tarjetas: problema, pasos, «es para ti si…», preguntas |
-| **Trabajos en grande** | Una captura por vista a todo el ancho, con el celular encima |
-| **Tabla de comparación** | Blanca sobre oscuro; nuestra columna negra con encabezado lima |
-| **Fotos honestas** | De clientes, propias o con licencia y crédito. Una de banco nunca hace de cliente, equipo o testimonio |
-
 **No se usa:**
 
 - Dos estilos para el mismo componente.
 - Botones morados.
 - Bloques morados con texto blanco.
-- Tarjetas blancas sobre oscuro (solo panel; en el sitio, la tabla y las piezas sobre fotos sí van en blanco, D-219).
+- Tarjetas blancas sobre oscuro.
 - Tarjetas con humo.
 - Luces moradas.
 - Cuadrícula de fondo.
@@ -103,8 +88,10 @@ Manda sobre el resto del documento cuando hable del sitio. El **panel no cambia*
 | Texto, etiquetas, botones | **Plus Jakarta Sans** 400–700 |
 | **Acento**: una palabra en cursiva con serifa | **Instrument Serif Italic** (`font-acento`), en lima |
 
-Dónde va el acento (**solo panel desde D-219**; en el sitio se retiró):
+Dónde va el acento:
 
+- La **última palabra** de cada título de sección del sitio («¿Tu negocio vive en el *chat?*»). Es automático con `Acento` en `components/v2/primitives.tsx`.
+- La línea en cursiva del hero.
 - El **nombre del saludo** del panel («Hola, *Sergio*»).
 
 Nunca un párrafo entero. Dentro de una tarjeta lima, el acento va en tinta.
@@ -136,7 +123,7 @@ Las tres fuentes van auto-hospedadas con `next/font/local`, recortadas a los car
 | **Recuadro interno** | Superficie 2 suave con borde fino (formularios dentro de una tarjeta) | — | `.pn-interno` |
 | **Título de sección con número** | Punto (`dato`, o ámbar si hay que atender) + título + número en píldora | — | Interesados |
 | **Cifras grandes** | Oscuro: **lima**; claro: tinta. En el sitio, los precios con número | precios | `.pn-cifra` |
-| Lista con números | `1`, `2`… grandes en Funnel Display, solo si el orden importa | `StepsSection` | — |
+| Lista con números | `01`, `02`… en Funnel Display en vez de íconos | Problema, "Todo lo que trae" | — |
 | Íconos | **Phosphor** `light`, solo los que cumplen una función | `components/v2/iconos.tsx` | `components/panel/iconos.tsx` |
 | Íconos de marca | SVG propio en grises, solo en algunas tarjetas | `IconosMarca.tsx` (paquetes); chulos de lo que incluye en círculo lima (D-176) | `IconosMarca.tsx` (tarjetas de proyecto) |
 | Campo | 44 px, radio 12 px, borde fino, foco con halo | `BookingFlow` | `.pn-input` |
@@ -151,8 +138,9 @@ Las piezas que existen en los dos productos están **copiadas, no compartidas**:
 | | Sitio | Panel |
 |---|---|---|
 | Fondo | `#020104` | `noche` + `canvas` |
-| Secciones claras | `#F4F4F1` (`.v2-clara`), alternadas con las oscuras (D-219) | No |
-| Líneas, haces y luces | **No** (retiradas en D-219) | Solo un brillo lima suave al pie de la barra lateral |
+| Líneas | Verticales cada 80 px, blancas al 4,5 %, continuas en toda la página (`.v2-fondo`). **Nunca cuadrícula** | No |
+| Haces de luz | Luces finas que bajan por algunas líneas | No |
+| Luces | Blancas y muy suaves, con un **degradado lima tenue que se mueve despacio** adentro (`.v2-glow::after`, 24 s, solo `transform` y `opacity`) | Brillo lima suave al pie de la barra lateral |
 
 ---
 
@@ -204,6 +192,5 @@ Las piezas que existen en los dos productos están **copiadas, no compartidas**:
 
 | Versión | Fecha | Qué |
 |---|---|---|
-| 3.0 | 23 dic 2026 | Sitio: fotos en vez de ilustraciones, secciones claras y oscuras, fondo liso, títulos sin cursiva, tabla blanca, trabajos en grande (D-219, [`blueprint/11-rediseno.md`](blueprint/11-rediseno.md)). El panel no cambia |
 | 2.0 | 23 nov 2026 | Reescrito con lo vigente: estilo Kept, un solo estilo por componente (D-161 a D-168), sitio corporativo (D-176). Las reglas viejas (morado en botones, tarjetas con humo, píldora activa morada…) salieron; están en [`decisiones-archivo.md`](decisiones-archivo.md) y en el historial de git |
 | 1.0–1.6 | 20 nov 2026 | Sistema único para el sitio y el panel (D-145 a D-158) |

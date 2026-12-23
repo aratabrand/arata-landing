@@ -4,11 +4,10 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 import Ring from "@/components/Ring";
 import { Button } from "@/components/v2/Button";
-import { Badge, Container, Eyebrow, SectionHeader } from "@/components/v2/primitives";
-import { Foto } from "@/components/v2/Foto";
-import { fotos } from "@/content/fotos";
+import { Badge, Container, Eyebrow, Glow, SectionHeader } from "@/components/v2/primitives";
 import Spotlight from "@/components/v2/Spotlight";
 import ProjectPreview from "@/components/v2/ProjectPreview";
+import { GridBackground } from "@/components/ui/grid-background";
 import { Assurances, PricingCard } from "@/components/v2/Pricing";
 import { precios } from "@/content/inicio";
 
@@ -39,7 +38,7 @@ const textos = [
 function Bloque({ id, titulo, children }: { id: string; titulo: string; children: ReactNode }) {
   return (
     <section aria-labelledby={id} className="border-t border-white/6 py-14">
-      <h2 id={id} className="text-[0.72rem] font-medium uppercase tracking-[0.16em] text-fog">
+      <h2 id={id} className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-fog">
         {titulo}
       </h2>
       <div className="mt-6">{children}</div>
@@ -62,8 +61,9 @@ export default function SistemaV2() {
       </header>
 
       <main className="relative overflow-hidden">
+        <Glow className="left-1/2 top-[-20rem] h-[40rem] w-[60rem] -translate-x-1/2" />
         <Container className="relative pb-24 pt-16">
-          <h1 className="font-display text-v2-hero text-white">Sistema de diseño v2</h1>
+          <h1 className="font-display text-v2-hero font-extrabold tracking-display text-white">Sistema de diseño v2</h1>
           <p className="mt-5 max-w-2xl text-v2-lead text-fog">
             Tokens y componentes del sitio de agencia. Solo fondo oscuro, morado y lima como acentos, referencia visual
             21st.dev. Especificación completa en <code className="text-white">docs/blueprint/04-sistema-de-diseno.md</code>.
@@ -75,7 +75,7 @@ export default function SistemaV2() {
                 <div key={c.token} className="v2-card p-2">
                   <div className={`h-20 rounded-frame ${c.clase}`} />
                   <div className="px-2 pb-2 pt-3">
-                    <p className="text-sm font-medium text-white">{c.token}</p>
+                    <p className="text-sm font-semibold text-white">{c.token}</p>
                     <p className="font-mono text-xs text-fog-dim">{c.hex}</p>
                     <p className="mt-1 text-xs text-fog">{c.uso}</p>
                   </div>
@@ -88,8 +88,8 @@ export default function SistemaV2() {
             <div className="grid gap-3 sm:grid-cols-3">
               {textos.map((t) => (
                 <div key={t.token} className="v2-card p-5">
-                  <p className={`font-display text-2xl font-medium ${t.clase}`}>Aa · {t.ratio}</p>
-                  <p className="mt-2 text-sm font-medium text-white">{t.token}</p>
+                  <p className={`font-display text-2xl font-bold ${t.clase}`}>Aa · {t.ratio}</p>
+                  <p className="mt-2 text-sm font-semibold text-white">{t.token}</p>
                   <p className="font-mono text-xs text-fog-dim">{t.hex}</p>
                   <p className="mt-1 text-xs text-fog">{t.uso}</p>
                 </div>
@@ -101,15 +101,15 @@ export default function SistemaV2() {
             <div className="space-y-6">
               <div>
                 <p className="font-mono text-xs text-fog-dim">v2-hero · Funnel Display 800 · −0.04em</p>
-                <p className="mt-2 font-display text-v2-hero text-white">Lista en 5 días.</p>
+                <p className="mt-2 font-display text-v2-hero font-extrabold tracking-display text-white">Lista en 5 días.</p>
               </div>
               <div>
                 <p className="font-mono text-xs text-fog-dim">v2-h2 · Funnel Display 700 · −0.03em</p>
-                <p className="mt-2 font-display text-v2-h2 text-white">Precios claros, sin sorpresas</p>
+                <p className="mt-2 font-display text-v2-h2 font-bold tracking-heading text-white">Precios claros, sin sorpresas</p>
               </div>
               <div>
                 <p className="font-mono text-xs text-fog-dim">v2-h3 · Funnel Display 700</p>
-                <p className="mt-2 font-display text-v2-h3 text-white">Tienda por WhatsApp en 5 Días</p>
+                <p className="mt-2 font-display text-v2-h3 font-bold tracking-heading text-white">Tienda por WhatsApp en 5 Días</p>
               </div>
               <div>
                 <p className="font-mono text-xs text-fog-dim">v2-lead · Plus Jakarta Sans · fog</p>
@@ -143,16 +143,16 @@ export default function SistemaV2() {
           <Bloque id="b-panel" titulo="Tarjetas lisas · un solo estilo (D-164)">
             <div className="grid gap-4 md:grid-cols-3">
               <div className="v2-card p-6">
-                <p className="font-display text-2xl font-medium text-white">5 días</p>
+                <p className="font-display text-2xl font-bold text-white">5 días</p>
                 <p className="mt-1 text-sm text-fog">.v2-card: tarjeta transparente. Sin íconos decorativos (D-147).</p>
               </div>
               <div className="v2-destacada rounded-card p-6">
-                <p className="text-xs font-medium text-fog">Destacada</p>
-                <p className="mt-2 font-display text-v2-h3 text-white">Paquete recomendado</p>
+                <p className="text-xs font-semibold text-fog">Destacada</p>
+                <p className="mt-2 font-display text-v2-h3 font-bold tracking-heading text-white">Paquete recomendado</p>
                 <p className="mt-2 text-sm text-fog">.v2-destacada: un poco más clara y con borde blanco. Solo una o dos por página.</p>
               </div>
               <div className="v2-card p-6">
-                <p className="font-display text-3xl font-medium text-lime">90+</p>
+                <p className="font-display text-3xl font-bold text-lime">90+</p>
                 <p className="mt-2 text-sm text-fog">Lima solo para datos: cifras, anillos, pasos. Nunca en botones.</p>
               </div>
             </div>
@@ -163,15 +163,15 @@ export default function SistemaV2() {
             <div className="flex flex-wrap gap-3">
               <Badge live>Tomamos 4 proyectos nuevos al mes</Badge>
               <Badge>Catálogo · Sistema</Badge>
-              <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-ink">Recomendado</span>
+              <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink">Recomendado</span>
             </div>
           </Bloque>
 
           <Bloque id="b-tarjetas" titulo="Tarjetas · base (24 px) y bento con vista previa enmarcada (16 px)">
             <div className="grid gap-4 md:grid-cols-3">
               <Spotlight className="p-6">
-                <p className="text-xs font-medium text-fog">Tarjeta base</p>
-                <p className="mt-2 font-display text-v2-h3 text-white">Pasa el mouse</p>
+                <p className="text-xs font-semibold text-fog">Tarjeta base</p>
+                <p className="mt-2 font-display text-v2-h3 font-bold tracking-heading text-white">Pasa el mouse</p>
                 <p className="mt-2 text-sm text-fog">Superficie, borde de 1 px y luz morada que sigue el cursor.</p>
               </Spotlight>
               {(["Página", "Catálogo"] as const).map((t) => (
@@ -180,7 +180,7 @@ export default function SistemaV2() {
                     <ProjectPreview proyecto={{ nombre: t, tipos: [t], acento: t === "Página" ? "#B6FF00" : "#7D53FF" }} />
                   </div>
                   <div className="px-3 pb-3 pt-4">
-                    <p className="font-medium text-white">Bento · {t}</p>
+                    <p className="font-semibold text-white">Bento · {t}</p>
                     <p className="text-sm text-fog">Marco de 8 px, vista previa con radio 16 px.</p>
                   </div>
                 </Spotlight>
@@ -236,18 +236,20 @@ export default function SistemaV2() {
             />
           </Bloque>
 
-          <Bloque id="b-fotos" titulo="Fotos con una pieza de interfaz encima (D-219)">
-            <div className="grid gap-6 sm:grid-cols-2">
-              {fotos.nosotros.slice(0, 2).map((f) => (
-                <Foto key={f.src} foto={f} className="aspect-square" />
-              ))}
-            </div>
-          </Bloque>
-
-          <Bloque id="b-clara" titulo="Sección clara (D-219): alterna con las oscuras">
-            <div className="rounded-card p-8">
-              <p className="font-display text-2xl font-medium tracking-heading text-white">Título en tinta</p>
-              <p className="mt-2 max-w-md text-fog">Texto en grafito. El lima solo va en botones, en la opción elegida y en la portada; nunca como texto sobre claro.</p>
+          <Bloque id="b-rejilla" titulo="Fondo de líneas verticales · sin cuadrícula (D-145)">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="relative isolate flex h-56 items-end overflow-hidden rounded-card border border-white/8 p-5">
+                <GridBackground lineas />
+                <p className="text-sm text-fog">
+                  <span className="font-semibold text-white">Líneas</span> · una cada 80 px, centradas; fondo continuo de toda la página (D-147)
+                </p>
+              </div>
+              <div className="relative isolate flex h-56 items-end overflow-hidden rounded-card border border-white/8 p-5">
+                <GridBackground lineas haces={[-2, 1, 3]} />
+                <p className="text-sm text-fog">
+                  <span className="font-semibold text-white">Líneas con haces</span> · luces que bajan por algunas líneas, a los lados del texto
+                </p>
+              </div>
             </div>
           </Bloque>
 
@@ -256,7 +258,7 @@ export default function SistemaV2() {
               <li className="v2-card p-4">Solo se anima transform y opacity (GPU).</li>
               <li className="v2-card p-4">Siempre se respeta prefers-reduced-motion.</li>
               <li className="v2-card p-4">El h1 del hero no se anima: aparece en el primer pintado (mejor LCP).</li>
-              <li className="v2-card p-4">Sin luces, halos, líneas de fondo ni grano (D-219): el fondo es liso y la atención va a las fotos.</li>
+              <li className="v2-card p-4">Luces blancas suaves (gradiente radial sin filter:blur) y haces que bajan por las líneas. Sin grano (D-148).</li>
             </ul>
           </Bloque>
         </Container>

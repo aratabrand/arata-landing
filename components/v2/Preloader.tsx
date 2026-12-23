@@ -32,7 +32,7 @@ export default function Preloader() {
             <div className="h-[3px] overflow-hidden rounded-full bg-white/10">
               <div className="v2l-barra h-full rounded-full bg-lime" />
             </div>
-            <p className="v2l-cuenta mt-3 text-center font-display text-sm font-medium tracking-heading text-fog" />
+            <p className="v2l-cuenta mt-3 text-center font-display text-sm font-bold tracking-heading text-fog" />
           </div>
         </div>
       </div>
