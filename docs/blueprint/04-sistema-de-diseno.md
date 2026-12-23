@@ -16,7 +16,7 @@
 |---|---|---|
 | Fondos | Alterna blanco `#FFFFFF` y oscuro `#03010B` | **Solo oscuro**: `#020104` (D-145) |
 | Colores de marca | Morado y lima como acentos | **Lima para actuar, elegir y destacar; morado para datos y gráficas** (D-164) |
-| Tipografía | Funnel Display + Plus Jakarta Sans | Igual, más **Instrument Serif Italic** en lima para la última palabra de los títulos (D-164, D-166) |
+| Tipografía | Funnel Display + Plus Jakarta Sans | **Albert Sans**, una sola letra con dos pesos y seis tamaños (D-220) |
 | Estilo de componentes | Píldora glass, bento, timeline | **Estilo Kept**: un solo estilo por componente, todo lo que se toca es píldora, tarjetas lisas (D-164) |
 | Botón principal | Lima | **Lima con texto tinta** (`.v2-primario`, D-164) |
 | Trabajos | No había portafolio | Video en loop tipo GIF dentro de mockups + animaciones premium |
@@ -49,6 +49,7 @@ La regla de `CLAUDE.md` §3 ("sin degradados ni orbes") es para los slides de ca
 
 ## 3. Tipografía (sin cambios)
 
+- Desde D-220 el sitio usa **Albert Sans** (ver `sistema-de-diseno.md` §3.1). Lo que sigue es historia:
 - **Funnel Display Bold:** títulos y números.
 - **Plus Jakarta Sans:** cuerpo y etiquetas.
 - Auto-hospedadas con `next/font/local`.
@@ -175,7 +176,7 @@ Títulos muy grandes, en negrita, con **tracking negativo** (−0.03 a −0.04 e
 | Clases base | `app/globals.css` (bloque v2) | `.v2-card` (lisa), `.v2-destacada` (degradado lima), `.v2-icono` (sin uso desde D-147), `.v2-primario` (botón principal lima), `.v2-glass` (garantías), `.v2-frame`, `.v2-spotlight`, `.v2-glow`, `.v2-grid`, `.v2-faq`, `.v2-progress-fill`, `.v2-pop`. `.v2-shine` queda sin uso desde D-142 (archivada) |
 | Contenido | `content/inicio.ts`, `content/proyectos.ts` | Copy aprobado y portafolio. **Para cambiar un texto o sumar un proyecto, se edita aquí**, no en los componentes |
 | Botón | `components/v2/Button.tsx` | `primary` (lima, `.v2-primario`) · `secondary` (oscuro con borde) · `ghost`; `md` / `lg`; `arrow`; `external`. Para un `<button>` o enlace propio (formulario, portafolio): `clasesBoton()` y `FlechaBoton` |
-| Primitivas | `components/v2/primitives.tsx` | `Container`, `Badge` (con `live`), `Eyebrow`, `Glow`, `SectionHeader`, `Acento` (última palabra del título en cursiva lima, D-164/D-166) |
+| Primitivas | `components/v2/primitives.tsx` | `Container`, `Entrada` (primer párrafo con el nombre del servicio en blanco), `SectionHeader` (D-220) |
 | Header | `components/v2/SiteHeader.tsx` | Barra, mega menú "Servicios", panel móvil, Escape y clic afuera cierran |
 | Barra fija | `components/v2/StickyBookBar.tsx` | "Agendar reunión" en celular al bajar del hero |
 | Tarjeta con luz | `components/v2/Spotlight.tsx` | Tarjeta base + luz que sigue el cursor |

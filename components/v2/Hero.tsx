@@ -1,9 +1,8 @@
 import CountUp from "@/components/CountUp";
-import { GridBackground } from "@/components/ui/grid-background";
 import { TiltedGridHero } from "@/components/ui/tilted-grid-hero";
 import BotonWhatsapp from "./BotonWhatsapp";
 import { Button } from "./Button";
-import { Badge, Container, Glow } from "./primitives";
+import { Container } from "./primitives";
 import { DatosClave } from "./Servicio";
 import { hero } from "@/content/inicio";
 import { esExterno, textosBase, type TextosSitio } from "@/lib/sitio-textos";
@@ -17,17 +16,9 @@ export default function Hero({ textos = textosBase.portada }: { textos?: TextosS
   const imagenes = capturasIntercaladas();
   return (
     <section className="relative isolate overflow-hidden pt-28 sm:pt-32">
-      <Glow className="left-1/2 top-[-18rem] h-[44rem] w-[64rem] -translate-x-1/2" />
-      {/* D-145: solo líneas verticales (sin cuadrícula) y haces de luz que bajan por algunas */}
-      <GridBackground mascara="radial-gradient(ellipse 75% 70% at 50% 0%, #000 35%, transparent 100%)" />
-
       <Container className="relative text-center">
-        <div className="animate-fade-up">
-          <Badge live>{hero.badge}</Badge>
-        </div>
-
-        <h1 className="mx-auto mt-6 max-w-6xl font-display text-v2-hero font-extrabold tracking-display text-white">
-          {textos.titulo}{textos.tituloSigue && <> <span className="font-acento font-normal italic tracking-normal text-lime lg:block">{textos.tituloSigue}</span></>}
+        <h1 className="mx-auto max-w-6xl text-v2-hero text-white">
+          {textos.titulo}{textos.tituloSigue && <> <span className="lg:block">{textos.tituloSigue}</span></>}
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl animate-fade-up text-v2-lead text-fog [animation-delay:80ms]">
@@ -47,11 +38,11 @@ export default function Hero({ textos = textosBase.portada }: { textos?: TextosS
           </Button>
         </div>
         <DatosClave items={hero.datos} />
+        <p className="mt-3 text-sm text-fog-dim">{hero.badge}</p>
       </Container>
 
       {/* Banda curva con capturas reales del portafolio */}
       <div className="relative mt-8 sm:mt-10">
-        <Glow className="left-1/2 top-1/2 h-[26rem] w-[60rem] -translate-x-1/2 -translate-y-1/2 opacity-70" />
         {/* Celular y escritorio con proporción fija → la curva se pinta correcta desde el servidor (D-064).
             Las capturas se pintan como fondo de cada franja: el <h1> sigue siendo el LCP. */}
         <TiltedGridHero
@@ -84,21 +75,13 @@ export default function Hero({ textos = textosBase.portada }: { textos?: TextosS
 
       {/* Pruebas rápidas, debajo de las capturas */}
       <Container className="relative pb-16 sm:pb-24">
-        {/* D-145: tarjetas más transparentes, sin íconos y más grandes en escritorio */}
-        <dl className="mx-auto mt-2 grid max-w-3xl grid-cols-3 gap-2 sm:gap-4 lg:max-w-5xl lg:gap-5">
+        <dl className="mx-auto mt-4 grid max-w-3xl grid-cols-3 gap-x-4 sm:gap-x-10 lg:max-w-5xl">
           {hero.pruebas.map((p) => (
-            <div
-              key={p.texto}
-              className="v2-card !rounded-frame px-3 py-4 sm:px-5 sm:py-5 lg:px-8 lg:py-7"
-            >
+            <div key={p.texto} className="border-t border-white/12 pt-4 sm:pt-5">
               <dt className="sr-only">{p.texto}</dt>
               <dd>
-                <CountUp
-                  value={p.valor}
-                  suffix={p.sufijo}
-                  className="block font-display text-2xl font-extrabold tracking-heading text-white sm:text-4xl lg:text-5xl"
-                />
-                <span className="mt-1 block text-[0.72rem] leading-snug text-fog-dim sm:text-sm lg:mt-2 lg:text-base">{p.texto}</span>
+                <CountUp value={p.valor} suffix={p.sufijo} className="block whitespace-nowrap text-v2-h2 text-white" />
+                <span className="mt-1.5 block max-w-[15rem] text-sm text-fog sm:text-base">{p.texto}</span>
               </dd>
             </div>
           ))}

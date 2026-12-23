@@ -2,7 +2,7 @@
 
 | Estado | Versión | Última actualización | Aprueba |
 |---|---|---|---|
-| Vigente (hasta D-168 y D-176) | 2.0 | 23 nov 2026 | Sergio |
+| Vigente (hasta D-220) | 2.1 | 23 dic 2026 | Sergio |
 
 **Es la fuente única para todos los productos de Arata San**: el sitio (aratasan.com) y el panel (`panel.aratasan.com`). Todo producto nuevo arranca de aquí. Este documento dice **solo lo que está vigente**; las decisiones reemplazadas están en [`decisiones-archivo.md`](decisiones-archivo.md).
 
@@ -39,6 +39,7 @@ Limpio, premium y hecho a mano (referencia: **Kept**, D-164). **Un solo estilo p
 - Cuadritos con ícono en cada tarjeta.
 - Íconos de Lucide.
 - Vidrio borroso, grano, brillos que recorren los botones y sombras de color.
+- En el sitio (D-220): luces o brillos detrás de títulos, pasos y tarjetas; palabra en cursiva o de otro color en un título; etiqueta en píldora encima del título; punto que titila; tarjeta dentro de tarjeta; `01`, `02`… en listas que no son pasos; flechas en botones y enlaces; cifras inventadas en gráficas de ejemplo.
 - Naranja.
 
 ---
@@ -49,7 +50,7 @@ Limpio, premium y hecho a mano (referencia: **Kept**, D-164). **Un solo estilo p
 
 | Token | Valor | Uso |
 |---|---|---|
-| `lime` (lima) | `#B6FF00` | Botón principal y opción elegida (con texto `ink`), tarjeta destacada en degradado, ícono del menú elegido, contadores, interruptores encendidos, cifras y palabra en cursiva en oscuro. **Nunca como texto sobre blanco** |
+| `lime` (lima) | `#B6FF00` | Botón principal y opción elegida (con texto `ink`), tarjeta destacada (lisa en el sitio, en degradado en el panel), ícono del menú elegido, contadores, interruptores encendidos, cifras en oscuro. **Nunca como texto sobre blanco** |
 | `brand` (morado) | `#7D53FF` | Gráficas (barras, líneas, anillos) y el dato en claro (`#6D45F0`). **No va en botones** |
 | `ink` (tinta) | `#03010B` | Texto sobre lima; menú elegido y cuenta en claro; avisos en claro |
 
@@ -59,9 +60,9 @@ Limpio, premium y hecho a mano (referencia: **Kept**, D-164). **Un solo estilo p
 |---|---|---|
 | `noche` | `#020104` | Fondo de página |
 | `canvas` | `#08080A` | Zona de contenido del panel |
-| Tarjeta | `#0F0F12` lisa, borde blanco al 13 %, filo de luz arriba | `.v2-card` (sitio y panel) |
+| Tarjeta | `#0F0F12` lisa. Sitio: borde blanco al 10 %. Panel: al 13 % con filo de luz arriba | `.v2-card` (sitio y panel) |
 | `surface-1/2/3` | Sitio `#0B0B0D` · `#121215` · `#19191D`; panel `#0F0F12` · `#16161A` · `#1D1D22` | Menús, ventanas, botón secundario |
-| Texto | `white` `#FFFFFF` · `fog` `#B8B8BE` · `fog-dim` `#8E8E96` | 20:1 · 10:1 · 6:1. Grises **neutros**, nunca con tinte morado |
+| Texto | Sitio: `white` `#F3F3F5` · `fog` `#ABABB2` · `fog-dim` `#8E8E96`. Panel: `#FFFFFF` · `#B8B8BE` · `#8E8E96` | AA en todos. Grises **neutros**, nunca con tinte morado |
 | Semáforo | ámbar `#FFC76B` · verde `#4ADE80` · rojo `#FF9BB0` | Estados |
 
 ### 2.3 Claro (solo panel)
@@ -82,37 +83,50 @@ Limpio, premium y hecho a mano (referencia: **Kept**, D-164). **Un solo estilo p
 
 ## 3. Tipografía
 
-| Uso | Fuente |
-|---|---|
-| Títulos y cifras | **Funnel Display** 600–800, `letter-spacing: -0.03em` |
-| Texto, etiquetas, botones | **Plus Jakarta Sans** 400–700 |
-| **Acento**: una palabra en cursiva con serifa | **Instrument Serif Italic** (`font-acento`), en lima |
+### 3.1 Sitio (D-220)
 
-Dónde va el acento:
+**Una sola letra: Albert Sans** (OFL), con **dos pesos**: 400 para leer y 500 para títulos, botones y enlaces. Un archivo de 11 KB recortado al español (`app/fonts/albert-sans-wght-400-500.woff2`). La jerarquía sale del tamaño y del espacio, nunca de la negrita, la cursiva ni el color.
 
-- La **última palabra** de cada título de sección del sitio («¿Tu negocio vive en el *chat?*»). Es automático con `Acento` en `components/v2/primitives.tsx`.
-- La línea en cursiva del hero.
-- El **nombre del saludo** del panel («Hola, *Sergio*»).
+**Seis tamaños y ninguno más** (`tailwind.config.ts`; el interlineado, el espaciado y el peso ya van con el tamaño):
 
-Nunca un párrafo entero. Dentro de una tarjeta lima, el acento va en tinta.
+| Clase | Celular → computador | Para qué |
+|---|---|---|
+| `text-v2-hero` | 40 → 72 px | Título de la página (uno solo) y el precio de cada servicio |
+| `text-v2-h2` | 30 → 48 px | Título de cada sección y cifras grandes |
+| `text-v2-h3` | 20 → 24 px | Título de tarjeta, paso o punto de una lista |
+| `text-v2-lead` | 17 → 20 px | Entrada de la página o de la sección, preguntas |
+| `text-base` | 16 px | Todo párrafo y lista |
+| `text-sm` | 14 px | Notas, etiquetas de gráficas y pie |
 
-Las tres fuentes van auto-hospedadas con `next/font/local`, recortadas a los caracteres del español: 11,5 + 13,7 + 17 KB. Los campos de formulario van a 16 px en celular (iOS no hace zoom).
+Reglas:
+
+- Títulos y párrafos en frases normales: sin mayúsculas sostenidas ni letras separadas.
+- Un título, un solo color y un solo estilo.
+- **Sin etiqueta encima del título.** El nombre del servicio va como primera frase de la entrada, en blanco (`Entrada` en `primitives.tsx`).
+- Párrafos de máximo 60 caracteres de ancho, en gris `fog`.
+- Al agregar un tamaño propio hay que declararlo también en `lib/utils.ts`; si no, `cn()` lo borra.
+
+### 3.2 Panel
+
+El panel **no cambió**: Funnel Display 600–800 en títulos y cifras, Plus Jakarta Sans 400–700 en el texto e Instrument Serif Italic en el nombre del saludo («Hola, *Sergio*»). Las carga solo su propio layout, así el sitio no las descarga.
+
+Todas las letras van auto-hospedadas con `next/font/local`. Los campos de formulario van a 16 px en celular (iOS no hace zoom).
 
 ---
 
 ## 4. Componentes
 
-**Forma:** todo lo que se toca es **píldora**. Campos 12 px, tarjetas 20 px en el panel y 24 px en el sitio, filas y avisos flotantes 10 px, lienzo del panel 28 px. Alto mínimo 40 px (44 px el botón principal).
+**Forma:** todo lo que se toca es **píldora**. Campos 12 px, tarjetas 20 px, fotos y pantallas 12 px, filas y avisos flotantes 10 px, lienzo del panel 28 px. Alto mínimo 40 px (44 px el botón principal).
 
 | Componente | Cómo es | Sitio | Panel |
 |---|---|---|---|
 | **Botón principal** | Píldora **lima con texto tinta**. Dentro de una tarjeta lima, **negro** con texto blanco. Uno por vista. **Solo texto, sin íconos** (D-213) | `Button` / `.v2-primario` | `.pn-primario`, `BotonPrincipal` |
 | **Botón secundario** | Píldora de superficie con borde fino: oscura en oscuro, blanca en claro | `variant="secondary"` | `.pn-secundario`, `BotonSecundario` |
-| Botón de texto | Texto con flecha | `variant="ghost"` | enlaces |
+| Botón de texto | Texto subrayado, sin flecha | `variant="ghost"` | enlaces |
 | **Opción elegida** (selector 7/30/90 días, filtros, pestañas, opciones del formulario, interruptor) | **Lima sólido** con texto tinta | `BookingFlow`, cookies | `.pn-pildora-activa`, `Segmentado` |
 | **Tarjeta** | **Lisa** con borde fino | `.v2-card`, `.v2-glass` | `.v2-card` |
-| **Tarjeta destacada** | **Degradado lima** con brillo blanco y texto tinta. Una o dos por vista | `.v2-destacada` (paquete recomendado, precio de cada servicio) | `.v2-glass` (la cifra principal) |
-| **Píldora / etiqueta** | Oscuro: negra con borde; claro: blanca con borde | `.v2-pildora`, `Badge`, `Eyebrow` | `.pn-pildora`, `Pill tono="neutro"` |
+| **Tarjeta destacada** | Sitio: **lima liso** con texto tinta. Panel: degradado lima con brillo. Una o dos por vista | `.v2-destacada` (paquete recomendado, precio de cada servicio) | `.v2-glass` (la cifra principal) |
+| **Píldora / etiqueta** | Oscuro: negra con borde; claro: blanca con borde | `.v2-pildora` («Recomendado») | `.pn-pildora`, `Pill tono="neutro"` |
 | **Estado** (semáforo) | **Ámbar** lo que pide atención (nuevo, por aceptar, por confirmar, en espera, hoy); **verde** lo que va bien (activo, cerrado, ya es cliente); **rojo** solo lo que salió mal (inactivo, tarde, plazo vencido, canceló). Siempre con palabra | — | `Pill` |
 | **Menú elegido** | Píldora que se desliza. Claro: **negra** con borde, texto blanco e ícono lima. Oscuro: **lima** con texto tinta (D-167) | menú en píldora del encabezado | `.pn-selector`, `.pn-nav-on` |
 | **Cuenta** | Igual que el menú elegido | — | `.pn-negro` |
@@ -122,8 +136,9 @@ Las tres fuentes van auto-hospedadas con `next/font/local`, recortadas a los car
 | **Inicial de una persona** | Círculo negro con la letra en lima | — | Interesados |
 | **Recuadro interno** | Superficie 2 suave con borde fino (formularios dentro de una tarjeta) | — | `.pn-interno` |
 | **Título de sección con número** | Punto (`dato`, o ámbar si hay que atender) + título + número en píldora | — | Interesados |
-| **Cifras grandes** | Oscuro: **lima**; claro: tinta. En el sitio, los precios con número | precios | `.pn-cifra` |
-| Lista con números | `01`, `02`… en Funnel Display en vez de íconos | Problema, "Todo lo que trae" | — |
+| **Cifras grandes** | Panel: **lima** en oscuro, tinta en claro. Sitio: blanco; lima solo en datos cortos | precios, cifras | `.pn-cifra` |
+| Lista | Título y texto separados por **líneas finas**, sin tarjetas ni números (D-220). Los números solo van en pasos | Problema, para quién es, por qué nosotros | — |
+| Pantalla de un trabajo | La captura sola, con esquina de 12 px. Sin marco de tarjeta ni inclinación | `.v2-frame` | — |
 | Íconos | **Phosphor** `light`, solo los que cumplen una función | `components/v2/iconos.tsx` | `components/panel/iconos.tsx` |
 | Íconos de marca | SVG propio en grises, solo en algunas tarjetas | `IconosMarca.tsx` (paquetes); chulos de lo que incluye en círculo lima (D-176) | `IconosMarca.tsx` (tarjetas de proyecto) |
 | Campo | 44 px, radio 12 px, borde fino, foco con halo | `BookingFlow` | `.pn-input` |
@@ -137,10 +152,8 @@ Las piezas que existen en los dos productos están **copiadas, no compartidas**:
 
 | | Sitio | Panel |
 |---|---|---|
-| Fondo | `#020104` | `noche` + `canvas` |
-| Líneas | Verticales cada 80 px, blancas al 4,5 %, continuas en toda la página (`.v2-fondo`). **Nunca cuadrícula** | No |
-| Haces de luz | Luces finas que bajan por algunas líneas | No |
-| Luces | Blancas y muy suaves, con un **degradado lima tenue que se mueve despacio** adentro (`.v2-glow::after`, 24 s, solo `transform` y `opacity`) | Brillo lima suave al pie de la barra lateral |
+| Fondo | `#020104` liso: sin líneas, haces, luces ni degradados (D-220) | `noche` + `canvas` |
+| Luces | No | Brillo lima suave al pie de la barra lateral |
 
 ---
 
@@ -159,7 +172,7 @@ Las piezas que existen en los dos productos están **copiadas, no compartidas**:
 - Solo se anima `transform` y `opacity`.
 - **Siempre** se respeta `prefers-reduced-motion`.
 - El título principal (LCP) no se anima.
-- Los detalles (haces, flechas, degradado lima) arrancan después de abrir la página.
+- Los detalles arrancan después de abrir la página.
 
 ---
 
@@ -179,8 +192,8 @@ Las piezas que existen en los dos productos están **copiadas, no compartidas**:
 
 1. **Colores:** copiar los tokens de §2 y, si lleva modo claro, las variables `[data-tema]` de `styles/panel.src.css`.
 2. **Botones:** principal lima con texto tinta (`.pn-primario`) y secundario con borde. Opción elegida en lima sólido.
-3. **Tarjetas:** lisas con borde fino; la destacada, en degradado lima.
-4. **Tipografía:** las tres fuentes, el acento solo en una palabra.
+3. **Tarjetas:** lisas con borde fino; la destacada, en lima.
+4. **Tipografía:** Albert Sans con los seis tamaños de §3.1.
 5. **Íconos:** un `iconos.tsx` con Phosphor `light`, solo los que cumplen una función.
 6. **Revisar contra §1:** un solo estilo por componente y nada de la lista de «no se usa».
 7. **Medir:** PageSpeed ≥ 90 y contraste AA en los dos modos.
@@ -192,5 +205,6 @@ Las piezas que existen en los dos productos están **copiadas, no compartidas**:
 
 | Versión | Fecha | Qué |
 |---|---|---|
+| 2.1 | 23 dic 2026 | Sitio: limpieza con la auditoría de hallmark y letra nueva (D-220). El panel no cambia |
 | 2.0 | 23 nov 2026 | Reescrito con lo vigente: estilo Kept, un solo estilo por componente (D-161 a D-168), sitio corporativo (D-176). Las reglas viejas (morado en botones, tarjetas con humo, píldora activa morada…) salieron; están en [`decisiones-archivo.md`](decisiones-archivo.md) y en el historial de git |
 | 1.0–1.6 | 20 nov 2026 | Sistema único para el sitio y el panel (D-145 a D-158) |

@@ -20,7 +20,7 @@ export type CasoExito = {
   slug: Proyecto["slug"]; // enlaza con el caso de /portafolio/[slug]
   video: {
     mp4: string; // H.264, vertical 9:19.5, sin barras
-    poster: string; // WebP, primer cuadro
+    poster: string; // WebP, un cuadro que muestre la tienda (no el primero, que es casi negro)
     /** El video tiene voz o música: muestra el botón de sonido. */
     audio: boolean;
     /**
@@ -28,6 +28,8 @@ export type CasoExito = {
      * se funde con el fondo #03010B. Úsalo cuando el video no es 9:19,5 y tiene textos cerca de los bordes.
      */
     ajuste?: "cover" | "contain";
+    /** Segundo donde arranca sin sonido: donde ya se ve la tienda, para que el celular no salga oscuro (D-220). */
+    desde?: number;
   };
   titulo: string;
   descripcion: string;
@@ -55,7 +57,7 @@ export const casosExito = {
       // Video real del cliente (Sergio, 17 nov 2026): explicación animada del catálogo, con voz.
       // 1080×1920 → 720×1280, 9,8 MB → 2,3 MB. ◻ Testimonio pendiente: sin él, no se muestra ese bloque.
       slug: "caravana",
-      video: { mp4: "/casos/caravana.mp4", poster: "/casos/caravana.webp", audio: true, ajuste: "contain" },
+      video: { mp4: "/casos/caravana.mp4", poster: "/casos/caravana.webp", audio: true, desde: 16, ajuste: "contain" },
       titulo: "De la galería de fotos a una tienda con panel.",
       descripcion: "Un catálogo con los productos organizados y un panel para manejar la tienda desde el celular.",
       logo: "/logos/caravana.svg",

@@ -4,10 +4,9 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "@/components/v2/iconos";
 import Ring from "@/components/Ring";
 import Reveal from "@/components/Reveal";
-import { GridBackground } from "@/components/ui/grid-background";
 import { CtaCard, FaqSection } from "@/components/v2/Closing";
 import { StepsSection } from "@/components/v2/HomeSections";
-import { Container, Eyebrow, Glow, Acento } from "@/components/v2/primitives";
+import { Container } from "@/components/v2/primitives";
 import { clasesBoton } from "@/components/v2/Button";
 import ProjectPreview from "@/components/v2/ProjectPreview";
 import { cn } from "@/lib/utils";
@@ -74,7 +73,6 @@ export default async function Caso({ params }: Props) {
       />
       {/* Hero del caso */}
       <section className="relative overflow-hidden pb-12 pt-28 sm:pb-16 sm:pt-32">
-        <Glow className="left-1/2 top-[-18rem] h-[40rem] w-[60rem] -translate-x-1/2" />
         <Container className="relative">
           {/* Volver: flecha visible (no todos usan la miga de pan) */}
           <Link
@@ -86,11 +84,13 @@ export default async function Caso({ params }: Props) {
             </span>
             {t.volver}
           </Link>
-          <Eyebrow className="mt-6">{p.etiqueta}</Eyebrow>
-          <h1 className="mt-3 max-w-4xl font-display text-[clamp(2rem,6.4vw,3.75rem)] font-extrabold leading-[1.03] tracking-display text-white">
+          <h1 className="mt-6 max-w-4xl text-v2-hero text-white">
             {p.titulo}
           </h1>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <p className="mt-6 text-v2-lead text-fog">
+            <span className="text-white">{p.nombre}.</span> {p.etiqueta}
+          </p>
+          <div className="mt-8">
             <a
               href={p.url}
               target="_blank"
@@ -98,9 +98,7 @@ export default async function Caso({ params }: Props) {
               className={clasesBoton({ variant: "secondary", size: "lg" })}
             >
               {t.verSitio}
-              <ArrowUpRight aria-hidden className="h-4 w-4" />
             </a>
-            <span className="text-sm text-fog-dim">{p.nombre}</span>
           </div>
 
           {/* Datos del cliente (Sector · Ciudad · Servicios · Duración) */}
@@ -120,35 +118,32 @@ export default async function Caso({ params }: Props) {
                   n >= 1 && "lg:border-l"
                 )}
               >
-                <dt className="text-[0.7rem] font-medium uppercase tracking-[0.14em] text-fog-dim">{k}</dt>
-                <dd className="mt-2 font-semibold leading-snug text-white">{val}</dd>
+                <dt className="text-sm text-fog-dim">{k}</dt>
+                <dd className="mt-1 text-white">{val}</dd>
               </div>
             ))}
           </dl>
 
-          <div className="v2-card mt-6 p-2 shadow-2xl">
-            <div className="v2-frame aspect-[16/10]">
-              <ProjectPreview proyecto={p} priority sizes="(min-width: 1200px) 1150px, calc(100vw - 3.25rem)" />
-            </div>
+          <div className="v2-frame mt-10 aspect-[16/10]">
+            <ProjectPreview proyecto={p} priority sizes="(min-width: 1200px) 1150px, calc(100vw - 2rem)" />
           </div>
         </Container>
       </section>
 
       {/* Problema → solución → resultado */}
-      <section aria-label="El caso" className="relative isolate py-16 sm:py-24">
-        <GridBackground orb="30% 40%" />
+      <section aria-label="El caso" className="py-16 sm:py-24">
         <Container className="grid gap-12 lg:grid-cols-3 lg:gap-8">
           <Reveal>
-            <h2 className="font-display text-v2-h3 font-bold tracking-heading text-white">{t.problema}</h2>
-            <p className="mt-3 leading-relaxed text-fog">{p.problema}</p>
+            <h2 className="text-v2-h3 text-white">{t.problema}</h2>
+            <p className="mt-3 text-fog">{p.problema}</p>
           </Reveal>
           <Reveal delay={80}>
-            <h2 className="font-display text-v2-h3 font-bold tracking-heading text-white">{t.solucion}</h2>
-            <p className="mt-3 leading-relaxed text-fog">{p.solucion}</p>
+            <h2 className="text-v2-h3 text-white">{t.solucion}</h2>
+            <p className="mt-3 text-fog">{p.solucion}</p>
             <ul className="mt-5 space-y-2.5">
               {p.funciones.map((f) => (
-                <li key={f} className="flex gap-3 text-sm text-fog">
-                  <Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-lime" />
+                <li key={f} className="flex gap-3 text-fog">
+                  <Check aria-hidden className="mt-1.5 h-4 w-4 shrink-0 text-lime" />
                   <span>{f}</span>
                 </li>
               ))}
@@ -156,11 +151,11 @@ export default async function Caso({ params }: Props) {
           </Reveal>
           {(p.resultado || p.logra) && (
             <Reveal delay={160}>
-              <div className="v2-glass h-full p-6" style={{ ["--glow" as string]: "rgba(182,255,0,0.12)" }}>
-                <h2 className="font-display text-v2-h3 font-bold tracking-heading text-white">
+              <div>
+                <h2 className="text-v2-h3 text-white">
                   {p.resultado ? t.resultado : t.logra}
                 </h2>
-                <p className="mt-3 leading-relaxed text-white">{p.resultado ?? p.logra}</p>
+                <p className="mt-3 text-white">{p.resultado ?? p.logra}</p>
               </div>
             </Reveal>
           )}
@@ -174,27 +169,27 @@ export default async function Caso({ params }: Props) {
       {p.puntajes && (
         <section aria-labelledby="puntajes" className="py-16 sm:py-24">
           <Container>
-            <div className="grid gap-8 rounded-[28px] border border-white/8 bg-surface-1 p-6 sm:p-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-12">
+            <div className="grid gap-8 rounded-card border border-white/8 bg-surface-1 p-6 sm:p-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-12">
               <div>
-                <h2 id="puntajes" className="font-display text-v2-h2 font-bold tracking-heading text-white">
-                  <Acento texto={t.puntajes.titulo} />
+                <h2 id="puntajes" className="text-v2-h2 text-white">
+                  {t.puntajes.titulo}
                 </h2>
                 <p className="mt-4 text-fog">{t.puntajes.texto}</p>
-                <dl className="mt-8 grid grid-cols-2 gap-3">
+                <dl className="mt-8 grid grid-cols-2 gap-6">
                   {completo && (
-                    <div className="rounded-frame border border-white/8 bg-noche/50 p-4">
+                    <div className="border-t border-white/12 pt-4">
                       <dt className="text-xs text-fog-dim">{t.puntajes.abre}</dt>
-                      <dd className="mt-1 font-display text-3xl font-extrabold tracking-heading text-lime">{p.puntajes.abreEnCelular}</dd>
+                      <dd className="mt-1 text-v2-h2 text-white">{p.puntajes.abreEnCelular}</dd>
                       <dd className="text-xs text-fog-dim">{t.puntajes.celular.toLowerCase()}</dd>
                     </div>
                   )}
-                  <div className="rounded-frame border border-white/8 bg-noche/50 p-4">
+                  <div className="border-t border-white/12 pt-4">
                     <dt className="text-xs text-fog-dim">
                       {t.puntajes.rendimiento} · {t.puntajes.escritorio.toLowerCase()}
                     </dt>
-                    <dd className="mt-1 font-display text-3xl font-extrabold tracking-heading text-white">
+                    <dd className="mt-1 text-v2-h2 text-white">
                       {p.puntajes.escritorio.rendimiento}
-                      <span className="text-base font-bold text-fog-dim">/100</span>
+                      <span className="text-base font-medium text-fog-dim">/100</span>
                     </dd>
                   </div>
                 </dl>
@@ -203,7 +198,7 @@ export default async function Caso({ params }: Props) {
                 </p>
               </div>
               <div>
-                <p className="text-sm font-semibold text-fog">{t.puntajes.celular}</p>
+                <p className="text-sm font-medium text-fog">{t.puntajes.celular}</p>
                 <div className="mt-4 flex flex-wrap justify-around gap-6">
                   {(
                     [
@@ -245,8 +240,8 @@ export default async function Caso({ params }: Props) {
           >
             <span>
               <span className="block text-sm text-fog-dim">{t.siguiente}</span>
-              <span className="mt-1 block font-display text-2xl font-bold tracking-heading text-white">{sig.nombre}</span>
-              <span className="mt-1 block text-sm text-fog">{sig.frase}</span>
+              <span className="mt-1 block text-v2-h3 text-white">{sig.nombre}</span>
+              <span className="mt-1 block text-fog">{sig.frase}</span>
             </span>
             <span className="hidden w-40 shrink-0 sm:block">
               <span className="v2-frame block aspect-[16/10]">

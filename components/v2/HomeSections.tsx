@@ -1,7 +1,5 @@
-import type { CSSProperties } from "react";
 import Reveal from "@/components/Reveal";
-import { GridBackground } from "@/components/ui/grid-background";
-import { Container, SectionHeader, Acento } from "./primitives";
+import { Container, SectionHeader } from "./primitives";
 import ScrollPaint from "./ScrollPaint";
 import ServicesBento from "./ServicesBento";
 import { pasos, problema, prueba, servicios } from "@/content/inicio";
@@ -55,53 +53,31 @@ export function ProofStrip() {
 
 type ProblemaItem = { icono: string; titulo?: string; texto: string };
 
-/**
- * Problema (D-066): tarjetas apiladas dentro de un panel (ref. Sergio, lista con caja de ícono).
- * El resaltado recorre las tarjetas una por una con animación CSS (opacidad), sin JS.
- */
+/** Problema (D-220): título a la izquierda y la lista con líneas finas; sin tarjetas ni números. */
 export function ProblemSection({
   id = "problema",
   titulo = problema.titulo,
   cierre = problema.cierre,
   items = problema.items,
 }: { id?: string; titulo?: string; cierre?: string; items?: ProblemaItem[] } = {}) {
-  const n = items.length;
   return (
-    <section aria-labelledby={id} className="relative isolate py-20 sm:py-28">
-      {/* Rejilla sutil con la luz detrás de las tarjetas (D-071) */}
-      <GridBackground orb="70% 50%" />
-      <Container className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-16">
+    <section aria-labelledby={id} className="py-20 sm:py-28">
+      <Container className="grid gap-10 lg:grid-cols-2 lg:gap-20">
         <Reveal>
-          <h2 id={id} className="font-display text-v2-h2 font-bold tracking-heading text-white">
-            <Acento texto={titulo} />
+          <h2 id={id} className="text-v2-h2 text-white">
+            {titulo}
           </h2>
           {cierre && <p className="mt-4 max-w-md text-v2-lead text-fog">{cierre}</p>}
         </Reveal>
 
         <Reveal variant="right">
-          <ul className="space-y-2 rounded-card border border-white/8 bg-surface-1/70 p-2 sm:p-3">
-            {items.map((item, i) => {
-              return (
-                <li
-                  key={item.texto}
-                  className="v2-problem v2-card relative flex items-center gap-4 overflow-hidden !rounded-frame p-3 sm:p-4"
-                  style={{ ["--i" as string]: i, ["--n" as string]: n } as CSSProperties}
-                >
-                  {/* resaltado que recorre las tarjetas */}
-                  <span aria-hidden className="v2-problem-hl pointer-events-none absolute inset-0 rounded-frame" />
-                  {/* D-147: número en vez de ícono (los íconos se veían "de IA") */}
-                  <span aria-hidden className="v2-problem-icon relative w-7 shrink-0 font-display text-sm font-bold tabular-nums">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="relative">
-                    {item.titulo && <span className="block font-semibold text-white">{item.titulo}</span>}
-                    <span className={item.titulo ? "mt-0.5 block text-sm leading-relaxed text-fog" : "block leading-relaxed text-white"}>
-                      {item.texto}
-                    </span>
-                  </span>
-                </li>
-              );
-            })}
+          <ul className="border-t border-white/12">
+            {items.map((item) => (
+              <li key={item.texto} className="border-b border-white/12 py-5">
+                {item.titulo && <h3 className="text-v2-h3 text-white">{item.titulo}</h3>}
+                <p className={item.titulo ? "mt-1.5 text-fog" : "text-v2-lead text-white"}>{item.texto}</p>
+              </li>
+            ))}
           </ul>
         </Reveal>
       </Container>
@@ -142,50 +118,44 @@ export function StepsSection({
   // Un paso se enciende cuando la línea llega a él: opacidad 0 → 1 en el último cuarto de su tramo.
   const encendido = (i: number) => `clamp(0, calc((var(--p) * ${tramos} - ${i}) * 4 + 1), 1)`;
   return (
-    <section aria-labelledby={id} className="relative isolate py-20 sm:py-28">
-      <GridBackground variant="lineas" orb="50% 60%" glow={0.1} />
+    <section aria-labelledby={id} className="py-20 sm:py-28">
       <Container>
         <SectionHeader id={id} title={titulo} subtitle={texto} />
         <ScrollPaint
           as="ol"
-          className="relative mt-12 grid gap-8 lg:grid-flow-col lg:auto-cols-fr lg:gap-3"
+          className="relative mt-12 grid gap-8 lg:grid-flow-col lg:auto-cols-fr lg:gap-8"
         >
           {/* Línea horizontal (escritorio): del centro del primer círculo al del último */}
           <span aria-hidden className="absolute left-[1.125rem] top-[1.125rem] hidden h-px bg-white/10 lg:block" style={{ width: largo }} />
           <span
             aria-hidden
-            className="absolute left-[1.125rem] top-[1.125rem] hidden h-[2px] origin-left bg-lime shadow-[0_0_12px_rgba(182,255,0,0.6)] lg:block"
+            className="absolute left-[1.125rem] top-[1.125rem] hidden h-[2px] origin-left bg-lime lg:block"
             style={{ width: largo, transform: "scaleX(var(--p))" }}
           />
           {/* Línea vertical (celular) */}
           <span aria-hidden className="absolute bottom-6 left-[1.125rem] top-4 w-px bg-white/10 lg:hidden" />
           <span
             aria-hidden
-            className="absolute bottom-6 left-[1.125rem] top-4 w-[2px] origin-top bg-lime shadow-[0_0_12px_rgba(182,255,0,0.6)] lg:hidden"
+            className="absolute bottom-6 left-[1.125rem] top-4 w-[2px] origin-top bg-lime lg:hidden"
             style={{ transform: "scaleY(var(--p))" }}
           />
 
           {items.map((p, i) => (
             <li key={p.titulo} className="relative flex gap-4 lg:flex-col lg:gap-5">
-              <span className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-surface-2 font-display text-sm font-bold text-fog">
+              <span className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-surface-2 font-display text-sm font-medium text-fog">
                 {p.marca ?? i + 1}
                 {/* versión encendida: círculo lima con número ink */}
                 <span
                   aria-hidden
-                  className="absolute inset-[-1px] flex items-center justify-center rounded-full bg-lime text-ink shadow-[0_0_18px_rgba(182,255,0,0.55)]"
+                  className="absolute inset-[-1px] flex items-center justify-center rounded-full bg-lime text-ink"
                   style={{ opacity: encendido(i) }}
                 >
                   {p.marca ?? i + 1}
                 </span>
               </span>
               <div className="pb-1">
-                <h3 className="relative font-display text-lg font-bold tracking-heading text-white/50">
-                  {p.titulo}
-                  <span aria-hidden className="absolute inset-0 text-white" style={{ opacity: encendido(i) }}>
-                    {p.titulo}
-                  </span>
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-fog">{p.texto}</p>
+                <h3 className="text-v2-h3 text-white">{p.titulo}</h3>
+                <p className="mt-2 max-w-md text-fog">{p.texto}</p>
               </div>
             </li>
           ))}

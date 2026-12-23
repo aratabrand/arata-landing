@@ -83,29 +83,28 @@ function Aviso() {
           <div className="rounded-[22px] border border-white/10 bg-surface-1 p-5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)]">
             <div>
               <div>
-                <h2 id="cookies-titulo" className="font-display text-base font-bold text-white">
+                <h2 id="cookies-titulo" className="font-display text-base font-medium text-white">
                   {t.titulo}
                 </h2>
-                <p className="mt-1.5 text-[0.82rem] leading-relaxed text-fog">{textoAviso(CLARITY_ACTIVO, PIXEL_ACTIVO)}</p>
+                <p className="mt-1.5 text-[0.82rem] text-fog">{textoAviso(CLARITY_ACTIVO, PIXEL_ACTIVO)}</p>
               </div>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-2">
-              <button type="button" onClick={() => decidir(true, true, true)} className="v2-primario h-11 rounded-full text-sm font-semibold">
+              <button type="button" onClick={() => decidir(true, true, true)} className="v2-primario h-11 rounded-full text-sm font-medium">
                 {t.aceptar}
               </button>
-              <button type="button" onClick={() => decidir(false, false, false)} className="h-11 rounded-full border border-white/15 bg-surface-2 text-sm font-semibold text-white transition-colors hover:border-white/30">
+              <button type="button" onClick={() => decidir(false, false, false)} className="h-11 rounded-full border border-white/15 bg-surface-2 text-sm font-medium text-white transition-colors hover:border-white/30">
                 {t.rechazar}
               </button>
-              <div className="col-span-2 flex items-center justify-center gap-4 text-sm">
+              <div className="col-span-2 flex items-center justify-center gap-3 whitespace-nowrap text-sm">
                 <button
                   type="button"
                   onClick={() => dialogo.current?.showModal()}
-                  className="h-10 font-medium text-white underline decoration-white/30 underline-offset-4 transition-colors hover:text-white"
+                  className="h-11 font-medium text-white underline decoration-white/30 underline-offset-4 transition-colors hover:text-white"
                 >
                   {t.preferencias}
                 </button>
-                <span aria-hidden className="text-white/20">·</span>
-                <Link href="/privacidad#cookies" className="inline-flex h-10 items-center text-fog underline decoration-white/20 underline-offset-4 transition-colors hover:text-white">
+                <Link href="/privacidad#cookies" className="inline-flex h-11 items-center text-fog underline decoration-white/20 underline-offset-4 transition-colors hover:text-white">
                   {t.enlace}
                 </Link>
               </div>
@@ -125,7 +124,7 @@ function Aviso() {
       >
         <div className="max-h-[85dvh] overflow-y-auto p-5 sm:p-7">
           <div className="flex items-start justify-between gap-4">
-            <h2 id="cookies-pref-titulo" className="font-display text-xl font-bold">
+            <h2 id="cookies-pref-titulo" className="font-display text-xl font-medium">
               {t.prefTitulo}
             </h2>
             <button
@@ -137,15 +136,15 @@ function Aviso() {
               <X className="h-5 w-5" aria-hidden />
             </button>
           </div>
-          <p className="mt-2 text-sm leading-relaxed text-fog">{t.prefIntro}</p>
+          <p className="mt-2 text-sm text-fog">{t.prefIntro}</p>
 
           <ul className="mt-6 space-y-3">
             <li className="rounded-frame border border-white/8 bg-noche/50 p-4">
               <div className="flex items-center justify-between gap-4">
-                <h3 className="font-semibold">{t.necesarias.titulo}</h3>
-                <span className="shrink-0 rounded-full bg-white/8 px-2.5 py-1 text-xs font-semibold text-fog">{t.necesarias.estado}</span>
+                <h3 className="font-medium">{t.necesarias.titulo}</h3>
+                <span className="shrink-0 rounded-full bg-white/8 px-2.5 py-1 text-xs font-medium text-fog">{t.necesarias.estado}</span>
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-fog">{t.necesarias.texto}</p>
+              <p className="mt-2 text-sm text-fog">{t.necesarias.texto}</p>
             </li>
             <Opcion id="cookies-medicion" titulo={t.medicion.titulo} texto={t.medicion.texto} activo={medicion} onCambiar={() => setMedicion((m) => !m)} />
             {CLARITY_ACTIVO && (
@@ -157,14 +156,14 @@ function Aviso() {
           </ul>
 
           <div className="mt-6 grid gap-2 sm:grid-cols-2">
-            <button type="button" onClick={() => decidir(medicion, navegacion, publicidad)} className="h-11 rounded-full border border-white/15 bg-surface-2 text-sm font-semibold transition-colors hover:border-white/30">
+            <button type="button" onClick={() => decidir(medicion, navegacion, publicidad)} className="h-11 rounded-full border border-white/15 bg-surface-2 text-sm font-medium transition-colors hover:border-white/30">
               {t.guardar}
             </button>
-            <button type="button" onClick={() => decidir(true, true, true)} className="v2-primario h-11 rounded-full text-sm font-semibold">
+            <button type="button" onClick={() => decidir(true, true, true)} className="v2-primario h-11 rounded-full text-sm font-medium">
               {t.aceptarTodas}
             </button>
           </div>
-          <p className="mt-4 text-xs leading-relaxed text-fog-dim">
+          <p className="mt-4 text-xs text-fog-dim">
             {CLARITY_ACTIVO || PIXEL_ACTIVO ? t.pieConClarity : t.pie}{" "}
             <Link href="/privacidad#cookies" className="underline underline-offset-4 hover:text-white">
               {t.enlace}
@@ -191,7 +190,7 @@ function Opcion({ id, titulo, texto, activo, onCambiar }: { id: string; titulo: 
   return (
     <li className="rounded-frame border border-white/8 bg-noche/50 p-4">
       <div className="flex items-center justify-between gap-4">
-        <h3 id={id} className="font-semibold">
+        <h3 id={id} className="font-medium">
           {titulo}
         </h3>
         <button
@@ -208,7 +207,7 @@ function Opcion({ id, titulo, texto, activo, onCambiar }: { id: string; titulo: 
           />
         </button>
       </div>
-      <p className="mt-2 text-sm leading-relaxed text-fog">{texto}</p>
+      <p className="mt-2 text-sm text-fog">{texto}</p>
     </li>
   );
 }

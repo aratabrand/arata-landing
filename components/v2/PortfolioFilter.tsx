@@ -19,7 +19,7 @@ export default function PortfolioFilter({
   return (
     <>
       <div role="group" aria-label="Filtrar por tipo" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
-        {filtros.map((f) => {
+        {filtros.filter((f) => !f.tipo || cards.some((c) => c.tipos.includes(f.tipo!))).map((f) => {
           const on = activo === f.tipo;
           const n = f.tipo ? cards.filter((c) => c.tipos.includes(f.tipo!)).length : cards.length;
           return (
@@ -30,7 +30,7 @@ export default function PortfolioFilter({
               onClick={() => setActivo(f.tipo)}
               className={cn(
                 "inline-flex h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors",
-                on ? "border-white bg-white text-ink" : "border-white/20 bg-gradient-to-b from-[#151517] to-[#070708] text-fog hover:border-white/35 hover:text-white"
+                on ? "border-lime bg-lime text-ink" : "border-white/20 text-fog hover:border-white/35 hover:text-white"
               )}
             >
               {f.label}
@@ -42,7 +42,7 @@ export default function PortfolioFilter({
       <p className="sr-only" aria-live="polite">
         {visibles.length} proyectos
       </p>
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+      <ul className="mt-10 grid gap-x-6 gap-y-14 sm:grid-cols-2">
         {visibles.map((c) => (
           <li key={c.key} className="v2-pop is-open h-full">
             {c.node}

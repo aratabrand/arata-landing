@@ -1,6 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
 import Reveal from "@/components/Reveal";
-import { GridBackground } from "@/components/ui/grid-background";
 import { Container, SectionHeader } from "./primitives";
 import type { Incluye } from "@/content/servicios";
 import { cn } from "@/lib/utils";
@@ -789,8 +788,7 @@ export default function IncludesBento({
   pie?: ReactNode;
 }) {
   return (
-    <section aria-labelledby={id} className="relative isolate py-20 sm:py-28">
-      <GridBackground orb="50% 45%" />
+    <section aria-labelledby={id} className="py-20 sm:py-28">
       <Container>
         <SectionHeader id={id} title={titulo} />
         <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-flow-dense lg:grid-cols-4">
@@ -803,12 +801,12 @@ export default function IncludesBento({
                 <article
                   className={cn(
                     "flex h-full flex-col overflow-hidden rounded-card border bg-surface-1 p-5",
-                    clave ? "border-lime/30 shadow-[0_0_40px_-12px_rgba(182,255,0,0.35)]" : "border-white/8"
+                    clave ? "border-lime/30" : "border-white/8"
                   )}
                 >
                   <div className={cn("flex flex-1 items-center justify-center", celda.alto)}>{Ilus ? <Ilus /> : null}</div>
-                  <h3 className="mt-4 font-display text-lg font-bold tracking-heading text-white">{it.titulo}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-fog">{it.texto}</p>
+                  <h3 className="mt-4 text-v2-h3 text-white">{it.titulo}</h3>
+                  <p className="mt-1.5 text-sm text-fog">{it.texto}</p>
                 </article>
               </Reveal>
             );

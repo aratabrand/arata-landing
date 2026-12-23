@@ -76,7 +76,7 @@ export default function ShowcaseCarousel({ items, slides }: { items: SlideMeta[]
       </Link>
 
       {/* Barra de progreso segmentada */}
-      <div className="mt-1 flex gap-1.5 px-1" role="group" aria-label="Elegir proyecto">
+      <div className="mt-1 flex gap-1.5" role="group" aria-label="Elegir proyecto">
         {items.map((it, i) => (
           <button
             key={it.slug}
@@ -103,17 +103,17 @@ export default function ShowcaseCarousel({ items, slides }: { items: SlideMeta[]
         ))}
       </div>
 
-      <div className="flex flex-col gap-3 px-3 pb-3 pt-3 sm:flex-row sm:items-end sm:justify-between sm:px-4">
+      <div className="flex flex-col gap-3 pt-3 sm:flex-row sm:items-end sm:justify-between">
         <div aria-live="polite">
-          <p className="text-xs font-semibold text-fog">{p.etiqueta}</p>
-          <h3 className="mt-1 font-display text-v2-h3 font-bold tracking-heading text-white">{p.nombre}</h3>
-          <p className="mt-1 max-w-lg text-sm text-fog">{p.frase}</p>
+          <h3 className="text-v2-h3 text-white">{p.nombre}</h3>
+          <p className="text-fog-dim">{p.etiqueta}</p>
+          <p className="mt-2 max-w-lg text-fog">{p.frase}</p>
         </div>
         <Link
           href={`/portafolio/${p.slug}`}
-          className="inline-flex h-11 shrink-0 items-center gap-1.5 text-sm font-semibold text-white hover:text-lime"
+          className="inline-flex h-11 shrink-0 items-center font-medium text-white underline decoration-white/30 underline-offset-4 hover:text-lime"
         >
-          Ver caso <ArrowRight aria-hidden className="h-4 w-4" />
+          Ver caso
         </Link>
       </div>
     </div>

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Check } from "./iconos";
 import Reveal from "@/components/Reveal";
-import { GridBackground } from "@/components/ui/grid-background";
 import BotonWhatsapp from "./BotonWhatsapp";
 import { Button } from "./Button";
 import { IconoMarca } from "./IconosMarca";
@@ -32,15 +31,22 @@ export function PricingCard({ paquete }: { paquete: Paquete }) {
       )}
     >
       {rec && (
-        <span className="v2-pildora absolute -top-3 left-6 px-3 py-1 text-xs font-semibold">
+        <span className="v2-pildora absolute -top-3 left-6 px-3 py-1 text-xs font-medium">
           Recomendado
         </span>
       )}
       {paquete.icono && <IconoMarca icono={paquete.icono} className="mb-4 h-9 w-9" />}
-      <h3 className="font-display text-xl font-bold tracking-heading text-white">{paquete.nombre}</h3>
-      {/* D-162: el precio en lima solo si es un número ("Desde 400 USD"); "Lo cotizamos contigo" va en blanco */}
-      <p className={`mt-5 font-display text-[2.4rem] font-extrabold leading-none tracking-display ${/\d/.test(paquete.precio) ? "text-lime" : "text-white"}`}>
-        {paquete.precio}
+      <h3 className="text-v2-h3 text-white lg:min-h-[2lh]">{paquete.nombre}</h3>
+      {/* «Desde» pequeño y la cifra grande, siempre en una línea (D-220) */}
+      <p className="mt-5 text-white">
+        {paquete.precio.startsWith("Desde ") ? (
+          <>
+            <span className="block text-fog">Desde </span>
+            <span className="block whitespace-nowrap text-v2-h2">{paquete.precio.slice(6)}</span>
+          </>
+        ) : (
+          <span className="text-v2-h2">{paquete.precio}</span>
+        )}
       </p>
       {paquete.nota && <p className="mt-2 text-sm text-fog-dim">{paquete.nota}</p>}
 
@@ -49,16 +55,16 @@ export function PricingCard({ paquete }: { paquete: Paquete }) {
 
       <ul className="mt-6 space-y-3 border-t border-white/8 pt-6">
         {paquete.incluye.map((item) => (
-          <li key={item} className="flex gap-3 text-sm text-fog">
+          <li key={item} className="flex gap-3 text-fog">
             {/* D-176: el chulo va dentro de un círculo lima para que se vea más */}
-            <span aria-hidden className="mt-px grid h-[1.125rem] w-[1.125rem] shrink-0 place-items-center rounded-full bg-lime">
+            <span aria-hidden className="mt-1 grid h-[1.125rem] w-[1.125rem] shrink-0 place-items-center rounded-full bg-lime">
               <Check weight="bold" className="h-2.5 w-2.5 text-[#03010b]" />
             </span>
             <span>{item}</span>
           </li>
         ))}
       </ul>
-      {paquete.adicional && <p className="mt-6 text-xs leading-relaxed text-fog-dim">{paquete.adicional}</p>}
+      {paquete.adicional && <p className="mt-6 text-sm text-fog-dim">{paquete.adicional}</p>}
     </article>
   );
 }
@@ -70,8 +76,8 @@ export function PricingBanner({ paquete }: { paquete: Paquete }) {
       <div className="flex items-center gap-4 lg:w-[28%] lg:shrink-0">
         {paquete.icono && <IconoMarca icono={paquete.icono} className="h-10 w-10 shrink-0" />}
         <div>
-          <h3 className="font-display text-xl font-bold tracking-heading text-white">{paquete.nombre}</h3>
-          <p className="mt-1 font-display text-2xl font-extrabold leading-tight tracking-display text-white">{paquete.precio}</p>
+          <h3 className="text-v2-h3 text-white">{paquete.nombre}</h3>
+          <p className="mt-1 text-fog">{paquete.precio}</p>
         </div>
       </div>
       {/* Lo primero que incluye va como frase; el resto, en una fila de checks */}
@@ -171,7 +177,7 @@ function SplitRingIcon() {
         transform="rotate(90 50 50)"
         style={{ ["--to" as string]: 0, transitionDelay: "0.9s" }}
       />
-      <text x="50" y="55" textAnchor="middle" fontSize="15" fontWeight="800" fill="#FFFFFF" fontFamily="var(--font-display)">
+      <text x="50" y="55" textAnchor="middle" fontSize="15" fontWeight="500" fill="#FFFFFF" fontFamily="var(--font-display)">
         50/50
       </text>
     </svg>
@@ -199,7 +205,7 @@ function MaintenanceIcon() {
         transform="rotate(-90 50 50)"
         style={{ ["--to" as string]: 85 }}
       />
-      <text x="50" y="56" textAnchor="middle" fontSize="17" fontWeight="800" fill="#FFFFFF" fontFamily="var(--font-display)">
+      <text x="50" y="56" textAnchor="middle" fontSize="17" fontWeight="500" fill="#FFFFFF" fontFamily="var(--font-display)">
         15%
       </text>
     </svg>
@@ -245,8 +251,8 @@ export function Assurances({
               <div className="flex h-24 items-center justify-start">
                 <Icon />
               </div>
-              <h3 className="mt-4 font-display text-xl font-bold tracking-heading text-white">{a.titulo}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-fog">{a.texto}</p>
+              <h3 className="mt-4 text-v2-h3 text-white">{a.titulo}</h3>
+              <p className="mt-2 text-fog">{a.texto}</p>
             </article>
           </Reveal>
         );
@@ -257,9 +263,7 @@ export function Assurances({
 
 export default function PricingSection() {
   return (
-    <section id="precios" aria-labelledby="precios-titulo" className="relative isolate scroll-mt-20 py-20 sm:py-28">
-      {/* Luz detrás de la tarjeta recomendada (D-071) */}
-      <GridBackground orb="50% 38%" />
+    <section id="precios" aria-labelledby="precios-titulo" className="scroll-mt-20 py-20 sm:py-28">
       <Container>
         <SectionHeader id="precios-titulo" title={precios.titulo} />
         <div className="mt-12 grid gap-5 lg:grid-cols-3 lg:items-stretch">
@@ -285,7 +289,7 @@ export default function PricingSection() {
 
         <p className="mt-8 text-center text-fog">
           {precios.ayuda}{" "}
-          <Link href={AGENDAR} className="font-semibold text-white underline decoration-white/30 underline-offset-4 hover:text-lime">
+          <Link href={AGENDAR} className="font-medium text-white underline decoration-white/30 underline-offset-4 hover:text-lime">
             {precios.ayudaCta}
           </Link>
         </p>

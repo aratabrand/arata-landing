@@ -179,12 +179,12 @@ function ToolGlyph({ index }: { index: number }) {
 function Camino({ titulo, texto, precio, boton, href }: { titulo: string; texto: string; precio: string; boton: string; href: string }) {
   return (
     <>
-      <h3 className="font-display text-v2-h3 font-bold tracking-heading text-white">{titulo}</h3>
-      <p className="mt-2 leading-relaxed text-fog">{texto}</p>
+      <h3 className="text-v2-h3 text-white">{titulo}</h3>
+      <p className="mt-2 text-fog">{texto}</p>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
-        <p className={/\d/.test(precio) ? "font-semibold text-lime" : "font-semibold text-white"}>{precio}</p>
-        <Link href={href} className="inline-flex h-11 items-center gap-1.5 text-sm font-semibold text-white hover:text-lime">
-          {boton} <ArrowRight aria-hidden className="h-4 w-4" />
+        <p className={/\d/.test(precio) ? "font-medium text-lime" : "font-medium text-white"}>{precio}</p>
+        <Link href={href} className="inline-flex h-11 items-center font-medium text-white underline decoration-white/30 underline-offset-4 hover:text-lime">
+          {boton}
         </Link>
       </div>
     </>
@@ -306,8 +306,8 @@ function FlowCard({ uid, reduced, inView }: { uid: string; reduced: boolean; inV
             <g transform="translate(12,12)">
               <Mark size={18} />
             </g>
-            <text x="37" y="25.5" fontSize="8" letterSpacing="1" fontWeight="700" fill="#FFFFFF" fontFamily="var(--font-body)">
-              TU CATÁLOGO
+            <text x="37" y="25.5" fontSize="8" fontWeight="500" fill="#FFFFFF" fontFamily="var(--font-body)">
+              Tu catálogo
             </text>
           </g>
 
@@ -319,8 +319,8 @@ function FlowCard({ uid, reduced, inView }: { uid: string; reduced: boolean; inV
                   <rect width="138" height="102" rx="5" fill="#111113" stroke="var(--ab-line-strong)" />
                   {k === 0 && (
                     <>
-                      <text x="10" y="16" fontSize="7" fill="#A1A1AA" fontFamily="ui-monospace,monospace">
-                        {`PEDIDO #${pedido}`}
+                      <text x="10" y="16" fontSize="7" fill="#A1A1AA" fontFamily="var(--font-body)">
+                        {`Pedido #${pedido}`}
                       </text>
                       <g transform="translate(112,8)" fill="none" stroke="#B6FF00" strokeWidth="1.2" strokeLinecap="round">
                         <path d="M1.5 9.5 2.4 7A5 5 0 1 1 4.6 9z" />
@@ -424,8 +424,8 @@ function ConnectionsCard({ reduced }: { reduced: boolean }) {
               </text>
             </g>
           ))}
-          <text x="150" y="112" textAnchor="middle" fontSize="7" fill="#8E8E96" fontFamily="ui-monospace,monospace">
-            {on >= 0 ? `conectando · ${c.conexiones[on].toLowerCase()}` : "4 conectados"}
+          <text x="150" y="112" textAnchor="middle" fontSize="7" fill="#8E8E96" fontFamily="var(--font-body)">
+            {on >= 0 ? `Conectando ${c.conexiones[on]}` : "4 conectados"}
           </text>
         </svg>
         <div className="mt-auto">
@@ -478,8 +478,8 @@ function DataCard({ uid, reduced }: { uid: string; reduced: boolean }) {
               <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
             </linearGradient>
           </defs>
-          <text x="14" y="10" fontSize="7" fill="#8E8E96" fontFamily="ui-monospace,monospace">
-            EJEMPLO · VENTAS POR SEMANA
+          <text x="14" y="10" fontSize="7" fill="#8E8E96" fontFamily="var(--font-body)">
+            Ejemplo: ventas por semana
           </text>
           {[0.3, 0.55, 0.8].map((g) => (
             <line key={g} x1="14" x2={W - 14} y1={H * g} y2={H * g} stroke="var(--ab-line)" />
@@ -491,8 +491,8 @@ function DataCard({ uid, reduced }: { uid: string; reduced: boolean }) {
           <circle cx={p[0]} cy={p[1]} r="3.4" fill="#B6FF00" stroke="#0B0B0D" strokeWidth="1.5" />
           <g transform={`translate(${clamp(p[0], 40, W - 40)},${p[1] < 34 ? p[1] + 22 : p[1] - 12})`}>
             <rect x="-30" y="-11" width="60" height="15" rx="3" fill="#B6FF00" />
-            <text x="0" y="-1" textAnchor="middle" fontSize="7.5" fill="#03010B" fontFamily="ui-monospace,monospace">
-              {`sem ${i + 1} ${pct >= 0 ? "+" : ""}${pct}%`}
+            <text x="0" y="-1" textAnchor="middle" fontSize="7.5" fill="#03010B" fontFamily="var(--font-body)">
+              {`Semana ${i + 1}`}
             </text>
           </g>
         </svg>
@@ -535,7 +535,7 @@ const AB_CSS = `
 .ab-frame-hover:hover>.ab-c-bl{transform:translate(-3px,3px)}
 .ab-frame-hover:hover>.ab-c-br{transform:translate(3px,3px)}
 .ab-card{flex:1;display:flex;flex-direction:column;gap:14px;padding:clamp(14px,2vw,22px);background:#0f0f12;border:1px solid rgba(255,255,255,.13);border-radius:18px;overflow:hidden;transition:border-color .3s,box-shadow .35s}
-.ab-card:hover{border-color:var(--ab-line-strong);box-shadow:0 0 0 1px rgba(255,255,255,0.113),0 24px 60px -30px rgba(255,255,255,0.248)}
+.ab-card:hover{border-color:var(--ab-line-strong);box-shadow:0 0 0 1px rgba(255,255,255,0.113)}
 .ab-diagram{width:100%;height:auto;overflow:visible}
 .ab-flow{stroke:var(--ab-line-strong);fill:none;stroke-width:1.2;transition:stroke .3s}
 .ab-flow-on{stroke:#B6FF00}
