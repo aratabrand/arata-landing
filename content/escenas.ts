@@ -15,7 +15,7 @@ const e = (n: string) => `/escenas/${n}.webp`;
 
 export const notaEscenas = "Fotos y datos de ejemplo.";
 
-const fotos: Escena = { src: e("fotos"), foco: "50% 70%", aviso: ["Mensaje nuevo", "¿Y ese cuánto vale?"], dato: ["Fotos enviadas hoy", "47"] };
+const fotos: Escena = { src: e("mesa"), foco: "50% 70%", aviso: ["Mensaje nuevo", "¿Y ese cuánto vale?"], dato: ["Fotos enviadas hoy", "47"] };
 
 export const escenasInicio: Record<string, Escena> = {
   google: { src: e("busca"), foco: "50% 75%", aviso: ["Búsqueda en Google", "Salen otros tres negocios. El tuyo no."], dato: ["Tu negocio", "No aparece"] },

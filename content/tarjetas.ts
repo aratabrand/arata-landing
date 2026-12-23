@@ -89,7 +89,7 @@ export const tarjetas: Record<"tienda" | "paginas" | "empresas" | "sistemas", Re
   sistemas: {
     inventario: { src: f("bodega"), ancha: true, foco: "50% 60%", pieza: { tipo: "lista", titulo: "Un solo inventario", filas: [["Local", "26"], ["Tienda en línea", "26"]], pie: "Se vende en uno y baja en los dos" } },
     reservas: { src: f("barberia"), foco: "50% 60%", pieza: { tipo: "lista", titulo: "Cita apartada", estado: "Sábado", filas: [["Corte", "10:00 a. m."]] } },
-    menu: { src: f("restaurante"), pieza: { tipo: "lista", titulo: "Tu carta", filas: [["Pasta de la casa", cop("32.000")], ["Lomo al carbón", cop("48.000")]] } },
+    menu: { src: f("carta"), pieza: { tipo: "lista", titulo: "Tu carta", filas: [["Pasta de la casa", cop("32.000")], ["Lomo al carbón", cop("48.000")]] } },
     clientes: { src: f("equipo"), foco: "50% 60%", pieza: { tipo: "lista", titulo: "Laura M.", estado: "Vuelve seguido", filas: [["Compras", "5"], ["Última", "Hace 6 días"]] } },
     mayor: { src: f("mayor"), ancha: true, foco: "50% 70%", pieza: { tipo: "lista", titulo: "Pedido por mayor", filas: [["100 × Cable C", "Precio mayorista"]] } },
     otros: { src: f("vidrio-cubos") },
