@@ -18,7 +18,11 @@ export const paginasWeb = {
     tituloSigue: "lista en 5 días.",
     texto:
       "Hecha primero para el celular, rápida y lista para Google. Quien entra entiende qué haces y te escribe al WhatsApp con un toque.",
-    datos: [`Desde ${PRECIO_PAGINA.texto}`, "Pagas la mitad para arrancar", "5 días hábiles"],
+    datos: [
+      { titulo: `Desde ${PRECIO_PAGINA.texto}`, texto: "IVA incluido, con el dominio y el hosting del primer año." },
+      { titulo: "Pagas la mitad para arrancar", texto: `Arrancas con ${PRECIO_PAGINA.arranque} y pagas el resto cuando te la entregamos funcionando.` },
+      { titulo: "Lista en 5 días hábiles", texto: "Con 2 rondas de ajustes y la capacitación para que la manejes tú." },
+    ],
     casos: ["danrodedm"],
   },
   paraQuien: {
@@ -48,6 +52,7 @@ export const paginasWeb = {
     etiqueta: "Adicional",
     titulo: "¿Quieres cambiar textos y fotos tú mismo?",
     texto: "Te cotizamos un panel, que también te muestra las métricas de tu negocio.",
+    ejemplo: "Café recién tostado",
   },
   comparacion: {
     titulo: "¿Y si la hago yo con una plantilla?",

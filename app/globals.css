@@ -99,6 +99,25 @@
     padding-inline: var(--lado);
     scrollbar-width: none;
     overscroll-behavior-x: contain;
+    /* Las tarjetas entran y salen difuminadas (D-223) */
+    --difumina: clamp(1.75rem, 11vw, 13rem);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--difumina), #000 calc(100% - var(--difumina)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--difumina), #000 calc(100% - var(--difumina)), transparent);
+  }
+  @media (prefers-reduced-motion: reduce) { .v2-tira { --difumina: 1rem; } }
+
+  /* Portada del Inicio (D-223): sombra detrás del título (arriba) y de los textos (abajo); el centro muestra el fondo */
+  .v2-sombra-portada {
+    background:
+      linear-gradient(to bottom, rgba(2, 1, 4, 0.8), rgba(2, 1, 4, 0.55) 34%, transparent 56%),
+      linear-gradient(to top, #020104, rgba(2, 1, 4, 0.72) 22%, transparent 58%);
+  }
+  @media (max-width: 1023px) {
+    .v2-sombra-portada {
+      background:
+        linear-gradient(to bottom, rgba(2, 1, 4, 0.75), rgba(2, 1, 4, 0.45) 28%, transparent 38%),
+        linear-gradient(to top, #020104, rgba(2, 1, 4, 0.72) 45%, rgba(2, 1, 4, 0.6) 58%, transparent 72%);
+    }
   }
   .v2-tira::-webkit-scrollbar { display: none; }
   @media (hover: hover) {
@@ -584,6 +603,32 @@
   opacity: 1;
   transform: none;
   filter: none;
+}
+
+/* Entrada atada al scroll (D-223): cada pieza aparece poco a poco mientras se baja y se devuelve al subir.
+   La mueve el navegador fuera del hilo principal, sin JavaScript. Donde no existe (Firefox), queda la entrada de arriba.
+   --turno atrasa cada pieza de un grupo para que entren escalonadas. Ojo: view() busca el contenedor con scroll más
+   cercano, así que una sección con Reveal adentro usa overflow-clip, nunca overflow-hidden. */
+@keyframes v2-aparece {
+  from { opacity: 0; transform: translateY(56px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal,
+    .reveal.is-visible {
+      animation: v2-aparece linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--turno, 0) * 28px) entry calc(min(100%, 19rem) + var(--turno, 0) * 28px);
+      transition: none;
+    }
+    .v2-escalera { view-timeline: --escalera block; }
+    .v2-escalera .v2-pieza {
+      animation: v2-aparece linear both;
+      animation-timeline: --escalera;
+      animation-range: entry calc(20% + var(--turno, 0) * 22%) entry calc(60% + var(--turno, 0) * 22%);
+    }
+  }
 }
 
 /* Onda al hacer clic en el fondo del hero (compuesta: transform + opacity) */

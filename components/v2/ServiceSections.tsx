@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "./iconos";
 import Reveal from "@/components/Reveal";
+import EditorEjemplo from "./EditorEjemplo";
+import Titulo from "./Titulo";
 import { Button } from "./Button";
 import { Container, Entrada, SectionHeader, ENLACE_TEXTO } from "./primitives";
 import ProjectPreview from "./ProjectPreview";
@@ -161,20 +163,18 @@ export function PriceBar({
 
 /* ── Adicional: panel ─────────────────────────────────────────────────── */
 
-export function AddonCallout({ etiqueta, titulo, texto }: { etiqueta: string; titulo: string; texto: string }) {
+export function AddonCallout({ etiqueta, titulo, texto, ejemplo }: { etiqueta: string; titulo: string; texto: string; ejemplo: string }) {
   return (
     <section aria-labelledby="adicional" className="py-6 sm:py-10">
       <Container>
-        <Reveal>
-          <div
-            className="v2-card p-6 sm:p-8"
-          >
-            <h2 id="adicional" className="text-v2-h3 text-white">
-              {titulo}
-            </h2>
-            <Entrada etiqueta={etiqueta} texto={texto} className="mt-2 max-w-2xl" />
+        {/* Las piezas entran una tras otra mientras se baja y se devuelven al subir (.v2-escalera, D-223) */}
+        <div className="v2-card v2-escalera grid gap-8 p-5 sm:p-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-12 lg:p-10">
+          <div className="max-lg:px-1">
+            <Titulo id="adicional" texto={titulo} />
+            <Entrada etiqueta={etiqueta} texto={texto} className="mt-4 max-w-md" />
           </div>
-        </Reveal>
+          <EditorEjemplo titulo={ejemplo} />
+        </div>
       </Container>
     </section>
   );
@@ -200,7 +200,7 @@ export function CaseCard({
   /** La primera tarjeta visible al abrir la página es el LCP: se precarga. */
   priority?: boolean;
 }) {
-  const Titulo = nivel;
+  const Nivel = nivel;
   const clases = "flex h-full flex-col";
   const vista = (
     <ProjectPreview
@@ -217,7 +217,7 @@ export function CaseCard({
         <div className="v2-frame relative aspect-[16/10]">{vista}</div>
       )}
       <div className="flex flex-1 flex-col pt-5">
-                <Titulo className="text-v2-h3 text-white">{proyecto.nombre}</Titulo>
+                <Nivel className="text-v2-h3 text-white">{proyecto.nombre}</Nivel>
         <p className="text-fog-dim">{proyecto.etiqueta}</p>
         <p className="mt-3 max-w-xl flex-1 text-fog">{frase ?? proyecto.frase}</p>
         {enlace && (

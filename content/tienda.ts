@@ -19,7 +19,11 @@ export const tienda = {
     tituloSigue: "Los pedidos te llegan al WhatsApp.",
     texto:
       "Tus productos con precio, en un solo enlace. El cliente arma su pedido y te llega ordenado. Nosotros la montamos y te enseñamos a manejarla desde el celular.",
-    datos: [`Desde ${PRECIO_TIENDA.texto}`, "Pagas la mitad para arrancar", "Lista en 5 días hábiles"],
+    datos: [
+      { titulo: `Desde ${PRECIO_TIENDA.texto}`, texto: "IVA incluido, con el dominio y el hosting del primer año." },
+      { titulo: "Pagas la mitad para arrancar", texto: `Arrancas con ${PRECIO_TIENDA.arranque} y pagas el resto cuando te la entregamos funcionando.` },
+      { titulo: "Lista en 5 días hábiles", texto: "Te subimos los primeros 30 productos y te enseñamos a manejarla." },
+    ],
     // Ilustración, no un pedido real: en pantalla dice «Ejemplo»
     pedido: {
       etiqueta: "Ejemplo",

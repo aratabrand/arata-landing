@@ -2,7 +2,7 @@
 
 | Estado | Versión | Última actualización | Aprueba |
 |---|---|---|---|
-| Vigente (hasta D-222) | 2.3 | 23 dic 2026 | Sergio |
+| Vigente (hasta D-223) | 2.4 | 23 dic 2026 | Sergio |
 
 **Es la fuente única para todos los productos de Arata San**: el sitio (aratasan.com) y el panel (`panel.aratasan.com`). Todo producto nuevo arranca de aquí. Este documento dice **solo lo que está vigente**; las decisiones reemplazadas están en [`decisiones-archivo.md`](decisiones-archivo.md).
 
@@ -137,10 +137,13 @@ Todas las letras van auto-hospedadas con `next/font/local`. Los campos de formul
 | **Recuadro interno** | Superficie 2 suave con borde fino (formularios dentro de una tarjeta) | — | `.pn-interno` |
 | **Título de sección con número** | Punto (`dato`, o ámbar si hay que atender) + título + número en píldora | — | Interesados |
 | **Cifras grandes** | Panel: **lima** en oscuro, tinta en claro. Sitio: blanco; lima solo en datos cortos | precios, cifras | `.pn-cifra` |
-| **Tabla** | Marco gris `#17171A` de 20 px con franja (título a la izquierda, dato corto a la derecha) y cuerpo negro `#0A0A0C` de 15 px; filas con líneas muy finas; **nuestra columna va entera en lima con texto tinta** (en celular, nuestro renglón; D-222). En celular cada fila se abre en bloque (D-221) | `.v2-tabla`, `.v2-tabla-franja`, `.v2-tabla-cuerpo`, `.v2-ficha` | — |
-| **Carrusel de tarjetas** | Dos líneas que avanzan despacio en sentido contrario, sin fin. Foto a sangre, pieza de vidrio arriba, título y texto abajo; dos anchos (20 y 30 rem; 17 y 21 en celular). Se mueve con el dedo, arrastrando, con el teclado o con dos flechas en computador, que aquí sí llevan ícono porque no tienen texto. Se detiene al pasar por encima: borde lima y la foto se acerca un 7 %; en celular lo hace la tarjeta que pasa por el centro (D-222) | `components/v2/Tarjetas.tsx`, `Carrusel.tsx` | — |
+| **Tabla** | Marco gris `#17171A` de 20 px con franja (título a la izquierda, dato corto a la derecha) y cuerpo negro `#0A0A0C` de 15 px; filas con líneas muy finas; **nuestra columna va apenas más clara (blanco al 4,5 %) con el texto en blanco**, sin lima (en celular, nuestro renglón; D-223). En celular cada fila se abre en bloque (D-221) | `.v2-tabla`, `.v2-tabla-franja`, `.v2-tabla-cuerpo`, `.v2-ficha` | — |
+| **Carrusel de tarjetas** | Dos líneas que avanzan despacio en sentido contrario, sin fin. Foto a sangre, pieza de vidrio arriba, título y texto abajo; dos anchos (20 y 30 rem; 17 y 21 en celular). Se mueve con el dedo, arrastrando, con el teclado o con dos flechas en computador, que aquí sí llevan ícono porque no tienen texto. Se detiene al pasar por encima: borde lima y la foto se acerca un 7 %; en celular lo hace la tarjeta que pasa por el centro (D-222). Las tarjetas entran y salen difuminadas en los bordes (D-223) | `components/v2/Tarjetas.tsx`, `Carrusel.tsx` | — |
 | **Lista con foto** | Se toca un punto: línea de abajo lima de 2 px que se dibuja de izquierda a derecha, y la foto cambia. Sobre la foto, un aviso de vidrio arriba y un dato en tarjeta blanca abajo; debajo, «Fotos y datos de ejemplo» (D-222) | `components/v2/PuntosInteractivos.tsx`, `content/escenas.ts` | — |
-| **Datos de portada** | Cajitas de vidrio de 14 px con chulo lima. No son píldora porque no se tocan (D-222) | `DatosClave` | — |
+| **Datos de portada** | Una tarjeta de vidrio debajo de los botones: línea de avance blanca arriba, dos flechas, `01/04`, dato y explicación. Pasa sola cada 5 s; se detiene con el mouse encima y para siempre al usar las flechas (D-223) | `DatosPortada` | — |
+| **Equipo** | Nombres grandes en filas con línea fina y el cargo a la derecha. Al pasar el mouse, el nombre se pone lima, los demás se apagan y sale la foto inclinada sobre una hoja lima, siguiendo el cursor. En celular la foto va fija. Solo fotos reales (D-223) | `components/v2/Equipo.tsx` | — |
+| **Ejemplo que se edita** | Página de ejemplo, panel de vidrio y visitas en tarjeta blanca; escribir el título o tocar una foto cambia la página. Siempre con la palabra «Ejemplo» (D-223) | `components/v2/EditorEjemplo.tsx` | — |
+| **Entrada con el scroll** | Cada pieza aparece poco a poco mientras se baja y se devuelve al subir; en grupo, escalonadas. Sin JavaScript. Una sección con `Reveal` adentro usa `overflow-clip`, nunca `overflow-hidden` (D-223) | `components/Reveal.tsx`, `.v2-escalera` | — |
 | **Título de sección** | Se despliega letra por letra al llegar (45 ms entre letras, un segundo como máximo). El `h1` no se anima. Todo `h2` va con este componente (D-222) | `components/v2/Titulo.tsx` | — |
 | **Gráfico** | ActivityRibbon: curva y punto en lima sobre líneas punteadas, número grande que rueda. Datos inventados siempre con la palabra «Ejemplo» (D-222) | `components/ui/activity-ribbon.tsx` | — |
 | **Vidrio** | Oscuro al 50 % con desenfoque de 16 px y borde al 18 %. Solo sobre una foto o una pantalla | `.v2-vidrio` | — |
@@ -160,7 +163,7 @@ Las piezas que existen en los dos productos están **copiadas, no compartidas**:
 
 | | Sitio | Panel |
 |---|---|---|
-| Fondo | `#020104` liso (D-220). Única excepción: «Ghost Fibers» en la portada del Inicio (`FondoFibras`), que se carga después de la página (D-221) | `noche` + `canvas` |
+| Fondo | `#020104` liso (D-220). Única excepción: «Gradient Blinds» en la portada del Inicio (`FondoPortada`), que se carga después de la página y lleva sombra detrás de los textos; sin tarjeta gráfica, imagen fija (D-223) | `noche` + `canvas` |
 | Luces | No | Brillo lima suave al pie de la barra lateral |
 
 ---

@@ -54,7 +54,7 @@ export default function CasosExito({
     <section
       id={id}
       {...(sinTitulo ? { "aria-label": casosExito.titulo } : { "aria-labelledby": `${id}-titulo` })}
-      className={cn("relative scroll-mt-20 overflow-hidden", sinTitulo ? "pb-20 sm:pb-28" : "py-20 sm:py-28")}
+      className={cn("relative scroll-mt-20 overflow-clip", sinTitulo ? "pb-20 sm:pb-28" : "py-20 sm:py-28")}
     >
       <Container className="relative">
         {!sinTitulo && (

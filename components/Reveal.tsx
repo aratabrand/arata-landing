@@ -38,7 +38,7 @@ export default function Reveal({
     <Tag
       ref={ref}
       className={`reveal v-${variant} ${visible ? "is-visible" : ""} ${className}`}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+      style={delay ? ({ transitionDelay: `${delay}ms`, "--turno": delay / 90 } as React.CSSProperties) : undefined}
     >
       {children}
     </Tag>

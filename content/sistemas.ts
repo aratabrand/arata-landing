@@ -11,7 +11,11 @@ export const sistemas = {
     titulo: "Tu negocio en orden,",
     tituloSigue: "sin cuadernos ni Excel.",
     texto: "Hacemos el sistema que necesitas para cómo trabajas hoy: inventario, pedidos, reservas o clientes, en un solo lugar y desde el celular.",
-    datos: ["Lo cotizamos contigo", "Propuesta en 48 horas", "Pagas la mitad para arrancar"],
+    datos: [
+      { titulo: "Lo cotizamos contigo", texto: "El precio depende de lo que necesites ordenar." },
+      { titulo: "Propuesta en 48 horas", texto: "Después de la reunión: qué hace el sistema, precio y plazo." },
+      { titulo: "Pagas la mitad para arrancar", texto: "Y la otra mitad cuando te lo entregamos." },
+    ],
     casos: ["ipol", "caravana"],
   },
   opciones: {

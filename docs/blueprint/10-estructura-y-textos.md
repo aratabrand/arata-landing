@@ -618,6 +618,7 @@ Enfoque: agencia de diseño web y desarrollo de aplicaciones. Ya está puesto en
 | Cifras (D-222) | — | 48 horas para la propuesta, después de la reunión · 5 días hábiles para la página o la tienda · 90+ en velocidad de Google · 1 año de dominio y hosting |
 | Servicios | Lo que hacemos | Tiendas virtuales · Diseño de páginas web · Aplicaciones a la medida |
 | Nosotros | Un solo equipo diseña, programa y te acompaña | Diseño hecho para ti · Lo programamos nosotros · Queda a tu nombre · Te enseñamos a manejarlo |
+| Equipo (D-223) | Los tres con los que vas a hablar | Somos un equipo pequeño: te contesta uno de nosotros, no un asesor de turno. Sergio Cuevas, Diseñador y desarrollador web · Andrés Cuadros, Ventas, marketing y networking · Santiago Duque, Automatización y agentes de IA |
 | Paso 4 | Diseñamos y programamos | Página y tienda: 5 días hábiles. Sitio para empresa: 10. Aplicación: el plazo de tu propuesta |
 | Preguntas | Tres nuevas | ¿Página, tienda o aplicación: cuál necesito? · ¿Qué es una aplicación a la medida? · ¿Cuánto cuesta? |
 | Cierre | Cuéntanos qué necesitas y te decimos cómo hacerlo. | Botones de siempre |

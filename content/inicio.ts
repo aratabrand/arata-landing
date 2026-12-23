@@ -28,12 +28,17 @@ export const botonesInicio = {
 };
 
 export const hero = {
-  badge: "Tomamos 4 proyectos nuevos al mes",
   titulo: "Páginas web y aplicaciones",
   tituloSigue: "hechas para tu negocio.",
   subtitulo:
     "Somos una agencia de diseño web y desarrollo de aplicaciones en Bogotá. Diseñamos y programamos la página, la tienda o el sistema que necesitas, hecho primero para el celular.",
-  datos: [`Páginas desde ${cop("1.400.000")}`, `Tiendas desde ${cop("2.800.000")}`, "Pagas la mitad al entregar"],
+  // Tarjeta debajo de los botones (D-223): los mismos datos de siempre, con su explicación
+  datos: [
+    { titulo: `Páginas desde ${cop("1.400.000")}`, texto: "IVA incluido, lista en 5 días hábiles y con el dominio y el hosting del primer año." },
+    { titulo: `Tiendas desde ${cop("2.800.000")}`, texto: "IVA incluido, lista en 5 días hábiles y con tus primeros 30 productos subidos." },
+    { titulo: "Pagas la mitad al entregar", texto: "Arrancas con el 50 % y pagas el resto cuando te la entregamos funcionando." },
+    { titulo: "4 proyectos nuevos al mes", texto: "Tomamos uno por semana, para dedicarle tiempo a cada uno." },
+  ],
   pruebas: [
     // D-222: compromisos que cumplimos con todos, no cuántos clientes tenemos
     { valor: 48, sufijo: " horas", texto: "después de la reunión, tu propuesta con precio y fecha" },

@@ -18,7 +18,11 @@ export const empresas = {
     tituloSigue: "con una página para cada servicio.",
     texto:
       "Tus clientes entienden qué haces, ven quiénes son y te escriben. Tú cambias los textos y publicas noticias desde tu panel, sin llamar a nadie.",
-    datos: [`Desde ${PRECIO_EMPRESA.texto}`, "Pagas la mitad para arrancar", "10 días hábiles"],
+    datos: [
+      { titulo: `Desde ${PRECIO_EMPRESA.texto}`, texto: "IVA incluido, con hasta 4 servicios, blog y panel." },
+      { titulo: "Pagas la mitad para arrancar", texto: `Arrancas con ${PRECIO_EMPRESA.arranque} y pagas el resto cuando te lo entregamos funcionando.` },
+      { titulo: "Listo en 10 días hábiles", texto: "Con 2 rondas de ajustes y la capacitación para tu equipo." },
+    ],
     casos: ["danrodedm"],
   },
   paraQuien: {

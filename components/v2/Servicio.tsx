@@ -1,7 +1,8 @@
 import Reveal from "@/components/Reveal";
 import BotonWhatsapp from "./BotonWhatsapp";
 import { Button } from "./Button";
-import { Check, MessageCircle } from "./iconos";
+import DatosPortada, { type Dato } from "./DatosPortada";
+import { MessageCircle } from "./iconos";
 import { Assurances } from "./Pricing";
 import { Container, Entrada, SectionHeader } from "./primitives";
 import ProjectPreview from "./ProjectPreview";
@@ -31,20 +32,6 @@ export function DosBotones({ pagina, tipo, lugar, className }: { pagina: PaginaW
   );
 }
 
-/** Precio, forma de pago y plazo en cajitas de vidrio, debajo de los botones de la portada (D-222). */
-export function DatosClave({ items, className }: { items: string[]; className?: string }) {
-  return (
-    <ul className={cn("mx-auto mt-6 grid max-w-md grid-cols-2 gap-2 text-left text-sm sm:flex sm:max-w-none sm:flex-wrap sm:justify-center", className)}>
-      {items.map((d, i) => (
-        <li key={d} className={cn("v2-vidrio flex items-center gap-2 rounded-[14px] px-3.5 py-2.5 text-white/85 max-sm:last:odd:col-span-2", i === 0 && "font-medium text-white")}>
-          <Check aria-hidden className="h-4 w-4 shrink-0 text-lime" />
-          {d}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 /* ── Primer pantallazo ────────────────────────────────────────────────── */
 
 export function HeroServicio({
@@ -63,7 +50,7 @@ export function HeroServicio({
   tituloSigue?: string;
   texto: string;
   /** Precio, forma de pago y plazo: lo que la persona quiere saber antes de escribir. */
-  datos: string[];
+  datos: Dato[];
   pagina: PaginaWhatsapp;
   tipo: string;
   /** La imagen de la derecha. */
@@ -80,7 +67,7 @@ export function HeroServicio({
           </h1>
           <Entrada etiqueta={etiqueta} texto={texto} className="mx-auto mt-6 lg:mx-0" />
           <DosBotones pagina={pagina} tipo={tipo} lugar="inicio" className="mt-8 sm:justify-center lg:justify-start" />
-          <DatosClave items={datos} className="lg:mx-0 lg:justify-start" />
+          <DatosPortada items={datos} className="mx-auto mt-5 max-w-[27rem] lg:mx-0" />
         </div>
         <div className="relative mx-auto w-full max-w-xl lg:max-w-none">{children}</div>
       </Container>
@@ -194,7 +181,7 @@ export function Comparacion({
                       Qué cambia
                     </th>
                     {columnas.map((c, i) => (
-                      <th key={c} scope="col" className={cn("px-5 py-4 font-medium", i === nuestra && "w-[32%] bg-lime text-base text-ink sm:px-7")}>
+                      <th key={c} scope="col" className={cn("px-5 py-4 font-medium", i === nuestra && "w-[30%] bg-white/[0.045] text-white")}>
                         {c}
                       </th>
                     ))}
@@ -209,8 +196,8 @@ export function Comparacion({
                       {f.valores.map((v, i) => (
                         <td key={i} className={cn(
                             "grid grid-cols-[9.4rem_1fr] items-baseline gap-2 py-1.5 text-fog sm:table-cell sm:px-5 sm:py-5 sm:align-top",
-                            // Nuestra columna va entera en lima; en celular, el renglón
-                            i === nuestra && "-mx-2 mt-2 rounded-[12px] bg-lime px-2 py-2.5 font-medium text-ink sm:rounded-none sm:px-7"
+                            // Nuestra columna: apenas más clara y con el texto en blanco (D-223); en celular, el renglón
+                            i === nuestra && "-mx-2 mt-2 rounded-[10px] bg-white/[0.045] px-2 py-2.5 text-white sm:rounded-none sm:px-5"
                           )}
                         >
                           <span aria-hidden className={cn("whitespace-nowrap text-sm sm:hidden", i !== nuestra && "text-fog-dim")}>

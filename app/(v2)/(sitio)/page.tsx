@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Hero from "@/components/v2/Hero";
+import Hero, { Cifras } from "@/components/v2/Hero";
+import Equipo from "@/components/v2/Equipo";
 import { ProblemSection, ProofStrip, ServicesSection, StepsSection } from "@/components/v2/HomeSections";
 import PortfolioShowcase from "@/components/v2/PortfolioShowcase";
 import CasosExito from "@/components/v2/CasosExito";
@@ -10,6 +11,7 @@ import JsonLd from "@/components/JsonLd";
 import { paginaV2 } from "@/lib/seo";
 import { preguntas } from "@/lib/schema";
 import { faq, INICIO, nosotros } from "@/content/inicio";
+import { equipo } from "@/content/equipo";
 import { escenasNosotros } from "@/content/escenas";
 import { textosSitio } from "@/lib/sitio-textos";
 
@@ -26,12 +28,14 @@ export default async function InicioV2() {
     <>
       <JsonLd data={preguntas(faq.items)} />
       <Hero textos={portada} />
+      <Cifras />
       <ProofStrip />
       <ProblemSection />
       <ServicesSection />
       <PortfolioShowcase />
       <CasosExito sinTitulo />
       <PuntosConFoto id="nosotros" {...nosotros} escenas={escenasNosotros} />
+      <Equipo {...equipo} />
       <PricingSection />
       <StepsSection />
       <FaqSection />
