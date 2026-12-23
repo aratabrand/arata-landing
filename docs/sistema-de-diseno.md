@@ -2,7 +2,7 @@
 
 | Estado | Versión | Última actualización | Aprueba |
 |---|---|---|---|
-| Vigente (hasta D-225) | 2.5 | 23 dic 2026 | Sergio |
+| Vigente (hasta D-226) | 2.6 | 23 dic 2026 | Sergio |
 
 **Es la fuente única para todos los productos de Arata San**: el sitio (aratasan.com) y el panel (`panel.aratasan.com`). Todo producto nuevo arranca de aquí. Este documento dice **solo lo que está vigente**; las decisiones reemplazadas están en [`decisiones-archivo.md`](decisiones-archivo.md).
 
@@ -13,16 +13,16 @@
 
 ## 1. La idea
 
-Limpio, premium y hecho a mano. **Un solo estilo por componente** dentro de cada producto.
+Limpio, premium y hecho a mano. **Un solo estilo por componente, el mismo en el sitio y en el panel** (D-226).
 
-| | Sitio (D-220 a D-224) | Panel (D-164 a D-168) |
+| | Sitio (D-220 a D-224) | Panel (D-226) |
 |---|---|---|
 | Para qué | Que un negocio confíe y escriba | Que el equipo trabaje rápido |
 | Se apoya en | Letra grande, fotos, transparencias y movimiento con el scroll | Cifras, listas y estados |
 | Modo | Solo oscuro | Oscuro y claro |
-| Letra | Albert Sans | Funnel Display, Plus Jakarta Sans |
-| Tarjetas | Translúcidas | Lisas |
-| Referencias | Akila, Obsydiq, Morse, Dot Studio, Sizzle | Kept |
+| Letra | Albert Sans, seis tamaños | Albert Sans, una escala más compacta (§3.2) |
+| Tarjetas | Translúcidas | Translúcidas en oscuro, blancas en claro |
+| Referencias | Akila, Obsydiq, Morse, Dot Studio, Sizzle | El sitio; Kept para el modo claro |
 
 En el panel, por modo solo cambian el fondo, el texto y los bordes. Hay **tres excepciones** que pidió Sergio para su modo oscuro:
 
@@ -50,7 +50,7 @@ En el panel, por modo solo cambian el fondo, el texto y los bordes. Hay **tres e
 - Cuadritos con ícono en cada tarjeta.
 - Íconos de Lucide.
 - Grano, brillos que recorren los botones y sombras de color. Vidrio borroso solo en lo que flota sobre una foto (D-221).
-- En el sitio (D-220; la única excepción de fondo es la portada del Inicio, §5): luces o brillos detrás de títulos, pasos y tarjetas; palabra en cursiva o de otro color en un título; etiqueta en píldora encima del título; punto que titila; tarjeta dentro de tarjeta; `01`, `02`… en listas que no son pasos; flechas en botones y enlaces; cifras inventadas en gráficas de ejemplo; fotos en las portadas (D-223); nuestra columna de la tabla en lima (D-223).
+- En los dos productos (D-220, D-226; la única excepción de fondo es la portada del Inicio y el acceso del panel, §5): luces o brillos detrás de títulos, pasos y tarjetas; palabra en cursiva o de otro color en un título; etiqueta en píldora encima del título; punto que titila; tarjeta dentro de tarjeta; `01`, `02`… en listas que no son pasos; flechas en botones y enlaces; cifras inventadas en gráficas de ejemplo; fotos en las portadas (D-223); nuestra columna de la tabla en lima (D-223).
 - Naranja.
 
 ---
@@ -61,7 +61,7 @@ En el panel, por modo solo cambian el fondo, el texto y los bordes. Hay **tres e
 
 | Token | Valor | Uso |
 |---|---|---|
-| `lime` (lima) | `#B6FF00` | Botón principal y opción elegida (con texto `ink`), tarjeta destacada (lisa en el sitio, en degradado en el panel), ícono del menú elegido, contadores, interruptores encendidos, cifras en oscuro. **Nunca como texto sobre blanco** |
+| `lime` (lima) | `#B6FF00` | Botón principal y opción elegida (con texto `ink`), tarjeta destacada (lisa), ícono del menú elegido, contadores, interruptores encendidos, cifras en oscuro. **Nunca como texto sobre blanco** |
 | `brand` (morado) | `#7D53FF` | Gráficas del panel (barras, líneas, anillos) y el dato en claro (`#6D45F0`). En el sitio solo en el degradado del fondo de la portada. **No va en botones** |
 | `ink` (tinta) | `#03010B` | Texto sobre lima; menú elegido y cuenta en claro; avisos en claro |
 
@@ -71,9 +71,9 @@ En el panel, por modo solo cambian el fondo, el texto y los bordes. Hay **tres e
 |---|---|---|
 | `noche` | `#020104` | Fondo de página |
 | `canvas` | `#08080A` | Zona de contenido del panel |
-| Tarjeta | Sitio: blanco translúcido, del 6 % arriba al 2 % abajo, con borde al 10 % (D-221). Panel: `#0F0F12` con borde al 13 % y filo de luz arriba | `.v2-card` (sitio y panel) |
-| `surface-1/2/3` | Sitio `#0B0B0D` · `#121215` · `#19191D`; panel `#0F0F12` · `#16161A` · `#1D1D22` | Menús, ventanas, botón secundario |
-| Texto | Sitio: `white` `#F3F3F5` · `fog` `#ABABB2` · `fog-dim` `#8E8E96`. Panel: `#FFFFFF` · `#B8B8BE` · `#8E8E96` | AA en todos. Grises **neutros**, nunca con tinte morado |
+| Tarjeta | Blanco translúcido, del 6 % arriba al 2 % abajo, con borde al 10 % (D-221, D-226) | `.v2-card` (sitio y panel) |
+| `surface-1/2/3` | `#0B0B0D` · `#121215` · `#19191D` | Menús, ventanas, botón secundario |
+| Texto | `white` `#F3F3F5` · `fog` `#ABABB2` · `fog-dim` `#8E8E96` | AA en todos. Grises **neutros**, nunca con tinte morado |
 | Semáforo | ámbar `#FFC76B` · verde `#4ADE80` · rojo `#FF9BB0` | Estados |
 
 ### 2.3 Claro (solo panel)
@@ -117,9 +117,19 @@ Reglas:
 - Párrafos de máximo 60 caracteres de ancho, en gris `fog`.
 - Al agregar un tamaño propio hay que declararlo también en `lib/utils.ts`; si no, `cn()` lo borra.
 
-### 3.2 Panel
+### 3.2 Panel (D-226)
 
-El panel **no cambió**: Funnel Display 600–800 en títulos y cifras, Plus Jakarta Sans 400–700 en el texto e Instrument Serif Italic en el nombre del saludo («Hola, *Sergio*»). Las carga solo su propio layout, así el sitio no las descarga.
+La misma letra y los mismos dos pesos, con tamaños más pequeños porque hay más datos por pantalla (`tailwind.panel.config.ts`):
+
+| Clase | Celular → computador | Para qué |
+|---|---|---|
+| `text-v2-h2` | 28 → 40 px | Título del módulo (uno solo) |
+| `text-v2-cifra` | 26 → 34 px | Cifras grandes |
+| `text-v2-h3` | 19 → 22 px | Título de una hoja, de una sección o de un proyecto |
+| `text-base` | 16 px | Título de tarjeta, bajada del módulo y campos en celular |
+| `text-sm` | 14 px | Texto, listas, botones y campos en computador |
+| `text-xs` | 13 px | Notas, etiquetas, encabezados de tabla y píldoras |
+| `text-barra` | 11 px | Solo las pestañas de abajo en celular |
 
 Todas las letras van auto-hospedadas con `next/font/local`. Los campos de formulario van a 16 px en celular (iOS no hace zoom).
 
@@ -135,20 +145,19 @@ Todas las letras van auto-hospedadas con `next/font/local`. Los campos de formul
 | **Botón secundario** | Píldora de superficie con borde fino: oscura en oscuro, blanca en claro | `variant="secondary"` | `.pn-secundario`, `BotonSecundario` |
 | Botón de texto | Texto subrayado, sin flecha | `variant="ghost"` | enlaces |
 | **Opción elegida** (selector 7/30/90 días, filtros, pestañas, opciones del formulario, interruptor) | **Lima sólido** con texto tinta | `BookingFlow`, cookies | `.pn-pildora-activa`, `Segmentado` |
-| **Tarjeta** | Sitio: **translúcida**. Panel: **lisa**. Siempre con borde fino | `.v2-card`, `.v2-glass` | `.v2-card` |
-| **Tarjeta destacada** | Sitio: **lima liso** con texto tinta. Panel: degradado lima con brillo. Una o dos por vista | `.v2-destacada` (paquete recomendado, precio de cada servicio) | `.v2-glass` (la cifra principal) |
+| **Tarjeta** | **Translúcida** en oscuro, blanca en claro. Siempre con borde fino | `.v2-card`, `.v2-glass` | `.v2-card` |
+| **Tarjeta destacada** | **Lima liso** con texto tinta. Una o dos por vista | `.v2-destacada` (paquete recomendado, precio de cada servicio) | `.v2-glass` (la cifra principal) |
 | **Píldora / etiqueta** | Oscuro: negra con borde; claro: blanca con borde | `.v2-pildora` («Recomendado») | `.pn-pildora`, `Pill tono="neutro"` |
 | **Estado** (semáforo) | **Ámbar** lo que pide atención (nuevo, por aceptar, por confirmar, en espera, hoy); **verde** lo que va bien (activo, cerrado, ya es cliente); **rojo** solo lo que salió mal (inactivo, tarde, plazo vencido, canceló). Siempre con palabra | — | `Pill` |
 | **Menú elegido** | Píldora que se desliza. Claro: **negra** con borde, texto blanco e ícono lima. Oscuro: **lima** con texto tinta (D-167) | menú en píldora del encabezado | `.pn-selector`, `.pn-nav-on` |
 | **Cuenta** | Igual que el menú elegido | — | `.pn-negro` |
 | **Contador** | Píldora lima con el número en tinta | — | menú lateral (Clientes) |
 | **Aviso** | **Al revés del fondo**: en claro negro con letras blancas, en oscuro blanco con letras negras (D-168) | — | `.pn-aviso` |
-| **Cita / seguimiento** | Tinte lima suave con borde lima y la nota en cursiva | — | `.pn-cita` |
 | **Inicial de una persona** | Círculo negro con la letra en lima | — | Interesados |
-| **Recuadro interno** | Superficie 2 suave con borde fino (formularios dentro de una tarjeta) | — | `.pn-interno` |
+| **Recuadro interno** | Un tono más claro que la tarjeta, 12 px, **sin borde**, para no ver una tarjeta dentro de otra (formularios, notas, datos cortos) | — | `.pn-interno` |
 | **Título de sección con número** | Punto (`dato`, o ámbar si hay que atender) + título + número en píldora | — | Interesados |
 | **Cifras grandes** | Panel: **lima** en oscuro, tinta en claro. Sitio: blanco; lima solo en datos cortos | precios, cifras | `.pn-cifra` |
-| **Tabla** | Marco gris `#17171A` de 20 px con franja (título a la izquierda, dato corto a la derecha) y cuerpo negro `#0A0A0C` de 15 px; filas con líneas muy finas; **nuestra columna va apenas más clara (blanco al 4,5 %) con el texto en blanco**, sin lima (en celular, nuestro renglón; D-223). En celular cada fila se abre en bloque (D-221) | `.v2-tabla`, `.v2-tabla-franja`, `.v2-tabla-cuerpo`, `.v2-ficha` | — |
+| **Tabla** | Marco gris `#17171A` de 20 px con franja (título a la izquierda, dato corto a la derecha) y cuerpo negro `#0A0A0C` de 15 px; filas con líneas muy finas; **nuestra columna va apenas más clara (blanco al 4,5 %) con el texto en blanco**, sin lima (en celular, nuestro renglón; D-223). En celular cada fila se abre en bloque (D-221) | `.v2-tabla`, `.v2-tabla-franja`, `.v2-tabla-cuerpo`, `.v2-ficha` | `TablaPanel`, `.pn-tabla`, `.pn-tabla-cuerpo` (en celular se desliza de lado) |
 | **Carrusel de tarjetas** | Dos líneas que avanzan despacio en sentido contrario, sin fin. Foto a sangre, pieza de vidrio arriba, título y texto abajo; dos anchos (20 y 30 rem; 17 y 21 en celular). Se mueve con el dedo, arrastrando, con el teclado o con dos flechas en computador, que aquí sí llevan ícono porque no tienen texto. Se detiene al pasar por encima: borde lima y la foto se acerca un 7 %; en celular lo hace la tarjeta que pasa por el centro (D-222). Las tarjetas entran y salen difuminadas en los bordes (D-223) | `components/v2/Tarjetas.tsx`, `Carrusel.tsx` | — |
 | **Lista con foto** | Se toca un punto: línea de abajo lima de 2 px que se dibuja de izquierda a derecha, y la foto cambia. Sobre la foto, un aviso de vidrio arriba y un dato en tarjeta blanca abajo; debajo, «Fotos y datos de ejemplo» (D-222) | `components/v2/PuntosInteractivos.tsx`, `content/escenas.ts` | — |
 | **Datos de portada** | Una tarjeta de vidrio debajo de los botones: línea de avance blanca arriba, dos flechas, `01/04`, dato y explicación. Pasa sola cada 5 s; se detiene con el mouse encima y para siempre al usar las flechas (D-223) | `DatosPortada` | — |
@@ -160,9 +169,9 @@ Todas las letras van auto-hospedadas con `next/font/local`. Los campos de formul
 | **Vidrio** | Oscuro al 50 % con desenfoque de 16 px y borde al 18 %. Solo sobre una foto o una pantalla | `.v2-vidrio` | — |
 | **Fotos** | Un solo estilo: documental, luz cálida, sombras profundas, sin caras, textos ni marcas. Las hechas con IA solo ambientan: nunca se presentan como cliente, equipo o testimonio (D-221). Antes de publicarlas se revisan en grande manos, pantallas y objetos (D-225) | `public/tarjetas/` (carrusel), `public/escenas/` (listas), `public/bento/`, `public/equipo/` (reales) | — |
 | **Bento con foto** | «Es para ti si…»: foto a la izquierda y cuatro cuadros a la derecha, en dos columnas. Uno lima y uno blanco en diagonal; los otros dos, `.v2-card`. Cada cuadro: raya corta de 28 × 3 px arriba (tinta sobre lima y blanco, lima sobre oscuro) y la frase abajo en `text-v2-lead`. Sin números, íconos ni cifras. En celular la foto va arriba y los cuadros de a dos; por debajo de 380 px, de a uno (D-224) | `ForWhoSection` en `ServiceSections.tsx`, fotos en `public/bento/` | — |
-| Lista | Título y texto separados por **líneas finas**, sin tarjetas ni números (D-220). Los números solo van en pasos | Lo que resuelve la tienda, pasos, preguntas | — |
+| Lista | Título y texto separados por **líneas finas**, sin tarjetas ni números (D-220). Los números solo van en pasos | Lo que resuelve la tienda, pasos, preguntas | Clientes, notificaciones, historial, pasos |
 | Pantalla de un trabajo | La captura sola, con esquina de 12 px. Sin marco de tarjeta ni inclinación | `.v2-frame` | — |
-| Íconos | **Phosphor** `light`, solo los que cumplen una función | `components/v2/iconos.tsx` | `components/panel/iconos.tsx` |
+| Íconos | **Phosphor** `light`, solo donde no hay texto que lo diga: menú del panel, botones de un solo ícono, casillas, buscar y errores. **Nunca junto al texto de un botón** (D-213, D-226) | `components/v2/iconos.tsx` | `components/panel/iconos.tsx` |
 | Íconos de marca | SVG propio en grises, solo en algunas tarjetas | `IconosMarca.tsx` (paquetes); chulos de lo que incluye en círculo lima (D-176) | `IconosMarca.tsx` (tarjetas de proyecto) |
 | Campo | 44 px, radio 12 px, borde fino, foco con halo | `BookingFlow` | `.pn-input` |
 | Logo | Sitio: marca lima y texto blanco. Panel: **de un solo color** (blanco en oscuro, tinta en claro), 24 px | `Logo` | `LogoPanel` |
@@ -190,7 +199,7 @@ Las piezas que existen en los dos productos están **copiadas, no compartidas**:
 | | Sitio | Panel |
 |---|---|---|
 | Fondo | `#020104` liso (D-220). Única excepción: «Gradient Blinds» en la portada del Inicio (`FondoPortada`), que se carga después de la página y lleva sombra detrás de los textos; sin tarjeta gráfica, imagen fija (D-223) | `noche` + `canvas` |
-| Luces | No | Brillo lima suave al pie de la barra lateral |
+| Luces | No | No. El acceso lleva la imagen fija del fondo de la portada (D-226) |
 
 ---
 
@@ -201,7 +210,7 @@ Las piezas que existen en los dos productos están **copiadas, no compartidas**:
 **Panel:**
 
 - SVG propio, sin librerías.
-- La serie va en **morado** en los dos modos; las barras apagadas, al 9 %.
+- La serie va en **morado** en los dos modos; las barras apagadas, al 9 %. Sin halos ni sombras.
 - El dato que hay que mirar (último punto, primer lugar) va en `dato`: lima en oscuro, morado en claro.
 - Para las categorías (personas en el reparto) hay una paleta fija.
 - Se dibujan al entrar en vista y respetan el movimiento reducido.
@@ -244,8 +253,8 @@ Las piezas que existen en los dos productos están **copiadas, no compartidas**:
 
 1. **Colores:** copiar los tokens de §2 y, si lleva modo claro, las variables `[data-tema]` de `styles/panel.src.css`.
 2. **Botones:** principal lima con texto tinta (`.pn-primario`) y secundario con borde. Opción elegida en lima sólido.
-3. **Tarjetas:** con borde fino (translúcidas en el sitio, lisas en el panel); la destacada, en lima.
-4. **Tipografía:** Albert Sans con los seis tamaños de §3.1.
+3. **Tarjetas:** con borde fino translúcido; la destacada, en lima liso.
+4. **Tipografía:** Albert Sans con los seis tamaños de §3.1 (páginas) o la escala de §3.2 (herramientas).
 5. **Íconos:** un `iconos.tsx` con Phosphor `light`, solo los que cumplen una función.
 6. **Revisar contra §1:** un solo estilo por componente y nada de la lista de «no se usa».
 7. **Medir:** PageSpeed ≥ 90 y contraste AA en los dos modos.
@@ -257,6 +266,7 @@ Las piezas que existen en los dos productos están **copiadas, no compartidas**:
 
 | Versión | Fecha | Qué |
 |---|---|---|
+| 2.6 | 23 dic 2026 | El panel pasa al mismo sistema del sitio: letra, superficies, lima liso, botones solo con texto, tablas y acceso (D-226) |
 | 2.5 | 23 dic 2026 | Bento con foto en «Es para ti si…» (D-224), orden de cada página (§4.1), diferencias entre sitio y panel (§1) y tabla de movimiento (§7). Rediseño aprobado por Sergio |
 | 2.4 | 23 dic 2026 | Portada sin fotos con «Gradient Blinds», tarjeta de datos, equipo, tabla sobria y entradas con el scroll (D-223) |
 | 2.3 | 23 dic 2026 | Listas que se tocan, carrusel en dos líneas, títulos que se despliegan y gráfico en lima (D-222) |

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowLeft, TrendingDown, TrendingUp } from "./iconos";
 import { cn } from "@/lib/utils";
 
 // Piezas base del panel (docs/panel-cliente/03-sistema-de-diseno.md §4).
@@ -18,18 +17,18 @@ export function PanelHeader({ titulo, bajada, accion, volver }: { titulo: ReactN
       <div>
         {volver && (
           <Link href={volver.href} className="mb-2 inline-flex h-9 items-center gap-1.5 text-sm text-fog hover:text-white">
-            <ArrowLeft aria-hidden className="h-4 w-4" /> {volver.texto}
+            Volver a {volver.texto}
           </Link>
         )}
-        <h1 className="font-display text-[clamp(1.6rem,3.2vw,2.4rem)] font-bold leading-[1.05] tracking-heading text-white">{titulo}</h1>
-        {bajada && <p className="mt-2 max-w-xl text-sm text-fog sm:text-[0.95rem]">{bajada}</p>}
+        <h1 className="text-v2-h2 text-white">{titulo}</h1>
+        {bajada && <p className="mt-2 max-w-2xl text-sm text-fog sm:text-base">{bajada}</p>}
       </div>
       {accion && <div className="shrink-0">{accion}</div>}
     </div>
   );
 }
 
-/** Tarjeta del panel: superficie en capas + borde fino + radio 20 px (D-136). */
+/** Tarjeta del panel: translúcida en oscuro, blanca en claro, borde fino + radio 20 px. */
 export function Tarjeta({
   titulo,
   bajada,
@@ -41,7 +40,6 @@ export function Tarjeta({
   titulo?: ReactNode;
   bajada?: ReactNode;
   accion?: ReactNode;
-  /** Cuadrito con ícono antes del título (D-136). */
   /** Sin uso desde D-149 (sin íconos decorativos); se acepta para no tocar cada tarjeta. */
   icono?: ReactNode;
   children: ReactNode;
@@ -53,7 +51,7 @@ export function Tarjeta({
         <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             <div className="min-w-0">
-              {titulo && <h2 className="font-display text-base font-bold tracking-heading text-white sm:text-lg">{titulo}</h2>}
+              {titulo && <h2 className="text-base font-medium text-white">{titulo}</h2>}
               {bajada && <p className="mt-0.5 text-xs text-fog-dim">{bajada}</p>}
             </div>
           </div>
@@ -65,20 +63,34 @@ export function Tarjeta({
   );
 }
 
-/** Variación frente al periodo anterior. Lima si sube (sobre oscuro), rosa suave si baja. */
+/** Tabla con marco gris y cuerpo negro (blanco en claro), la misma del sitio (D-221, D-226).
+ *  La franja lleva el título a la izquierda y el dato corto a la derecha. */
+export function TablaPanel({ titulo, bajada, children }: { titulo?: ReactNode; bajada?: ReactNode; children: ReactNode }) {
+  return (
+    <section className="pn-tabla min-w-0">
+      {titulo && (
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 px-4 pb-3.5 pt-3">
+          <h2 className="text-base font-medium text-white">{titulo}</h2>
+          {bajada && <p className="text-xs text-fog">{bajada}</p>}
+        </div>
+      )}
+      <div className="pn-tabla-cuerpo">{children}</div>
+    </section>
+  );
+}
+
+/** Variación frente al periodo anterior. Lima si sube (sobre oscuro), rosa suave si baja. El signo lo dice: sin flecha. */
 export function Delta({ valor, className }: { valor: number | null; className?: string }) {
   if (valor === null) return <span className={cn("text-xs text-fog-dim", className)}>sin dato anterior</span>;
   const sube = valor >= 0;
-  const Icon = sube ? TrendingUp : TrendingDown;
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold",
+        "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium",
         sube ? "bg-lime/10 text-dato" : "bg-alerta-fuerte/10 text-alerta",
         className
       )}
     >
-      <Icon aria-hidden className="h-3.5 w-3.5" />
       {sube ? "+" : ""}
       {valor.toFixed(1).replace(".", ",")} %
     </span>
@@ -102,7 +114,7 @@ export function Pill({ children, tono = "neutro", className }: { children: React
     neutro: "pn-pildora", // D-153: píldora del sistema
   } as const;
   return (
-    <span className={cn("inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[0.72rem] font-semibold", tonos[tono], className)}>
+    <span className={cn("inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-medium", tonos[tono], className)}>
       {children}
     </span>
   );

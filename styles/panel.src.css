@@ -14,40 +14,36 @@
    tailwind.panel.config.ts: `white` (texto principal y velos), `fog`, `noche`, `canvas`,
    `surface`, `dato` (lima para cifras), `alerta`, `ambar`. Así `text-white`, `bg-white/5`,
    `border-white/10` se vuelven tinta sobre claro sin tocar cada componente.
-   Fijos en los dos temas: el morado de los botones, el lima de fondo (con texto ink) y `ink`.
+   Fijos en los dos temas: el lima de fondo (con texto ink) y `ink`.
    El tema se guarda en la cookie `pn-tema` y el servidor lo pone en `data-tema` (sin destello). */
 .pn-root,
 [data-tema="oscuro"] {
-  --pn-fg: 255 255 255;
-  --pn-fog: 184 184 190; /* D-162: gris neutro (antes con tinte lila, se veía morado) */
+  --pn-fg: 243 243 245; /* D-226: los mismos blanco y grises del sitio */
+  --pn-fog: 171 171 178;
   --pn-fog-dim: 142 142 150;
   --pn-noche: 2 1 4;
   --pn-canvas: 8 8 10;
-  --pn-s1: 15 15 18;
-  --pn-s2: 22 22 26;
-  --pn-s3: 29 29 34;
+  --pn-s1: 11 11 13; /* D-226: superficies del sitio, grises neutros */
+  --pn-s2: 18 18 21;
+  --pn-s3: 25 25 29;
   --pn-dato: 182 255 0;
   --pn-lima: 182 255 0;
   --pn-alerta: 255 155 176;
   --pn-alerta-fuerte: 255 107 139;
   --pn-ambar: 255 199 107;
   --pn-verde: 74 222 128; /* D-155: verde de semáforo (estados), distinto del lima de Arata */
-  --pn-tarjeta: #0f0f12; /* D-164: tarjeta lisa, como en claro (sin humo): un solo estilo */
-  --pn-tarjeta-borde: rgb(255 255 255 / 0.13);
-  --pn-tarjeta-sombra: inset 0 1px 0 rgb(255 255 255 / 0.06);
-  --pn-destacada: radial-gradient(38% 30% at 80% 84%, rgb(255 255 255 / 0.14), transparent 70%), radial-gradient(48% 36% at 96% 100%, rgb(255 255 255 / 0.1), transparent 70%), radial-gradient(34% 28% at 62% 98%, rgb(255 255 255 / 0.06), transparent 70%), linear-gradient(180deg, #111113 0%, #060607 100%);
-  --pn-destacada-borde: rgb(255 255 255 / 0.42);
-  --pn-pildora: linear-gradient(180deg, #151517 0%, #070708 100%);
+  --pn-tarjeta: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.022)); /* D-226: translúcida, como en el sitio (D-221) */
+  --pn-tarjeta-borde: rgb(255 255 255 / 0.1);
+  --pn-tarjeta-sombra: none;
+  --pn-interno: rgb(255 255 255 / 0.045);
+  --pn-tabla: #17171a; /* marco gris y cuerpo negro de las tablas (D-221) */
+  --pn-tabla-cuerpo: #0a0a0c;
+  --pn-pildora: #0f0f12;
   --pn-pildora-borde: rgb(255 255 255 / 0.24);
-  --pn-pildora-sombra: inset 0 1px 0 rgb(255 255 255 / 0.08);
-  --pn-pildora-texto: 184 184 190;
-  /* D-155: el verde de Arata (lima) solo en la píldora o pestaña ACTIVA */
-  --pn-activa: linear-gradient(180deg, rgb(182 255 0 / 0.12) 0%, rgb(182 255 0 / 0.04) 100%), #070708;
-  --pn-activa-borde: rgb(182 255 0 / 0.55);
-  --pn-activa-texto: 182 255 0;
+  --pn-pildora-texto: 171 171 178;
   --pn-campo: #0b0b0e;
   --pn-serie: 125 83 255; /* D-164: barras, líneas y anillos en morado de marca, igual en los dos modos */
-  --pn-cifra: 182 255 0; /* D-162: cifras grandes y el nombre del saludo en lima */
+  --pn-cifra: 182 255 0; /* D-162: cifras grandes en lima */
   color-scheme: dark;
 }
 [data-tema="claro"] {
@@ -67,26 +63,19 @@
   --pn-lima: 155 123 255;
   --pn-alerta: 190 18 60;
   --pn-alerta-fuerte: 225 29 72;
-  --pn-ambar: 161 98 7;
-  --pn-verde: 21 128 61;
+  --pn-ambar: 128 73 12; /* D-226: 4,5:1 o más sobre su propio tinte */
+  --pn-verde: 17 94 48;
   /* En claro: blancas, borde muy fino y sombra suave (D-159) */
   --pn-tarjeta: #ffffff;
   --pn-tarjeta-borde: rgb(3 1 11 / 0.12);
   --pn-tarjeta-sombra: 0 1px 2px rgb(3 1 11 / 0.04), 0 10px 28px -18px rgb(3 1 11 / 0.14);
-  /* D-159: la destacada (la cifra principal) en DEGRADADO LIMA con un brillo blanco, texto ink
-     (17:1 sobre lima). Una sola por vista */
-  --pn-destacada: radial-gradient(70% 60% at 92% 100%, rgb(255 255 255 / 0.55), transparent 65%), radial-gradient(60% 70% at 0% 0%, rgb(255 255 255 / 0.35), transparent 60%), linear-gradient(135deg, #e3ff8a 0%, #c8f53a 48%, #a8e33a 100%);
-  --pn-destacada-borde: rgb(120 170 0 / 0.35);
-  /* Píldoras: gris cálido sólido, sin borde marcado (como los chips de la referencia) */
-  /* D-165: píldoras BLANCAS con borde en claro (como los chips de la referencia), no grises */
+  --pn-interno: rgb(239 239 233);
+  --pn-tabla: #efefe9;
+  --pn-tabla-cuerpo: #ffffff;
+  /* D-165: píldoras blancas con borde en claro (como los chips de la referencia), no grises */
   --pn-pildora: #ffffff;
   --pn-pildora-borde: rgb(3 1 11 / 0.13);
-  --pn-pildora-sombra: none;
   --pn-pildora-texto: 82 80 92;
-  /* D-159: la activa actúa como botón → MORADO sólido con texto blanco (4,6:1) */
-  --pn-activa: #7d53ff;
-  --pn-activa-borde: #7d53ff;
-  --pn-activa-texto: 255 255 255;
   --pn-campo: #ffffff;
   /* D-159: en claro las barras, líneas y anillos van en el MORADO de marca, nunca en negro */
   --pn-serie: 125 83 255;
@@ -94,47 +83,45 @@
   color-scheme: light;
 }
 
-/* D-220: los títulos del sitio cambiaron de peso e interlineado (app/globals.css); el panel conserva los suyos. */
-.pn-root { --h-peso: 400; --h-linea: 1.02; font-feature-settings: "ss01", "cv01"; }
+/* D-226: la misma letra del sitio (Albert Sans, 400 y 500), que ya carga app/layout.tsx. Nada en negrita. */
+.pn-root strong,
+.pn-root b { font-weight: 500; }
 
-/* ── Base visual del panel (D-136 → D-149: mismo sistema que el sitio) ─────
-   Tarjetas transparentes en oscuro (blancas en claro), bordes finos, sin luces de color.
-   El morado es solo para botones y lo que actúa como botón; el lima, solo para datos. */
+/* ── Base visual del panel (D-226: el sistema del sitio) ─────
+   Tarjetas translúcidas en oscuro y blancas en claro, bordes finos, sin luces, brillos ni sombras de color. */
 .pn-root .v2-card {
   background: var(--pn-tarjeta);
   border: 1px solid var(--pn-tarjeta-borde);
   border-radius: 20px;
   box-shadow: var(--pn-tarjeta-sombra);
 }
-/* ── UN SOLO ESTILO POR COMPONENTE en oscuro y en claro (D-164, referencia Kept) ──────────────── */
-/* Tarjeta destacada (la cifra principal): DEGRADADO LIMA con brillo blanco y texto tinta, en los dos modos */
+/* Tarjeta destacada (la cifra principal): LIMA LISO con texto tinta, en los dos modos (D-226).
+   Una por vista. Es la .v2-destacada del sitio. */
 .pn-root .v2-glass {
   isolation: auto;
   overflow: visible;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   border-radius: 20px;
-  border: 1px solid rgb(120 170 0 / 0.45);
-  background: radial-gradient(70% 60% at 92% 100%, rgb(255 255 255 / 0.55), transparent 65%), radial-gradient(60% 70% at 0% 0%, rgb(255 255 255 / 0.35), transparent 60%), linear-gradient(135deg, #e3ff8a 0%, #c8f53a 48%, #a8e33a 100%);
-  box-shadow: 0 1px 2px rgb(3 1 11 / 0.05), 0 14px 32px -20px rgb(110 160 0 / 0.55);
+  border: 1px solid #b6ff00;
+  background: #b6ff00;
+  box-shadow: none;
 }
 .pn-root .v2-glass::before { display: none; }
 /* Sobre el lima todo se lee en tinta */
-.pn-root .v2-glass .text-white, .pn-root .v2-glass .pn-cifra, .pn-root .v2-glass .text-dato { color: #03010b; }
+.pn-root .v2-glass .text-white, .pn-root .v2-glass .pn-cifra, .pn-root .v2-glass .text-dato, .pn-root .v2-glass .text-alerta { color: #03010b; }
 .pn-root .v2-glass .text-fog { color: rgb(3 1 11 / 0.72); }
-.pn-root .v2-glass .text-fog-dim { color: rgb(3 1 11 / 0.62); }
-.pn-root .v2-glass .pn-pildora { background: rgb(255 255 255 / 0.6); border-color: rgb(3 1 11 / 0.1); color: #03010b; }
-.pn-root .v2-glass .bg-lime\/10 { background: rgb(3 1 11 / 0.08); }
+.pn-root .v2-glass .text-fog-dim { color: rgb(3 1 11 / 0.68); }
+.pn-root .v2-glass .pn-pildora { background: transparent; border-color: rgb(3 1 11 / 0.35); color: #03010b; }
+.pn-root .v2-glass .bg-lime\/10, .pn-root .v2-glass .bg-alerta-fuerte\/10, .pn-root .v2-glass .pn-interno { background: rgb(3 1 11 / 0.08); }
 .pn-root .v2-glass .pn-trazo { stroke: rgb(3 1 11 / 0.7); }
-.pn-root .v2-glass .bg-surface-2\/60 { background: rgb(255 255 255 / 0.45); }
+.pn-root .v2-glass .divide-white\/6 > * { border-color: rgb(3 1 11 / 0.14); }
 
-/* Barra lateral: brillo lima suave al pie, en los dos modos */
-.pn-lateral { background: radial-gradient(90% 28% at 10% 100%, rgb(182 255 0 / 0.16), transparent 70%); }
 /* Opción elegida del menú: píldora NEGRA con borde, texto blanco e ícono lima, en los dos modos */
 .pn-root .pn-selector {
   background: #03010b;
-  border-color: rgb(255 255 255 / 0.14);
-  box-shadow: 0 8px 18px -10px rgb(3 1 11 / 0.55);
+  border-color: #03010b;
+  box-shadow: none;
 }
 .pn-root .pn-nav-on { color: #fff; }
 /* La cuenta: negra con texto blanco, en los dos modos */
@@ -147,15 +134,14 @@
 /* D-167: en OSCURO la opción elegida del menú y la cuenta van en el LIMA de las pestañas
    (igual que .pn-pildora-activa), con texto e íconos en tinta. En claro siguen negras (arriba). */
 [data-tema="oscuro"] .pn-selector {
-  background: linear-gradient(180deg, #ccff3d 0%, #b6ff00 100%);
+  background: #b6ff00;
   border-color: #b6ff00;
-  box-shadow: 0 8px 18px -12px rgb(182 255 0 / 0.5);
 }
 [data-tema="oscuro"] .pn-nav-on,
 [data-tema="oscuro"] .pn-nav-on svg { color: #03010b; }
 [data-tema="oscuro"] .pn-nav-on .pn-contador { background: #03010b; color: #b6ff00; }
-[data-tema="oscuro"] .pn-negro { background: linear-gradient(180deg, #ccff3d 0%, #b6ff00 100%); border-color: #b6ff00; color: #03010b; }
-[data-tema="oscuro"] .pn-negro:hover { background: #c4ff2e; }
+[data-tema="oscuro"] .pn-negro { background: #b6ff00; border-color: #b6ff00; color: #03010b; }
+[data-tema="oscuro"] .pn-negro:hover { background: #c8ff3d; }
 [data-tema="oscuro"] .pn-negro .text-white,
 [data-tema="oscuro"] .pn-negro .text-fog,
 [data-tema="oscuro"] .pn-negro svg { color: #03010b; }
@@ -172,21 +158,18 @@
 [data-tema="claro"] .border-white\/\[0\.09\] { border-color: rgb(3 1 11 / 0.14); }
 [data-tema="claro"] .border-white\/10,
 [data-tema="claro"] .border-white\/12 { border-color: rgb(3 1 11 / 0.18); }
-/* Sin el brillo que recorre los botones */
-.pn-root .v2-shine::after { display: none; }
 /* Píldora del sistema (D-153; nació en D-150, archivada): negra con borde gris claro (blanca con borde tinta en claro).
    Activa (filtro o pestaña elegida): lima sólido con texto tinta en los dos modos (D-164, D-167). */
 .pn-pildora {
   color: rgb(var(--pn-pildora-texto));
   background: var(--pn-pildora);
   border: 1px solid var(--pn-pildora-borde);
-  box-shadow: var(--pn-pildora-sombra);
 }
 /* Píldora o pestaña elegida (D-164): LIMA sólido con texto tinta, en los dos modos */
 .pn-pildora-activa span { color: rgb(3 1 11 / 0.65); }
 .pn-pildora-activa {
   color: #03010b;
-  background: linear-gradient(180deg, #ccff3d 0%, #b6ff00 100%);
+  background: #b6ff00;
   border: 1px solid #b6ff00;
 }
 
@@ -196,21 +179,20 @@
   background: rgb(var(--pn-s3));
   border: 1px solid var(--pn-tarjeta-borde);
   color: rgb(var(--pn-fg));
-  box-shadow: var(--pn-pildora-sombra);
 }
 .pn-secundario:hover { border-color: rgb(var(--pn-fg) / 0.28); }
 
-/* Recuadro interno (D-165): formularios dentro de una tarjeta (poner en espera, cierre del proyecto,
-   quién trabajó) y filas de avisos. Superficie 2 suave con borde fino, igual en los dos modos */
-.pn-interno { background: rgb(var(--pn-s2) / 0.6); border: 1px solid var(--pn-tarjeta-borde); }
+/* Recuadro interno (D-165, D-226): formularios, notas y resúmenes dentro de una tarjeta. Solo un fondo suave,
+   sin borde: así no se ve como una tarjeta dentro de otra. Las listas van con líneas finas, no con recuadros. */
+.pn-interno { background: var(--pn-interno); border: 1px solid transparent; border-radius: 12px; }
 
-/* Cita / seguimiento (D-165, como "Where Kept heard it" de la referencia): tinte lima suave con borde
-   lima, igual en los dos modos; la nota va en cursiva con serifa */
-.pn-cita {
-  background: rgb(182 255 0 / 0.09);
-  border: 1px solid rgb(182 255 0 / 0.38);
-}
-[data-tema="claro"] .pn-cita { background: rgb(182 255 0 / 0.16); border-color: rgb(120 170 0 / 0.35); }
+/* Tabla (D-221 en el sitio, D-226 en el panel): marco gris y, adentro, el cuerpo negro (blanco en claro).
+   Pieza: TablaPanel en components/panel/ui.tsx. */
+.pn-tabla { border-radius: 20px; background: var(--pn-tabla); padding: 5px; }
+.pn-tabla thead tr { border-color: rgb(var(--pn-fg) / 0.08); }
+.pn-tabla th:first-child, .pn-tabla td:first-child { padding-left: 1rem; }
+.pn-tabla th:last-child, .pn-tabla td:last-child { padding-right: 1rem; }
+.pn-tabla > .pn-tabla-cuerpo { overflow-x: auto; border-radius: 15px; background: var(--pn-tabla-cuerpo); }
 
 /* Avisos (D-163): negros con letras blancas en los dos modos ("Todavía no hay datos", "panel de
    ejemplo", "Puedes ver todo…"). Los enlaces de adentro también en blanco, subrayados */
@@ -227,164 +209,33 @@
 [data-tema="oscuro"] .pn-aviso .text-fog-dim { color: rgb(3 1 11 / 0.7); }
 [data-tema="oscuro"] .pn-aviso a { text-decoration-color: rgb(3 1 11 / 0.45); }
 
-/* Cifras grandes y nombre del saludo (D-162): lima en oscuro, tinta en claro */
+/* Deslizador (Finanzas · Proyección): morado de dato en los dos modos */
+.pn-deslizador { accent-color: #7d53ff; }
+
+/* Selectores que se deslizan de lado en el celular, sin barra a la vista */
+.pn-desliza { scrollbar-width: none; }
+.pn-desliza::-webkit-scrollbar { display: none; }
+
+/* Cifras grandes (D-162): lima en oscuro, tinta en claro */
 .pn-cifra { color: rgb(var(--pn-cifra)); }
 
-/* Botón principal (D-164, referencia Kept): LIMA con texto tinta (17:1), igual que el del sitio
-   (.v2-primario), en los dos modos. Uno por vista. */
+/* Botón principal: LIMA LISO con texto tinta (17:1), igual que .v2-primario del sitio (D-220, D-226),
+   en los dos modos. Uno por vista. Solo texto, sin íconos (D-213). */
 .pn-primario {
-  background: linear-gradient(180deg, #ccff3d, #b6ff00);
+  background: #b6ff00;
   color: #03010b;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 22px -14px rgba(182, 255, 0, 0.55);
-  transition: filter 0.2s, transform 0.15s;
+  transition: background-color 0.2s, transform 0.15s;
 }
-.pn-primario:hover { filter: brightness(0.95); }
+.pn-primario:hover { background: #c8ff3d; }
 .pn-primario:active { transform: translateY(1px); }
-.pn-primario:disabled { opacity: 0.5; cursor: not-allowed; filter: none; }
+.pn-primario:disabled { opacity: 0.5; cursor: not-allowed; }
 .pn-primario:focus-visible { outline: 2px solid rgb(var(--pn-fg)); outline-offset: 2px; }
 
-/* Cuadrito con ícono: SIN USO desde D-149 (los íconos decorativos se quitaron, como en el sitio, D-147) */
-
-/* ── Escena del login (D-136): esfera de luz solo con CSS ─────────────────
-   Morado de marca para el cuerpo y la luz; lima en un filo y un reflejo pequeños. Se mueve con
-   transform (flotar y girar) y se detiene con movimiento reducido. */
-.pn-escena {
-  position: absolute;
-  inset: 0;
-  isolation: isolate;
-  overflow: hidden;
-  --tam: 112px;
-  background: radial-gradient(120% 90% at 18% 6%, #17171b 0%, #09090b 52%, #020104 100%); /* D-149: sin morado */
-}
-@media (min-width: 1024px) { .pn-escena { --tam: min(52%, 320px); } }
-.pn-malla {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 44px 44px;
-  -webkit-mask-image: radial-gradient(70% 62% at 50% 50%, #000, transparent 78%);
-  mask-image: radial-gradient(70% 62% at 50% 50%, #000, transparent 78%);
-}
-.pn-halo {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: calc(var(--tam) * 2.4);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04) 55%, transparent);
-}
-.pn-orbita {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: calc(var(--tam) * 1.7);
-  height: calc(var(--tam) * 0.54);
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  transform: translate(-50%, -50%) rotate(-17deg);
-}
-.pn-orbe-caja {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: var(--tam);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  animation: pn-flota 9s ease-in-out infinite alternate;
-}
-.pn-orbe {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 30% 23%, rgba(255, 255, 255, 0.92) 0, rgba(255, 255, 255, 0) 8%),
-    radial-gradient(circle at 36% 30%, #ffffff 0%, #d9d9de 18%, #8d8d96 42%, #3a3a41 68%, #0d0d10 100%); /* esfera plateada (D-149) */
-  box-shadow:
-    inset -22px -30px 54px rgba(3, 1, 11, 0.72),
-    inset 14px 18px 44px rgba(214, 196, 255, 0.32),
-    0 0 90px rgba(255, 255, 255, 0.18);
-}
-/* Reflejo lima abajo a la derecha, dentro de la esfera */
-.pn-orbe::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 80% 88%, rgba(182, 255, 0, 0.5), transparent 36%);
-  mix-blend-mode: screen;
-}
-/* Filo lima que gira alrededor de la esfera */
-.pn-reborde,
-.pn-reborde-luz {
-  position: absolute;
-  inset: -6%;
-  border-radius: 50%;
-  background: conic-gradient(from 0deg, transparent 0 58%, rgba(182, 255, 0, 0) 60%, rgba(182, 255, 0, 0.95) 79%, rgba(182, 255, 0, 0) 95%, transparent);
-  animation: pn-gira 16s linear infinite;
-}
-.pn-reborde {
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
-}
-.pn-reborde-luz {
-  filter: blur(14px);
-  opacity: 0.45;
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 14px), #000 calc(100% - 3px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 14px), #000 calc(100% - 3px));
-}
-.pn-suelo {
-  position: absolute;
-  left: 50%;
-  top: calc(50% + var(--tam) * 0.66);
-  width: calc(var(--tam) * 1.05);
-  height: calc(var(--tam) * 0.15);
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.16), transparent);
-  filter: blur(6px);
-}
-/* Polvo de luz: puntitos fijos */
-.pn-polvo {
-  position: absolute;
-  left: 18%;
-  top: 22%;
-  width: 2px;
-  height: 2px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.7);
-  box-shadow:
-    210px 40px 0 rgba(255, 255, 255, 0.45), 320px 150px 0 rgba(255, 255, 255, 0.55), 60px 190px 0 rgba(255, 255, 255, 0.35),
-    120px 330px 0 rgba(255, 255, 255, 0.45), 300px 380px 0 rgba(255, 255, 255, 0.4), 250px 270px 0 rgba(182, 255, 0, 0.7),
-    20px 90px 0 rgba(255, 255, 255, 0.3), 360px 60px 0 rgba(255, 255, 255, 0.3);
-}
-/* Borde suave entre la escena y el formulario (color del fondo del formulario: canvas oscuro #08080a) */
-.pn-escena::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 72px;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(180deg, transparent, #08080a);
-}
-@media (min-width: 1024px) {
-  .pn-escena::after { inset: 0 0 0 auto; width: 96px; height: auto; background: linear-gradient(90deg, transparent, #08080a); }
-}
-@keyframes pn-flota {
-  from { transform: translate(-50%, -50%); }
-  to { transform: translate(-50%, calc(-50% - 12px)); }
-}
-@keyframes pn-gira { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) {
-  .pn-orbe-caja, .pn-reborde, .pn-reborde-luz { animation: none; }
-}
+/* Acceso (D-226): sombra detrás del logo y del texto sobre la imagen de la portada */
+.pn-escena-sombra { background: linear-gradient(180deg, rgb(2 1 4 / 0.72) 0%, rgb(2 1 4 / 0.12) 38%, rgb(2 1 4 / 0.12) 58%, rgb(2 1 4 / 0.86) 100%); }
 
 /* Componentes del panel ANTES de las utilidades, para que clases como pl-9 o h-9 les ganen */
-/* Campo de formulario: 44 px de alto, superficie 1, foco morado */
+/* Campo de formulario: 44 px de alto, superficie 1, foco lima en oscuro y morado en claro */
 .pn-input {
   display: block;
   width: 100%;
@@ -400,7 +251,7 @@
 }
 .pn-input::placeholder { color: rgb(var(--pn-fog-dim)); }
 .pn-input:hover { border-color: rgb(var(--pn-fg) / 0.18); }
-.pn-input:focus { outline: none; border-color: #7d53ff; box-shadow: 0 0 0 3px rgba(125, 83, 255, 0.25); }
+.pn-input:focus { outline: none; border-color: rgb(var(--pn-dato)); box-shadow: 0 0 0 3px rgb(var(--pn-dato) / 0.2); }
 select.pn-input { appearance: none; background-image: linear-gradient(45deg, transparent 50%, rgb(var(--pn-fog-dim)) 50%), linear-gradient(135deg, rgb(var(--pn-fog-dim)) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 2rem; }
 @media (min-width: 640px) { .pn-input { font-size: 0.875rem; } }
 /* D-187: en iPhone y Android el campo de fecha salía centrado y con otro alto; igual que los demás campos */

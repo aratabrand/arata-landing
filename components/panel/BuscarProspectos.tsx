@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { MapPin, RotateCcw, Search, Target } from "./iconos";
 import { buscarPagina, prepararBusqueda, recuperarDescartados, type Preparacion, type ResumenPagina } from "@/app/(panel)/panel/(app)/clientes/buscar";
 import { ENFOQUES, FILTROS_INICIALES, MAX_PAGINAS, MOTIVOS, NICHO, NICHOS, ZONA, ZONAS, type Enfoque, type Filtros, type MotivoDescarte } from "@/lib/panel/clientes/nichos";
 import { PAGINAS, PRIORIDADES, SERVICIOS, type EstadoPagina, type Prioridad } from "@/lib/panel/clientes/prospectos";
@@ -19,7 +18,7 @@ const textoMotivos = (m: Partial<Record<MotivoDescarte, number>>) =>
 
 function Pildora({ activa, onClick, children, className }: { activa: boolean; onClick: () => void; children: React.ReactNode; className?: string }) {
   return (
-    <button type="button" aria-pressed={activa} onClick={onClick} className={cn("min-h-9 rounded-full border px-3.5 py-1.5 text-xs font-semibold", activa ? "pn-pildora-activa" : "pn-pildora hover:text-white", className)}>
+    <button type="button" aria-pressed={activa} onClick={onClick} className={cn("min-h-9 rounded-full border px-3.5 py-1.5 text-xs font-medium", activa ? "pn-pildora-activa" : "pn-pildora hover:text-white", className)}>
       {children}
     </button>
   );
@@ -28,7 +27,7 @@ function Pildora({ activa, onClick, children, className }: { activa: boolean; on
 function Grupo({ titulo, ayuda, children }: { titulo: string; ayuda?: string; children: React.ReactNode }) {
   return (
     <fieldset className="space-y-2">
-      <legend className="text-sm font-semibold text-white">{titulo}</legend>
+      <legend className="text-sm font-medium text-white">{titulo}</legend>
       {ayuda && <p className="text-xs text-fog-dim">{ayuda}</p>}
       <div className="flex flex-wrap gap-2">{children}</div>
     </fieldset>
@@ -128,7 +127,7 @@ export default function BuscarProspectos({ busquedas, onListo }: { busquedas: Bu
           <p className="text-xs text-fog">
             {n.nombre} · {ZONA[zona].nombre}
           </p>
-          <p className="mt-1 font-display text-lg font-bold text-white" role="status" aria-live="polite">
+          <p className="mt-1 text-v2-h3 text-white" role="status" aria-live="polite">
             {buscando ? `Buscando página ${avance.pagina} de ${avance.total}…` : error ? "La búsqueda se detuvo" : "Búsqueda lista"}
           </p>
           {buscando && <p className="mt-1 text-xs text-fog-dim">Google Maps tarda hasta un minuto por página. No cierres esta ventana.</p>}
@@ -140,9 +139,9 @@ export default function BuscarProspectos({ busquedas, onListo }: { busquedas: Bu
             { k: "Prioridad alta", v: total.altas },
             { k: "Créditos usados", v: total.creditos },
           ].map((x) => (
-            <div key={x.k} className="rounded-frame border border-white/8 bg-surface-1 p-3">
-              <dt className="text-[0.7rem] text-fog-dim">{x.k}</dt>
-              <dd className="mt-1 font-display text-lg font-bold pn-cifra">{numero(x.v)}</dd>
+            <div key={x.k} className="pn-interno p-3">
+              <dt className="text-xs text-fog-dim">{x.k}</dt>
+              <dd className="mt-1 text-v2-h3 pn-cifra">{numero(x.v)}</dd>
             </div>
           ))}
         </dl>
@@ -183,11 +182,11 @@ export default function BuscarProspectos({ busquedas, onListo }: { busquedas: Bu
             {x.nombre}
           </Pildora>
         ))}
-        <button type="button" onClick={() => setVerTodos((v) => !v)} className="min-h-9 px-2 text-xs font-semibold text-fog underline-offset-4 hover:text-white hover:underline">
+        <button type="button" onClick={() => setVerTodos((v) => !v)} className="min-h-9 px-2 text-xs font-medium text-fog underline-offset-4 hover:text-white hover:underline">
           {verTodos ? "Ver solo recomendados" : `Ver los ${NICHOS.length}`}
         </button>
       </Grupo>
-      <div className="rounded-frame border border-white/8 bg-surface-1 p-3 text-sm">
+      <div className="pn-interno p-3 text-sm">
         <p className="text-fog">{n.porque}</p>
         <p className="mt-2 text-xs text-fog-dim">
           Se busca «{n.busqueda}» · sugerido: <span className="text-white">{SERVICIOS[n.servicio]}</span>
@@ -195,8 +194,8 @@ export default function BuscarProspectos({ busquedas, onListo }: { busquedas: Bu
       </div>
 
       <label className="block space-y-2">
-        <span className="flex items-center gap-2 text-sm font-semibold text-white">
-          <MapPin aria-hidden className="h-4 w-4 text-fog" /> Zona de Bogotá
+        <span className="flex items-center gap-2 text-sm font-medium text-white">
+          Zona de Bogotá
         </span>
         <select value={zona} onChange={(e) => setZona(e.target.value)} className="pn-input">
           {ZONAS.map((z) => (
@@ -229,8 +228,8 @@ export default function BuscarProspectos({ busquedas, onListo }: { busquedas: Bu
           : "Sube primero a quien no tiene página propia (como la primera carga)."}
       </p>
 
-      <details className="rounded-frame border border-white/8 bg-surface-1 p-3">
-        <summary className="cursor-pointer select-none text-sm font-semibold text-white">Qué se guarda (filtros)</summary>
+      <details className="pn-interno p-3">
+        <summary className="cursor-pointer select-none text-sm font-medium text-white">Qué se guarda (filtros)</summary>
         <p className="mt-2 text-xs text-fog-dim">Google no filtra antes de cobrar: estos filtros deciden qué entra a la lista. Lo que quede por fuera se puede guardar después sin gastar.</p>
         <div className="mt-4 space-y-5">
           <Grupo titulo="Calificación mínima">
@@ -281,12 +280,12 @@ export default function BuscarProspectos({ busquedas, onListo }: { busquedas: Bu
           <>
             <div className="flex items-baseline justify-between gap-3">
               <p className="text-sm text-fog">
-                Costo: <strong className="font-display text-lg text-white">{costo}</strong> {costo === 1 ? "crédito" : "créditos"}
+                Costo: <strong className="text-v2-h3 text-white">{costo}</strong> {costo === 1 ? "crédito" : "créditos"}
               </p>
               <p className="text-xs text-fog-dim">{saldo === null ? "No se pudo leer el saldo" : `Te quedan ${numero(saldo)}`}</p>
             </div>
             {prep.repetidas.length > 0 && (
-              <div className="rounded-frame border border-white/8 bg-surface-1 p-3 text-sm text-fog">
+              <div className="pn-interno p-3 text-sm text-fog">
                 <p>
                   Ya buscaste {n.nombre.toLowerCase()} en {ZONA[zona].nombre}:{" "}
                   {prep.repetidas.map((r) => `página ${r.pagina + 1} hace ${r.hace === 0 ? "menos de un día" : `${r.hace} ${r.hace === 1 ? "día" : "días"}`} (${r.nuevos} nuevos)`).join(", ")}.
@@ -301,7 +300,6 @@ export default function BuscarProspectos({ busquedas, onListo }: { busquedas: Bu
             {prep.corriendo && <p className="text-sm text-fog">Hay otra búsqueda corriendo. Espera a que termine.</p>}
             {sinSaldo && <p className="text-sm text-alerta">No alcanzan los créditos. Baja el número de páginas o recarga en scavio.dev.</p>}
             <BotonPrincipal type="button" className="flex w-full items-center justify-center gap-2" disabled={prep.corriendo || sinSaldo || costo === 0} onClick={buscar}>
-              <Search aria-hidden className="h-4 w-4" />
               {costo === 0 ? "Ya buscaste estas páginas" : `Buscar · ${costo} ${costo === 1 ? "crédito" : "créditos"}`}
             </BotonPrincipal>
           </>
@@ -340,18 +338,18 @@ function Rendimiento({ busquedas }: { busquedas: BusquedaProspectos[] }) {
 
   return (
     <section className="space-y-4 border-t border-white/8 pt-4">
-      <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-        <Target aria-hidden className="h-4 w-4 text-fog" /> Qué nicho rinde más
+      <h3 className="flex items-center gap-2 text-sm font-medium text-white">
+        Qué nicho rinde más
       </h3>
       {porNicho.length > 0 && (
-        <ul className="divide-y divide-white/6 rounded-frame border border-white/8 bg-surface-1">
+        <ul className="divide-y divide-white/6 pn-interno">
           {porNicho.map(([k, x]) => (
             <li key={k} className="flex items-center gap-3 px-3 py-2.5 text-sm">
               <span className="min-w-0 flex-1 truncate text-fog">{NICHO[k]?.nombre ?? k}</span>
               <span className="shrink-0 text-xs text-fog-dim">
                 {x.nuevos} nuevos · {x.altas} alta · {x.creditos} cr.
               </span>
-              <span className="w-14 shrink-0 text-right font-display font-bold text-white" title="Prospectos de prioridad alta por crédito">
+              <span className="w-14 shrink-0 text-right font-medium text-white" title="Prospectos de prioridad alta por crédito">
                 {(x.altas / Math.max(1, x.creditos)).toFixed(1).replace(".", ",")}
               </span>
             </li>
@@ -360,10 +358,10 @@ function Rendimiento({ busquedas }: { busquedas: BusquedaProspectos[] }) {
       )}
       <p className="text-xs text-fog-dim">El número de la derecha: prospectos de prioridad alta por cada crédito.</p>
 
-      <h3 className="pt-2 text-sm font-semibold text-white">Últimas búsquedas</h3>
+      <h3 className="pt-2 text-sm font-medium text-white">Últimas búsquedas</h3>
       <ul className="space-y-2">
         {busquedas.slice(0, 12).map((b) => (
-          <li key={b.id} className="rounded-frame border border-white/8 bg-surface-1 p-3 text-sm">
+          <li key={b.id} className="pn-interno p-3 text-sm">
             <p className="text-white">
               {NICHO[b.nicho]?.nombre ?? b.nicho} · {ZONA[b.zona]?.nombre ?? b.zona} · pág. {b.pagina + 1}
             </p>
@@ -376,9 +374,8 @@ function Rendimiento({ busquedas }: { busquedas: BusquedaProspectos[] }) {
                 type="button"
                 disabled={ocupado !== null}
                 onClick={() => recuperar(b.id)}
-                className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-fog hover:text-white disabled:opacity-50"
+                className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-fog hover:text-white disabled:opacity-50"
               >
-                <RotateCcw aria-hidden className="h-3.5 w-3.5" />
                 {ocupado === b.id ? "Guardando…" : `Guardar ${b.recuperables} que dejaron los filtros (gratis)`}
               </button>
             )}

@@ -22,28 +22,18 @@ const config: Config = {
     ...base.theme,
     extend: {
       ...base.theme?.extend,
-      // D-220: el panel conserva su escala, sus radios y su espaciado; los del sitio cambiaron.
-      borderRadius: {
-        xl: "1.25rem",
-        "2xl": "1.75rem",
-        // v2
-        btn: "10px",
-        frame: "16px",
-        card: "24px",
-        foto: "clamp(28px, 3.4vw, 48px)", // D-219: fotos grandes
-      },
-      letterSpacing: {
-        // v2: títulos enormes y apretados (estilo de referencia 21st.dev)
-        display: "-0.04em",
-        heading: "-0.03em",
-      },
+      // D-226: la letra y las formas del sitio (D-220). Radios: campo 12, tarjeta 20, lienzo 28.
+      borderRadius: { xl: "12px", "2xl": "20px", btn: "10px", frame: "12px", card: "20px" },
+      // Siete tamaños y ninguno más. Los títulos son más pequeños que en el sitio: aquí se trabaja, no se vende.
+      // Al agregar uno, declararlo también en lib/utils.ts (si no, cn() lo borra).
       fontSize: {
-        // v2: escala mobile-first (360 px → crece con el viewport)
-        // medido: 3 líneas en 360–430 px y 2 en escritorio (regla CLAUDE.md: máx. 3)
-        "v2-hero": ["clamp(1.8rem, 5.8vw, 4.25rem)", { lineHeight: "1" }],
-        "v2-h2": ["clamp(1.9rem, 4.4vw, 3.4rem)", { lineHeight: "1.02" }],
-        "v2-h3": ["clamp(1.25rem, 2vw, 1.5rem)", { lineHeight: "1.15" }],
-        "v2-lead": ["clamp(1.05rem, 1.4vw, 1.25rem)", { lineHeight: "1.55" }],
+        "v2-h2": ["clamp(1.75rem, 2.8vw, 2.5rem)", { lineHeight: "1.12", letterSpacing: "-0.03em", fontWeight: "500" }], // título del módulo
+        "v2-cifra": ["clamp(1.625rem, 2.3vw, 2.125rem)", { lineHeight: "1.1", letterSpacing: "-0.03em", fontWeight: "500" }], // cifras grandes
+        "v2-h3": ["clamp(1.1875rem, 1.5vw, 1.375rem)", { lineHeight: "1.3", letterSpacing: "-0.015em", fontWeight: "500" }], // hojas, nombres
+        base: ["1rem", { lineHeight: "1.5" }], // título de tarjeta
+        sm: ["0.875rem", { lineHeight: "1.5" }], // texto, campos y botones
+        xs: ["0.8125rem", { lineHeight: "1.45" }], // notas, etiquetas y píldoras
+        barra: ["0.6875rem", { lineHeight: "1", fontWeight: "500" }], // solo las pestañas de abajo en el celular
       },
       // D-149: colores que cambian con el tema (oscuro/claro) como variables de styles/panel.src.css.
       // `white` también: en claro, text-white / bg-white/5 / border-white/10 pasan a tinta.

@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Camera, Eye, MousePointerClick, ShoppingBag, Users } from "./iconos";
 import type { DatosPanel } from "@/lib/panel/datos";
 import type { Periodo } from "@/content/panel/tipos";
 import {
@@ -49,7 +48,7 @@ export function Segmentado<T extends string | number>({
   etiqueta: string;
 }) {
   return (
-    <div role="radiogroup" aria-label={etiqueta} className="inline-flex rounded-full border border-white/8 bg-surface-1 p-1">
+    <div role="radiogroup" aria-label={etiqueta} className="pn-desliza inline-flex max-w-full overflow-x-auto rounded-full border border-white/8 bg-surface-1 p-1">
       {opciones.map((o) => (
         <button
           key={String(o.valor)}
@@ -58,8 +57,8 @@ export function Segmentado<T extends string | number>({
           aria-checked={valor === o.valor}
           onClick={() => onChange(o.valor)}
           className={cn(
-            "h-9 rounded-full border px-3 text-xs font-semibold transition-colors sm:px-4 sm:text-sm",
-            // D-155: la opción activa va en el verde de Arata (en claro, morado)
+            "h-9 shrink-0 whitespace-nowrap rounded-full border px-3 text-xs font-medium transition-colors sm:px-4 sm:text-sm",
+            // La opción elegida va en lima sólido, en los dos modos (D-164)
             valor === o.valor ? "pn-pildora-activa" : "border-transparent text-fog-dim hover:text-white"
           )}
         >
@@ -101,7 +100,6 @@ export default function Resumen({ datos }: { datos: DatosPanel }) {
       label: "Ventas",
       valor: pesos(c.t.ventas),
       delta: cambio(c.t.ventas, c.ta.ventas),
-      icon: ShoppingBag,
       spark: c.actual.map((d) => d.ventas),
       nota: `${numero(c.t.pedidos)} pedidos`,
     },
@@ -109,7 +107,6 @@ export default function Resumen({ datos }: { datos: DatosPanel }) {
       label: "Visitas al sitio",
       valor: numero(c.t.visitas),
       delta: cambio(c.t.visitas, c.ta.visitas),
-      icon: Eye,
       spark: c.actual.map((d) => d.visitas),
       nota: `${numero(c.t.clicsWhatsapp)} clics a WhatsApp`,
     },
@@ -117,7 +114,6 @@ export default function Resumen({ datos }: { datos: DatosPanel }) {
       label: "Visualizaciones en Instagram",
       valor: numeroCorto(c.t.igVisualizaciones),
       delta: cambio(c.t.igVisualizaciones, c.ta.igVisualizaciones),
-      icon: Camera,
       spark: c.actual.map((d) => d.igVisualizaciones),
       nota: `+${numero(c.t.igSeguidoresNuevos)} seguidores`,
     },
@@ -125,7 +121,6 @@ export default function Resumen({ datos }: { datos: DatosPanel }) {
       label: "Clientes que compran",
       valor: porcentaje(tasa),
       delta: cambio(tasa, tasaAnt),
-      icon: Users,
       spark: c.actual.map((d) => (d.visitas ? d.pedidos / d.visitas : 0)),
       nota: "de cada 100 visitas",
     },
@@ -136,7 +131,7 @@ export default function Resumen({ datos }: { datos: DatosPanel }) {
   return (
     <PanelPage>
       <PanelHeader
-        titulo={<>Hola, <span className="pn-cifra font-acento font-normal italic tracking-normal">{negocio.contacto}</span></>}
+        titulo={<>Hola, {negocio.contacto}</>}
         bajada={<>Así le fue a {negocio.nombre} en los últimos {periodo} días, comparado con los {periodo} días anteriores.</>}
         accion={<Segmentado etiqueta="Periodo" opciones={periodos} valor={periodo} onChange={setPeriodo} />}
       />
@@ -148,7 +143,7 @@ export default function Resumen({ datos }: { datos: DatosPanel }) {
             <div className="flex items-center gap-3">
               <p className="text-xs font-medium text-fog sm:text-sm">{k.label}</p>
             </div>
-            <p className="mt-4 font-display text-[clamp(1.5rem,2.6vw,2rem)] font-bold leading-none tracking-heading pn-cifra">{k.valor}</p>
+            <p className="mt-4 text-v2-cifra pn-cifra">{k.valor}</p>
             <div className="mt-2 flex flex-wrap items-center gap-2">
               <Delta valor={k.delta} />
               <span className="text-xs text-fog-dim">{k.nota}</span>
@@ -179,8 +174,8 @@ export default function Resumen({ datos }: { datos: DatosPanel }) {
               { k: "Mejor día", v: pesosCorto(Math.max(...c.actual.map((d) => d.ventas))) },
             ].map((s) => (
               <div key={s.k} className="min-w-0">
-                <dt className="truncate text-[0.7rem] text-fog-dim sm:text-xs">{s.k}</dt>
-                <dd className="mt-0.5 truncate font-display text-sm font-bold text-white sm:text-base">{s.v}</dd>
+                <dt className="truncate text-xs text-fog-dim">{s.k}</dt>
+                <dd className="mt-0.5 truncate text-sm font-medium text-white sm:text-base">{s.v}</dd>
               </div>
             ))}
           </dl>
@@ -211,16 +206,16 @@ export default function Resumen({ datos }: { datos: DatosPanel }) {
       <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
         <Tarjeta titulo="Instagram" bajada={`${negocio.instagram} · últimas 12 semanas`}>
           <BarrasVerticales puntos={igSemanas} formato={numeroCorto} />
-          <dl className="mt-5 grid grid-cols-2 gap-3">
+          <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-white/6 pt-4">
             {[
               { k: "Visualizaciones", v: numeroCorto(c.t.igVisualizaciones), d: cambio(c.t.igVisualizaciones, c.ta.igVisualizaciones) },
               { k: "Cuentas alcanzadas", v: numeroCorto(c.t.igAlcance), d: cambio(c.t.igAlcance, c.ta.igAlcance) },
               { k: "Interacciones", v: numeroCorto(c.t.igInteracciones), d: cambio(c.t.igInteracciones, c.ta.igInteracciones) },
               { k: "Seguidores nuevos", v: `+${numero(c.t.igSeguidoresNuevos)}`, d: cambio(c.t.igSeguidoresNuevos, c.ta.igSeguidoresNuevos) },
             ].map((s) => (
-              <div key={s.k} className="rounded-frame border border-white/6 bg-surface-2/60 p-3">
-                <dt className="text-[0.7rem] text-fog-dim">{s.k}</dt>
-                <dd className="mt-1 font-display text-lg font-bold leading-none text-white">{s.v}</dd>
+              <div key={s.k}>
+                <dt className="text-xs text-fog-dim">{s.k}</dt>
+                <dd className="mt-1 text-v2-h3 text-white">{s.v}</dd>
                 <dd className="mt-2">
                   <Delta valor={s.d} />
                 </dd>
@@ -253,7 +248,7 @@ export default function Resumen({ datos }: { datos: DatosPanel }) {
         <ul className="divide-y divide-white/6">
           {datos.ventasRecientes.map((v) => (
             <li key={v.id} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
-              <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/[0.08] font-display text-sm font-bold text-fog">
+              <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-sm font-medium text-fog">
                 {v.cliente.split(" ").map((p) => p[0]).slice(0, 2).join("")}
               </span>
               <div className="min-w-0 flex-1">
@@ -263,9 +258,8 @@ export default function Resumen({ datos }: { datos: DatosPanel }) {
                 </p>
               </div>
               <div className="text-right">
-                <p className="font-display text-sm font-bold text-white">{pesos(v.valor)}</p>
-                <p className="mt-0.5 inline-flex items-center gap-1 text-[0.7rem] text-fog-dim">
-                  <MousePointerClick aria-hidden className="h-3 w-3" />
+                <p className="text-sm font-medium text-white">{pesos(v.valor)}</p>
+                <p className="mt-0.5 inline-flex items-center gap-1 text-xs text-fog-dim">
                   {v.canal}
                 </p>
               </div>

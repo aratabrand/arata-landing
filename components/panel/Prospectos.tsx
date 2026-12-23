@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState, type FormEvent } from "react";
-import { ChevronLeft, ChevronRight, ExternalLink, Globe, MapPin, MessageCircle, Phone, Search, Trash2 } from "./iconos";
+import { Search } from "./iconos";
 import {
   ESTADOS_PROSPECTO,
   PAGINAS,
@@ -133,7 +133,7 @@ export default function Prospectos({
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-fog">Negocios de Google Maps que todavía no han agendado.</p>
           <BotonPrincipal type="button" onClick={() => setBuscando(true)} className="inline-flex items-center gap-2" title={scavio ? undefined : "Falta SCAVIO_API_KEY en Vercel"}>
-            <Search aria-hidden className="h-4 w-4" /> Buscar más prospectos
+            Buscar más prospectos
           </BotonPrincipal>
         </div>
       )}
@@ -147,7 +147,7 @@ export default function Prospectos({
         ].map((s) => (
           <div key={s.k} className="v2-card p-4 sm:p-5">
             <p className="text-xs text-fog">{s.k}</p>
-            <p className="mt-2 truncate font-display text-[clamp(1.2rem,2.2vw,1.6rem)] font-bold leading-none pn-cifra">{s.v}</p>
+            <p className="mt-2 truncate text-v2-cifra pn-cifra">{s.v}</p>
           </div>
         ))}
       </div>
@@ -167,7 +167,7 @@ export default function Prospectos({
                   type="button"
                   aria-pressed={prioridad === f.k}
                   onClick={() => filtrar(setPrioridad)(f.k)}
-                  className={cn("h-9 rounded-full border px-3.5 text-xs font-semibold", prioridad === f.k ? "pn-pildora-activa" : "pn-pildora hover:text-white")}
+                  className={cn("h-9 rounded-full border px-3.5 text-xs font-medium", prioridad === f.k ? "pn-pildora-activa" : "pn-pildora hover:text-white")}
                 >
                   {f.l}
                 </button>
@@ -201,7 +201,7 @@ export default function Prospectos({
               {visibles.slice(desde, desde + POR_PAGINA).map((p) => (
                 <li key={p.id}>
                   <button type="button" onClick={() => setAbierto(p.id)} className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 py-3.5 text-left hover:bg-surface-2/40">
-                    <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/[0.08] font-display text-sm font-bold text-fog">
+                    <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-sm font-medium text-fog">
                       {p.nombre.slice(0, 1).toUpperCase()}
                     </span>
                     <span className="min-w-0 flex-1 basis-56">
@@ -217,12 +217,12 @@ export default function Prospectos({
                     </span>
                     <span className="grid grid-cols-2 gap-4 text-right text-sm sm:w-48">
                       <span>
-                        <span className="block text-[0.68rem] text-fog-dim">Reseñas</span>
-                        <span className="font-display font-bold text-white">{numero(p.resenas)}</span>
+                        <span className="block text-xs text-fog-dim">Reseñas</span>
+                        <span className="font-medium text-white">{numero(p.resenas)}</span>
                       </span>
                       <span>
-                        <span className="block text-[0.68rem] text-fog-dim">Calificación</span>
-                        <span className="font-display font-bold text-white">{p.calificacion === null ? "—" : `${String(p.calificacion).replace(".", ",")} ★`}</span>
+                        <span className="block text-xs text-fog-dim">Calificación</span>
+                        <span className="font-medium text-white">{p.calificacion === null ? "—" : `${String(p.calificacion).replace(".", ",")} ★`}</span>
                       </span>
                     </span>
                   </button>
@@ -232,13 +232,13 @@ export default function Prospectos({
             {totalPaginas > 1 && (
               <nav aria-label="Páginas de prospectos" className="flex items-center justify-between gap-3 border-t border-white/6 pt-4">
                 <BotonSecundario type="button" onClick={() => irA(paginaActual - 1)} disabled={paginaActual === 0} aria-label="Página anterior">
-                  <ChevronLeft aria-hidden className="h-4 w-4" /> <span className="hidden sm:inline">Anterior</span>
+                  Anterior
                 </BotonSecundario>
                 <p className="text-sm text-fog" aria-live="polite">
-                  Página <span className="font-display font-bold text-white">{paginaActual + 1}</span> de {totalPaginas}
+                  Página <span className="font-medium text-white">{paginaActual + 1}</span> de {totalPaginas}
                 </p>
                 <BotonSecundario type="button" onClick={() => irA(paginaActual + 1)} disabled={paginaActual >= totalPaginas - 1} aria-label="Página siguiente">
-                  <span className="hidden sm:inline">Siguiente</span> <ChevronRight aria-hidden className="h-4 w-4" />
+                  Siguiente
                 </BotonSecundario>
               </nav>
             )}
@@ -303,9 +303,9 @@ function Perfil({ p, yo, ahora, puedeEditar, puedeBorrar, onBorrado }: { p: Pros
           { k: "Calificación", v: p.calificacion === null ? "—" : `${String(p.calificacion).replace(".", ",")} ★` },
           { k: "Puntos", v: `${p.puntos} de ${maxPuntos(p.enfoque)}` },
         ].map((x) => (
-          <div key={x.k} className="rounded-frame border border-white/8 bg-surface-1 p-3">
-            <dt className="text-[0.7rem] text-fog-dim">{x.k}</dt>
-            <dd className="mt-1 truncate font-display text-sm font-bold text-white">{x.v}</dd>
+          <div key={x.k} className="pn-interno p-3">
+            <dt className="text-xs text-fog-dim">{x.k}</dt>
+            <dd className="mt-1 truncate text-sm font-medium text-white">{x.v}</dd>
           </div>
         ))}
       </dl>
@@ -313,7 +313,7 @@ function Perfil({ p, yo, ahora, puedeEditar, puedeBorrar, onBorrado }: { p: Pros
       {puedeEditar && (
         <section className="space-y-2">
           {cerrado ? (
-            <p className="rounded-frame border border-white/8 bg-surface-1 p-3 text-sm text-fog">
+            <p className="pn-interno p-3 text-sm text-fog">
               {p.estado === "no_contactar" ? "Pidió que no le escribamos. No se le vuelve a escribir." : "Dijo que no le interesa por ahora."}
             </p>
           ) : celularWa ? (
@@ -323,18 +323,18 @@ function Perfil({ p, yo, ahora, puedeEditar, puedeBorrar, onBorrado }: { p: Pros
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => p.estado === "nuevo" && acc.correr(() => marcarContactado(p.id))}
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-full pn-primario text-sm font-semibold"
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-full pn-primario text-sm font-medium"
               >
-                <MessageCircle aria-hidden className="h-4 w-4" /> Escribirle por WhatsApp
+                Escribirle por WhatsApp
               </a>
-              <details className="rounded-frame border border-white/8 bg-surface-1 p-3 text-sm text-fog">
+              <details className="pn-interno p-3 text-sm text-fog">
                 <summary className="cursor-pointer select-none text-white">Ver el mensaje</summary>
                 <p className="mt-2 whitespace-pre-line">{mensaje}</p>
               </details>
               {p.estado === "nuevo" && <p className="text-xs text-fog-dim">Al tocarlo, queda como «Contactado». Si agenda con el enlace, pasa solo a «Agendó».</p>}
             </>
           ) : (
-            <p className="rounded-frame border border-white/8 bg-surface-1 p-3 text-sm text-fog">
+            <p className="pn-interno p-3 text-sm text-fog">
               {p.telefono ? "Su número es fijo: no tiene WhatsApp. Llámalo o busca su celular en Google Maps." : "No publicó teléfono. Búscalo en Google Maps o en sus redes."}
             </p>
           )}
@@ -342,7 +342,7 @@ function Perfil({ p, yo, ahora, puedeEditar, puedeBorrar, onBorrado }: { p: Pros
       )}
 
       <section>
-        <h3 className="mb-2 text-sm font-semibold text-white">Negocio</h3>
+        <h3 className="mb-2 text-sm font-medium text-white">Negocio</h3>
         <ul className="space-y-2 text-sm text-fog">
           <li className="text-white">
             {RUBROS[p.rubro] ?? "Otro"}
@@ -350,13 +350,11 @@ function Perfil({ p, yo, ahora, puedeEditar, puedeBorrar, onBorrado }: { p: Pros
           </li>
           {p.ciudad && (
             <li className="flex items-center gap-2">
-              <MapPin aria-hidden className="h-4 w-4 text-fog" />
               {p.ciudad}
             </li>
           )}
           {p.telefono && (
             <li className="flex items-center gap-2">
-              <Phone aria-hidden className="h-4 w-4 text-fog" />
               <a href={`tel:+${p.telefono}`} className="hover:text-white">
                 {telefonoTexto(p.telefono)}
               </a>
@@ -364,7 +362,6 @@ function Perfil({ p, yo, ahora, puedeEditar, puedeBorrar, onBorrado }: { p: Pros
             </li>
           )}
           <li className="flex items-center gap-2">
-            <Globe aria-hidden className="h-4 w-4 text-fog" />
             {p.sitioWeb ? (
               <a href={p.sitioWeb} target="_blank" rel="noopener noreferrer" className="truncate hover:text-white">
                 {p.sitioWeb.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
@@ -377,7 +374,7 @@ function Perfil({ p, yo, ahora, puedeEditar, puedeBorrar, onBorrado }: { p: Pros
           {p.enlaceMaps && (
             <li>
               <a href={p.enlaceMaps} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-white">
-                <ExternalLink aria-hidden className="h-4 w-4 text-fog" /> Ver en Google Maps
+                Ver en Google Maps
               </a>
             </li>
           )}
@@ -385,23 +382,23 @@ function Perfil({ p, yo, ahora, puedeEditar, puedeBorrar, onBorrado }: { p: Pros
       </section>
 
       <section>
-        <h3 className="mb-2 text-sm font-semibold text-white">Servicio sugerido</h3>
+        <h3 className="mb-2 text-sm font-medium text-white">Servicio sugerido</h3>
         <p className="text-sm text-fog">
-          {p.servicio ? <strong className="font-semibold text-white">{SERVICIOS[p.servicio]}</strong> : "Por definir en la reunión"}
+          {p.servicio ? <strong className="font-medium text-white">{SERVICIOS[p.servicio]}</strong> : "Por definir en la reunión"}
           {p.rubro === "odontologia" && " · con reservas de citas"}
         </p>
       </section>
 
       <section>
-        <h3 className="mb-2 text-sm font-semibold text-white">Por qué tiene prioridad {PRIORIDADES[p.prioridad].toLowerCase()}</h3>
+        <h3 className="mb-2 text-sm font-medium text-white">Por qué tiene prioridad {PRIORIDADES[p.prioridad].toLowerCase()}</h3>
         {razones.length === 0 ? (
           <p className="text-sm text-fog-dim">{p.enfoque === "ya_vende" ? "No vemos que venda por internet, tiene pocas reseñas y no sabemos si es empresa." : "Tiene página, pocas reseñas y no sabemos si es empresa."}</p>
         ) : (
-          <ul className="divide-y divide-white/6 rounded-frame border border-white/8 bg-surface-1">
+          <ul className="divide-y divide-white/6 pn-interno">
             {razones.map((r) => (
               <li key={r.texto} className="flex items-center gap-3 px-3 py-2.5 text-sm">
                 <span className="min-w-0 flex-1 text-fog">{r.texto}</span>
-                <span className="shrink-0 font-display font-bold text-white">{r.puntos > 0 ? `+${r.puntos}` : `−${Math.abs(r.puntos)}`}</span>
+                <span className="shrink-0 font-medium text-white">{r.puntos > 0 ? `+${r.puntos}` : `−${Math.abs(r.puntos)}`}</span>
               </li>
             ))}
           </ul>
@@ -410,7 +407,7 @@ function Perfil({ p, yo, ahora, puedeEditar, puedeBorrar, onBorrado }: { p: Pros
       </section>
 
       <section>
-        <h3 className="mb-2 text-sm font-semibold text-white">Titular</h3>
+        <h3 className="mb-2 text-sm font-medium text-white">Titular</h3>
         <p className="text-sm text-fog">
           {p.titular === "empresa"
             ? "Es empresa con NIT: su contacto público no es un dato personal."
@@ -420,7 +417,7 @@ function Perfil({ p, yo, ahora, puedeEditar, puedeBorrar, onBorrado }: { p: Pros
         </p>
         {p.titular !== "empresa" && (
           <a href={RUES} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-2 text-sm text-fog hover:text-white">
-            <ExternalLink aria-hidden className="h-4 w-4" /> Buscar en el RUES
+            Buscar en el RUES
           </a>
         )}
       </section>
@@ -466,7 +463,7 @@ function Perfil({ p, yo, ahora, puedeEditar, puedeBorrar, onBorrado }: { p: Pros
                 className="text-alerta"
                 onClick={() => window.confirm(`¿Borrar a ${p.nombre} de los prospectos? No se puede deshacer.`) && acc.correr(() => borrarProspecto(p.id), onBorrado)}
               >
-                <Trash2 aria-hidden className="h-4 w-4" /> Borrar
+                Borrar
               </BotonSecundario>
             )}
           </div>
@@ -474,7 +471,7 @@ function Perfil({ p, yo, ahora, puedeEditar, puedeBorrar, onBorrado }: { p: Pros
       ) : (
         p.notas && (
           <section>
-            <h3 className="mb-2 text-sm font-semibold text-white">Notas</h3>
+            <h3 className="mb-2 text-sm font-medium text-white">Notas</h3>
             <p className="whitespace-pre-line text-sm text-fog">{p.notas}</p>
           </section>
         )

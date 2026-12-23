@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { AlarmClock, Bell, BellRing, X } from "./iconos";
+import { Bell, X } from "./iconos";
 import { verNotificacionesRecientes } from "@/app/(panel)/panel/(app)/notificaciones/acciones";
 import type { EventoHistorial } from "@/lib/panel/historial";
 import type { TipoAlerta } from "@/lib/panel/alertas";
@@ -73,7 +73,7 @@ export default function NotificacionesVentana({ sinLeer, demo }: { sinLeer: numb
       >
         <Bell aria-hidden className="h-[18px] w-[18px]" />
         {sinLeer > 0 && (
-          <span aria-hidden className="absolute -right-0.5 -top-0.5 min-w-[1.15rem] rounded-full bg-[#B6FF00] px-1 text-center text-[0.62rem] font-bold leading-[1.15rem] text-[#03010B] ring-2 ring-ink">
+          <span aria-hidden className="absolute -right-0.5 -top-0.5 min-w-[1.15rem] rounded-full bg-[#B6FF00] px-1 text-center text-xs font-medium leading-[1.15rem] text-[#03010B] ring-2 ring-ink">
             {contador}
           </span>
         )}
@@ -87,7 +87,7 @@ export default function NotificacionesVentana({ sinLeer, demo }: { sinLeer: numb
             role="dialog"
             aria-label="Notificaciones"
             className={cn(
-              "pn-fade is-visible z-50 flex flex-col overflow-hidden rounded-card border border-white/10 bg-surface-3/95 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl",
+              "pn-fade is-visible z-50 flex flex-col overflow-hidden rounded-card border border-white/10 bg-surface-3",
               // celular: ventana flotante bajo la barra, con márgenes
               "fixed inset-x-3 top-[4.25rem] max-h-[min(70vh,560px)]",
               // escritorio: cae debajo de la campana
@@ -95,9 +95,9 @@ export default function NotificacionesVentana({ sinLeer, demo }: { sinLeer: numb
             )}
           >
             <div className="flex items-center justify-between gap-3 border-b border-white/[0.06] px-4 py-3">
-              <p className="font-display text-base font-bold text-white">Notificaciones</p>
+              <p className="text-base font-medium text-white">Notificaciones</p>
               <div className="flex items-center gap-1">
-                <Link href="/panel/notificaciones" className="rounded-full px-2.5 py-1.5 text-xs font-semibold text-fog hover:text-white">
+                <Link href="/panel/notificaciones" className="rounded-full px-2.5 py-1.5 text-xs font-medium text-fog hover:text-white">
                   Ver todas
                 </Link>
                 <button type="button" onClick={() => setAbierta(false)} aria-label="Cerrar" className="flex h-8 w-8 items-center justify-center rounded-full text-fog-dim hover:text-white">
@@ -117,7 +117,7 @@ export default function NotificacionesVentana({ sinLeer, demo }: { sinLeer: numb
                 <div className="space-y-4">
                   {datos.alertas.length > 0 && (
                     <section>
-                      <p className="mb-2 px-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-fog-dim">Entregas (se quedan hasta resolverse)</p>
+                      <p className="mb-2 px-1 text-xs font-medium text-fog-dim">Entregas (se quedan hasta resolverse)</p>
                       <ul className="space-y-1.5">
                         {datos.alertas.map((a) => (
                           <li key={a.id}>
@@ -128,7 +128,7 @@ export default function NotificacionesVentana({ sinLeer, demo }: { sinLeer: numb
                                 a.tipo === "tarde" ? "border-alerta/35 bg-alerta/[0.06]" : a.tipo === "hoy" ? "border-ambar/40 bg-ambar/[0.06]" : "pn-interno"
                               )}
                             >
-                              <AlarmClock aria-hidden className={cn("mt-0.5 h-4 w-4 shrink-0", a.tipo === "tarde" ? "text-alerta" : a.tipo === "hoy" ? "text-dato" : "text-fog")} />
+                              <span aria-hidden className={cn("mt-1.5 h-2 w-2 shrink-0 rounded-full", a.tipo === "tarde" ? "bg-alerta" : a.tipo === "hoy" ? "bg-ambar" : "bg-white/40")} />
                               {a.texto}
                             </Link>
                           </li>
@@ -141,8 +141,8 @@ export default function NotificacionesVentana({ sinLeer, demo }: { sinLeer: numb
               )}
             </div>
 
-            <Link href="/panel/notificaciones" className="flex items-center justify-center gap-2 border-t border-white/[0.06] px-4 py-3 text-xs font-semibold text-fog hover:text-white">
-              <BellRing aria-hidden className="h-3.5 w-3.5 text-fog" /> Avisos en este dispositivo e historial del panel
+            <Link href="/panel/notificaciones" className="flex items-center justify-center gap-2 border-t border-white/[0.06] px-4 py-3 text-xs font-medium text-fog hover:text-white">
+              Avisos en este dispositivo e historial del panel
             </Link>
           </div>
         </>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { Mail, MapPin, MessageCircle, Phone, Plus, RotateCcw, Search, Trash2, X } from "./iconos";
+import { MessageCircle, Search, X } from "./iconos";
 import type { Cliente, EstadoCliente, OrigenCliente } from "@/content/panel/tipos";
 import { fechaCorta, numero, pesos } from "@/lib/panel/formato";
 import { nuevoId, useGuardado } from "@/lib/panel/guardado";
@@ -64,9 +64,8 @@ export default function Clientes({ iniciales, hoy }: { iniciales: Cliente[]; hoy
           <button
             type="button"
             onClick={() => setCreando(true)}
-            className="inline-flex h-11 items-center gap-2 rounded-full pn-primario px-5 text-sm font-semibold transition-colors"
+            className="inline-flex h-11 items-center gap-2 rounded-full pn-primario px-5 text-sm font-medium transition-colors"
           >
-            <Plus aria-hidden className="h-4 w-4" />
             Agregar cliente
           </button>
         }
@@ -81,7 +80,7 @@ export default function Clientes({ iniciales, hoy }: { iniciales: Cliente[]; hoy
         ].map((s) => (
           <div key={s.k} className="v2-card p-4 sm:p-5">
             <p className="text-xs text-fog">{s.k}</p>
-            <p className="mt-2 font-display text-[clamp(1.3rem,2.4vw,1.75rem)] font-bold leading-none pn-cifra">{s.v}</p>
+            <p className="mt-2 text-v2-cifra pn-cifra">{s.v}</p>
           </div>
         ))}
       </div>
@@ -109,7 +108,7 @@ export default function Clientes({ iniciales, hoy }: { iniciales: Cliente[]; hoy
                   aria-pressed={filtro === e.valor}
                   onClick={() => setFiltro(e.valor)}
                   className={cn(
-                    "h-9 shrink-0 rounded-full border px-3.5 text-xs font-semibold transition-colors",
+                    "h-9 shrink-0 rounded-full border px-3.5 text-xs font-medium transition-colors",
                     filtro === e.valor ? "pn-pildora-activa" : "pn-pildora hover:text-white"
                   )}
                 >
@@ -145,8 +144,8 @@ export default function Clientes({ iniciales, hoy }: { iniciales: Cliente[]; hoy
                   </td>
                   <td className="py-3 pr-4"><Pill tono={tonoDe(c.estado).tono}>{tonoDe(c.estado).label}</Pill></td>
                   <td className="py-3 pr-4 text-fog">{c.origen}</td>
-                  <td className="py-3 pr-4 text-right font-display font-bold text-white">{c.compras}</td>
-                  <td className="py-3 pr-4 text-right font-display font-bold text-white">{pesos(c.totalComprado)}</td>
+                  <td className="py-3 pr-4 text-right font-medium text-white">{c.compras}</td>
+                  <td className="py-3 pr-4 text-right font-medium text-white">{pesos(c.totalComprado)}</td>
                   <td className="py-3 pr-4 text-fog">{c.ultimaCompra ? fechaCorta(c.ultimaCompra) : "—"}</td>
                   <td className="py-3 text-right">
                     <a
@@ -167,11 +166,11 @@ export default function Clientes({ iniciales, hoy }: { iniciales: Cliente[]; hoy
         </div>
 
         {/* Celular: tarjetas */}
-        <ul className="mt-4 space-y-2 md:hidden">
+        <ul className="mt-4 divide-y divide-white/6 md:hidden">
           {visibles.map((c) => (
             <li key={c.id}>
-              <button type="button" onClick={() => setAbierto(c.id)} className="flex w-full items-center gap-3 rounded-frame border border-white/6 bg-surface-2/50 p-3 text-left">
-                <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/[0.08] font-display text-sm font-bold text-fog">
+              <button type="button" onClick={() => setAbierto(c.id)} className="flex w-full items-center gap-3 py-3 text-left">
+                <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-sm font-medium text-fog">
                   {iniciales2(c.nombre)}
                 </span>
                 <span className="min-w-0 flex-1">
@@ -191,7 +190,7 @@ export default function Clientes({ iniciales, hoy }: { iniciales: Cliente[]; hoy
         <div className="mt-5 flex items-center justify-between border-t border-white/6 pt-4 text-xs text-fog-dim">
           <span>{visibles.length} de {lista.length} clientes</span>
           <button type="button" onClick={restablecer} className="inline-flex items-center gap-1.5 hover:text-white">
-            <RotateCcw aria-hidden className="h-3.5 w-3.5" /> Volver a los datos de ejemplo
+            Volver a los datos de ejemplo
           </button>
         </div>
       </Tarjeta>
@@ -256,7 +255,7 @@ export function Hoja({ titulo, onClose, children }: { titulo: string; onClose: (
         className="pn-hoja relative max-h-[88vh] w-full overflow-y-auto rounded-t-card border border-white/10 bg-surface-3 p-5 outline-none sm:p-6 lg:max-h-none lg:w-[440px] lg:rounded-none lg:rounded-l-card"
       >
         <div className="mb-5 flex items-start justify-between gap-3">
-          <h2 className="font-display text-xl font-bold tracking-heading text-white">{titulo}</h2>
+          <h2 className="text-v2-h3 text-white">{titulo}</h2>
           <button type="button" onClick={onClose} aria-label="Cerrar" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 text-fog hover:text-white">
             <X aria-hidden className="h-4 w-4" />
           </button>
@@ -285,9 +284,9 @@ function FichaCliente({ cliente: c, onChange, onDelete }: { cliente: Cliente; on
           { k: "Total", v: pesos(c.totalComprado) },
           { k: "Última", v: c.ultimaCompra ? fechaCorta(c.ultimaCompra) : "—" },
         ].map((s) => (
-          <div key={s.k} className="rounded-frame border border-white/8 bg-surface-1 p-3">
-            <dt className="text-[0.7rem] text-fog-dim">{s.k}</dt>
-            <dd className="mt-1 truncate font-display text-sm font-bold text-white">{s.v}</dd>
+          <div key={s.k} className="pn-interno p-3">
+            <dt className="text-xs text-fog-dim">{s.k}</dt>
+            <dd className="mt-1 truncate text-sm font-medium text-white">{s.v}</dd>
           </div>
         ))}
       </dl>
@@ -296,16 +295,15 @@ function FichaCliente({ cliente: c, onChange, onDelete }: { cliente: Cliente; on
         href={wa(c.telefono, c.nombre)}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex h-11 w-full items-center justify-center gap-2 rounded-full pn-primario text-sm font-semibold"
+        className="flex h-11 w-full items-center justify-center gap-2 rounded-full pn-primario text-sm font-medium"
       >
-        <MessageCircle aria-hidden className="h-4 w-4" />
         Escribirle por WhatsApp
       </a>
 
       <ul className="space-y-2 text-sm text-fog">
-        <li className="flex items-center gap-2"><Phone aria-hidden className="h-4 w-4 text-fog" />{c.telefono}</li>
-        {c.correo && <li className="flex items-center gap-2"><Mail aria-hidden className="h-4 w-4 text-fog" />{c.correo}</li>}
-        <li className="flex items-center gap-2"><MapPin aria-hidden className="h-4 w-4 text-fog" />{c.ciudad} · llegó por {c.origen} · desde {fechaCorta(c.creado)}</li>
+        <li className="flex items-center gap-2">{c.telefono}</li>
+        {c.correo && <li className="flex items-center gap-2">{c.correo}</li>}
+        <li className="flex items-center gap-2">{c.ciudad} · llegó por {c.origen} · desde {fechaCorta(c.creado)}</li>
       </ul>
 
       <Campo label="Estado">
@@ -333,7 +331,7 @@ function FichaCliente({ cliente: c, onChange, onDelete }: { cliente: Cliente; on
         }}
         className="inline-flex items-center gap-2 text-sm text-alerta hover:text-white"
       >
-        <Trash2 aria-hidden className="h-4 w-4" /> Borrar cliente
+        Borrar cliente
       </button>
     </div>
   );
@@ -378,7 +376,7 @@ function NuevoCliente({ hoy, onSave }: { hoy: string; onSave: (c: Cliente) => vo
       </div>
       <Campo label="Notas"><textarea name="notas" rows={3} className="pn-input h-auto py-2.5" maxLength={500} /></Campo>
       {error && <p role="alert" className="text-sm text-alerta">{error}</p>}
-      <button type="submit" className="h-11 w-full rounded-full pn-primario text-sm font-semibold">
+      <button type="submit" className="h-11 w-full rounded-full pn-primario text-sm font-medium">
         Guardar cliente
       </button>
     </form>

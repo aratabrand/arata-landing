@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useMemo, useState, type DragEvent } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { Bell, CalendarioSemana, ChatBubble, Check, SquareKanban as Kanban, ChevronLeft, ChevronRight, Circle, CircleCheck, CircleMedio, ListChecks, Plus, Search, Tabla } from "../iconos";
+import { ChevronLeft, Bell, ChevronRight, Circle, CircleCheck, CircleMedio, Plus, Search } from "../iconos";
 import {
   nombreArea,
   type AreaTarea,
@@ -136,7 +136,7 @@ export default function Tareas({ datos, abrir, nueva }: { datos: DatosTareas; ab
         bajada="Lo que hay que hacer, quién lo hace y para cuándo. Arrastra una tarea para cambiarla de estado o de día."
         accion={
           <BotonPrincipal type="button" onClick={() => setAbierta({ tipo: "nueva", datos: { fecha: hoy, responsableIds: quien === "yo" && datos.yo ? [datos.yo] : [] } })} className="inline-flex items-center gap-2">
-            <Plus aria-hidden className="h-4 w-4" /> Nueva tarea
+            Nueva tarea
           </BotonPrincipal>
         }
       />
@@ -150,7 +150,7 @@ export default function Tareas({ datos, abrir, nueva }: { datos: DatosTareas; ab
         ].map((x) => (
           <div key={x.k} className="v2-card p-4 sm:p-5">
             <p className="text-xs text-fog">{x.k}</p>
-            <p className={cn("mt-2 font-display text-[clamp(1.4rem,2.6vw,1.9rem)] font-bold leading-none", x.alerta ? "text-alerta" : "pn-cifra")}>{x.v}</p>
+            <p className={cn("mt-2 text-v2-cifra", x.alerta ? "text-alerta" : "pn-cifra")}>{x.v}</p>
           </div>
         ))}
       </div>
@@ -159,17 +159,17 @@ export default function Tareas({ datos, abrir, nueva }: { datos: DatosTareas; ab
         <div className="flex flex-wrap gap-2">
           <div className="flex gap-1 rounded-full border border-white/8 p-1" role="group" aria-label="Vista">
             {[
-              { v: "estados" as const, l: "Por estado", I: Kanban },
-              { v: "semana" as const, l: "Semana", I: CalendarioSemana },
-              { v: "tabla" as const, l: "Tabla", I: Tabla },
-            ].map(({ v, l, I }) => (
-              <button key={v} type="button" aria-pressed={vista === v} onClick={() => setVista(v)} className={cn("inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold", vista === v ? "pn-pildora-activa" : "text-fog hover:text-white")}>
-                <I aria-hidden className="h-4 w-4" /> {l}
+              { v: "estados" as const, l: "Por estado" },
+              { v: "semana" as const, l: "Semana" },
+              { v: "tabla" as const, l: "Tabla" },
+            ].map(({ v, l }) => (
+              <button key={v} type="button" aria-pressed={vista === v} onClick={() => setVista(v)} className={cn("inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium", vista === v ? "pn-pildora-activa" : "text-fog hover:text-white")}>
+                {l}
               </button>
             ))}
           </div>
           {datos.yo && (
-            <button type="button" aria-pressed={quien === "yo"} onClick={() => setQuien(quien === "yo" ? "" : "yo")} className={cn("h-10 rounded-full border px-3.5 text-xs font-semibold", quien === "yo" ? "pn-pildora-activa" : "pn-pildora hover:text-white")}>
+            <button type="button" aria-pressed={quien === "yo"} onClick={() => setQuien(quien === "yo" ? "" : "yo")} className={cn("h-10 rounded-full border px-3.5 text-xs font-medium", quien === "yo" ? "pn-pildora-activa" : "pn-pildora hover:text-white")}>
               Mis tareas
             </button>
           )}
@@ -260,16 +260,16 @@ function IconoEstado({ estado }: { estado: EstadoTarea }) {
 
 /** Responsables con su nombre (D-183, D-186): hasta 2 píldoras y «+N» si son más. */
 function Responsables({ nombres }: { nombres: string[] }) {
-  if (!nombres.length) return <span className="text-[0.7rem] text-fog-dim">Sin asignar</span>;
+  if (!nombres.length) return <span className="text-xs text-fog-dim">Sin asignar</span>;
   const visibles = nombres.slice(0, 2);
   return (
     <span className="inline-flex flex-wrap items-center gap-1" title={nombres.join(", ")}>
       {visibles.map((n) => (
-        <span key={n} className="inline-flex max-w-[7rem] truncate rounded-full bg-white/[0.08] px-2 py-0.5 text-[0.7rem] font-semibold text-white">
+        <span key={n} className="inline-flex max-w-[7rem] truncate rounded-full bg-white/[0.08] px-2 py-0.5 text-xs font-medium text-white">
           {n.split(" ")[0]}
         </span>
       ))}
-      {nombres.length > 2 && <span className="rounded-full bg-white/[0.08] px-2 py-0.5 text-[0.7rem] font-semibold text-fog">+{nombres.length - 2}</span>}
+      {nombres.length > 2 && <span className="rounded-full bg-white/[0.08] px-2 py-0.5 text-xs font-medium text-fog">+{nombres.length - 2}</span>}
     </span>
   );
 }
@@ -314,22 +314,22 @@ function TarjetaTarea({
           <IconoEstado estado={t.estado} />
         </button>
         <button type="button" onClick={libre(onAbrir)} className="min-w-0 flex-1 text-left">
-          <span className={cn("block break-words text-[0.82rem] font-medium leading-snug text-white", t.estado === "hecha" && "line-through")}>{t.titulo}</span>
-          {proyecto && <span className="mt-0.5 block truncate text-[0.7rem] text-fog-dim">{proyecto}</span>}
-          {duracion(t) > 1 && <span className="mt-0.5 block text-[0.7rem] text-fog-dim">{rangoTexto(t, hoy)}</span>}
+          <span className={cn("block break-words text-sm font-medium leading-snug text-white", t.estado === "hecha" && "line-through")}>{t.titulo}</span>
+          {proyecto && <span className="mt-0.5 block truncate text-xs text-fog-dim">{proyecto}</span>}
+          {duracion(t) > 1 && <span className="mt-0.5 block text-xs text-fog-dim">{rangoTexto(t, hoy)}</span>}
         </button>
       </div>
       <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
         <Pill tono={TONO_PRIORIDAD[t.prioridad]}>{PRIORIDADES_TAREA[t.prioridad]}</Pill>
         {tarde && <Pill tono="alerta">Vencida</Pill>}
         {total > 0 && (
-          <span className="inline-flex items-center gap-1 text-[0.7rem] text-fog-dim">
-            <ListChecks aria-hidden className="h-3.5 w-3.5" /> {hechos}/{total}
+          <span className="inline-flex items-center gap-1 text-xs text-fog-dim">
+            {hechos}/{total} pasos
           </span>
         )}
         {t.comentarios.length > 0 && (
-          <span className="inline-flex items-center gap-1 text-[0.7rem] text-fog-dim">
-            <ChatBubble aria-hidden className="h-3.5 w-3.5" /> {t.comentarios.length}
+          <span className="inline-flex items-center gap-1 text-xs text-fog-dim">
+            {t.comentarios.length} coment.
           </span>
         )}
         {t.recordatorio && t.estado !== "hecha" && (
@@ -419,11 +419,11 @@ function Estados({
           >
             <header className="mb-2.5 flex min-h-8 items-center justify-between gap-2 px-1">
               <h3 className="flex items-center gap-2">
-                <span className={cn("inline-flex items-center gap-1.5 rounded-full border border-white/[0.06] bg-white/[0.04] px-2.5 py-1 text-xs font-semibold", c.texto)}>
+                <span className={cn("inline-flex items-center gap-1.5 rounded-full border border-white/[0.06] bg-white/[0.04] px-2.5 py-1 text-xs font-medium", c.texto)}>
                   <span aria-hidden className={cn("h-2 w-2 rounded-full", c.punto)} />
                   {ESTADOS_TAREA[c.estado]}
                 </span>
-                <span className={cn("text-sm font-semibold", c.texto)}>{todas.length}</span>
+                <span className={cn("text-sm font-medium", c.texto)}>{todas.length}</span>
               </h3>
               {c.estado !== "hecha" && (
                 <button type="button" onClick={() => onNueva(c.estado)} aria-label={`Nueva tarea en ${ESTADOS_TAREA[c.estado]}`} className="flex h-8 w-8 items-center justify-center rounded-full text-fog-dim hover:bg-white/[0.06] hover:text-white">
@@ -438,7 +438,7 @@ function Estados({
               {todas.length === 0 && <li className="px-1 py-6 text-center text-xs text-fog-dim">{c.estado === "hecha" ? "Lo que se termine aparece aquí." : "Nada por aquí. Arrastra una tarea o crea una."}</li>}
             </ul>
             {c.estado === "hecha" && todas.length > lista.length && (
-              <button type="button" onClick={() => setVerHechas((n) => n + HECHAS_VISIBLES)} className="mt-2 h-9 rounded-full text-xs font-semibold text-fog hover:bg-white/[0.04] hover:text-white">
+              <button type="button" onClick={() => setVerHechas((n) => n + HECHAS_VISIBLES)} className="mt-2 h-9 rounded-full text-xs font-medium text-fog hover:bg-white/[0.04] hover:text-white">
                 Ver {Math.min(HECHAS_VISIBLES, todas.length - lista.length)} más
               </button>
             )}
@@ -484,8 +484,8 @@ function TarjetaEstado({
     >
       <button type="button" onClick={libre(onAbrir)} className="block w-full text-left">
         <span className={cn("block break-words text-sm font-medium leading-snug text-white", t.estado === "hecha" && "text-fog line-through")}>{t.titulo}</span>
-        {proyecto && <span className="mt-0.5 block truncate text-[0.7rem] text-fog-dim">{proyecto}</span>}
-        <span className={cn("mt-2 block text-xs", tarde ? "font-semibold text-alerta" : "text-fog")}>
+        {proyecto && <span className="mt-0.5 block truncate text-xs text-fog-dim">{proyecto}</span>}
+        <span className={cn("mt-2 block text-xs", tarde ? "font-medium text-alerta" : "text-fog")}>
           {rangoTexto(t, hoy)}
           {tarde && " · vencida"}
         </span>
@@ -494,19 +494,19 @@ function TarjetaEstado({
         <Pill tono={TONO_PRIORIDAD[t.prioridad]}>{PRIORIDADES_TAREA[t.prioridad]}</Pill>
         <Responsables nombres={responsables} />
         {total > 0 && (
-          <span className="inline-flex items-center gap-1 text-[0.7rem] text-fog-dim">
-            <ListChecks aria-hidden className="h-3.5 w-3.5" /> {hechos}/{total}
+          <span className="inline-flex items-center gap-1 text-xs text-fog-dim">
+            {hechos}/{total} pasos
           </span>
         )}
         {t.comentarios.length > 0 && (
-          <span className="inline-flex items-center gap-1 text-[0.7rem] text-fog-dim">
-            <ChatBubble aria-hidden className="h-3.5 w-3.5" /> {t.comentarios.length}
+          <span className="inline-flex items-center gap-1 text-xs text-fog-dim">
+            {t.comentarios.length} coment.
           </span>
         )}
         {t.recordatorio && t.estado !== "hecha" && <Bell aria-label="Tiene recordatorio" className="h-3.5 w-3.5 text-fog-dim" />}
         {t.estado !== "hecha" && (
-          <button type="button" onClick={libre(onHecha)} className="ml-auto inline-flex h-7 items-center gap-1 rounded-full border border-white/10 px-2.5 text-[0.72rem] font-semibold text-fog hover:border-verde/40 hover:text-verde">
-            <Check aria-hidden className="h-3.5 w-3.5" /> ¡Hecha!
+          <button type="button" onClick={libre(onHecha)} className="ml-auto inline-flex h-7 items-center gap-1 rounded-full border border-white/10 px-2.5 text-xs font-medium text-fog hover:border-verde/40 hover:text-verde">
+            ¡Hecha!
           </button>
         )}
       </div>
@@ -594,7 +594,7 @@ function Semana({
           <BotonSecundario type="button" onClick={() => onSemana(sumarDias(lunes, -7))} aria-label="Semana anterior">
             <ChevronLeft aria-hidden className="h-4 w-4" />
           </BotonSecundario>
-          <p className="min-w-[8.5rem] text-center font-display text-base font-bold text-white" aria-live="polite">
+          <p className="min-w-[8.5rem] text-center text-base font-medium text-white" aria-live="polite">
             {rangoSemana(lunes)}
           </p>
           <BotonSecundario type="button" onClick={() => onSemana(sumarDias(lunes, 7))} aria-label="Semana siguiente">
@@ -610,13 +610,13 @@ function Semana({
 
       {atrasadas.length > 0 && (
         <section {...zona(hoy)} className="rounded-card border border-alerta-fuerte/30 p-3">
-          <h3 className="mb-2 text-xs font-semibold text-alerta">Atrasadas de semanas anteriores · {atrasadas.length}</h3>
+          <h3 className="mb-2 text-xs font-medium text-alerta">Atrasadas de semanas anteriores · {atrasadas.length}</h3>
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {atrasadas.map((t) => (
               <TarjetaTarea key={t.id} {...tarjeta(t)} arrastrable desde={t.fecha} tactil={tactil} />
             ))}
           </ul>
-          <p className="mt-2 text-[0.7rem] text-fog-dim">Arrástralas a un día de esta semana o ábrelas para cambiarles la fecha.</p>
+          <p className="mt-2 text-xs text-fog-dim">Arrástralas a un día de esta semana o ábrelas para cambiarles la fecha.</p>
         </section>
       )}
 
@@ -635,15 +635,15 @@ function Semana({
               className={cn("flex min-h-[7rem] min-w-0 flex-col rounded-card border p-2 transition-colors", esHoy ? "border-[#B6FF00]/40" : "border-white/8", sobre?.fecha === d && "bg-white/[0.03]")}
             >
               <header className="mb-2 flex items-baseline justify-between gap-2 px-0.5">
-                <h3 className={cn("text-sm font-semibold", esHoy ? "text-white" : "text-fog")}>
+                <h3 className={cn("text-sm font-medium", esHoy ? "text-white" : "text-fog")}>
                   {esHoy ? "Hoy" : dia}
                   <span className="ml-1.5 text-xs font-normal text-fog-dim">{corto}</span>
                 </h3>
-                {items.length > 0 && <span className="text-[0.7rem] text-fog-dim">{items.filter((t) => t.estado !== "hecha").length}</span>}
+                {items.length > 0 && <span className="text-xs text-fog-dim">{items.filter((t) => t.estado !== "hecha").length}</span>}
               </header>
               <div className="flex-1">{lista(d, items)}</div>
               <button type="button" onClick={() => onNueva(d)} className="mt-2 inline-flex h-8 items-center gap-1.5 rounded-full px-2 text-xs text-fog-dim hover:bg-white/[0.04] hover:text-white">
-                <Plus aria-hidden className="h-3.5 w-3.5" /> Agregar
+                Agregar
               </button>
             </section>
           );
@@ -652,11 +652,11 @@ function Semana({
 
       <section {...zona(null)} data-zona="sin-fecha" className={cn("rounded-card border border-white/8 p-3 transition-colors", sobre?.fecha === null && "bg-white/[0.03]")} aria-label="Sin fecha">
         <header className="mb-2 flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-fog">
+          <h3 className="text-sm font-medium text-fog">
             Sin fecha <span className="ml-1 text-xs font-normal text-fog-dim">{sinFecha.length}</span>
           </h3>
           <button type="button" onClick={() => onNueva(null)} className="inline-flex h-8 items-center gap-1.5 rounded-full px-2 text-xs text-fog-dim hover:bg-white/[0.04] hover:text-white">
-            <Plus aria-hidden className="h-3.5 w-3.5" /> Agregar
+            Agregar
           </button>
         </header>
         {sinFecha.length === 0 ? (
@@ -793,7 +793,7 @@ function TablaTareas({
                         </button>
                         <button type="button" onClick={() => onAbrir(t.id)} className="min-w-0 pt-1 text-left">
                           <span className={cn("font-medium text-white hover:underline", t.estado === "hecha" && "line-through opacity-60")}>{t.titulo}</span>
-                          <span className="mt-0.5 flex flex-wrap gap-x-2 text-[0.7rem] text-fog-dim">
+                          <span className="mt-0.5 flex flex-wrap gap-x-2 text-xs text-fog-dim">
                             {proyecto && <span>{proyecto}</span>}
                             {n > 0 && (
                               <span>
@@ -831,7 +831,7 @@ function TablaTareas({
             <ChevronLeft aria-hidden className="h-4 w-4" />
           </BotonSecundario>
           <p className="text-sm text-fog">
-            Página <span className="font-display font-bold text-white">{pag + 1}</span> de {total}
+            Página <span className="font-medium text-white">{pag + 1}</span> de {total}
           </p>
           <BotonSecundario type="button" onClick={() => setPagina(pag + 1)} disabled={pag >= total - 1} aria-label="Página siguiente">
             <ChevronRight aria-hidden className="h-4 w-4" />

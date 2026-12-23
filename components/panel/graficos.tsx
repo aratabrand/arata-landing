@@ -5,8 +5,7 @@ import { onInView } from "@/lib/panel/inview";
 import { cn } from "@/lib/utils";
 
 // Gráficos del panel en SVG propio, sin librerías (CLAUDE.md §9-10).
-// Estética dashboard-premium: líneas de rejilla muy sutiles, puntas redondeadas,
-// punto brillante en el extremo. Se dibujan al entrar en vista (solo opacity,
+// Líneas de rejilla punteadas y muy sutiles, puntas redondeadas y un punto liso en el extremo. Se dibujan al entrar en vista (solo opacity,
 // transform y el trazo del SVG) y quedan quietos con movimiento reducido.
 
 // D-149: colores del tema (variables de styles/panel.src.css): sin morado en gráficos; lima solo para el dato
@@ -158,9 +157,8 @@ export function GraficoArea({
           className={cn("pn-trazo", visto && "is-visible")}
         />
 
-        {/* Punta brillante en el último dato */}
+        {/* Punto en el último dato, sin halo (D-226) */}
         <g className={cn("pn-fade", visto && "is-visible")} style={{ transitionDelay: "0.9s" }}>
-          <circle cx={ultimo[0]} cy={ultimo[1]} r="9" fill={LIMA} opacity="0.18" />
           <circle cx={ultimo[0]} cy={ultimo[1]} r="4" fill={LIMA} />
         </g>
 
@@ -174,11 +172,11 @@ export function GraficoArea({
 
       {h && hover !== null && (
         <div
-          className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 rounded-btn border border-white/10 bg-surface-3/95 px-3 py-2 text-center shadow-xl backdrop-blur"
+          className="pointer-events-none absolute top-0 z-10 -translate-x-1/2 rounded-btn border border-white/10 bg-surface-3 px-3 py-2 text-center"
           style={{ left: `${Math.min(88, Math.max(12, (coords[hover][0] / W) * 100))}%` }}
         >
-          <p className="text-[0.7rem] text-fog-dim">{h.etiqueta}</p>
-          <p className="font-display text-sm font-bold text-white">{formato(h.valor)}</p>
+          <p className="text-xs text-fog-dim">{h.etiqueta}</p>
+          <p className="text-sm font-medium text-white">{formato(h.valor)}</p>
         </div>
       )}
     </div>
@@ -218,9 +216,9 @@ export function BarrasHorizontales({
         <li key={it.nombre}>
           <div className="mb-1.5 flex items-baseline justify-between gap-3 text-sm">
             <span className="truncate text-white">{it.nombre}</span>
-            <span className="shrink-0 font-display font-bold text-white">
+            <span className="shrink-0 font-medium text-white">
               {formato(it.valor)}
-              {it.detalle && <span className="ml-1.5 font-body text-xs font-normal text-fog-dim">{it.detalle}</span>}
+              {it.detalle && <span className="ml-1.5 text-xs font-normal text-fog-dim">{it.detalle}</span>}
             </span>
           </div>
           <div className="h-2 overflow-hidden rounded-full bg-white/6">
@@ -265,10 +263,10 @@ export function BarrasVerticales({ puntos, formato, alto = 150 }: { puntos: Punt
                   transitionDelay: `${i * 45}ms`,
                 }}
               >
-                {activa && <span aria-hidden className="absolute left-1/2 top-1 h-1.5 w-1.5 -translate-x-1/2 rounded-full" style={{ background: LIMA, boxShadow: "0 0 0 3px rgb(var(--pn-dato) / 0.18)" }} />}
+                {activa && <span aria-hidden className="absolute left-1/2 top-1 h-1.5 w-1.5 -translate-x-1/2 rounded-full" style={{ background: LIMA }} />}
               </div>
               {hover === i && (
-                <span className="pointer-events-none absolute -top-8 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-md bg-surface-3 px-2 py-1 text-[0.7rem] font-semibold text-white">
+                <span className="pointer-events-none absolute -top-8 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-md bg-surface-3 px-2 py-1 text-xs font-medium text-white">
                   {formato(p.valor)}
                 </span>
               )}
@@ -276,7 +274,7 @@ export function BarrasVerticales({ puntos, formato, alto = 150 }: { puntos: Punt
           );
         })}
       </div>
-      <div className="mt-2 flex justify-between text-[0.7rem] text-fog-dim">
+      <div className="mt-2 flex justify-between text-xs text-fog-dim">
         <span>{puntos[0]?.etiqueta}</span>
         <span>{puntos[puntos.length - 1]?.etiqueta}</span>
       </div>
@@ -284,7 +282,7 @@ export function BarrasVerticales({ puntos, formato, alto = 150 }: { puntos: Punt
   );
 }
 
-/** Anillo con número XL centrado y punto brillante en la punta del arco. */
+/** Anillo con número XL centrado y punto en la punta del arco. */
 export function Anillo({
   valor,
   max = 100,
@@ -326,12 +324,11 @@ export function Anillo({
         />
       </svg>
       <svg viewBox={`0 0 ${tam} ${tam}`} width={tam} height={tam} aria-hidden className={cn("pn-fade absolute inset-0", visto && "is-visible")} style={{ transitionDelay: "1.2s" }}>
-        <circle cx={dot[0]} cy={dot[1]} r={grosor * 0.85} fill={color} opacity="0.2" />
         <circle cx={dot[0]} cy={dot[1]} r={grosor * 0.32} fill={FONDO} />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className="font-display text-[1.75rem] font-bold leading-none pn-cifra">{centro}</span>
-        {bajada && <span className="mt-1 max-w-[80%] text-[0.7rem] leading-tight text-fog-dim">{bajada}</span>}
+        <span className="text-v2-cifra pn-cifra">{centro}</span>
+        {bajada && <span className="mt-1 max-w-[80%] text-xs leading-tight text-fog-dim">{bajada}</span>}
       </div>
     </div>
   );
@@ -349,9 +346,9 @@ export function Embudo({ pasos }: { pasos: { nombre: string; valor: number; form
           <li key={p.nombre}>
             <div className="mb-1.5 flex items-baseline justify-between gap-2 text-sm">
               <span className="text-fog">{p.nombre}</span>
-              <span className="font-display font-bold text-white">
+              <span className="font-medium text-white">
                 {p.formato}
-                {pasa !== null && <span className="ml-2 font-body text-xs font-semibold text-fog">{pasa.toFixed(0)} % pasa</span>}
+                {pasa !== null && <span className="ml-2 text-xs font-medium text-fog">{pasa.toFixed(0)} % pasa</span>}
               </span>
             </div>
             <div className="h-9 overflow-hidden rounded-full bg-white/5">

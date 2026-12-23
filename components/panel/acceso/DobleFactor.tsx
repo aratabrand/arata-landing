@@ -93,7 +93,7 @@ export default function DobleFactor({ modo }: { modo: Modo }) {
           autoFocus
           spellCheck={false}
           placeholder={usarRespaldo ? "xxxxx-xxxxx" : "000000"}
-          className="pn-input text-center font-mono text-lg tracking-[0.3em]"
+          className="pn-input text-center font-mono text-v2-h3 tracking-[0.3em]"
         />
       </label>
       {error && (
@@ -102,7 +102,7 @@ export default function DobleFactor({ modo }: { modo: Modo }) {
         </p>
       )}
       {caducado && (
-        <button type="button" onClick={salir} className="h-11 w-full rounded-full pn-primario text-sm font-semibold">
+        <button type="button" onClick={salir} className="h-11 w-full rounded-full pn-primario text-sm font-medium">
           Volver a entrar
         </button>
       )}
@@ -110,7 +110,7 @@ export default function DobleFactor({ modo }: { modo: Modo }) {
         type="submit"
         hidden={caducado}
         disabled={enviando || codigo.length < 6}
-        className="h-11 w-full rounded-full pn-primario text-sm font-semibold disabled:opacity-50"
+        className="h-11 w-full rounded-full pn-primario text-sm font-medium disabled:opacity-50"
       >
         {enviando ? "Verificando…" : paso.paso === "qr" ? "Activar" : "Entrar"}
       </button>
@@ -122,7 +122,7 @@ export default function DobleFactor({ modo }: { modo: Modo }) {
       {paso.paso === "clave" && (
         <form onSubmit={confirmarClave} noValidate className="space-y-4">
           <div>
-            <h1 className="font-display text-[1.7rem] font-bold leading-tight tracking-heading text-white">Activa el doble factor</h1>
+            <h1 className="text-v2-h2 text-white">Activa el doble factor</h1>
             <p className="mt-1.5 text-sm text-fog">Es obligatorio para entrar al panel. Confirma tu contraseña para empezar.</p>
           </div>
           <label className="block">
@@ -134,7 +134,7 @@ export default function DobleFactor({ modo }: { modo: Modo }) {
               {error}
             </p>
           )}
-          <button type="submit" disabled={enviando} className="h-11 w-full rounded-full pn-primario text-sm font-semibold disabled:opacity-60">
+          <button type="submit" disabled={enviando} className="h-11 w-full rounded-full pn-primario text-sm font-medium disabled:opacity-60">
             {enviando ? "Preparando…" : "Continuar"}
           </button>
         </form>
@@ -143,7 +143,7 @@ export default function DobleFactor({ modo }: { modo: Modo }) {
       {paso.paso === "qr" && (
         <>
           <div>
-            <h1 className="font-display text-[1.7rem] font-bold leading-tight tracking-heading text-white">Escanea el código</h1>
+            <h1 className="text-v2-h2 text-white">Escanea el código</h1>
             <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm text-fog">
               <li>Abre tu app de autenticación (Google Authenticator, 1Password, Authy…).</li>
               <li>Escanea este código o escribe la clave.</li>
@@ -156,7 +156,7 @@ export default function DobleFactor({ modo }: { modo: Modo }) {
           </div>
           <div>
             <p className="text-xs text-fog-dim">Clave para escribir a mano:</p>
-            <code className="mt-1 block select-all break-all rounded-btn border border-white/10 bg-surface-1 px-3 py-2 font-mono text-xs text-white">{paso.secreto}</code>
+            <code className="mt-1 block select-all break-all pn-interno px-3 py-2 font-mono text-xs text-white">{paso.secreto}</code>
           </div>
           {campoCodigo}
         </>
@@ -165,12 +165,12 @@ export default function DobleFactor({ modo }: { modo: Modo }) {
       {paso.paso === "respaldo" && (
         <div className="space-y-4">
           <div>
-            <h1 className="font-display text-[1.7rem] font-bold leading-tight tracking-heading text-white">Guarda tus códigos de respaldo</h1>
+            <h1 className="text-v2-h2 text-white">Guarda tus códigos de respaldo</h1>
             <p className="mt-1.5 text-sm text-fog">
               Si pierdes el celular, cada uno sirve <strong className="text-white">una sola vez</strong> para entrar. Guárdalos en tu gestor de contraseñas. No los volveremos a mostrar.
             </p>
           </div>
-          <ul className="grid grid-cols-2 gap-2 rounded-frame border border-white/10 bg-surface-1 p-3 font-mono text-sm text-white">
+          <ul className="grid grid-cols-2 gap-2 pn-interno p-3 font-mono text-sm text-white">
             {paso.codigos.map((c) => (
               <li key={c} className="select-all text-center">
                 {c}
@@ -180,11 +180,11 @@ export default function DobleFactor({ modo }: { modo: Modo }) {
           <button
             type="button"
             onClick={() => navigator.clipboard?.writeText(paso.codigos.join("\n")).catch(() => {})}
-            className="h-11 w-full rounded-full pn-secundario text-sm font-semibold text-white hover:bg-surface-3"
+            className="h-11 w-full rounded-full pn-secundario text-sm font-medium text-white hover:bg-surface-3"
           >
             Copiar códigos
           </button>
-          <button type="button" onClick={() => window.location.assign("/panel")} className="h-11 w-full rounded-full pn-primario text-sm font-semibold">
+          <button type="button" onClick={() => window.location.assign("/panel")} className="h-11 w-full rounded-full pn-primario text-sm font-medium">
             Ya los guardé, entrar al panel
           </button>
         </div>
@@ -193,7 +193,7 @@ export default function DobleFactor({ modo }: { modo: Modo }) {
       {paso.paso === "codigo" && (
         <>
           <div>
-            <h1 className="font-display text-[1.7rem] font-bold leading-tight tracking-heading text-white">Código de verificación</h1>
+            <h1 className="text-v2-h2 text-white">Código de verificación</h1>
             <p className="mt-1.5 text-sm text-fog">
               {usarRespaldo ? "Escribe uno de los códigos de respaldo que guardaste." : "Abre tu app de autenticación y escribe el código de 6 números de Arata San."}
             </p>

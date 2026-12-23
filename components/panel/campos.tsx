@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Plus } from "./iconos";
 import { completarUrl, mascaraCelular, mascaraInstagram, mascaraUrl } from "@/lib/panel/mascaras";
 import { agregarCiudad } from "@/app/(panel)/panel/(app)/clientes/acciones";
 import type { Ciudad, Pais } from "@/lib/panel/clientes/datos";
@@ -116,12 +115,12 @@ export function SelectorLugar({
             ))}
             {conCiudad && puedeAgregar && <option value={AGREGAR}>＋ Agregar una ciudad que falta…</option>}
           </select>
-          <span id="ayuda-ciudad" className="mt-1 block text-[0.7rem] text-fog-dim">{conCiudad ? "Ciudades principales de Colombia." : "La ciudad solo se elige para Colombia."}</span>
+          <span id="ayuda-ciudad" className="mt-1 block text-xs text-fog-dim">{conCiudad ? "Ciudades principales de Colombia." : "La ciudad solo se elige para Colombia."}</span>
         </label>
       </div>
       {agregando && (
         <div className="space-y-2 rounded-frame pn-interno p-3">
-          <p className="text-xs font-semibold text-fog">Ciudad nueva de Colombia (queda en la lista para todos)</p>
+          <p className="text-xs font-medium text-fog">Ciudad nueva de Colombia (queda en la lista para todos)</p>
           <div className="grid grid-cols-2 gap-2">
             <input placeholder="Ciudad *" aria-label="Nombre de la ciudad" maxLength={60} value={nueva.nombre} onChange={(e) => setNueva({ ...nueva, nombre: e.target.value.replace(/[^\p{L} .'-]/gu, "") })} className="pn-input" />
             <input list="departamentos-co" placeholder="Departamento *" aria-label="Departamento" maxLength={60} value={nueva.departamento} onChange={(e) => setNueva({ ...nueva, departamento: e.target.value.replace(/[^\p{L} .,'-]/gu, "") })} className="pn-input" />
@@ -135,7 +134,7 @@ export function SelectorLugar({
           <div className="flex gap-2">
             <BotonSecundario type="button" onClick={() => setAgregando(false)}>Cancelar</BotonSecundario>
             <BotonSecundario type="button" disabled={acc.pendiente || nueva.nombre.trim().length < 2 || nueva.departamento.trim().length < 2} onClick={guardar} className="border-brand/60">
-              <Plus aria-hidden className="h-4 w-4" /> {acc.pendiente ? "Guardando…" : "Agregar ciudad"}
+              {acc.pendiente ? "Guardando…" : "Agregar ciudad"}
             </BotonSecundario>
           </div>
         </div>

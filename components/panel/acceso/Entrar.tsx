@@ -15,9 +15,9 @@ export default function Entrar({ activo }: { activo: boolean }) {
   if (!activo) {
     return (
       <div>
-        <h1 className="font-display text-[1.9rem] font-bold leading-tight tracking-heading text-white">Acceso en preparación</h1>
+        <h1 className="text-v2-h2 text-white">Acceso en preparación</h1>
         <p className="mt-3 text-sm text-fog">El inicio de sesión todavía no está conectado. Mientras tanto puedes ver el panel con datos de ejemplo.</p>
-        <Link href="/panel" className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-full pn-primario text-sm font-semibold">
+        <Link href="/panel" className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-full pn-primario text-sm font-medium">
           Ver el panel de ejemplo
         </Link>
       </div>
@@ -45,7 +45,7 @@ export default function Entrar({ activo }: { activo: boolean }) {
   return (
     <form onSubmit={enviar} noValidate className="space-y-4">
       <div>
-        <h1 className="font-display text-[1.9rem] font-bold leading-tight tracking-heading text-white">Entrar al panel</h1>
+        <h1 className="text-v2-h2 text-white">Entrar al panel</h1>
         <p className="mt-1.5 text-sm text-fog">Después te pediremos el código de tu app de autenticación.</p>
       </div>
       <label className="block">
@@ -64,7 +64,7 @@ export default function Entrar({ activo }: { activo: boolean }) {
       <button
         type="submit"
         disabled={enviando}
-        className="h-11 w-full rounded-full pn-primario text-sm font-semibold disabled:opacity-60"
+        className="h-11 w-full rounded-full pn-primario text-sm font-medium disabled:opacity-60"
       >
         {enviando ? "Entrando…" : "Continuar"}
       </button>

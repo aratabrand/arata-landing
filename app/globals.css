@@ -20,7 +20,7 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Títulos: la misma letra del cuerpo, un peso más (D-220). El panel trae su --font-display. */
+  /* Títulos: la misma letra del cuerpo, un peso más (D-220). El panel usa la misma (D-226). */
   h1, h2, h3 {
     font-family: var(--font-display, var(--font-body)), system-ui, sans-serif;
     font-weight: var(--h-peso, 500);
@@ -173,7 +173,7 @@
   }
 
   /* Destacada (paquete recomendado, precio de cada servicio): LIMA LISO con texto tinta
-     (D-220; antes degradado con brillos, D-164, que el panel conserva). Una o dos por página. */
+     (D-220; el panel, igual, D-226). Una o dos por página. */
   .v2-destacada {
     background: #b6ff00;
     color: #03010b;
