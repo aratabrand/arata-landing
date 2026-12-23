@@ -1,3 +1,4 @@
+import Titulo from "@/components/v2/Titulo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -164,9 +165,7 @@ export default async function Caso({ params }: Props) {
           <Container>
             <div className="grid gap-8 rounded-card border border-white/8 bg-surface-1 p-6 sm:p-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-12">
               <div>
-                <h2 id="puntajes" className="text-v2-h2 text-white">
-                  {t.puntajes.titulo}
-                </h2>
+                <Titulo id="puntajes" texto={t.puntajes.titulo} />
                 <p className="mt-4 text-fog">{t.puntajes.texto}</p>
                 <dl className="mt-8 grid grid-cols-2 gap-6">
                   {completo && (
