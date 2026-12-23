@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 // Piezas pequeñas del sistema v2 (04-sistema-de-diseno.md §5).
@@ -8,65 +8,20 @@ export function Container({ children, className }: { children: ReactNode; classN
   return <div className={cn("mx-auto w-full max-w-v2 px-4 sm:px-6 lg:px-8", className)}>{children}</div>;
 }
 
-/** Badge en píldora. `live` agrega el punto lima que titila (estado "en vivo"). */
-export function Badge({
-  children,
-  live = false,
-  className,
-}: {
-  children: ReactNode;
-  live?: boolean;
-  className?: string;
-}) {
-  return (
-    <span
-      className={cn(
-        "v2-pildora px-3 py-1.5 text-xs font-medium", // píldora negra con borde gris claro (nació en D-150, archivada)
-        className
-      )}
-    >
-      {live && (
-        <span className="relative flex h-2 w-2" aria-hidden>
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-60" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
-        </span>
-      )}
-      {children}
-    </span>
-  );
+/** Dato corto en texto, sin píldora ni punto que titila (D-219). */
+export function Badge({ children, className }: { children: ReactNode; live?: boolean; className?: string }) {
+  return <span className={cn("inline-block text-sm font-medium text-fog", className)}>{children}</span>;
 }
 
-/** Etiqueta de sección (eyebrow). Píldora negra con borde, como en la referencia ("Pricing"); nació en D-150, archivada. */
+/** Etiqueta encima de un título: texto normal, sin píldora ni mayúsculas (D-219). */
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <p className={cn("w-fit", className)}>
-      <span className="v2-pildora px-3 py-1 text-xs font-medium">{children}</span>
-    </p>
-  );
+  return <p className={cn("text-sm font-medium text-fog sm:text-base", className)}>{children}</p>;
 }
 
-/** Luz de fondo morada (atmósfera). Decorativa: aria-hidden, sin eventos. */
-export function Glow({ className, style }: { className?: string; style?: CSSProperties }) {
-  return <div aria-hidden className={cn("v2-glow", className)} style={style} />;
-}
-
-/**
- * D-164 (referencia Kept): la ÚLTIMA palabra del título en cursiva con serifa (Instrument Serif), en lima (D-166).
- * Dentro de una tarjeta lima (.v2-destacada) se ve en tinta.
- * Automático y sin cambiar el texto: "Lo que te cuesta, sin *sorpresas*". Si el título no es texto, va igual.
- * El panel tiene su propia copia (components/panel/ui.tsx): el panel no importa piezas del sitio (D-115).
- */
+/** D-219: los títulos van de una sola manera (la palabra final en cursiva lima se retiró: era la marca más
+ *  repetida del sitio). Se conserva la pieza para no tocar cada título; el lima queda para la portada. */
 export function Acento({ texto }: { texto: ReactNode }) {
-  if (typeof texto !== "string") return <>{texto}</>;
-  const t = texto.trim();
-  const i = t.lastIndexOf(" ");
-  if (i < 0) return <>{t}</>;
-  return (
-    <>
-      {t.slice(0, i + 1)}
-      <em className="font-acento font-normal italic tracking-normal text-lime">{t.slice(i + 1)}</em>
-    </>
-  );
+  return <>{texto}</>;
 }
 
 /** Encabezado de sección: título grande a la izquierda + subtítulo + acción a la derecha (ref. captura 01). */

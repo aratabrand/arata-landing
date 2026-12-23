@@ -133,7 +133,7 @@ export const tienda = {
       { p: "¿Quién sube los productos?", r: "Los primeros 30, nosotros. Los demás, tú desde tu panel. Te enseñamos en la capacitación." },
       { p: "¿Sirve si vendo al detal y por mayor?", r: "Sí. Si necesitas pedidos y precios aparte para mayoristas, como en Ipol, lo hacemos a tu medida y va en la propuesta." },
       { p: "¿Hay que pagar algo cada mes?", r: "No es obligatorio. El primer año, el dominio y el hosting van por nuestra cuenta; después los renuevas. El mantenimiento es opcional." },
-      { p: "¿Trabajan fuera de Bogotá?", r: "Sí. Por ejemplo, hicimos la página de Boost Your Menu, en New Jersey." },
+      { p: "¿Trabajan fuera de Bogotá?", r: "Sí, en toda Colombia y también afuera. La reunión y las entregas son en línea." },
     ],
   },
   cta: {

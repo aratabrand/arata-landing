@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Container, Glow } from "@/components/v2/primitives";
+import { Container } from "@/components/v2/primitives";
 import MarcoCampana from "@/components/v2/campana/MarcoCampana";
 import CintaOferta from "@/components/v2/campana/CintaOferta";
 import AgendaDirecta from "@/components/v2/campana/AgendaDirecta";
@@ -22,7 +22,6 @@ export default function AgendaLandingCatalogos() {
   return (
     <MarcoCampana cinta={conOferta ? <CintaOferta enlace="#calendario" /> : undefined}>
       <section className="relative overflow-hidden pb-24 pt-20 sm:pt-28">
-        <Glow className="left-1/2 top-[-18rem] h-[40rem] w-[60rem] -translate-x-1/2" />
         <Container className="relative">
           <h1 className="font-display text-[clamp(1.75rem,6vw,3.25rem)] font-extrabold leading-[1.02] tracking-display text-white">
             {t.titulo}

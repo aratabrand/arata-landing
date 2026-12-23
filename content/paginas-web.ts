@@ -19,7 +19,7 @@ export const paginasWeb = {
     texto:
       "Hecha primero para el celular, rápida y lista para Google. Quien entra entiende qué haces y te escribe al WhatsApp con un toque.",
     datos: [`Desde ${PRECIO_PAGINA.texto}`, "Pagas la mitad para arrancar", "5 días hábiles"],
-    casos: ["boost-your-menu", "danrodedm"],
+    casos: ["danrodedm"],
   },
   paraQuien: {
     titulo: "Es para ti si…",
@@ -67,7 +67,6 @@ export const paginasWeb = {
     boton: "Ver todo el portafolio",
     items: [
       { slug: "danrodedm", frase: "De PDF interminables a un catálogo por líneas que lleva a pedir una reunión." },
-      { slug: "boost-your-menu", frase: "Una página para presentar menús digitales a restaurantes." },
     ],
   },
   dias: {
@@ -121,7 +120,7 @@ export const paginasWeb = {
         r: `Sí, desde ${cop("2.450.000")}, con una página por servicio, blog y panel.`,
         enlace: { texto: "Ver sitios para empresas", href: "/paginas-web-empresas" },
       },
-      { p: "¿Trabajan fuera de Bogotá?", r: "Sí. Por ejemplo, hicimos la página de Boost Your Menu, en New Jersey, en inglés." },
+      { p: "¿Trabajan fuera de Bogotá?", r: "Sí, en toda Colombia y también afuera. La reunión y las entregas son en línea." },
     ],
   },
   cta: {

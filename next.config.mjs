@@ -107,6 +107,8 @@ const nextConfig = {
       { source: "/catalogos-y-sistemas", destination: "/tienda-virtual", permanent: true },
       // D-208: caso oculto por ahora (temporal, para que Google no lo olvide)
       { source: "/portafolio/arata-print", destination: "/portafolio", permanent: false },
+      // D-218: su sitio está fuera de línea
+      { source: "/portafolio/boost-your-menu", destination: "/portafolio", permanent: false },
       ...redireccionesPanel(),
     ];
   },

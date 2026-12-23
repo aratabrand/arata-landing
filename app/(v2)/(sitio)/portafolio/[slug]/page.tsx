@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "@/components/v2/iconos";
 import Ring from "@/components/Ring";
 import Reveal from "@/components/Reveal";
-import { GridBackground } from "@/components/ui/grid-background";
 import { CtaCard, FaqSection } from "@/components/v2/Closing";
 import { StepsSection } from "@/components/v2/HomeSections";
-import { Container, Eyebrow, Glow, Acento } from "@/components/v2/primitives";
+import { Container, Eyebrow, Acento } from "@/components/v2/primitives";
 import { clasesBoton } from "@/components/v2/Button";
-import ProjectPreview from "@/components/v2/ProjectPreview";
+import { VistaProyecto } from "@/components/v2/PortfolioShowcase";
 import { cn } from "@/lib/utils";
 import { casoTextos as t, proyectos } from "@/content/proyectos";
 import { paginasWeb } from "@/content/paginas-web";
@@ -74,7 +74,6 @@ export default async function Caso({ params }: Props) {
       />
       {/* Hero del caso */}
       <section className="relative overflow-hidden pb-12 pt-28 sm:pb-16 sm:pt-32">
-        <Glow className="left-1/2 top-[-18rem] h-[40rem] w-[60rem] -translate-x-1/2" />
         <Container className="relative">
           {/* Volver: flecha visible (no todos usan la miga de pan) */}
           <Link
@@ -120,23 +119,19 @@ export default async function Caso({ params }: Props) {
                   n >= 1 && "lg:border-l"
                 )}
               >
-                <dt className="text-[0.7rem] font-medium uppercase tracking-[0.14em] text-fog-dim">{k}</dt>
+                <dt className="text-sm text-fog-dim">{k}</dt>
                 <dd className="mt-2 font-semibold leading-snug text-white">{val}</dd>
               </div>
             ))}
           </dl>
 
-          <div className="v2-card mt-6 p-2 shadow-2xl">
-            <div className="v2-frame aspect-[16/10]">
-              <ProjectPreview proyecto={p} priority sizes="(min-width: 1200px) 1150px, calc(100vw - 3.25rem)" />
-            </div>
-          </div>
+          {/* La página en computador y, encima, en el celular (D-219) */}
+          <VistaProyecto proyecto={p} priority sizes="(min-width: 1200px) 1136px, 92vw" className="mt-10" />
         </Container>
       </section>
 
       {/* Problema → solución → resultado */}
       <section aria-label="El caso" className="relative isolate py-16 sm:py-24">
-        <GridBackground orb="30% 40%" />
         <Container className="grid gap-12 lg:grid-cols-3 lg:gap-8">
           <Reveal>
             <h2 className="font-display text-v2-h3 font-bold tracking-heading text-white">{t.problema}</h2>
@@ -237,7 +232,7 @@ export default async function Caso({ params }: Props) {
       <FaqSection titulo={p.servicio === "pagina" ? t.faqPagina : t.faqCatalogo} subtitulo="" items={faq} />
 
       {/* Siguiente proyecto */}
-      <section aria-label={t.siguiente} className="pb-8">
+      <section aria-label={t.siguiente} className="py-16 sm:py-20">
         <Container>
           <Link
             href={`/portafolio/${sig.slug}`}
@@ -249,8 +244,8 @@ export default async function Caso({ params }: Props) {
               <span className="mt-1 block text-sm text-fog">{sig.frase}</span>
             </span>
             <span className="hidden w-40 shrink-0 sm:block">
-              <span className="v2-frame block aspect-[16/10]">
-                <ProjectPreview proyecto={sig} sizes="160px" />
+              <span className="v2-frame relative block aspect-[16/10]">
+                <Image src={sig.capturas[0].src} alt="" fill sizes="160px" className="object-cover object-top" />
               </span>
             </span>
             <ArrowRight aria-hidden className="h-6 w-6 shrink-0 text-fog transition-transform group-hover:translate-x-1 group-hover:text-lime" />

@@ -13,7 +13,7 @@ const raiz = path.join(__dirname, "..");
 const b64 = (f) => fs.readFileSync(path.join(raiz, f)).toString("base64");
 const fuente = (fam, peso, f) =>
   `@font-face{font-family:'${fam}';font-weight:${peso};src:url(data:font/woff2;base64,${b64(`node_modules/@fontsource/${f}`)}) format('woff2')}`;
-const captura = (slug, n = 1) => `data:image/webp;base64,${b64(`public/portafolio/capturas/${slug}-${n}.webp`)}`;
+const captura = (slug, n = "pc") => `data:image/webp;base64,${b64(`public/portafolio/capturas/${slug}-${n}.webp`)}`;
 
 // Logo desde el componente (mismo dibujo, en blanco)
 const logoTsx = fs.readFileSync(path.join(raiz, "components/Logo.tsx"), "utf8");
@@ -27,24 +27,18 @@ ${fuente("Funnel", 800, "funnel-display/files/funnel-display-latin-800-normal.wo
 ${fuente("Jakarta", 500, "plus-jakarta-sans/files/plus-jakarta-sans-latin-500-normal.woff2")}
 ${fuente("Jakarta", 700, "plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2")}
 *{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;overflow:hidden;background:#03010B;color:#fff;font-family:Jakarta,sans-serif;position:relative}
-.grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 30% 40%,#000 30%,transparent 100%)}
-.glow{position:absolute;left:-200px;top:-260px;width:900px;height:700px;background:radial-gradient(closest-side,rgba(125,83,255,.45),transparent)}
+body{width:1200px;height:630px;overflow:hidden;background:#020104;color:#fff;font-family:Jakarta,sans-serif;position:relative}
 .wrap{position:absolute;inset:0;padding:56px 64px;display:flex;flex-direction:column}
-.badge{display:inline-flex;align-items:center;gap:10px;margin-top:40px;padding:8px 16px;border:1px solid rgba(255,255,255,.14);border-radius:999px;font-size:20px;color:#B4AECB;width:max-content}
-.dot{width:10px;height:10px;border-radius:50%;background:#B6FF00}
+.badge{margin-top:40px;font-size:22px;color:#B8B8BE}
 h1{font-family:Funnel;font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:22px}
 .lime{color:#B6FF00}
-.pie{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-size:22px;color:#B4AECB}
+.pie{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-size:22px;color:#B8B8BE}
 .pie b{color:#fff;font-weight:700}
-.marco{position:absolute;border-radius:22px;padding:8px;background:#0A0714;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.marco{position:absolute;border-radius:22px;padding:8px;background:#0F0F12;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .marco img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:15px}
 `;
 
-const pagina = (cuerpo) => `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body><div class="glow"></div><div class="grid"></div>${cuerpo}</body></html>`;
-
-// Imágenes nuevas: sin luz morada ni cuadrícula (docs/sistema-de-diseno.md §1)
-const LUZ_BLANCA = '<body><style>body{background:#020104}.grid{display:none}.glow{background:radial-gradient(closest-side,rgba(255,255,255,.10),transparent)}</style>';
+const pagina = (cuerpo) => `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${cuerpo}</body></html>`;
 
 const conCaptura = ({ etiqueta, titulo, lima, pie, img, img2 }) =>
   pagina(`
@@ -52,7 +46,7 @@ const conCaptura = ({ etiqueta, titulo, lima, pie, img, img2 }) =>
   ${img2 ? `<div class="marco" style="right:300px;top:380px;width:300px;transform:rotate(5deg)"><img src="${img2}"></div>` : ""}
   <div class="wrap" style="width:700px">
     ${logo}
-    <span class="badge"><span class="dot"></span>${etiqueta}</span>
+    <span class="badge">${etiqueta}</span>
     <h1 style="font-size:60px">${titulo}${lima ? ` <span class="lime">${lima}</span>` : ""}</h1>
     <div class="pie" style="width:1072px"><span>${pie}</span><b>aratasan.com</b></div>
   </div>`);
@@ -81,10 +75,10 @@ const piezas = [
       <div class="marco" style="right:250px;top:330px;width:340px;transform:rotate(4deg)"><img src="${captura("ipol")}"></div>
       <div class="wrap">
         ${logo}
-        <span class="badge"><span class="dot"></span>Tomamos 4 proyectos nuevos al mes</span>
+        <span class="badge">Tomamos 4 proyectos nuevos al mes</span>
         <h1 style="font-size:62px;width:640px">Vende por WhatsApp <span class="lime">sin mandar foto<br>por foto.</span></h1>
         <div class="pie"><span>Páginas web · Tiendas virtuales · <b>desde $ 1.400.000</b></span><b>aratasan.com</b></div>
-      </div>`).replace("<body>", LUZ_BLANCA),
+      </div>`),
   },
   {
     nombre: "og-paginas-web",
@@ -93,9 +87,9 @@ const piezas = [
       titulo: "Te hacemos la página web de tu negocio,",
       lima: "lista en 5 días.",
       pie: "<b>Desde $ 1.400.000</b> · Garantía de velocidad 90+",
-      img: captura("boost-your-menu"),
-      img2: captura("danrodedm"),
-    }).replace("<body>", LUZ_BLANCA),
+      img: captura("danrodedm"),
+      img2: captura("danrodedm", 2),
+    }),
   },
   {
     nombre: "og-paginas-web-empresas",
@@ -105,8 +99,8 @@ const piezas = [
       lima: "con una página para cada servicio.",
       pie: "<b>Desde $ 2.450.000</b> · Blog y panel incluidos",
       img: captura("danrodedm"),
-      img2: captura("boost-your-menu"),
-    }).replace("<body>", LUZ_BLANCA),
+      img2: captura("danrodedm", 2),
+    }),
   },
   {
     nombre: "og-catalogos-y-sistemas",
@@ -128,7 +122,7 @@ const piezas = [
       pie: "<b>Desde $ 2.800.000</b> · Lista en 5 días hábiles",
       img: captura("ipol"),
       img2: captura("caravana"),
-    }).replace("<body>", LUZ_BLANCA),
+    }),
   },
   {
     nombre: "og-sistemas-a-medida",
@@ -139,7 +133,7 @@ const piezas = [
       pie: "Inventario · Pedidos · Reservas · Clientes",
       img: captura("ipol", 2),
       img2: captura("caravana", 2),
-    }).replace("<body>", LUZ_BLANCA),
+    }),
   },
   {
     nombre: "og-portafolio",
@@ -152,7 +146,7 @@ const piezas = [
         .join("")}
       <div class="wrap" style="width:640px">
         ${logo}
-        <span class="badge"><span class="dot"></span>Portafolio</span>
+        <span class="badge">Portafolio</span>
         <h1 style="font-size:68px">Trabajos reales, <span class="lime">negocios reales.</span></h1>
         <div class="pie" style="width:1072px"><span>${proyectos.map((p) => p.nombre).join(" · ")}</span><b>aratasan.com</b></div>
       </div>`),

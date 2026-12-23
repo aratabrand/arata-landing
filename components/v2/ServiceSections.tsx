@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "./iconos";
 import Reveal from "@/components/Reveal";
-import { GridBackground } from "@/components/ui/grid-background";
 import { Button } from "./Button";
-import { Badge, Container, Eyebrow, Glow, SectionHeader, Acento, ENLACE_TEXTO } from "./primitives";
+import { Badge, Container, Eyebrow, SectionHeader, Acento, ENLACE_TEXTO } from "./primitives";
+import { TarjetaProyecto } from "./PortfolioShowcase";
 import ProjectPreview from "./ProjectPreview";
 import Spotlight from "./Spotlight";
 import HoverCapsule from "./HoverCapsule";
@@ -47,7 +47,6 @@ export function ServiceHero({
   const [a, b] = casos.map(porSlug);
   return (
     <section className="relative overflow-hidden pb-16 pt-28 sm:pb-24 sm:pt-32">
-      <Glow className="left-1/2 top-[-18rem] h-[44rem] w-[64rem] -translate-x-1/2" />
       <Container className="relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
         <div className="text-center lg:text-left">
           <div className="animate-fade-up">
@@ -70,7 +69,6 @@ export function ServiceHero({
 
         {/* Dos trabajos reales del servicio, enmarcados y superpuestos */}
         <div className="relative mx-auto w-full max-w-xl animate-fade-up [animation-delay:120ms] lg:max-w-none">
-          <Glow className="left-1/2 top-1/2 h-[24rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 opacity-80" />
           <div className="relative pb-[18%] pr-[14%]">
             <div className="v2-card relative p-1.5 shadow-2xl">
               <div className="v2-frame aspect-[16/10]">
@@ -106,17 +104,14 @@ export function ForWhoSection({
   pie?: { texto: string; enlace: string; href: string };
 }) {
   return (
-    <section aria-labelledby="para-quien" className="py-20 sm:py-24">
+    <section aria-labelledby="para-quien" className="v2-clara py-20 sm:py-24">
       <Container>
         <SectionHeader id="para-quien" title={titulo} />
-        <ul className="mt-10 grid gap-3 sm:grid-cols-2">
-          {items.map((t, i) => (
-            <Reveal as="li" key={t} delay={i * 70} className="h-full">
-              <div className="v2-card flex h-full gap-4 !rounded-frame p-5">
-                <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-white/60" />
-                <p className="leading-relaxed text-white">{t}</p>
-              </div>
-            </Reveal>
+        <ul className="mt-10 grid sm:mt-14 sm:grid-cols-2 sm:gap-x-14">
+          {items.map((t) => (
+            <li key={t} className="border-t border-white/16 py-6 font-display text-xl font-semibold leading-snug tracking-heading text-white sm:py-8 sm:text-2xl">
+              {t}
+            </li>
           ))}
         </ul>
         {pie && (
@@ -140,17 +135,14 @@ export function IncludesSection({
   titulo,
   items,
   pie,
-  conRejilla = false,
 }: {
   id: string;
   titulo: string;
   items: Incluye[];
   pie?: React.ReactNode;
-  conRejilla?: boolean;
 }) {
   return (
     <section aria-labelledby={id} className="relative isolate py-20 sm:py-28">
-      {conRejilla && <GridBackground orb="50% 45%" />}
       <Container>
         <SectionHeader id={id} title={titulo} />
         {/* 8 ítems → 4 columnas; 10 → 5 (sin filas a medias) */}
@@ -334,11 +326,10 @@ export function CasesSection({
             )
           }
         />
-        <div className={cn("mt-10 grid gap-4 sm:grid-cols-2", items.length > 2 && "lg:grid-cols-3")}>
-          {items.map((c, i) => (
-            <Reveal key={c.slug} delay={i * 80} className="h-full">
-              <CaseCard proyecto={porSlug(c.slug)} frase={c.frase} enlace={!sinEnlaces} />
-            </Reveal>
+        {/* D-219: una debajo de otra, a todo el ancho; antes iban en columnas y las capturas se veían pequeñas */}
+        <div className="mt-10 grid gap-16 sm:mt-14 sm:gap-24">
+          {items.map((c) => (
+            <TarjetaProyecto key={c.slug} proyecto={porSlug(c.slug)} frase={c.frase} enlace={!sinEnlaces} sizes="(min-width: 1200px) 1136px, 92vw" />
           ))}
         </div>
       </Container>

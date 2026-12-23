@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { StepsSection } from "@/components/v2/HomeSections";
 import { CtaCard, FaqSection } from "@/components/v2/Closing";
-import IncludesBento from "@/components/v2/IncludesBento";
-import { Comparacion, DosBotones, DosTrabajos, HeroServicio, PrecioServicio } from "@/components/v2/Servicio";
+import { Comparacion, DosBotones, HeroServicio, IncluyeConFotos, PrecioServicio } from "@/components/v2/Servicio";
 import { CasesSection, ForWhoSection } from "@/components/v2/ServiceSections";
 import JsonLd from "@/components/JsonLd";
 import { empresas as c, PRECIO_EMPRESA } from "@/content/empresas";
+import { fotos } from "@/content/fotos";
 import { INICIO } from "@/content/inicio";
 import { paginaV2 } from "@/lib/seo";
 import { migas, preguntas, servicio } from "@/lib/schema";
@@ -31,19 +31,9 @@ export default function PaginasWebEmpresas() {
           migas([{ nombre: "Inicio", path: INICIO }, { nombre: "Páginas web", path: "/paginas-web" }, { nombre: "Para empresas", path: PATH }]),
         ]}
       />
-      <HeroServicio {...c.hero} pagina="empresas" tipo="pagina">
-        <DosTrabajos slugs={c.hero.casos} />
-      </HeroServicio>
+      <HeroServicio {...c.hero} pagina="empresas" tipo="pagina" foto={fotos.empresas.portada} />
       <ForWhoSection {...c.paraQuien} />
-      <IncludesBento
-        id="incluye"
-        {...c.incluye}
-        // 11 puntos en 4 columnas: los tres primeros ocupan media fila y la grilla queda completa
-        celdas={{
-          paginas: { clase: "sm:col-span-2", alto: "h-36" },
-          contacto: { clase: "sm:col-span-2", alto: "h-28" },
-        }}
-      />
+      <IncluyeConFotos {...c.incluye} fotos={fotos.empresas.incluye} />
       <Comparacion {...c.comparacion} />
       <CasesSection {...c.casos} />
       <StepsSection id="proceso" {...c.proceso} />

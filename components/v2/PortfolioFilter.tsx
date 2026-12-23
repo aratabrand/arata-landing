@@ -42,7 +42,7 @@ export default function PortfolioFilter({
       <p className="sr-only" aria-live="polite">
         {visibles.length} proyectos
       </p>
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+      <ul className="mt-10 grid gap-16 sm:mt-14 sm:gap-24">
         {visibles.map((c) => (
           <li key={c.key} className="v2-pop is-open h-full">
             {c.node}

@@ -163,7 +163,6 @@ export default function CasosReel({ items, textos }: { items: CasoReel[]; textos
       <div className="flex items-center justify-center gap-3 sm:gap-5">
         <div className="relative">
           {/* Atmósfera: anillos y luz morada detrás del celular */}
-          <div aria-hidden className="cx-anillos" />
 
           <div ref={phone} className="cx-phone">
             <div className="cx-screen">
@@ -285,7 +284,7 @@ export default function CasosReel({ items, textos }: { items: CasoReel[]; textos
                 style={{ "--d": 0 } as CSSProperties}
               />
             )}
-            <p className="cx-i text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-fog" style={{ "--d": 0 } as CSSProperties}>
+            <p className="cx-i text-sm font-medium text-fog" style={{ "--d": 0 } as CSSProperties}>
               {c.logo ? c.lugar : `${c.nombre} · ${c.lugar}`}
             </p>
             <h3

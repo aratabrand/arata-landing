@@ -1,21 +1,18 @@
 import Reveal from "@/components/Reveal";
-import { GridBackground } from "@/components/ui/grid-background";
 import BotonWhatsapp from "./BotonWhatsapp";
 import { Button } from "./Button";
-import { Check, MessageCircle } from "./iconos";
+import { Foto, type FotoDef } from "./Foto";
+import { Check } from "./iconos";
 import { Assurances } from "./Pricing";
-import { Badge, Container, Glow, SectionHeader } from "./primitives";
-import ProjectPreview from "./ProjectPreview";
+import { Container, SectionHeader } from "./primitives";
 import { agendarCon } from "./ServiceSections";
-import { proyectos, type Proyecto } from "@/content/proyectos";
+import type { Incluye } from "@/content/servicios";
 import { AGENDAR_REUNION, type PaginaWhatsapp } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 // Secciones de las páginas por servicio (D-210, D-211): tienda, páginas web, empresas y sistemas.
 // Dos botones en cada llamado: «Cotizar por WhatsApp» (principal, lima) y «Agendar reunión» (secundario).
 // Componentes de servidor; solo el botón de WhatsApp hidrata (para medir el clic).
-
-const porSlug = (slug: string) => proyectos.find((p) => p.slug === slug) as Proyecto;
 
 /** Los dos caminos del sitio, siempre en el mismo orden. */
 export function DosBotones({ pagina, tipo, lugar, className }: { pagina: PaginaWhatsapp; tipo?: string; lugar: string; className?: string }) {
@@ -53,111 +50,47 @@ export function HeroServicio({
   datos,
   pagina,
   tipo,
-  children,
+  foto,
 }: {
   etiqueta: string;
   titulo: string;
-  /** Segunda frase del título, en cursiva lima. */
+  /** Segunda frase del título, en lima. */
   tituloSigue?: string;
   texto: string;
   /** Precio, forma de pago y plazo: lo que la persona quiere saber antes de escribir. */
   datos: string[];
   pagina: PaginaWhatsapp;
   tipo: string;
-  /** La imagen de la derecha. */
-  children: React.ReactNode;
+  foto: FotoDef;
 }) {
   return (
-    <section className="relative overflow-hidden pb-16 pt-28 sm:pb-24 sm:pt-32">
-      <Glow className="left-1/2 top-[-18rem] h-[44rem] w-[64rem] -translate-x-1/2" />
-      <Container className="relative grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
-        <div className="text-center lg:text-left">
-          <div className="animate-fade-up">
-            <Badge>{etiqueta}</Badge>
-          </div>
+    <section className="pb-16 pt-28 sm:pb-24 sm:pt-36">
+      <Container className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+        <div>
+          <p className="text-sm font-medium text-fog sm:text-base">{etiqueta}</p>
           {/* El h1 no se anima: es el LCP */}
-          <h1 className="mx-auto mt-6 max-w-2xl font-display text-[clamp(2rem,6.4vw,3.5rem)] font-extrabold leading-[1.04] tracking-display text-white lg:mx-0">
+          <h1 className="mt-4 max-w-2xl font-display text-[clamp(2.2rem,6.4vw,4rem)] font-bold leading-[1] tracking-display text-white">
             {titulo}
-            {tituloSigue && (
-              <>
-                {" "}
-                <em className="font-acento font-normal italic tracking-normal text-lime">{tituloSigue}</em>
-              </>
-            )}
+            {tituloSigue && <span className="text-lime"> {tituloSigue}</span>}
           </h1>
-          <p className="mx-auto mt-6 max-w-xl text-v2-lead text-fog lg:mx-0">{texto}</p>
-          <DosBotones pagina={pagina} tipo={tipo} lugar="inicio" className="mt-8 sm:justify-center lg:justify-start" />
-          <DatosClave items={datos} className="lg:mx-0 lg:justify-start" />
+          <p className="mt-6 max-w-xl text-v2-lead text-fog">{texto}</p>
+          <DosBotones pagina={pagina} tipo={tipo} lugar="inicio" className="mt-8" />
+          <DatosClave items={datos} className="!mx-0 sm:!justify-start" />
         </div>
-        <div className="relative mx-auto w-full max-w-xl lg:max-w-none">{children}</div>
+        <Reveal variant="blur">
+          <Foto foto={foto} priority sizes="(min-width: 1024px) 560px, 92vw" className="aspect-square lg:aspect-[5/6]" />
+        </Reveal>
       </Container>
     </section>
   );
 }
 
-type Pedido = {
-  etiqueta: string;
-  titulo: string;
-  lineas: { cantidad: string; producto: string }[];
-  entrega: string;
-  pie: string;
-};
-
-/** Una tienda real y, encima, cómo llega el pedido al WhatsApp (ilustración marcada como ejemplo). */
-export function TiendaYPedido({ slug, pedido }: { slug: string; pedido: Pedido }) {
-  return (
-    <div className="relative pb-36 sm:pb-20">
-      <div className="v2-card p-1.5 shadow-2xl">
-        <div className="v2-frame aspect-[16/10]">
-          <ProjectPreview proyecto={porSlug(slug)} priority sizes="(min-width: 1024px) 540px, 92vw" />
-        </div>
-      </div>
-      <figure className="absolute bottom-0 right-3 w-[16.5rem] rounded-frame border border-white/15 bg-surface-2 p-4 text-left shadow-2xl sm:right-6 sm:w-[19rem]">
-        <div className="flex items-center gap-2.5">
-          <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-lime text-ink">
-            <MessageCircle className="h-5 w-5" />
-          </span>
-          <p className="flex-1 font-display text-base font-bold tracking-heading text-white">{pedido.titulo}</p>
-          <span className="text-xs text-fog-dim">{pedido.etiqueta}</span>
-        </div>
-        <ul className="mt-3 space-y-1.5 border-t border-white/8 pt-3 text-sm">
-          {pedido.lineas.map((l) => (
-            <li key={l.producto} className="flex gap-3">
-              <span className="w-6 shrink-0 font-semibold tabular-nums text-lime">{l.cantidad} ×</span>
-              <span className="text-white">{l.producto}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-3 text-sm text-fog">{pedido.entrega}</p>
-        <figcaption className="mt-3 border-t border-white/8 pt-3 text-xs text-fog-dim">{pedido.pie}</figcaption>
-      </figure>
-    </div>
-  );
-}
-
-/** Dos trabajos reales, uno sobre otro. */
-export function DosTrabajos({ slugs }: { slugs: string[] }) {
-  const [a, b] = slugs.map(porSlug);
-  return (
-    <div className="relative pb-[18%] pr-[14%]">
-      <div className="v2-card p-1.5 shadow-2xl">
-        <div className="v2-frame aspect-[16/10]">
-          <ProjectPreview proyecto={a} priority sizes="(min-width: 1024px) 480px, 86vw" />
-        </div>
-      </div>
-      <div className="absolute bottom-0 right-0 w-[52%] rotate-[3deg]">
-        <div className="v2-card p-1.5 shadow-2xl">
-          <div className="v2-frame aspect-[16/10]">
-            <ProjectPreview proyecto={b} sizes="(min-width: 1024px) 260px, 46vw" />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /* ── Comparación (la última columna es la nuestra) ────────────────────── */
 
+/**
+ * Tabla blanca sobre fondo oscuro (D-219, pedido de Sergio): la nuestra es la columna negra con el
+ * encabezado lima. En celular cada fila se abre en bloque y nuestra respuesta va en una barra negra.
+ */
 export function Comparacion({
   titulo,
   texto,
@@ -193,54 +126,93 @@ export function Comparacion({
           </div>
         )}
 
-        {/* Una sola tabla: en celular cada fila se abre en bloque, con el nombre de la opción al lado del dato */}
-        <Reveal className="mt-10">
-          <div className="v2-card overflow-hidden">
-            <table className="block w-full text-left sm:table sm:table-fixed">
-              <caption className="sr-only">{titulo}</caption>
-              <thead className="sr-only sm:not-sr-only sm:table-header-group">
-                <tr>
-                  <th scope="col" className="w-[19%] p-5">
-                    <span className="sr-only">Qué comparar</span>
+        <div className="mt-10 overflow-hidden rounded-[28px] bg-white p-3 text-ink sm:mt-14 sm:rounded-[36px] sm:p-4">
+          <table className="block w-full border-separate border-spacing-0 text-left sm:table sm:table-fixed">
+            <caption className="sr-only">{titulo}</caption>
+            <thead className="sr-only sm:not-sr-only sm:table-header-group">
+              <tr>
+                <th scope="col" className="w-[24%] p-6">
+                  <span className="sr-only">Qué comparar</span>
+                </th>
+                {columnas.map((c, i) => (
+                  <th
+                    key={c}
+                    scope="col"
+                    className={cn("px-6 py-6 align-bottom font-display text-xl font-bold leading-tight tracking-heading lg:text-2xl", i === nuestra && "rounded-t-[24px] bg-ink text-lime")}
+                  >
+                    {c}
                   </th>
-                  {columnas.map((c, i) => (
-                    <th
-                      key={c}
-                      scope="col"
-                      className={cn("p-5 font-display text-base font-bold tracking-heading", i === nuestra ? "bg-lime/[0.07] text-lime" : "text-white")}
-                    >
-                      {c}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="block sm:table-row-group">
-                {filas.map((f) => (
-                  <tr key={f.que} className="block border-t border-white/8 px-2.5 py-4 first:border-t-0 sm:table-row sm:p-0 sm:first:border-t">
-                    <th scope="row" className="block px-2.5 pb-2 text-sm font-semibold text-white sm:table-cell sm:border-t sm:border-white/8 sm:p-5 sm:align-top sm:font-medium sm:text-fog">
+                ))}
+              </tr>
+            </thead>
+            <tbody className="block sm:table-row-group">
+              {filas.map((f, k) => {
+                const ultima = k === filas.length - 1;
+                return (
+                  <tr key={f.que} className="block px-2 py-5 [&:not(:first-child)]:border-t [&:not(:first-child)]:border-ink/10 sm:table-row sm:p-0">
+                    <th scope="row" className="block pb-3 font-display text-lg font-bold tracking-heading sm:table-cell sm:border-t sm:border-ink/10 sm:p-6 sm:align-top sm:font-body sm:text-base sm:font-semibold sm:tracking-normal">
                       {f.que}
                     </th>
                     {f.valores.map((v, i) => (
                       <td
                         key={i}
                         className={cn(
-                          "grid grid-cols-[9.4rem_1fr] gap-2 rounded-[10px] px-2.5 py-2 text-sm leading-relaxed sm:table-cell sm:rounded-none sm:border-t sm:border-white/8 sm:p-5 sm:align-top",
-                          i === nuestra ? "bg-lime/[0.07] font-semibold text-white" : "text-fog"
+                          "block sm:table-cell sm:border-t sm:p-6 sm:align-top sm:leading-relaxed",
+                          i === nuestra
+                            ? cn("mt-2 rounded-[18px] bg-ink px-4 py-3 font-semibold text-white sm:mt-0 sm:rounded-none sm:border-white/16", ultima && "sm:rounded-b-[24px]")
+                            : "px-4 py-1.5 text-grafito sm:border-ink/10"
                         )}
                       >
-                        <span aria-hidden className={cn("whitespace-nowrap text-[13px] font-normal sm:hidden", i === nuestra ? "text-lime" : "text-fog-dim")}>
+                        <span aria-hidden className={cn("block text-[13px] font-medium sm:hidden", i === nuestra ? "text-lime" : "text-ink")}>
                           {columnas[i]}
                         </span>
                         {v}
                       </td>
                     ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          {nota && <p className="mt-4 text-sm text-fog-dim">{nota}</p>}
-        </Reveal>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        {nota && <p className="mt-4 text-sm text-fog-dim">{nota}</p>}
+      </Container>
+    </section>
+  );
+}
+
+/* ── Qué incluye, con fotos ───────────────────────────────────────────── */
+
+/**
+ * D-219: reemplaza las ilustraciones SVG de «qué incluye». Los puntos que tienen foto van en tarjetas
+ * grandes; los demás, en una lista corta debajo. El orden de los textos aprobados no cambia de dato.
+ */
+export function IncluyeConFotos({ id = "incluye", titulo, items, fotos }: { id?: string; titulo: string; items: Incluye[]; fotos: Record<string, FotoDef> }) {
+  const conFoto = Object.keys(fotos).flatMap((k) => items.filter((i) => i.icono === k));
+  const resto = items.filter((i) => !fotos[i.icono]);
+  return (
+    <section id={id} aria-labelledby={`${id}-titulo`} className="scroll-mt-20 py-20 sm:py-28">
+      <Container>
+        <h2 id={`${id}-titulo`} className="max-w-3xl font-display text-v2-h2 font-bold tracking-heading text-white">
+          {titulo}
+        </h2>
+        <ul className="mt-10 grid gap-x-6 gap-y-12 sm:mt-14 md:grid-cols-2">
+          {conFoto.map((it) => (
+            <Reveal as="li" key={it.titulo}>
+              <Foto foto={fotos[it.icono]} className="aspect-square" />
+              <h3 className="mt-6 font-display text-2xl font-bold tracking-heading text-white sm:text-3xl">{it.titulo}</h3>
+              <p className="mt-2 max-w-md text-lg leading-relaxed text-fog">{it.texto}</p>
+            </Reveal>
+          ))}
+        </ul>
+        <ul className="mt-16 grid gap-x-10 border-t border-white/16 pt-2 sm:grid-cols-2 lg:grid-cols-3">
+          {resto.map((it) => (
+            <li key={it.titulo} className="py-6">
+              <h3 className="font-display text-xl font-bold tracking-heading text-white">{it.titulo}</h3>
+              <p className="mt-1.5 max-w-sm leading-relaxed text-fog">{it.texto}</p>
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );
@@ -267,8 +239,7 @@ export function PrecioServicio({
   tipo: string;
 }) {
   return (
-    <section id="precio" aria-labelledby="precio-titulo" className="relative isolate scroll-mt-20 py-20 sm:py-28">
-      <GridBackground orb="50% 30%" />
+    <section id="precio" aria-labelledby="precio-titulo" className="scroll-mt-20 py-20 sm:py-28">
       <Container>
         <Reveal>
           <div className="v2-destacada grid gap-8 rounded-card p-7 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-14">

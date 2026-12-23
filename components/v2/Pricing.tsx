@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Check } from "./iconos";
 import Reveal from "@/components/Reveal";
-import { GridBackground } from "@/components/ui/grid-background";
 import BotonWhatsapp from "./BotonWhatsapp";
 import { Button } from "./Button";
 import { IconoMarca } from "./IconosMarca";
@@ -259,7 +258,6 @@ export default function PricingSection() {
   return (
     <section id="precios" aria-labelledby="precios-titulo" className="relative isolate scroll-mt-20 py-20 sm:py-28">
       {/* Luz detrás de la tarjeta recomendada (D-071) */}
-      <GridBackground orb="50% 38%" />
       <Container>
         <SectionHeader id="precios-titulo" title={precios.titulo} />
         <div className="mt-12 grid gap-5 lg:grid-cols-3 lg:items-stretch">

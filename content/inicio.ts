@@ -36,13 +36,13 @@ export const hero = {
   pruebas: [
     { valor: 5, sufijo: " días", texto: "hábiles para entregar" },
     { valor: 90, sufijo: "+", texto: "en velocidad de Google, garantizado" },
-    { valor: 4, sufijo: "", texto: "negocios ya trabajando con lo que hicimos" },
+    { valor: 3, sufijo: "", texto: "negocios ya trabajando con lo que hicimos" },
   ],
 };
 
 export const prueba = {
   titulo: "Han confiado en nosotros",
-  // D-094: logos reales que entregó Sergio. Boost Your Menu no va en la franja (D-100).
+  // D-094: logos reales que entregó Sergio.
   // ancho/alto = proporción del SVG (para reservar el espacio y que no salte nada).
   logos: [
     { nombre: "Ipol", src: "/logos/ipol.svg", ancho: 384, alto: 160 },
@@ -97,7 +97,7 @@ export const portafolio = {
   titulo: "Negocios que ya trabajan así",
   boton: "Ver todo el portafolio",
   // Primero las tiendas: es lo que promete la portada
-  orden: ["ipol", "caravana", "danrodedm", "boost-your-menu"],
+  orden: ["ipol", "caravana", "danrodedm"],
 };
 
 // Velocidad real del sitio v2 publicado (D-093): Lighthouse móvil sobre www.aratasan.com,
@@ -290,7 +290,7 @@ export const faq = {
     { p: "¿Puedo pagar por partes?", r: "Sí: 50 % para arrancar y 50 % cuando te entregamos." },
     { p: "¿Qué pasa después de la entrega?", r: "Te enseñamos a manejar todo. El primer año, el dominio y el hosting van por nuestra cuenta; después los renuevas. El mantenimiento es opcional." },
     { p: "¿Y si apenas empiezo?", r: "Si tienes pocos productos y vendes solo, empieza con el catálogo gratis de WhatsApp Business. Cuando se te quede corto, hablamos." },
-    { p: "¿Trabajan fuera de Colombia?", r: "Sí. La página arranca desde 400 USD. Hicimos la de Boost Your Menu, en New Jersey." },
+    { p: "¿Trabajan fuera de Colombia?", r: "Sí. La página arranca desde 400 USD. La reunión y las entregas son en línea." },
   ],
 };
 
@@ -337,10 +337,10 @@ export const footer = {
 
 // Menú (D-211): Tienda virtual · Páginas web · Sistemas · Portafolio · Precios · «Cotizar por WhatsApp».
 // «Páginas web» abre dos opciones: para tu negocio o para tu empresa.
-type Opcion = { label: string; titulo: string; texto: string; href: string; caso: string };
+type Opcion = { label: string; titulo: string; texto: string; href: string; caso: string; captura?: number };
 const tiendaMenu: Opcion = { label: "Tienda virtual", titulo: "Tienda virtual", texto: "Con carrito, inventario y pedidos a tu WhatsApp.", href: "/tienda-virtual", caso: "ipol" };
-const paginaMenu: Opcion = { label: "Páginas web", titulo: "Página para tu negocio", texto: `5 secciones, lista en 5 días. Desde ${cop("1.400.000")}.`, href: "/paginas-web", caso: "boost-your-menu" };
-const empresaMenu: Opcion = { label: "Empresas", titulo: "Sitio para tu empresa", texto: `Una página por servicio, blog y panel. Desde ${cop("2.450.000")}.`, href: "/paginas-web-empresas", caso: "danrodedm" };
+const paginaMenu: Opcion = { label: "Páginas web", titulo: "Página para tu negocio", texto: `5 secciones, lista en 5 días. Desde ${cop("1.400.000")}.`, href: "/paginas-web", caso: "danrodedm" };
+const empresaMenu: Opcion = { label: "Empresas", titulo: "Sitio para tu empresa", texto: `Una página por servicio, blog y panel. Desde ${cop("2.450.000")}.`, href: "/paginas-web-empresas", caso: "danrodedm", captura: 1 };
 const sistemaMenu: Opcion = { label: "Sistemas", titulo: "Sistemas a la medida", texto: "Inventario, reservas, menú digital o clientes.", href: "/sistemas-a-medida", caso: "caravana" };
 
 export const menu = {

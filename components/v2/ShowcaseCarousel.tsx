@@ -1,121 +1,61 @@
 "use client";
 
-import Link from "next/link";
-import HoverCapsule from "./HoverCapsule";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowRight } from "./iconos";
+import { ArrowLeft, ArrowRight } from "./iconos";
 import { cn } from "@/lib/utils";
 
-// Parte interactiva del portafolio destacado (ref. 21st.dev captura 01).
-// Las vistas previas (`slides`) llegan ya renderizadas desde el servidor: este
-// componente solo decide cuál se ve. Así el navegador no hidrata los mockups.
-// El avance lo marca la animación CSS de la barra (onAnimationEnd), sin setInterval.
-// Pausa con hover/foco. Con reduced-motion no avanza solo.
-// D-157: solo se monta la captura que se ve; la siguiente se monta cuando el carrusel lleva
-// un rato a la vista (o al pasar el mouse por los botones). Antes se bajaban las 4 capturas
-// de una vez aunque se viera una (PageSpeed: "Mejora la entrega de imágenes").
-
-export type SlideMeta = { slug: string; nombre: string; etiqueta: string; frase: string };
-
-const DURACION_MS = 6000;
-
-export default function ShowcaseCarousel({ items, slides }: { items: SlideMeta[]; slides: ReactNode[] }) {
+// Carrusel grande del portafolio (D-219, referencia jords.co.uk): una tarjeta casi del ancho de la
+// pantalla y la siguiente asomada. El desplazamiento es el del navegador (scroll-snap): se arrastra con
+// el dedo, con las flechas o con el teclado. Las tarjetas llegan ya hechas desde el servidor.
+export default function ShowcaseCarousel({ titulo, children, etiquetas }: { titulo: ReactNode; children: ReactNode[]; etiquetas: string[] }) {
+  const pista = useRef<HTMLUListElement>(null);
   const [actual, setActual] = useState(0);
-  const [pausa, setPausa] = useState(false);
-  const [reduced, setReduced] = useState(false);
-  const [montadas, setMontadas] = useState<ReadonlySet<number>>(() => new Set([0]));
-  const caja = useRef<HTMLDivElement>(null);
-
-  const montar = (i: number) => setMontadas((m) => (m.has(i) ? m : new Set(m).add(i)));
 
   useEffect(() => {
-    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const ul = pista.current;
+    if (!ul) return;
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => e.isIntersecting && setActual(Array.from(ul.children).indexOf(e.target))),
+      { root: ul, threshold: 0.6 }
+    );
+    Array.from(ul.children).forEach((c) => io.observe(c));
+    return () => io.disconnect();
   }, []);
 
-  // La que se ve siempre está montada; la siguiente se prepara a la mitad de su turno si el carrusel está a la vista
-  useEffect(() => {
-    montar(actual);
-    const el = caja.current;
-    if (!el) return;
-    let t: ReturnType<typeof setTimeout> | undefined;
-    const io = new IntersectionObserver(([e]) => {
-      clearTimeout(t);
-      if (e.isIntersecting) t = setTimeout(() => montar((actual + 1) % items.length), DURACION_MS / 2);
-    });
-    io.observe(el);
-    return () => {
-      clearTimeout(t);
-      io.disconnect();
-    };
-  }, [actual, items.length]);
+  const ir = (i: number) => {
+    const ul = pista.current;
+    const el = ul?.children[i] as HTMLElement | undefined;
+    if (!ul || !el) return;
+    const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    ul.scrollTo({ left: el.offsetLeft - (ul.children[0] as HTMLElement).offsetLeft, behavior: quieto ? "auto" : "smooth" });
+  };
 
-  const siguiente = () => setActual((i) => (i + 1) % items.length);
-  const p = items[actual];
-
+  const flecha = "grid h-12 w-12 place-items-center rounded-full border border-white/16 text-white transition-colors hover:bg-white hover:text-ink disabled:pointer-events-none disabled:opacity-30";
   return (
-    <div
-      ref={caja}
-      onPointerEnter={() => setPausa(true)}
-      onPointerLeave={() => setPausa(false)}
-      onFocusCapture={() => setPausa(true)}
-      onBlurCapture={() => setPausa(false)}
-    >
-      {/* La imagen también lleva al caso (con mouse: cápsula "Ver proyecto"). Con teclado se usa "Ver caso". */}
-      <Link href={`/portafolio/${p.slug}`} tabIndex={-1} aria-hidden className="block">
-        <HoverCapsule className="v2-frame aspect-[16/10]">
-          {slides.map((slide, i) => (
-            <div
-              key={items[i].slug}
-              aria-hidden={i !== actual}
-              className={cn("absolute inset-0 transition-opacity duration-500", i === actual ? "opacity-100" : "opacity-0")}
-            >
-              {montadas.has(i) && slide}
-            </div>
-          ))}
-        </HoverCapsule>
-      </Link>
-
-      {/* Barra de progreso segmentada */}
-      <div className="mt-1 flex gap-1.5 px-1" role="group" aria-label="Elegir proyecto">
-        {items.map((it, i) => (
-          <button
-            key={it.slug}
-            type="button"
-            aria-current={i === actual ? "true" : undefined}
-            aria-label={`Ver ${it.nombre}`}
-            onPointerEnter={() => montar(i)}
-            onFocus={() => montar(i)}
-            onClick={() => setActual(i)}
-            className="group flex h-10 flex-1 items-center"
-          >
-            <span className="relative block h-[3px] w-full overflow-hidden rounded-full bg-white/10 group-hover:bg-white/16">
-              <span
-                className={cn(
-                  "v2-progress-fill absolute inset-0 rounded-full bg-white",
-                  i < actual && "is-done",
-                  i === actual && (reduced ? "is-done" : "is-active")
-                )}
-                style={{ ["--dur" as string]: `${DURACION_MS}ms`, animationPlayState: pausa ? "paused" : "running" }}
-                onAnimationEnd={i === actual ? siguiente : undefined}
-              />
-            </span>
+    <>
+      <div className="mx-auto flex w-full max-w-v2 items-end justify-between gap-6 px-4 sm:px-6 lg:px-8">
+        {titulo}
+        <div className="hidden shrink-0 gap-2 sm:flex">
+          <button type="button" className={flecha} aria-label="Proyecto anterior" disabled={actual === 0} onClick={() => ir(actual - 1)}>
+            <ArrowLeft className="h-5 w-5" />
           </button>
+          <button type="button" className={flecha} aria-label="Proyecto siguiente" disabled={actual === children.length - 1} onClick={() => ir(actual + 1)}>
+            <ArrowRight className="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+      <ul ref={pista} tabIndex={0} aria-label="Proyectos" className="v2-pista mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:mt-14 sm:gap-6">
+        {children.map((c, i) => (
+          <li key={etiquetas[i]} className="w-[88vw] shrink-0 snap-start sm:w-[min(80vw,1040px)]">
+            {c}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-6 flex justify-center gap-2 sm:hidden" aria-hidden>
+        {children.map((_, i) => (
+          <span key={i} className={cn("h-1.5 rounded-full transition-all", i === actual ? "w-6 bg-white" : "w-1.5 bg-white/30")} />
         ))}
       </div>
-
-      <div className="flex flex-col gap-3 px-3 pb-3 pt-3 sm:flex-row sm:items-end sm:justify-between sm:px-4">
-        <div aria-live="polite">
-          <p className="text-xs font-semibold text-fog">{p.etiqueta}</p>
-          <h3 className="mt-1 font-display text-v2-h3 font-bold tracking-heading text-white">{p.nombre}</h3>
-          <p className="mt-1 max-w-lg text-sm text-fog">{p.frase}</p>
-        </div>
-        <Link
-          href={`/portafolio/${p.slug}`}
-          className="inline-flex h-11 shrink-0 items-center gap-1.5 text-sm font-semibold text-white hover:text-lime"
-        >
-          Ver caso <ArrowRight aria-hidden className="h-4 w-4" />
-        </Link>
-      </div>
-    </div>
+    </>
   );
 }

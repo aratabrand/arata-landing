@@ -20,6 +20,8 @@ const config: Config = {
         },
         lime: "#B6FF00",       // acento
         ink: "#03010B",        // texto principal / superficie oscura
+        claro: "#F4F4F1",      // D-219: fondo de las secciones claras
+        grafito: "#55555D",    // D-219: texto secundario sobre claro ≈7:1
         noche: "#020104",      // D-145: fondo del sitio v2 (negro casi neutro; el panel sigue en ink)
         paper: "#FFFFFF",
         muted: "#615C77",      // gris de apoyo derivado de la marca
@@ -59,6 +61,7 @@ const config: Config = {
         btn: "10px",
         frame: "16px",
         card: "24px",
+        foto: "clamp(28px, 3.4vw, 48px)", // D-219: fotos grandes
       },
       letterSpacing: {
         // v2: títulos enormes y apretados (estilo de referencia 21st.dev)

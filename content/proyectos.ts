@@ -64,6 +64,8 @@ export type Proyecto = {
   video?: VideoProyecto; // D-026: video en loop, se agrega cuando exista
   // Capturas reales del sitio (WebP 1280×800) en public/portafolio/capturas/
   capturas: { src: string; alt: string }[];
+  /** Captura real en celular (WebP 620×1342): va encima de la de computador (D-219). */
+  movil?: string;
 };
 
 const todos: Proyecto[] = [
@@ -99,12 +101,14 @@ const todos: Proyecto[] = [
       "Más interesados pasaron a pedir reunión, porque mirar las máquinas dejó de ser una barrera.",
     acento: "#7D53FF",
     capturas: [
-      { src: "/portafolio/capturas/danrodedm-1.webp", alt: "Inicio de la página de Danrodedm, maquinaria de electroerosión" },
+      { src: "/portafolio/capturas/danrodedm-pc.webp", alt: "Inicio de la página de Danrodedm, maquinaria de electroerosión" },
       { src: "/portafolio/capturas/danrodedm-2.webp", alt: "Sección de problemas de la página de Danrodedm" },
     ],
+    movil: "/portafolio/capturas/danrodedm-cel.webp",
   },
   {
     slug: "boost-your-menu",
+    oculto: true, // D-218: su sitio está fuera de línea. Al volver: quitar esta línea y la redirección de next.config.mjs
     // Datos de Sergio (9 nov 2026). Pasos: redacción de Claude a partir de su relato, aprobada (D-100)
     ficha: { sector: "Menús digitales para restaurantes", ciudad: "New Jersey, EE. UU.", servicios: "Página que vende (landing)", duracion: "3 días" },
     proceso: [
@@ -209,9 +213,10 @@ const todos: Proyecto[] = [
       "El cliente arma su pedido y lo recoge en el local o lo recibe en su casa. El equipo ve cada pedido por etapas y el inventario se descuenta solo.",
     acento: "#F3BC09",
     capturas: [
-      { src: "/portafolio/capturas/ipol-1.webp", alt: "Inicio de la tienda de Ipol, accesorios de tecnología en Bogotá" },
+      { src: "/portafolio/capturas/ipol-pc.webp", alt: "Inicio de la tienda de Ipol, accesorios de tecnología en Bogotá" },
       { src: "/portafolio/capturas/ipol-2.webp", alt: "Portada de accesorios con el local de Ipol en Bogotá" },
     ],
+    movil: "/portafolio/capturas/ipol-cel.webp",
   },
   {
     slug: "caravana",
@@ -244,9 +249,10 @@ const todos: Proyecto[] = [
     resultado: "Toda la mercancía organizada y la operación de la tienda en un solo lugar.",
     acento: "#D3FF5C",
     capturas: [
-      { src: "/portafolio/capturas/caravana-1.webp", alt: "Inicio de la tienda de Caravana, tecnología gamer" },
+      { src: "/portafolio/capturas/caravana-pc.webp", alt: "Inicio de la tienda de Caravana, tecnología gamer" },
       { src: "/portafolio/capturas/caravana-2.webp", alt: "Categorías y novedades en la tienda de Caravana" },
     ],
+    movil: "/portafolio/capturas/caravana-cel.webp",
   },
 ];
 
@@ -266,7 +272,7 @@ export const portafolioPagina = {
   meta: {
     title: "Portafolio · Páginas, catálogos y sistemas reales · Arata San",
     description:
-      "Trabajos reales para negocios reales: Danrodedm, Boost Your Menu, Ipol y Caravana. Mira qué problema resolvió cada proyecto.",
+      "Trabajos reales para negocios reales: Danrodedm, Ipol y Caravana. Mira qué problema resolvió cada proyecto.",
   },
   titulo: "Trabajos reales, negocios reales.",
   texto: "Cada proyecto resolvió un problema concreto de un negocio. Mira cómo.",

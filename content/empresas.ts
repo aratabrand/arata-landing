@@ -19,7 +19,7 @@ export const empresas = {
     texto:
       "Tus clientes entienden qué haces, ven quiénes son y te escriben. Tú cambias los textos y publicas noticias desde tu panel, sin llamar a nadie.",
     datos: [`Desde ${PRECIO_EMPRESA.texto}`, "Pagas la mitad para arrancar", "10 días hábiles"],
-    casos: ["danrodedm", "boost-your-menu"],
+    casos: ["danrodedm"],
   },
   paraQuien: {
     titulo: "Es para tu empresa si…",
@@ -69,7 +69,6 @@ export const empresas = {
     boton: "Ver todo el portafolio",
     items: [
       { slug: "danrodedm", frase: "De PDF interminables a un catálogo por líneas que lleva a pedir una reunión." },
-      { slug: "boost-your-menu", frase: "Una página para presentar menús digitales a restaurantes." },
     ],
   },
   proceso: {

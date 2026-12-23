@@ -4,10 +4,11 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 import Ring from "@/components/Ring";
 import { Button } from "@/components/v2/Button";
-import { Badge, Container, Eyebrow, Glow, SectionHeader } from "@/components/v2/primitives";
+import { Badge, Container, Eyebrow, SectionHeader } from "@/components/v2/primitives";
+import { Foto } from "@/components/v2/Foto";
+import { fotos } from "@/content/fotos";
 import Spotlight from "@/components/v2/Spotlight";
 import ProjectPreview from "@/components/v2/ProjectPreview";
-import { GridBackground } from "@/components/ui/grid-background";
 import { Assurances, PricingCard } from "@/components/v2/Pricing";
 import { precios } from "@/content/inicio";
 
@@ -61,7 +62,6 @@ export default function SistemaV2() {
       </header>
 
       <main className="relative overflow-hidden">
-        <Glow className="left-1/2 top-[-20rem] h-[40rem] w-[60rem] -translate-x-1/2" />
         <Container className="relative pb-24 pt-16">
           <h1 className="font-display text-v2-hero font-extrabold tracking-display text-white">Sistema de diseño v2</h1>
           <p className="mt-5 max-w-2xl text-v2-lead text-fog">
@@ -236,20 +236,18 @@ export default function SistemaV2() {
             />
           </Bloque>
 
-          <Bloque id="b-rejilla" titulo="Fondo de líneas verticales · sin cuadrícula (D-145)">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="relative isolate flex h-56 items-end overflow-hidden rounded-card border border-white/8 p-5">
-                <GridBackground lineas />
-                <p className="text-sm text-fog">
-                  <span className="font-semibold text-white">Líneas</span> · una cada 80 px, centradas; fondo continuo de toda la página (D-147)
-                </p>
-              </div>
-              <div className="relative isolate flex h-56 items-end overflow-hidden rounded-card border border-white/8 p-5">
-                <GridBackground lineas haces={[-2, 1, 3]} />
-                <p className="text-sm text-fog">
-                  <span className="font-semibold text-white">Líneas con haces</span> · luces que bajan por algunas líneas, a los lados del texto
-                </p>
-              </div>
+          <Bloque id="b-fotos" titulo="Fotos con una pieza de interfaz encima (D-219)">
+            <div className="grid gap-6 sm:grid-cols-2">
+              {fotos.nosotros.slice(0, 2).map((f) => (
+                <Foto key={f.src} foto={f} className="aspect-square" />
+              ))}
+            </div>
+          </Bloque>
+
+          <Bloque id="b-clara" titulo="Sección clara (D-219): alterna con las oscuras">
+            <div className="v2-clara rounded-card p-8">
+              <p className="font-display text-2xl font-bold tracking-heading text-white">Título en tinta</p>
+              <p className="mt-2 max-w-md text-fog">Texto en grafito. El lima solo va en botones, en la opción elegida y en la portada; nunca como texto sobre claro.</p>
             </div>
           </Bloque>
 
@@ -258,7 +256,7 @@ export default function SistemaV2() {
               <li className="v2-card p-4">Solo se anima transform y opacity (GPU).</li>
               <li className="v2-card p-4">Siempre se respeta prefers-reduced-motion.</li>
               <li className="v2-card p-4">El h1 del hero no se anima: aparece en el primer pintado (mejor LCP).</li>
-              <li className="v2-card p-4">Luces blancas suaves (gradiente radial sin filter:blur) y haces que bajan por las líneas. Sin grano (D-148).</li>
+              <li className="v2-card p-4">Sin luces, halos, líneas de fondo ni grano (D-219): el fondo es liso y la atención va a las fotos.</li>
             </ul>
           </Bloque>
         </Container>

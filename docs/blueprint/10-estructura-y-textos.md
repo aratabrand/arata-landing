@@ -34,7 +34,7 @@ No hay volumen de búsquedas (Sergio, 22 dic): las direcciones salen de cómo ti
 | 2 | El problema de vender por chat | Para quién es | Logos y reseñas ◻ |
 | 3 | Qué incluye | Qué incluye | El problema |
 | 4 | App gratis o tienda propia | Plantilla o página hecha contigo | Elige: tienda, página o sistema |
-| 5 | Casos: Caravana e Ipol | Casos: Danrodedm y Boost Your Menu | Casos |
+| 5 | Casos: Caravana e Ipol | Caso: Danrodedm | Casos |
 | 6 | Cómo trabajamos | Los 5 días y qué necesitamos | Por qué nosotros |
 | 7 | Precio y garantías | Precio y garantías | Precios en pesos y garantías |
 | 8 | Preguntas | Preguntas + enlace a Empresas | Cómo trabajamos y preguntas |
@@ -150,7 +150,7 @@ No hay volumen de búsquedas (Sergio, 22 dic): las direcciones salen de cómo ti
 | ¿Quién sube los productos? | Los primeros 30, nosotros. Los demás, tú desde tu panel. Te enseñamos en la capacitación. |
 | ¿Sirve si vendo al detal y por mayor? | Sí. Si necesitas pedidos y precios aparte para mayoristas, como en Ipol, lo hacemos a tu medida y va en la propuesta. |
 | ¿Hay que pagar algo cada mes? | No es obligatorio. El primer año, el dominio y el hosting van por nuestra cuenta; después los renuevas. El mantenimiento es opcional. |
-| ¿Trabajan fuera de Bogotá? | Sí. Por ejemplo, hicimos la página de Boost Your Menu, en New Jersey. |
+| ¿Trabajan fuera de Bogotá? | Sí, en toda Colombia y también afuera. La reunión y las entregas son en línea. |
 
 ### 3.9 Cierre
 
@@ -230,7 +230,6 @@ No hay volumen de búsquedas (Sergio, 22 dic): las direcciones salen de cómo ti
 **Título:** «Páginas que ya están trabajando»
 
 - **Danrodedm, maquinaria.** «De PDF interminables a un catálogo por líneas que lleva a pedir una reunión.»
-- **Boost Your Menu, New Jersey.** «Una página para presentar menús digitales a restaurantes.»
 
 ### 6. Los 5 días
 
@@ -261,7 +260,7 @@ No hay volumen de búsquedas (Sergio, 22 dic): las direcciones salen de cómo ti
 | ¿Puedo pagar por partes? | Sí: 50 % para arrancar y 50 % cuando te entregamos. |
 | ¿Hay que pagar algo cada mes? | No es obligatorio. El primer año, el dominio y el hosting van por nuestra cuenta; después los renuevas. |
 | ¿Tienen sitios para empresas, con varias páginas y blog? | Sí, desde $ 2.450.000, con una página por servicio, blog y panel. → `/paginas-web-empresas` |
-| ¿Trabajan fuera de Bogotá? | Sí. Por ejemplo, hicimos la página de Boost Your Menu, en New Jersey, en inglés. |
+| ¿Trabajan fuera de Bogotá? | Sí, en toda Colombia y también afuera. La reunión y las entregas son en línea. |
 
 ### 9. Cierre
 
@@ -280,7 +279,7 @@ No hay volumen de búsquedas (Sergio, 22 dic): las direcciones salen de cómo ti
 | 2 | Logos | «Han confiado en nosotros» (ya aprobado). Reseñas de Google aquí cuando lleguen ◻ |
 | 3 | El problema | **¿Tu negocio vive en el chat?** (ya aprobado), con cuatro puntos: «Mandas foto por foto y respondes «¿precio?» todo el día» · «Los pedidos se pierden entre audios y mensajes» · «No sabes cuánto te queda ni qué se vende» · «Te buscan en Google y no apareces» |
 | 4 | Elige | **¿Qué necesitas?** «**Vender productos:** una tienda virtual con carrito, inventario y pedidos al WhatsApp. Desde $ 2.800.000» · «**Que te encuentren y te escriban:** una página web rápida y hecha para el celular. Desde $ 1.400.000» · «**Ordenar tu negocio:** reservas, menú digital o registro de clientes, a tu medida. Lo cotizamos contigo» |
-| 5 | Casos | **Negocios que ya trabajan así.** Ipol, Caravana (video), Danrodedm y Boost Your Menu |
+| 5 | Casos | **Negocios que ya trabajan así.** Ipol, Caravana (video) y Danrodedm |
 | 6 | Por qué nosotros | Título A ★ **«Tú vendes. Nosotros la montamos.»** · B «¿Por qué con nosotros?» — **Te la hacemos:** no armas nada, nos mandas tus fotos, textos y precios · **Se ajusta a cómo vendes:** con local, con bodega o con varias personas en el equipo · **Es tuya:** tu dominio y tu marca · **Hablas con nosotros:** una persona del equipo te responde y te enseña a manejarla |
 | 7 | Precios | **Precios claros, sin sorpresas** (ya aprobado), en pesos: página $ 1.400.000, empresas $ 2.450.000, tienda $ 2.800.000, sistema cotizado. Garantías «Te la dejamos funcionando» y velocidad |
 | 8 | Cómo trabajamos | **De la primera charla a la entrega.** Los 5 pasos de la tienda, sin nombrar solo productos |
@@ -291,7 +290,7 @@ No hay volumen de búsquedas (Sergio, 22 dic): las direcciones salen de cómo ti
 
 - **¿Página o tienda, cuál necesito?** «Si vendes productos y la gente te pide precio y fotos, una tienda. Si vendes un servicio o algo que se cierra hablando, una página. Si dudas, escríbenos y te decimos.»
 - **¿Y si apenas empiezo?** «Si tienes pocos productos y vendes solo, empieza con el catálogo gratis de WhatsApp Business. Cuando se te quede corto, hablamos.»
-- **¿Trabajan fuera de Colombia?** «Sí. La página arranca desde 400 USD. Hicimos la de Boost Your Menu, en New Jersey.»
+- **¿Trabajan fuera de Colombia?** «Sí. La página arranca desde 400 USD. La reunión y las entregas son en línea.»
 
 ---
 
@@ -387,7 +386,6 @@ Paquete: Sitio Corporativo con Panel (D-175 a D-177), desde $ 2.450.000 con IVA.
 **Título:** «Empresas con las que hemos trabajado»
 
 - **Danrodedm, maquinaria en Bogotá.** «De PDF interminables a un catálogo por líneas que lleva a pedir una reunión.»
-- **Boost Your Menu, New Jersey.** «Una página para presentar menús digitales a restaurantes.»
 
 Ninguno de los dos es un sitio corporativo con blog y panel, así que el título no lo dice. Cuando haya uno, va de primero.
 
@@ -490,7 +488,7 @@ Ninguno de los dos es un sitio corporativo con blog y panel, así que el título
 
 ### 7. Un ejemplo nuestro
 
-«Boost Your Menu, en New Jersey, necesitaba explicar su menú digital a restaurantes. Su página estuvo lista en 3 días.» → «Ver el caso»
+◻ Por escribir con Danrodedm (Boost Your Menu salió del sitio, D-218).
 
 ### 8. Preguntas
 

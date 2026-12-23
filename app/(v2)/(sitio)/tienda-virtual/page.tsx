@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { ProblemSection, StepsSection } from "@/components/v2/HomeSections";
 import { CtaCard, FaqSection } from "@/components/v2/Closing";
-import { Comparacion, DosBotones, HeroServicio, PrecioServicio, TiendaYPedido } from "@/components/v2/Servicio";
+import { Comparacion, DosBotones, HeroServicio, IncluyeConFotos, PrecioServicio } from "@/components/v2/Servicio";
 import CasosExito from "@/components/v2/CasosExito";
-import IncludesBento from "@/components/v2/IncludesBento";
 import JsonLd from "@/components/JsonLd";
+import { fotos } from "@/content/fotos";
 import { INICIO } from "@/content/inicio";
 import { PRECIO_TIENDA, tienda as c } from "@/content/tienda";
 import { paginaV2 } from "@/lib/seo";
@@ -31,21 +31,9 @@ export default function TiendaVirtual() {
           migas([{ nombre: "Inicio", path: INICIO }, { nombre: "Tienda virtual", path: PATH }]),
         ]}
       />
-      <HeroServicio {...c.hero} pagina="tienda" tipo="catalogo">
-        <TiendaYPedido slug="ipol" pedido={c.hero.pedido} />
-      </HeroServicio>
+      <HeroServicio {...c.hero} pagina="tienda" tipo="catalogo" foto={fotos.tienda.portada} />
       <ProblemSection id="problema-tienda" titulo={c.problema.titulo} cierre="" items={c.problema.items} />
-      <IncludesBento
-        id="incluye"
-        titulo={c.incluye.titulo}
-        items={c.incluye.items}
-        // 11 puntos en 4 columnas: estos tres ocupan dos y la grilla queda completa
-        celdas={{
-          productos: { clase: "lg:col-span-2", alto: "my-auto h-28 max-h-36" },
-          kit: { clase: "lg:col-span-2", alto: "my-auto h-28 max-h-36" },
-          ajustes: { clase: "sm:col-span-2", alto: "my-auto h-28 max-h-36" },
-        }}
-      />
+      <IncluyeConFotos {...c.incluye} fotos={fotos.tienda.incluye} />
       <Comparacion {...c.comparacion} />
       <CasosExito id="casos" servicio="catalogo" textos={c.casos} />
       <StepsSection id="proceso" {...c.proceso} />

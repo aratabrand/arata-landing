@@ -254,7 +254,7 @@ export default function SiteHeader({ cta = botonesInicio.menu }: { cta?: Boton }
                         className="group rounded-frame p-1.5 transition-colors hover:bg-surface-2"
                       >
                         <div className="v2-frame aspect-[4/3]">
-                          {megaVisto && <ProjectPreview proyecto={caso(s.caso)} sizes="240px" />}
+                          {megaVisto && <ProjectPreview proyecto={caso(s.caso)} captura={s.captura} sizes="240px" />}
                         </div>
                         <p className="mt-3 px-1.5 text-sm font-semibold text-white">{s.titulo}</p>
                         <p className="mb-1 mt-1 px-1.5 text-xs leading-relaxed text-fog-dim">{s.texto}</p>
@@ -320,7 +320,7 @@ export default function SiteHeader({ cta = botonesInicio.menu }: { cta?: Boton }
           className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.06),transparent_70%)]"
         />
         <nav aria-label="Menú del celular" className="relative flex-1 overflow-y-auto overscroll-contain px-4 pb-6 pt-[4.75rem]">
-          <p className="v2-mnav-item px-1 text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-fog-dim" style={{ ["--d" as string]: 0 }}>
+          <p className="v2-mnav-item px-1 text-sm font-medium text-fog-dim" style={{ ["--d" as string]: 0 }}>
             Servicios
           </p>
           <ul className="mt-3 space-y-2.5">
@@ -332,7 +332,7 @@ export default function SiteHeader({ cta = botonesInicio.menu }: { cta?: Boton }
                   className="group flex items-center gap-3 rounded-card border border-white/8 bg-surface-1 p-2.5 pr-4 transition-[background-color,transform] active:scale-[0.98] active:bg-surface-2"
                 >
                   <span className="v2-frame relative aspect-[4/3] w-[4.5rem] shrink-0 !rounded-[12px] min-[400px]:w-24">
-                    <ProjectPreview proyecto={caso(s.caso)} sizes="96px" />
+                    <ProjectPreview proyecto={caso(s.caso)} captura={s.captura} sizes="96px" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-display text-base font-bold leading-tight tracking-heading text-white min-[400px]:text-lg">{s.titulo}</span>
