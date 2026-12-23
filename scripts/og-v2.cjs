@@ -82,9 +82,9 @@ const piezas = [
       <div class="wrap">
         ${logo}
         <span class="badge"><span class="dot"></span>Tomamos 4 proyectos nuevos al mes</span>
-        <h1 style="font-size:72px;width:720px">Tu página lista en 5 días. <span class="lime">Hecha para vender desde el celular.</span></h1>
-        <div class="pie"><span>Páginas · Catálogos · Sistemas · <b>desde $ 1.400.000</b></span><b>aratasan.com</b></div>
-      </div>`),
+        <h1 style="font-size:62px;width:640px">Vende por WhatsApp <span class="lime">sin mandar foto<br>por foto.</span></h1>
+        <div class="pie"><span>Páginas web · Tiendas virtuales · <b>desde $ 1.400.000</b></span><b>aratasan.com</b></div>
+      </div>`).replace("<body>", LUZ_BLANCA),
   },
   {
     nombre: "og-paginas-web",

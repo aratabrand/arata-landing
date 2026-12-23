@@ -3,9 +3,9 @@
 // Servicios como bento de diagramas vivos (D-065).
 // Adaptado de "ink-orbit-features" (21st.dev) al sistema v2 de Arata:
 // solo fondo oscuro, marca geométrica de Arata, lima para el movimiento y morado para los brillos.
-//  1. Catálogos y sistemas (ancha): clientes → tu catálogo → pedidos que llegan ordenados al WhatsApp.
-//  2. Páginas que venden: tu página conectada a Google, Google Business, la IA y WhatsApp.
-//  3. Tus datos: ventas en el panel (gráfica que se recorre con el mouse; marcada como ejemplo).
+//  1. Vender productos (ancha): clientes → tu catálogo → pedidos que llegan ordenados al WhatsApp.
+//  2. Que te encuentren: tu página conectada a Google, Google Business, la IA y WhatsApp.
+//  3. Ordenar tu negocio: datos en el panel (gráfica que se recorre con el mouse; marcada como ejemplo).
 // Sin dependencias ni imágenes. Respeta prefers-reduced-motion.
 
 import Link from "next/link";
@@ -175,7 +175,23 @@ function ToolGlyph({ index }: { index: number }) {
   );
 }
 
-/* ───────────────── 1. Catálogos y sistemas (tarjeta ancha) ───────────────── */
+/** Texto de cada camino: qué necesitas, cómo lo resolvemos, precio y enlace. */
+function Camino({ titulo, texto, precio, boton, href }: { titulo: string; texto: string; precio: string; boton: string; href: string }) {
+  return (
+    <>
+      <h3 className="font-display text-v2-h3 font-bold tracking-heading text-white">{titulo}</h3>
+      <p className="mt-2 leading-relaxed text-fog">{texto}</p>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+        <p className={/\d/.test(precio) ? "font-semibold text-lime" : "font-semibold text-white"}>{precio}</p>
+        <Link href={href} className="inline-flex h-11 items-center gap-1.5 text-sm font-semibold text-white hover:text-lime">
+          {boton} <ArrowRight aria-hidden className="h-4 w-4" />
+        </Link>
+      </div>
+    </>
+  );
+}
+
+/* ───────────────── 1. Vender productos (tarjeta ancha) ───────────────── */
 
 function FlowCard({ uid, reduced, inView }: { uid: string; reduced: boolean; inView: boolean }) {
   const [pedido, setPedido] = useState(128);
@@ -199,7 +215,6 @@ function FlowCard({ uid, reduced, inView }: { uid: string; reduced: boolean; inV
   const R2 = "M378,120 C412,120 418,134 450,134";
   const glow = `${uid}glow`;
   const rays = `${uid}rays`;
-  const c = servicios.bento;
 
   return (
     <div className="ab-frame ab-frame-hover md:col-span-2">
@@ -329,29 +344,15 @@ function FlowCard({ uid, reduced, inView }: { uid: string; reduced: boolean; inV
           </g>
         </svg>
 
-        <div className="grid gap-5 px-5 pb-5 sm:grid-cols-2 sm:gap-8 sm:px-6 sm:pb-6">
-          <div>
-            <p className="text-xs font-semibold text-lime">{c.catalogo.etiqueta}</p>
-            <h3 className="mt-1.5 font-display text-v2-h3 font-bold tracking-heading text-white">{c.catalogo.titulo}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-fog">{c.catalogo.texto}</p>
-          </div>
-          <div>
-            <p className="text-xs font-semibold text-fog">{c.sistema.etiqueta}</p>
-            <h3 className="mt-1.5 font-display text-v2-h3 font-bold tracking-heading text-white">{c.sistema.titulo}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-fog">{c.sistema.texto}</p>
-          </div>
-        </div>
-        <div className="border-t border-white/6 px-5 py-3 sm:px-6">
-          <Link href={c.catalogo.href} className="inline-flex h-11 items-center gap-1.5 text-sm font-semibold text-white hover:text-lime">
-            {c.catalogo.boton} <ArrowRight aria-hidden className="h-4 w-4" />
-          </Link>
+        <div className="px-5 pb-5 sm:px-6 sm:pb-6">
+          <Camino {...servicios.bento.tienda} />
         </div>
       </div>
     </div>
   );
 }
 
-/* ───────────────── 2. Páginas que venden: conexiones ───────────────── */
+/* ───────────────── 2. Que te encuentren: conexiones ───────────────── */
 
 function ConnectionsCard({ reduced }: { reduced: boolean }) {
   const [hover, setHover] = useState(-1);
@@ -428,24 +429,19 @@ function ConnectionsCard({ reduced }: { reduced: boolean }) {
           </text>
         </svg>
         <div className="mt-auto">
-          <p className="text-xs font-semibold text-lime">{c.etiqueta}</p>
-          <h3 className="mt-1.5 font-display text-v2-h3 font-bold tracking-heading text-white">{c.titulo}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-fog">{c.texto}</p>
-          <Link href={c.href} className="mt-2 inline-flex h-11 items-center gap-1.5 text-sm font-semibold text-white hover:text-lime">
-            {c.boton} <ArrowRight aria-hidden className="h-4 w-4" />
-          </Link>
+          <Camino {...servicios.bento.paginas} />
         </div>
       </div>
     </div>
   );
 }
 
-/* ───────────────── 3. Tus datos: ventas en el panel ───────────────── */
+/* ───────────────── 3. Ordenar tu negocio: datos en el panel ───────────────── */
 
 function DataCard({ uid, reduced }: { uid: string; reduced: boolean }) {
   const [ref, inView] = useInView<HTMLDivElement>(0.3);
   const [hover, setHover] = useState(-1);
-  const c = servicios.bento.datos;
+  const c = servicios.bento.sistema;
   const W = 300;
   const H = 130;
   const vals = c.valores;
@@ -501,9 +497,7 @@ function DataCard({ uid, reduced }: { uid: string; reduced: boolean }) {
           </g>
         </svg>
         <div className="mt-auto">
-          <p className="text-xs font-semibold text-fog">{c.etiqueta}</p>
-          <h3 className="mt-1.5 font-display text-v2-h3 font-bold tracking-heading text-white">{c.titulo}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-fog">{c.texto}</p>
+          <Camino {...servicios.bento.sistema} />
         </div>
       </div>
     </div>

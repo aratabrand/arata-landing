@@ -1,10 +1,13 @@
 import CountUp from "@/components/CountUp";
 import { GridBackground } from "@/components/ui/grid-background";
 import { TiltedGridHero } from "@/components/ui/tilted-grid-hero";
+import BotonWhatsapp from "./BotonWhatsapp";
 import { Button } from "./Button";
 import { Badge, Container, Glow } from "./primitives";
+import { DatosClave } from "./Servicio";
 import { hero } from "@/content/inicio";
 import { esExterno, textosBase, type TextosSitio } from "@/lib/sitio-textos";
+import { esWhatsapp } from "@/lib/whatsapp";
 import { capturasIntercaladas } from "@/content/proyectos";
 
 // Hero v2 (copy D-038). Debajo del texto, una banda curva con las capturas
@@ -32,13 +35,18 @@ export default function Hero({ textos = textosBase.portada }: { textos?: TextosS
         </p>
 
         <div className="mt-8 flex animate-fade-up flex-col items-stretch justify-center gap-3 [animation-delay:140ms] sm:flex-row sm:items-center">
-          <Button href={textos.principal.enlace} external={esExterno(textos.principal.enlace)} size="lg" arrow>
-            {textos.principal.texto}
-          </Button>
+          {esWhatsapp(textos.principal.enlace) ? (
+            <BotonWhatsapp pagina="inicio" lugar="inicio" enlace={textos.principal.enlace} corto={textos.principal.texto} />
+          ) : (
+            <Button href={textos.principal.enlace} external={esExterno(textos.principal.enlace)} size="lg">
+              {textos.principal.texto}
+            </Button>
+          )}
           <Button href={textos.secundario.enlace} external={esExterno(textos.secundario.enlace)} size="lg" variant="secondary">
             {textos.secundario.texto}
           </Button>
         </div>
+        <DatosClave items={hero.datos} />
       </Container>
 
       {/* Banda curva con capturas reales del portafolio */}

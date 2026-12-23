@@ -39,11 +39,11 @@ const body = localFont({
 // Metadatos por defecto del sitio (v2, lanzado — D-091). Cada página v2 arma los
 // suyos con lib/seo.ts; estos aplican a la 404 y a cualquier ruta sin metadatos.
 const descripcionV2 =
-  "Diseñamos páginas, catálogos y sistemas para negocios que quieren clientes por internet. Listos en 5 días hábiles, desde 400 USD, con garantía de velocidad de 90 o más en Google.";
+  "Hacemos páginas web y tiendas virtuales para negocios que venden por WhatsApp. Listas en 5 días hábiles, en pesos y con garantía. Cotiza por WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "Arata San · Tu página lista en 5 días, hecha para vender desde el celular",
+  title: "Páginas web y tiendas virtuales en Bogotá | Arata San",
   description: descripcionV2,
   alternates: { canonical: "/" },
   keywords: [
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: "Arata San · Tu página lista en 5 días",
     description: descripcionV2,
-    images: [{ url: "/og/og-v2.png", width: 1200, height: 630, alt: "Arata San · Páginas, catálogos y sistemas listos en 5 días" }],
+    images: [{ url: "/og/og-v2.png", width: 1200, height: 630, alt: "Arata San · Páginas web y tiendas virtuales para negocios que venden por WhatsApp" }],
   },
   twitter: {
     card: "summary_large_image",

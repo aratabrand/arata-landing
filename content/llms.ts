@@ -29,9 +29,9 @@ Arata San ayuda a comerciantes y pequeñas empresas de Colombia a automatizar su
 
 export const llmsV2 = `# Arata San
 
-> Agencia en Bogotá, Colombia, que diseña páginas, catálogos y sistemas para negocios que quieren clientes por internet. Páginas listas en 5 días hábiles desde $ 1.400.000 COP y tiendas virtuales con pedidos por WhatsApp desde $ 2.800.000 COP, diseñadas primero para el celular y con garantía de velocidad: 90 o más en la medición de Google (PageSpeed), o se siguen ajustando gratis.
+> Agencia en Bogotá, Colombia, que hace páginas web, tiendas virtuales y sistemas a la medida para negocios que venden por WhatsApp. Páginas listas en 5 días hábiles desde $ 1.400.000 COP y tiendas virtuales con pedidos por WhatsApp desde $ 2.800.000 COP, diseñadas primero para el celular y con garantía de velocidad: 90 o más en la medición de Google (PageSpeed), o se siguen ajustando gratis.
 
-El objetivo del sitio es agendar una reunión de 30 minutos, sin costo, en la que el negocio sale con el paquete y el precio para su caso. En 48 horas llega la propuesta. Se puede pagar por partes: 50 % para arrancar y 50 % al entregar. Arata San toma 4 proyectos nuevos al mes, uno por semana.
+Se cotiza por WhatsApp o en una reunión de 30 minutos, sin costo, en la que el negocio sale con el paquete y el precio para su caso. En 48 horas llega la propuesta. Se puede pagar por partes: 50 % para arrancar y 50 % al entregar. Arata San toma 4 proyectos nuevos al mes, uno por semana.
 
 ## Servicios
 

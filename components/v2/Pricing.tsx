@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Check } from "./iconos";
 import Reveal from "@/components/Reveal";
 import { GridBackground } from "@/components/ui/grid-background";
+import BotonWhatsapp from "./BotonWhatsapp";
 import { Button } from "./Button";
 import { IconoMarca } from "./IconosMarca";
 import { Container, SectionHeader } from "./primitives";
@@ -11,6 +12,15 @@ import { cn } from "@/lib/utils";
 // Precios (ref. 21st.dev captura 03, D-044):
 // la tarjeta recomendada va en degradado lima (.v2-destacada), con badge y el único botón principal (lima, D-164).
 // La garantía va junto al precio (Hormozi: donde aparece la duda), en tarjetas .v2-glass (D-068; estilo actual D-164).
+
+function BotonPaquete({ paquete, className }: { paquete: Paquete; className?: string }) {
+  if (paquete.pagina) return <BotonWhatsapp pagina={paquete.pagina} lugar="precios" size="md" corto={paquete.boton} className={className} />;
+  return (
+    <Button href={AGENDAR} className={className}>
+      {paquete.boton}
+    </Button>
+  );
+}
 
 export function PricingCard({ paquete }: { paquete: Paquete }) {
   const rec = paquete.recomendado;
@@ -35,9 +45,7 @@ export function PricingCard({ paquete }: { paquete: Paquete }) {
       {paquete.nota && <p className="mt-2 text-sm text-fog-dim">{paquete.nota}</p>}
 
       {/* D-175: todas las tarjetas del mismo color, con el botón principal lima */}
-      <Button href={AGENDAR} variant="primary" className="mt-6 w-full">
-        {paquete.boton}
-      </Button>
+      <BotonPaquete paquete={paquete} className="mt-6 w-full" />
 
       <ul className="mt-6 space-y-3 border-t border-white/8 pt-6">
         {paquete.incluye.map((item) => (
@@ -82,9 +90,7 @@ export function PricingBanner({ paquete }: { paquete: Paquete }) {
         </ul>
       </div>
       {/* Banner lima (D-175): el botón principal va negro dentro de la tarjeta lima */}
-      <Button href={AGENDAR} variant="primary" className="w-full shrink-0 lg:w-auto">
-        {paquete.boton}
-      </Button>
+      <BotonPaquete paquete={paquete} className="w-full shrink-0 lg:w-auto" />
     </article>
   );
 }
@@ -275,7 +281,7 @@ export default function PricingSection() {
             </Reveal>
           ))}
 
-        <Assurances className="mt-8" />
+        <Assurances className="mt-8" items={precios.garantias} />
 
         <p className="mt-8 text-center text-fog">
           {precios.ayuda}{" "}

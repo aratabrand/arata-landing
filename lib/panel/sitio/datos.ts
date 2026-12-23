@@ -2,7 +2,7 @@ import { db } from "../db";
 import { panelActivo } from "../config";
 import { contextoAgencia } from "../finanzas/datos";
 import type { ConfigSitio } from "@/content/panel/tipos";
-import { AGENDAR, hero, menu, seoInicio } from "@/content/inicio";
+import { botonesInicio, hero, seoInicio } from "@/content/inicio";
 import { site } from "@/lib/site";
 
 // "Mi sitio" de Arata San con datos reales (D-111).
@@ -16,9 +16,9 @@ export function sitioPublicado(): ConfigSitio {
     portada: { titulo: `${hero.titulo} ${hero.tituloSigue}`, subtitulo: hero.subtitulo },
     anuncio: { activo: false, texto: "" },
     botones: [
-      { id: "portada-principal", ubicacion: "Portada · principal", texto: hero.ctaPrincipal, enlace: AGENDAR, estilo: "principal" },
-      { id: "portada-secundario", ubicacion: "Portada · secundario", texto: hero.ctaSecundario, enlace: "/#trabajos", estilo: "secundario" },
-      { id: "menu", ubicacion: "Menú", texto: menu.cta, enlace: AGENDAR, estilo: "principal" },
+      { id: "portada-principal", ubicacion: "Portada · principal", ...botonesInicio.principal, estilo: "principal" },
+      { id: "portada-secundario", ubicacion: "Portada · secundario", ...botonesInicio.secundario, estilo: "secundario" },
+      { id: "menu", ubicacion: "Menú", ...botonesInicio.menu, estilo: "principal" },
     ],
     actualizado: null,
   };

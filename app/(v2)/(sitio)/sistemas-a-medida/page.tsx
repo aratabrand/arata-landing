@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { StepsSection } from "@/components/v2/HomeSections";
 import { CtaCard, FaqSection } from "@/components/v2/Closing";
-import { DosBotones, DosTrabajos, HeroServicio, OpcionesSistema } from "@/components/v2/Servicio";
+import { DosBotones, DosTrabajos, HeroServicio, ListaPuntos } from "@/components/v2/Servicio";
 import { CasesSection } from "@/components/v2/ServiceSections";
 import JsonLd from "@/components/JsonLd";
 import { INICIO } from "@/content/inicio";
@@ -33,7 +33,7 @@ export default function SistemasAMedida() {
       <HeroServicio {...c.hero} pagina="sistemas" tipo="sistema">
         <DosTrabajos slugs={c.hero.casos} />
       </HeroServicio>
-      <OpcionesSistema {...c.opciones} />
+      <ListaPuntos {...c.opciones} />
       <CasesSection {...c.casos} />
       <StepsSection id="proceso" {...c.proceso} />
       <FaqSection titulo={c.faq.titulo} subtitulo="" items={c.faq.items} />

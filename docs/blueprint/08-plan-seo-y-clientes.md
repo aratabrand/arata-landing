@@ -155,7 +155,8 @@ Se publica por página, sin esperar a que esté todo. Posicionar en Google toma 
 - [x] **Quitar la tarjeta de Ipol** de «Negocios que ya venden así» en Tienda virtual (`CasoAncho` en `components/v2/Servicio.tsx`): no va con el resto del diseño. La explicación queda en «Ver caso».
 - [ ] **Poner a Ipol en el mismo bloque de video de Caravana**, con las flechas para pasar de un negocio a otro (`content/casos-exito.ts`; las flechas salen solas con 2 casos). ◻ Falta el video de Ipol, que tiene Sergio.
 - [x] Páginas web (D-212) y Empresas (D-215), construidas en la rama; ◻ falta que Sergio las vea.
-- [ ] Inicio con el menú nuevo (D-212) y las dos guías de precio (D-216).
+- [x] Inicio con el menú nuevo (D-212, D-217), construido en la rama; ◻ falta que Sergio lo vea.
+- [ ] Las dos guías de precio (D-216).
 
 ## 10. Cómo sabremos que funciona (cada mes)
 

@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
 const porSlug = (slug: string) => proyectos.find((p) => p.slug === slug) as Proyecto;
 
 /** Los dos caminos del sitio, siempre en el mismo orden. */
-export function DosBotones({ pagina, tipo, lugar, className }: { pagina: PaginaWhatsapp; tipo: string; lugar: string; className?: string }) {
+export function DosBotones({ pagina, tipo, lugar, className }: { pagina: PaginaWhatsapp; tipo?: string; lugar: string; className?: string }) {
   return (
     <div className={cn("flex flex-col items-stretch gap-3 sm:flex-row", className)}>
       <BotonWhatsapp pagina={pagina} lugar={lugar} />
@@ -26,6 +26,20 @@ export function DosBotones({ pagina, tipo, lugar, className }: { pagina: PaginaW
         {AGENDAR_REUNION}
       </Button>
     </div>
+  );
+}
+
+/** Precio, forma de pago y plazo, con chulo: debajo de los botones de la portada. */
+export function DatosClave({ items, className }: { items: string[]; className?: string }) {
+  return (
+    <ul className={cn("mx-auto mt-6 flex w-fit flex-col items-start gap-x-4 gap-y-2 text-sm text-fog sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center", className)}>
+      {items.map((d, i) => (
+        <li key={d} className={cn("flex items-center gap-2", i === 0 && "font-semibold text-white")}>
+          <Check aria-hidden className="h-4 w-4 text-lime" />
+          {d}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -73,14 +87,7 @@ export function HeroServicio({
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-v2-lead text-fog lg:mx-0">{texto}</p>
           <DosBotones pagina={pagina} tipo={tipo} lugar="inicio" className="mt-8 sm:justify-center lg:justify-start" />
-          <ul className="mx-auto mt-6 flex w-fit flex-col items-start gap-x-4 gap-y-2 text-sm text-fog sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center lg:mx-0 lg:justify-start">
-            {datos.map((d, i) => (
-              <li key={d} className={cn("flex items-center gap-2", i === 0 && "font-semibold text-white")}>
-                <Check aria-hidden className="h-4 w-4 text-lime" />
-                {d}
-              </li>
-            ))}
-          </ul>
+          <DatosClave items={datos} className="lg:mx-0 lg:justify-start" />
         </div>
         <div className="relative mx-auto w-full max-w-xl lg:max-w-none">{children}</div>
       </Container>
@@ -282,13 +289,13 @@ export function PrecioServicio({
   );
 }
 
-/* ── Qué se puede ordenar (sistemas) ──────────────────────────────────── */
+/* ── Lista de puntos a dos columnas: sistemas y «por qué nosotros» del Inicio ──────────────────────────────────── */
 
-export function OpcionesSistema({ titulo, items }: { titulo: string; items: { titulo: string; texto: string }[] }) {
+export function ListaPuntos({ id = "opciones", titulo, items }: { id?: string; titulo: string; items: { titulo: string; texto: string }[] }) {
   return (
-    <section aria-labelledby="opciones" className="py-20 sm:py-28">
+    <section aria-labelledby={id} className="py-20 sm:py-28">
       <Container>
-        <SectionHeader id="opciones" title={titulo} />
+        <SectionHeader id={id} title={titulo} />
         <ul className="mt-10 grid gap-x-10 sm:grid-cols-2">
           {items.map((it, i) => (
             <Reveal as="li" key={it.titulo} delay={(i % 2) * 70} className="border-t border-white/10 py-6">

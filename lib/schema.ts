@@ -15,8 +15,8 @@ export const agenciaV2 = {
   name: site.name,
   alternateName: ["Arata San Web", "Arata San Agencia Digital"],
   description:
-    "Agencia en Bogotá que diseña páginas, catálogos y sistemas para negocios que quieren clientes por internet. Páginas listas en 5 días hábiles desde $ 1.400.000 y tiendas virtuales con pedidos por WhatsApp desde $ 2.800.000, con garantía de velocidad de 90 o más en Google.",
-  slogan: "Tu página lista en 5 días. Hecha para vender desde el celular.",
+    "Agencia en Bogotá que hace páginas web, tiendas virtuales y sistemas a la medida para negocios que venden por WhatsApp. Páginas listas en 5 días hábiles desde $ 1.400.000 y tiendas virtuales con pedidos por WhatsApp desde $ 2.800.000, con garantía de velocidad de 90 o más en Google.",
+  slogan: "Vende por WhatsApp sin mandar foto por foto.",
   url: site.url,
   logo: abs("/icon.svg"),
   image: abs("/og/og-v2.png"),
@@ -28,7 +28,7 @@ export const agenciaV2 = {
   knowsAbout: [
     "Diseño de páginas web",
     "Landing pages",
-    "Catálogos con pedido por WhatsApp",
+    "Tiendas virtuales con pedidos por WhatsApp",
     "Sistemas a medida para negocios",
     "Diseño mobile-first",
     "Velocidad web (PageSpeed)",

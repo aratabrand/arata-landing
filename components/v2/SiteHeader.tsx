@@ -5,18 +5,20 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronDown, ChevronRight } from "./iconos";
 import Logo from "@/components/Logo";
+import BotonWhatsapp from "./BotonWhatsapp";
 import { Button } from "./Button";
 import ProjectPreview from "./ProjectPreview";
-import { AGENDAR, INICIO, menu } from "@/content/inicio";
+import { AGENDAR, botonesInicio, INICIO, menu } from "@/content/inicio";
 import type { Boton } from "@/lib/sitio-textos";
 import { proyectos } from "@/content/proyectos";
+import { AGENDAR_REUNION, enlaceWhatsapp, esWhatsapp, PAGINA_POR_RUTA } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 // Header v2 (ref. 21st.dev captura 05):
 // barra completa, transparente arriba y con vidrio oscuro al bajar;
 // en escritorio el menú va en una píldora de vidrio con un selector de vidrio suave
 // que marca la página actual y sigue al mouse (D-121; nació igual al menú en píldora del panel, D-120, archivada);
-// "Servicios ▾" abre un mega menú con tarjetas de vista previa;
+// "Páginas web ▾" abre dos tarjetas con vista previa: para tu negocio o para tu empresa (D-211);
 // en celular, panel a pantalla completa (D-070).
 //
 // OJO: el panel móvil va FUERA del <header>. El header usa backdrop-filter, y un
@@ -24,13 +26,9 @@ import { cn } from "@/lib/utils";
 // el panel quedaba recortado al alto del header y se veía la página por debajo.
 
 // Vista previa de cada opción: una captura real del portafolio
-const previews = [
-  proyectos.find((p) => p.slug === "ipol")!,
-  proyectos.find((p) => p.slug === "boost-your-menu")!,
-  proyectos.find((p) => p.slug === "caravana")!,
-];
+const caso = (slug: string) => proyectos.find((p) => p.slug === slug)!;
 
-export default function SiteHeader({ cta = { texto: menu.cta, enlace: AGENDAR } }: { cta?: Boton }) {
+export default function SiteHeader({ cta = botonesInicio.menu }: { cta?: Boton }) {
   const ctaExterno = /^https:\/\//i.test(cta.enlace);
   const [scrolled, setScrolled] = useState(false);
   const [mega, setMega] = useState(false);
@@ -58,9 +56,15 @@ export default function SiteHeader({ cta = { texto: menu.cta, enlace: AGENDAR } 
       return () => cancelAnimationFrame(id);
     }
   }, [sel, animar]);
-  const enServicios = menu.servicios.some((x) => path.startsWith(x.href));
-  const actual = enServicios ? 0 : menu.links.findIndex((l) => l.href.startsWith("/") && !l.href.includes("#") && (path === l.href || path.startsWith(l.href + "/"))) + 1 || null;
-  const marcado = encima ?? (mega ? 0 : actual);
+  const enPagina = (href: string) => !href.includes("#") && (path === href || path.startsWith(href + "/"));
+  const encontrada = menu.escritorio.findIndex((l) => enPagina(l.href) || l.opciones?.some((o) => enPagina(o.href)));
+  const actual = encontrada < 0 ? null : encontrada;
+  const conVentana = menu.escritorio.findIndex((l) => l.opciones);
+  // El botón abre WhatsApp con el mensaje de la página en la que está la persona (D-210)
+  const { pagina, tipo } = PAGINA_POR_RUTA[path] ?? { pagina: "inicio" as const, tipo: undefined };
+  const aWhatsapp = esWhatsapp(cta.enlace);
+  const enlaceWa = cta.enlace === botonesInicio.menu.enlace ? enlaceWhatsapp(pagina) : cta.enlace;
+  const marcado = encima ?? (mega ? conVentana : actual);
   useLayoutEffect(() => {
     const medir = () => {
       const el = marcado === null ? null : opciones.current[marcado];
@@ -183,88 +187,94 @@ export default function SiteHeader({ cta = { texto: menu.cta, enlace: AGENDAR } 
             )}
             style={sel ? { transform: `translateX(${sel.x}px)`, width: sel.w } : undefined}
           />
-          <div ref={megaRef} className="relative" onPointerEnter={openMega} onPointerLeave={scheduleClose}>
-            <button
-              ref={(el) => {
-                opciones.current[0] = el;
-              }}
-              onPointerEnter={() => setEncima(0)}
-              type="button"
-              aria-expanded={mega}
-              aria-controls="mega-servicios"
-              onClick={() => {
-                setMegaVisto(true);
-                setMega((v) => !v);
-              }}
-              aria-current={enServicios ? "page" : undefined}
-              className={cn(
-                "relative z-10 inline-flex h-9 items-center gap-1 rounded-full px-4 text-sm font-medium transition-colors",
-                mega || marcado === 0 ? "text-white" : "text-fog hover:text-white"
-              )}
-            >
-              Servicios
-              <ChevronDown aria-hidden className={cn("h-4 w-4 transition-transform", mega && "rotate-180")} />
-            </button>
+          {menu.escritorio.map((l, i) => {
+            const clases = cn(
+              "relative z-10 inline-flex h-9 items-center gap-1 rounded-full px-3.5 text-sm font-medium transition-colors xl:px-4",
+              marcado === i ? "text-white" : "text-fog hover:text-white"
+            );
+            if (!l.opciones) {
+              return (
+                <Link
+                  key={l.label}
+                  href={l.href}
+                  ref={(el) => {
+                    opciones.current[i] = el;
+                  }}
+                  onPointerEnter={() => setEncima(i)}
+                  aria-current={actual === i ? "page" : undefined}
+                  className={clases}
+                >
+                  {l.label}
+                </Link>
+              );
+            }
+            return (
+              <div key={l.label} ref={megaRef} className="relative" onPointerEnter={openMega} onPointerLeave={scheduleClose}>
+                <button
+                  ref={(el) => {
+                    opciones.current[i] = el;
+                  }}
+                  onPointerEnter={() => setEncima(i)}
+                  type="button"
+                  aria-expanded={mega}
+                  aria-controls="mega-paginas"
+                  onClick={() => {
+                    setMegaVisto(true);
+                    setMega((v) => !v);
+                  }}
+                  aria-current={actual === i ? "page" : undefined}
+                  className={clases}
+                >
+                  {l.label}
+                  <ChevronDown aria-hidden className={cn("h-4 w-4 transition-transform", mega && "rotate-180")} />
+                </button>
 
-            {/* Capa 1 centra (translate); capa 2 anima (v2-pop usa transform propio) */}
-            <div
-              className={cn(
-                "absolute left-1/2 top-full w-[760px] -translate-x-1/2 pt-3",
-                // Cerrado no recibe el mouse: antes esta zona invisible abría el menú
-                // al pasar el cursor por debajo de "Servicios".
-                mega ? "pointer-events-auto" : "pointer-events-none"
-              )}
-            >
-              <div
-                id="mega-servicios"
-                aria-hidden={!mega}
-                className={cn(
-                  "v2-pop grid grid-cols-3 gap-2 rounded-card border border-white/8 bg-surface-1/95 p-3 shadow-2xl backdrop-blur-xl",
-                  mega && "is-open"
-                )}
-              >
-                {menu.servicios.map((s, i) => (
-                  <Link
-                    key={s.href}
-                    href={s.href}
-                    onClick={closeAll}
-                    tabIndex={mega ? 0 : -1}
-                    className="group rounded-frame p-1.5 transition-colors hover:bg-surface-2"
+                {/* Capa 1 centra (translate); capa 2 anima (v2-pop usa transform propio) */}
+                <div
+                  className={cn(
+                    "absolute left-1/2 top-full w-[520px] -translate-x-1/2 pt-3",
+                    // Cerrado no recibe el mouse: antes esta zona invisible abría el menú al pasar el cursor por debajo.
+                    mega ? "pointer-events-auto" : "pointer-events-none"
+                  )}
+                >
+                  <div
+                    id="mega-paginas"
+                    aria-hidden={!mega}
+                    className={cn(
+                      "v2-pop grid grid-cols-2 gap-2 rounded-card border border-white/8 bg-surface-1/95 p-3 shadow-2xl backdrop-blur-xl",
+                      mega && "is-open"
+                    )}
                   >
-                    <div className="v2-frame aspect-[4/3]">
-                      {megaVisto && <ProjectPreview proyecto={previews[i]} sizes="240px" />}
-                    </div>
-                    <p className="mt-3 px-1.5 text-sm font-semibold text-white">{s.titulo}</p>
-                    <p className="mb-1 mt-1 px-1.5 text-xs leading-relaxed text-fog-dim">{s.texto}</p>
-                  </Link>
-                ))}
+                    {l.opciones.map((s) => (
+                      <Link
+                        key={s.href}
+                        href={s.href}
+                        onClick={closeAll}
+                        tabIndex={mega ? 0 : -1}
+                        className="group rounded-frame p-1.5 transition-colors hover:bg-surface-2"
+                      >
+                        <div className="v2-frame aspect-[4/3]">
+                          {megaVisto && <ProjectPreview proyecto={caso(s.caso)} sizes="240px" />}
+                        </div>
+                        <p className="mt-3 px-1.5 text-sm font-semibold text-white">{s.titulo}</p>
+                        <p className="mb-1 mt-1 px-1.5 text-xs leading-relaxed text-fog-dim">{s.texto}</p>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
-
-          {menu.links.map((l, i) => (
-            <Link
-              key={l.label}
-              href={l.href}
-              ref={(el) => {
-                opciones.current[i + 1] = el;
-              }}
-              onPointerEnter={() => setEncima(i + 1)}
-              aria-current={actual === i + 1 ? "page" : undefined}
-              className={cn(
-                "relative z-10 inline-flex h-9 items-center rounded-full px-4 text-sm font-medium transition-colors",
-                marcado === i + 1 ? "text-white" : "text-fog hover:text-white"
-              )}
-            >
-              {l.label}
-            </Link>
-          ))}
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button href={cta.enlace} external={ctaExterno} size="md" className="hidden h-10 sm:inline-flex">
-            {cta.texto}
-          </Button>
+          {aWhatsapp ? (
+            <BotonWhatsapp pagina={pagina} lugar="menu" enlace={enlaceWa} corto={cta.texto} size="md" className="hidden h-10 sm:inline-flex" />
+          ) : (
+            <Button href={cta.enlace} external={ctaExterno} size="md" className="hidden h-10 sm:inline-flex">
+              {cta.texto}
+            </Button>
+          )}
           <button
             ref={toggleRef}
             type="button"
@@ -322,7 +332,7 @@ export default function SiteHeader({ cta = { texto: menu.cta, enlace: AGENDAR } 
                   className="group flex items-center gap-3 rounded-card border border-white/8 bg-surface-1 p-2.5 pr-4 transition-[background-color,transform] active:scale-[0.98] active:bg-surface-2"
                 >
                   <span className="v2-frame relative aspect-[4/3] w-[4.5rem] shrink-0 !rounded-[12px] min-[400px]:w-24">
-                    <ProjectPreview proyecto={previews[i]} sizes="96px" />
+                    <ProjectPreview proyecto={caso(s.caso)} sizes="96px" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-display text-base font-bold leading-tight tracking-heading text-white min-[400px]:text-lg">{s.titulo}</span>
@@ -336,7 +346,7 @@ export default function SiteHeader({ cta = { texto: menu.cta, enlace: AGENDAR } 
 
           <ul className="mt-5">
             {menu.links.map((l, i) => (
-              <li key={l.label} className="v2-mnav-item border-b border-white/8 first:border-t" style={{ ["--d" as string]: i + 4 }}>
+              <li key={l.label} className="v2-mnav-item border-b border-white/8 first:border-t" style={{ ["--d" as string]: i + 5 }}>
                 <Link
                   href={l.href}
                   onClick={closeAll}
@@ -353,12 +363,20 @@ export default function SiteHeader({ cta = { texto: menu.cta, enlace: AGENDAR } 
         {/* Acción principal siempre a mano, en la zona del pulgar */}
         <div
           className="v2-mnav-item relative border-t border-white/8 bg-noche px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4"
-          style={{ ["--d" as string]: 6 }}
+          style={{ ["--d" as string]: 7 }}
         >
-          <Button href={cta.enlace} external={ctaExterno} size="lg" arrow className="w-full" onClick={closeAll}>
-            {cta.texto}
-          </Button>
-          <p className="mt-2.5 text-center text-xs text-fog-dim">30 minutos, sin costo.</p>
+          {aWhatsapp ? (
+            <div className="grid gap-2.5">
+              <BotonWhatsapp pagina={pagina} lugar="menu-celular" enlace={enlaceWa} corto={cta.texto} className="w-full" onClick={closeAll} />
+              <Button href={tipo ? `${AGENDAR}?tipo=${tipo}` : AGENDAR} size="lg" variant="secondary" className="w-full" onClick={closeAll}>
+                {AGENDAR_REUNION}
+              </Button>
+            </div>
+          ) : (
+            <Button href={cta.enlace} external={ctaExterno} size="lg" className="w-full" onClick={closeAll}>
+              {cta.texto}
+            </Button>
+          )}
         </div>
       </div>
       )}

@@ -11,6 +11,8 @@ export default function BotonWhatsapp({
   size = "lg",
   className,
   corto,
+  enlace,
+  onClick,
 }: {
   pagina: PaginaWhatsapp;
   /** Dónde está el botón (inicio, precio, cierre, barra): viaja en el evento `clic_whatsapp`. */
@@ -19,9 +21,15 @@ export default function BotonWhatsapp({
   className?: string;
   /** Texto corto para la barra fija del celular. */
   corto?: string;
+  /** Enlace publicado desde el panel; si no, el mensaje de la página. */
+  enlace?: string;
+  onClick?: () => void;
 }) {
   return (
-    <Button href={enlaceWhatsapp(pagina)} external size={size} className={className} onClick={() => medir("clic_whatsapp", { pagina, lugar })}>
+    <Button href={enlace ?? enlaceWhatsapp(pagina)} external size={size} className={className} onClick={() => {
+        medir("clic_whatsapp", { pagina, lugar });
+        onClick?.();
+      }}>
       {corto ?? COTIZAR}
     </Button>
   );

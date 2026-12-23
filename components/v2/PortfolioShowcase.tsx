@@ -10,6 +10,7 @@ import { proyectos } from "@/content/proyectos";
 // Portafolio destacado del Inicio. Componente de servidor: las vistas previas se
 // renderizan aquí y se le pasan ya hechas al carrusel (que solo maneja el estado).
 export default function PortfolioShowcase() {
+  const destacados = portafolio.orden.flatMap((slug) => proyectos.filter((p) => p.slug === slug));
   return (
     <section id="trabajos" aria-labelledby="portafolio" className="scroll-mt-20 py-20 sm:py-28">
       <Container>
@@ -26,8 +27,8 @@ export default function PortfolioShowcase() {
         <div className="mt-10 grid gap-4 lg:grid-cols-3">
           <Spotlight as="article" className="p-2 lg:col-span-2">
             <ShowcaseCarousel
-              items={proyectos.map(({ slug, nombre, etiqueta, frase }) => ({ slug, nombre, etiqueta, frase }))}
-              slides={proyectos.map((p) => (
+              items={destacados.map(({ slug, nombre, etiqueta, frase }) => ({ slug, nombre, etiqueta, frase }))}
+              slides={destacados.map((p) => (
                 <ProjectPreview key={p.slug} proyecto={p} sizes="(min-width: 1024px) 760px, calc(100vw - 3.25rem)" />
               ))}
             />
