@@ -2,7 +2,7 @@
 
 | Estado | Versión | Última actualización | Aprueba |
 |---|---|---|---|
-| Vigente (hasta D-224) | 2.5 | 23 dic 2026 | Sergio |
+| Vigente (hasta D-225) | 2.5 | 23 dic 2026 | Sergio |
 
 **Es la fuente única para todos los productos de Arata San**: el sitio (aratasan.com) y el panel (`panel.aratasan.com`). Todo producto nuevo arranca de aquí. Este documento dice **solo lo que está vigente**; las decisiones reemplazadas están en [`decisiones-archivo.md`](decisiones-archivo.md).
 
@@ -158,7 +158,7 @@ Todas las letras van auto-hospedadas con `next/font/local`. Los campos de formul
 | **Título de sección** | Se despliega letra por letra al llegar (45 ms entre letras, un segundo como máximo). El `h1` no se anima. Todo `h2` va con este componente (D-222) | `components/v2/Titulo.tsx` | — |
 | **Gráfico** | ActivityRibbon: curva y punto en lima sobre líneas punteadas, número grande que rueda. Datos inventados siempre con la palabra «Ejemplo» (D-222) | `components/ui/activity-ribbon.tsx` | — |
 | **Vidrio** | Oscuro al 50 % con desenfoque de 16 px y borde al 18 %. Solo sobre una foto o una pantalla | `.v2-vidrio` | — |
-| **Fotos** | Un solo estilo: documental, luz cálida, sombras profundas, sin caras, textos ni marcas. Las hechas con IA solo ambientan: nunca se presentan como cliente, equipo o testimonio (D-221) | `public/tarjetas/` (carrusel), `public/escenas/` (listas), `public/bento/`, `public/equipo/` (reales) | — |
+| **Fotos** | Un solo estilo: documental, luz cálida, sombras profundas, sin caras, textos ni marcas. Las hechas con IA solo ambientan: nunca se presentan como cliente, equipo o testimonio (D-221). Antes de publicarlas se revisan en grande manos, pantallas y objetos (D-225) | `public/tarjetas/` (carrusel), `public/escenas/` (listas), `public/bento/`, `public/equipo/` (reales) | — |
 | **Bento con foto** | «Es para ti si…»: foto a la izquierda y cuatro cuadros a la derecha, en dos columnas. Uno lima y uno blanco en diagonal; los otros dos, `.v2-card`. Cada cuadro: raya corta de 28 × 3 px arriba (tinta sobre lima y blanco, lima sobre oscuro) y la frase abajo en `text-v2-lead`. Sin números, íconos ni cifras. En celular la foto va arriba y los cuadros de a dos; por debajo de 380 px, de a uno (D-224) | `ForWhoSection` en `ServiceSections.tsx`, fotos en `public/bento/` | — |
 | Lista | Título y texto separados por **líneas finas**, sin tarjetas ni números (D-220). Los números solo van en pasos | Lo que resuelve la tienda, pasos, preguntas | — |
 | Pantalla de un trabajo | La captura sola, con esquina de 12 px. Sin marco de tarjeta ni inclinación | `.v2-frame` | — |
