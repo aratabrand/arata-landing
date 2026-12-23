@@ -1,38 +1,56 @@
-// Copy del Inicio v2 — aprobado en docs/blueprint/03-copy.md (D-038 a D-043).
-// Para cambiar un texto, se cambia aquí (y en 03-copy.md), no en los componentes.
+// Copy del Inicio (D-221): enfoque «agencia de diseño web y desarrollo de aplicaciones», pedido por Sergio.
+// Por aprobar en docs/blueprint/10-estructura-y-textos.md §3H (el anterior, D-212, está en §3C).
+// Para cambiar un texto, se cambia aquí (y en ese documento), no en los componentes.
 
 import { site } from "@/lib/site";
+import { AGENDAR_REUNION, COTIZAR, enlaceWhatsapp, type PaginaWhatsapp } from "@/lib/whatsapp";
 
 export const AGENDAR = "/agendar";
 // Inicio del sitio (lanzado, D-091). /v2 redirige aquí.
 export const INICIO = "/";
 export const PRECIOS = `${INICIO}#precios`;
 
+/** Espacio que no se parte: el «$» nunca queda solo al final de una línea. */
+const cop = (n: string) => `$\u00A0${n}`;
+
 /** Título y descripción del Inicio para Google (los lee la página y el panel "Mi sitio"). */
 export const seoInicio = {
-  titulo: "Arata San · Tu página lista en 5 días, hecha para vender desde el celular",
+  titulo: "Agencia de diseño web y desarrollo de aplicaciones en Bogotá | Arata San",
   descripcion:
-    "Diseñamos páginas, catálogos y sistemas para negocios que quieren clientes por internet. Listos en 5 días hábiles, desde 400 USD, con garantía de velocidad de 90 o más en Google.",
+    "Diseñamos páginas web y tiendas virtuales y desarrollamos aplicaciones a la medida para negocios. Páginas listas en 5 días hábiles, en pesos y con garantía.",
+};
+
+/** Botones de la portada y del menú: los mismos que edita el panel en "Mi sitio" (D-117). */
+export const botonesInicio = {
+  principal: { texto: COTIZAR, enlace: enlaceWhatsapp("inicio") },
+  secundario: { texto: AGENDAR_REUNION, enlace: AGENDAR },
+  menu: { texto: COTIZAR, enlace: enlaceWhatsapp("inicio") },
 };
 
 export const hero = {
-  badge: "Tomamos 4 proyectos nuevos al mes",
-  titulo: "Tu página lista en 5 días.",
-  tituloSigue: "Hecha para vender desde el celular.",
+  titulo: "Páginas web y aplicaciones",
+  tituloSigue: "hechas para tu negocio.",
   subtitulo:
-    "Diseñamos páginas, catálogos y sistemas para negocios que quieren clientes por internet. Rápidos, fáciles de encontrar en Google y con garantía de velocidad.",
-  ctaPrincipal: "Agenda tu reunión gratis",
-  ctaSecundario: "Ver trabajos",
+    "Somos una agencia de diseño web y desarrollo de aplicaciones en Bogotá. Diseñamos y programamos la página, la tienda o el sistema que necesitas, hecho primero para el celular.",
+  // Tarjeta debajo de los botones (D-223): los mismos datos de siempre, con su explicación
+  datos: [
+    { titulo: `Páginas desde ${cop("1.400.000")}`, texto: "IVA incluido, lista en 5 días hábiles y con el dominio y el hosting del primer año." },
+    { titulo: `Tiendas desde ${cop("2.800.000")}`, texto: "IVA incluido, lista en 5 días hábiles y con tus primeros 30 productos subidos." },
+    { titulo: "Pagas la mitad al entregar", texto: "Arrancas con el 50 % y pagas el resto cuando te la entregamos funcionando." },
+    { titulo: "4 proyectos nuevos al mes", texto: "Tomamos uno por semana, para dedicarle tiempo a cada uno." },
+  ],
   pruebas: [
-    { valor: 5, sufijo: " días", texto: "hábiles para entregar" },
+    // D-222: compromisos que cumplimos con todos, no cuántos clientes tenemos
+    { valor: 48, sufijo: " horas", texto: "después de la reunión, tu propuesta con precio y fecha" },
+    { valor: 5, sufijo: " días", texto: "hábiles para entregar tu página o tienda" },
     { valor: 90, sufijo: "+", texto: "en velocidad de Google, garantizado" },
-    { valor: 4, sufijo: "", texto: "negocios ya trabajando con lo que hicimos" },
+    { valor: 1, sufijo: " año", texto: "de dominio y hosting incluido" },
   ],
 };
 
 export const prueba = {
   titulo: "Han confiado en nosotros",
-  // D-094: logos reales que entregó Sergio. Boost Your Menu no va en la franja (D-100).
+  // D-094: logos reales que entregó Sergio.
   // ancho/alto = proporción del SVG (para reservar el espacio y que no salte nada).
   logos: [
     { nombre: "Ipol", src: "/logos/ipol.svg", ancho: 384, alto: 160 },
@@ -42,67 +60,41 @@ export const prueba = {
 };
 
 export const problema = {
-  titulo: "¿Tu negocio vive en el chat?",
-  // Tarjetas (D-066). Copy aprobado (D-100).
+  titulo: "¿Te suena alguna de estas?",
   items: [
-    { icono: "fotos", titulo: "Fotos sin fin", texto: "Mandas fotos por WhatsApp y el cliente se pierde en la galería." },
-    { icono: "lenta", titulo: "Página lenta", texto: "Tu página se demora en abrir en el celular y la gente se sale." },
-    { icono: "pdf", titulo: "PDF que nadie lee", texto: "Tienes fichas técnicas o PDF que nadie lee." },
-    { icono: "google", titulo: "Invisible en Google", texto: "Nadie te encuentra en Google." },
-    { icono: "datos", titulo: "Sin datos", texto: "No sabes cuánto tienes en inventario ni qué te compran." },
+    { icono: "google", texto: "Te buscan en Google y no apareces." },
+    { icono: "datos", texto: "Tu página es vieja, se demora en abrir o se ve mal en el celular." },
+    { icono: "fotos", texto: "Vendes por chat mandando foto por foto y respondiendo «¿precio?» todo el día." },
+    { icono: "pedidos", texto: "Llevas pedidos, clientes o inventario en cuadernos y Excel." },
   ],
   cierre: "Todo esto tiene arreglo, y no tarda meses.",
 };
 
+/** «Lo que hacemos»: los tres servicios, cada uno con su diagrama (ServicesBento). */
 export const servicios = {
-  titulo: "Dos formas de ayudarte",
-  items: [
-    {
-      titulo: "Sitios y páginas",
-      texto:
-        "Una página clara, rápida y hecha para el celular, que lleva a la gente a escribirte o a agendar. O un sitio corporativo con contacto, burbuja de WhatsApp o formulario, blog y panel.",
-      etiqueta: "Página desde 400 USD · Sitio corporativo desde 700 USD",
-      boton: "Ver sitios y páginas",
-      href: "/paginas-web",
-    },
-    {
-      titulo: "Catálogos y sistemas a medida",
-      texto:
-        "Tu catálogo con carrito, inventario y pedidos que te llegan por WhatsApp. O un sistema hecho para tu negocio: reservas, menús digitales o registro de clientes (CRM).",
-      etiqueta: "Tienda por WhatsApp en 5 Días · desde 800 USD",
-      boton: "Ver catálogos y sistemas",
-      href: "/catalogos-y-sistemas",
-    },
-  ],
-  // Bento de diagramas vivos (D-065). Textos tomados del copy aprobado;
-  // `datos`: copy aprobado (D-100).
+  titulo: "Lo que hacemos",
   bento: {
-    catalogo: {
-      etiqueta: "Catálogos y sistemas a medida · desde 800 USD",
-      titulo: "Tienda por WhatsApp en 5 Días",
-      texto:
-        "Catálogo con carrito, inventario y un panel para manejar tu negocio desde el celular. El pedido te llega ordenado a tu WhatsApp.",
-      boton: "Ver catálogos y sistemas",
-      href: "/catalogos-y-sistemas",
-    },
-    sistema: {
-      etiqueta: "Sistema a medida · lo cotizamos contigo",
-      titulo: "Tu Negocio en Orden",
-      texto: "Reservas, menú digital o registro de clientes (CRM), hecho para cómo trabaja tu negocio.",
+    tienda: {
+      titulo: "Tiendas virtuales",
+      texto: "Catálogo con carrito, inventario y pedidos que llegan ordenados a tu WhatsApp.",
+      precio: `Desde ${cop("2.800.000")}`,
+      boton: "Ver tienda virtual",
+      href: "/tienda-virtual",
     },
     paginas: {
-      etiqueta: "Página Lista en 5 Días · desde 400 USD",
-      titulo: "Sitios y páginas",
-      texto:
-        "Una página clara, rápida y hecha para el celular, que lleva a la gente a escribirte o a agendar.",
-      boton: "Ver sitios y páginas",
+      titulo: "Diseño de páginas web",
+      texto: "Para que te encuentren y te escriban. Rápida y hecha primero para el celular.",
+      precio: `Desde ${cop("1.400.000")}`,
+      boton: "Ver páginas web",
       href: "/paginas-web",
       conexiones: ["Google", "Google Business", "IA", "WhatsApp"],
     },
-    datos: {
-      etiqueta: "En tu panel",
-      titulo: "Tus datos, a la vista",
-      texto: "Mira cómo van tus ventas y qué te compran, desde el celular.",
+    sistema: {
+      titulo: "Aplicaciones a la medida",
+      texto: "Reservas, inventario, menú digital o registro de clientes, hechos para cómo trabajas.",
+      precio: "Lo cotizamos contigo",
+      boton: "Ver aplicaciones",
+      href: "/sistemas-a-medida",
       // Valores ilustrativos (la gráfica dice "EJEMPLO"): no son datos de un cliente.
       valores: [12, 15, 13, 18, 17, 22, 21, 26, 25, 30, 33, 38],
     },
@@ -110,8 +102,10 @@ export const servicios = {
 };
 
 export const portafolio = {
-  titulo: "Trabajos reales, negocios reales",
+  titulo: "Negocios que ya trabajan así",
   boton: "Ver todo el portafolio",
+  // Primero las tiendas: es lo que promete la portada
+  orden: ["ipol", "caravana", "danrodedm"],
 };
 
 // Velocidad real del sitio v2 publicado (D-093): Lighthouse móvil sobre www.aratasan.com,
@@ -126,14 +120,26 @@ export const velocidad = {
   notaFin: "en tu página.",
 };
 
-export const pasos = {
-  titulo: "De la reunión a tu página en 5 días hábiles",
+/** Por qué nosotros. */
+export const nosotros = {
+  titulo: "Un solo equipo diseña, programa y te acompaña",
+  // Las fotos de cada punto están en content/escenas.ts, por `icono`.
   items: [
-    { titulo: "Agendas una reunión", texto: "30 minutos. Nos cuentas tu negocio y qué necesitas." },
-    { titulo: "Te mandamos la propuesta", texto: "En 48 horas: paquete, precio y fecha de entrega." },
-    { titulo: "Apruebas y arrancamos", texto: "Nos mandas tus textos, tu logo y tus fotos." },
-    { titulo: "Te entregamos en 5 días hábiles", texto: "Tu página o tu catálogo publicado y funcionando." },
-    { titulo: "Te enseñamos a usarlo", texto: "Capacitación incluida." },
+    { icono: "diseno", titulo: "Diseño hecho para ti", texto: "Partimos de tu marca y de cómo vendes. No es una plantilla con tu logo encima." },
+    { icono: "programar", titulo: "Lo programamos nosotros", texto: "Quien diseña y quien programa trabajan juntos, así lo que apruebas es lo que recibes." },
+    { icono: "nombre", titulo: "Queda a tu nombre", texto: "El dominio y la marca son tuyos." },
+    { icono: "capacitacion", titulo: "Te enseñamos a manejarlo", texto: "La capacitación va incluida y te responde una persona del equipo." },
+  ],
+};
+
+export const pasos = {
+  titulo: "De la primera charla a la entrega",
+  items: [
+    { titulo: "Nos escribes o agendas", texto: "Nos cuentas tu negocio y qué necesitas." },
+    { titulo: "Te mandamos la propuesta", texto: "Después de la reunión, en 48 horas: qué incluye, precio y fecha de entrega." },
+    { titulo: "Apruebas y arrancamos", texto: "Pagas la mitad y nos mandas tu logo, tus fotos y la información de lo que vendes." },
+    { titulo: "Diseñamos y programamos", texto: "Página y tienda: 5 días hábiles. Sitio para empresa: 10. Aplicación: el plazo de tu propuesta." },
+    { titulo: "Lo probamos contigo", texto: "Revisas que todo funcione, te enseñamos a manejarlo y pagas la otra mitad." },
   ],
 };
 
@@ -144,6 +150,9 @@ export type Paquete = {
   incluye: string[];
   adicional?: string;
   boton: string;
+  /** Con qué mensaje abre WhatsApp y a qué página lleva «Ver todo lo que incluye». */
+  pagina?: PaginaWhatsapp;
+  href?: string;
   recomendado?: boolean;
   /** D-175: el paquete cotizado no va como tarjeta sino como banner debajo de las 3 columnas. */
   banner?: boolean;
@@ -157,9 +166,10 @@ export const precios = {
     {
       nombre: "Página Lista en 5 Días",
       icono: "capas",
-      precio: "Desde 400 USD",
+      precio: "Desde $ 1.400.000",
       incluye: [
         "5 secciones",
+        "Conectada a tu WhatsApp",
         "Diseño hecho primero para el celular",
         "Velocidad de 90 o más en Google, garantizada",
         "Lista para que te encuentren en Google, Google Business y la IA",
@@ -168,48 +178,59 @@ export const precios = {
         "Capacitación para que la manejes tú",
         "Entrega en 5 días hábiles",
       ],
+      nota: "IVA incluido",
+      pagina: "paginas",
+      href: "/paginas-web",
       adicional:
         "Adicional: panel para editar tu página y ver las métricas de tu negocio (se cotiza aparte).",
-      boton: "Agenda tu reunión",
+      boton: COTIZAR,
     },
     {
       // D-175: sitio corporativo con panel básico
       nombre: "Sitio Corporativo con Panel",
       icono: "edificio",
-      precio: "Desde 700 USD",
+      precio: "Desde $ 2.450.000",
       incluye: [
         "Inicio, Sobre nosotros y Contacto",
-        "Una página por cada servicio",
-        "Burbuja de WhatsApp o formulario de contacto",
-        "Blog básico para publicar noticias y artículos",
-        "Panel básico para cambiar textos y subir entradas al blog",
+        "Una página por cada servicio, hasta 4",
+        "WhatsApp o formulario de contacto",
+        "Blog para publicar noticias y artículos",
+        "Panel para cambiar textos y publicar en el blog",
         "Diseño hecho primero para el celular",
         "Velocidad de 90 o más en Google, garantizada",
         "Lista para que te encuentren en Google, Google Business y la IA",
         "Dominio y hosting el primer año",
         "2 rondas de ajustes",
-        "Capacitación para que lo manejes tú",
+        "Capacitación para tu equipo",
+        "Entrega en 10 días hábiles",
       ],
-      boton: "Agenda tu reunión",
+      nota: "IVA incluido",
+      pagina: "empresas",
+      href: "/paginas-web-empresas",
+      boton: COTIZAR,
     },
     {
       nombre: "Tienda por WhatsApp en 5 Días",
       icono: "tienda",
-      precio: "Desde 800 USD",
-      nota: "El precio depende del tamaño de tu tienda",
+      precio: "Desde $ 2.800.000",
+      nota: "IVA incluido",
+      pagina: "tienda",
+      href: "/tienda-virtual",
       incluye: [
         "Catálogo con carrito de compras",
         "El pedido te llega ordenado a tu WhatsApp",
         "Panel para manejar tu tienda",
         "Inventario",
+        "Un acceso para cada persona",
+        "Tus primeros 30 productos, subidos por nosotros",
+        "Código QR y kit para compartirla",
         "Velocidad de 90 o más en Google, garantizada",
         "Lista para Google, Google Business y la IA",
         "Dominio y hosting el primer año",
-        "2 rondas de ajustes",
-        "Capacitación",
+        "2 rondas de ajustes y capacitación",
         "Entrega en 5 días hábiles",
       ],
-      boton: "Agenda tu reunión",
+      boton: COTIZAR,
     },
     {
       nombre: "Tu Negocio en Orden",
@@ -221,12 +242,36 @@ export const precios = {
         "Diseñado a la medida de cómo trabajas",
         "Capacitación",
       ],
-      boton: "Cuéntanos tu idea",
+      boton: COTIZAR,
+      pagina: "sistemas",
+      href: "/sistemas-a-medida",
     },
   ] satisfies Paquete[],
   garantia:
     "Si tu página no saca 90 o más en velocidad móvil de Google, la seguimos ajustando gratis hasta lograrlo.",
   pago: "Paga por partes: 50 % para arrancar y 50 % cuando te entregamos.",
+  /** Garantías del Inicio (D-212). `aseguramientos` queda para la landing de campaña. */
+  garantias: [
+    {
+      tipo: "funcionando",
+      titulo: "Te la dejamos funcionando",
+      cifra: "",
+      texto:
+        "El día de la entrega hacemos contigo una prueba y te llega a tu WhatsApp. Si algo no funciona, lo arreglamos sin costo antes de cobrarte el segundo 50 %.",
+    },
+    {
+      tipo: "velocidad",
+      titulo: "Garantía de velocidad",
+      cifra: "90+",
+      texto: "Si no saca 90 o más en velocidad móvil de Google, la seguimos ajustando gratis hasta lograrlo.",
+    },
+    {
+      tipo: "mantenimiento",
+      titulo: "Mantenimiento opcional",
+      cifra: "15 %",
+      texto: "15 % del valor del proyecto al mes, si quieres que nos encarguemos del soporte.",
+    },
+  ],
   // Tarjetas glass (D-068): mismo copy aprobado, separado en título y texto.
   aseguramientos: [
     {
@@ -246,62 +291,35 @@ export const precios = {
 
 export const faq = {
   titulo: "Preguntas frecuentes",
-  subtitulo: "Lo que casi todos nos preguntan antes de agendar.",
+  subtitulo: "Lo que casi todos nos preguntan antes de empezar.",
   items: [
-    {
-      p: "¿De verdad está lista en 5 días?",
-      r: "Sí. Son 5 días hábiles desde que apruebas la propuesta y nos mandas tus textos, tu logo y tus fotos.",
-    },
-    {
-      p: "¿Qué tengo que tener listo?",
-      r: "Tus textos, tu logo y fotos de tu negocio o de tus productos.",
-    },
-    {
-      p: "¿Por qué el precio dice “desde”?",
-      r: "Porque depende del tamaño. La página incluye 5 secciones; la tienda depende de cuántos productos y categorías tengas. En la reunión te damos el precio exacto.",
-    },
-    {
-      p: "¿Qué significa la garantía de velocidad?",
-      r: "Medimos tu página en celular con la herramienta de Google (PageSpeed). Si no saca 90 o más, la seguimos ajustando sin costo hasta que lo logre.",
-    },
-    {
-      p: "¿Qué pasa después de la entrega?",
-      r: "Te enseñamos a usar todo. Si quieres que sigamos cuidando tu página, tienes el mantenimiento opcional: 15 % del valor del proyecto al mes.",
-    },
-    {
-      p: "¿Trabajan con negocios fuera de Colombia?",
-      r: "Sí. Por ejemplo, hicimos la landing de Boost Your Menu, en New Jersey.",
-    },
-    {
-      p: "¿Por qué solo 4 proyectos al mes?",
-      r: "Porque tomamos uno por semana y así cumplimos los 5 días sin bajar la calidad.",
-    },
-    {
-      p: "¿Puedo pagar por partes?",
-      r: "Sí. Pagas el 50 % para arrancar y el otro 50 % cuando te entregamos.",
-    },
-    {
-      p: "¿La reunión tiene costo?",
-      r: "No. Son 30 minutos y sales con el paquete y el precio para tu caso.",
-    },
+    { p: "¿Página, tienda o aplicación: cuál necesito?", r: "Si vendes un servicio o algo que se cierra hablando, una página. Si vendes productos y la gente te pide precio y fotos, una tienda. Si quieres ordenar reservas, inventario o clientes, una aplicación. Si dudas, escríbenos y te decimos." },
+    { p: "¿Qué es una aplicación a la medida?", r: "Un sistema hecho para cómo trabaja tu negocio. Se abre en el navegador del celular o del computador, sin instalar nada, y cada persona del equipo entra con su usuario." },
+    { p: "¿Cuánto cuesta?", r: `Las páginas web empiezan en ${cop("1.400.000")}, los sitios para empresa en ${cop("2.450.000")} y las tiendas virtuales en ${cop("2.800.000")}, con IVA incluido. Las aplicaciones se cotizan: en 48 horas después de la reunión tienes el precio y el plazo.` },
+    { p: "¿De verdad está en 5 días?", r: "Sí, la página y la tienda: 5 días hábiles desde que apruebas la propuesta y nos mandas tu información. El sitio para empresa toma 10." },
+    { p: "¿Qué tengo que tener listo?", r: "Tu logo, tus fotos y la información de tu negocio. Para la tienda, también los nombres y precios de tus primeros 30 productos." },
+    { p: "¿Puedo pagar por partes?", r: "Sí: 50 % para arrancar y 50 % cuando te entregamos." },
+    { p: "¿Qué pasa después de la entrega?", r: "Te enseñamos a manejar todo. El primer año, el dominio y el hosting van por nuestra cuenta; después los renuevas. El mantenimiento es opcional." },
+    { p: "¿Y si apenas empiezo?", r: "Si tienes pocos productos y vendes solo, empieza con el catálogo gratis de WhatsApp Business. Cuando se te quede corto, hablamos." },
+    { p: "¿Trabajan fuera de Colombia?", r: "Sí. La página arranca desde 400 USD. La reunión y las entregas son en línea." },
   ],
 };
 
 export const ctaFinal = {
-  titulo: "Este mes tomamos 4 proyectos nuevos.",
-  texto: "Agenda tu reunión y separa tu cupo. En 30 minutos sabes qué necesitas y cuánto cuesta.",
-  boton: "Agendar reunión",
-  nota: "30 minutos, sin costo",
+  titulo: "Cuéntanos qué necesitas y te decimos cómo hacerlo.",
+  texto: "Tomamos 4 proyectos nuevos al mes, uno por semana.",
 };
 
 export const footer = {
-  frase: "Páginas, catálogos y sistemas para negocios que quieren clientes por internet.",
+  frase: "Agencia de diseño web y desarrollo de aplicaciones en Bogotá.",
   columnas: [
     {
       titulo: "Servicios",
       links: [
-        { label: "Sitios y páginas", href: "/paginas-web" },
-        { label: "Catálogos y sistemas", href: "/catalogos-y-sistemas" },
+        { label: "Tienda virtual", href: "/tienda-virtual" },
+        { label: "Páginas web", href: "/paginas-web" },
+        { label: "Páginas para empresas", href: "/paginas-web-empresas" },
+        { label: "Aplicaciones a la medida", href: "/sistemas-a-medida" },
         { label: "Precios", href: PRECIOS },
       ],
     },
@@ -328,23 +346,27 @@ export const footer = {
   cierre: "Bogotá, Colombia",
 };
 
+// Menú (D-211): Tienda virtual · Páginas web · Sistemas · Portafolio · Precios · «Cotizar por WhatsApp».
+// «Páginas web» abre dos opciones: para tu negocio o para tu empresa.
+type Opcion = { label: string; titulo: string; texto: string; href: string; caso: string; captura?: number };
+const tiendaMenu: Opcion = { label: "Tienda virtual", titulo: "Tienda virtual", texto: "Con carrito, inventario y pedidos a tu WhatsApp.", href: "/tienda-virtual", caso: "ipol" };
+const paginaMenu: Opcion = { label: "Páginas web", titulo: "Página para tu negocio", texto: `5 secciones, lista en 5 días. Desde ${cop("1.400.000")}.`, href: "/paginas-web", caso: "danrodedm" };
+const empresaMenu: Opcion = { label: "Empresas", titulo: "Sitio para tu empresa", texto: `Una página por servicio, blog y panel. Desde ${cop("2.450.000")}.`, href: "/paginas-web-empresas", caso: "danrodedm", captura: 1 };
+const sistemaMenu: Opcion = { label: "Aplicaciones", titulo: "Aplicaciones a la medida", texto: "Inventario, reservas, menú digital o clientes.", href: "/sistemas-a-medida", caso: "caravana" };
+
 export const menu = {
-  servicios: [
-    {
-      titulo: "Sitios y páginas",
-      texto: "Página desde 400 USD y sitio corporativo desde 700 USD.",
-      href: "/paginas-web",
-    },
-    {
-      titulo: "Catálogos y sistemas",
-      texto: "Tienda por WhatsApp y sistemas a tu medida.",
-      href: "/catalogos-y-sistemas",
-    },
-    // D-207: el Portafolio ya no va dentro de Servicios; queda solo como opción del menú
-  ],
+  /** Celular: las cuatro tarjetas de servicio. */
+  servicios: [tiendaMenu, paginaMenu, empresaMenu, sistemaMenu],
+  /** Escritorio: con `opciones` abre una ventana con tarjetas. */
+  escritorio: [
+    { label: tiendaMenu.label, href: tiendaMenu.href },
+    { label: paginaMenu.label, href: paginaMenu.href, opciones: [paginaMenu, empresaMenu] },
+    { label: sistemaMenu.label, href: sistemaMenu.href },
+    { label: "Portafolio", href: "/portafolio" },
+    { label: "Precios", href: PRECIOS },
+  ] as { label: string; href: string; opciones?: Opcion[] }[],
   links: [
     { label: "Portafolio", href: "/portafolio" },
     { label: "Precios", href: PRECIOS },
   ],
-  cta: "Agendar reunión",
 };

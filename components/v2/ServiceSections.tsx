@@ -1,9 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "./iconos";
 import Reveal from "@/components/Reveal";
-import { GridBackground } from "@/components/ui/grid-background";
+import EditorEjemplo from "./EditorEjemplo";
+import Titulo from "./Titulo";
 import { Button } from "./Button";
-import { Badge, Container, Eyebrow, Glow, SectionHeader, Acento } from "./primitives";
+import { Container, Entrada, SectionHeader, ENLACE_TEXTO } from "./primitives";
 import ProjectPreview from "./ProjectPreview";
 import Spotlight from "./Spotlight";
 import HoverCapsule from "./HoverCapsule";
@@ -13,7 +15,7 @@ import { proyectos, type Proyecto } from "@/content/proyectos";
 import type { Incluye } from "@/content/servicios";
 import { cn } from "@/lib/utils";
 
-// Secciones de las páginas de servicio (/paginas-web y /catalogos-y-sistemas).
+// Secciones de las páginas de servicio (/paginas-web y la landing /lp/catalogos).
 // Todas son componentes de servidor: el texto llega en el HTML (SEO/GEO) y solo los
 // reveals y el spotlight hidratan. Estructura: 02-arquitectura.md §3.2 y §3.3.
 
@@ -47,19 +49,15 @@ export function ServiceHero({
   const [a, b] = casos.map(porSlug);
   return (
     <section className="relative overflow-hidden pb-16 pt-28 sm:pb-24 sm:pt-32">
-      <Glow className="left-1/2 top-[-18rem] h-[44rem] w-[64rem] -translate-x-1/2" />
       <Container className="relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
         <div className="text-center lg:text-left">
-          <div className="animate-fade-up">
-            <Badge live>{etiqueta}</Badge>
-          </div>
           {/* El h1 no se anima: es el LCP (04-sistema-de-diseno.md §12) */}
-          <h1 className="mx-auto mt-6 max-w-2xl font-display text-[clamp(2rem,6.4vw,3.6rem)] font-extrabold leading-[1.02] tracking-display text-white lg:mx-0">
+          <h1 className="mx-auto max-w-2xl text-v2-hero text-white lg:mx-0">
             {titulo}
           </h1>
-          <p className="mx-auto mt-6 max-w-xl animate-fade-up text-v2-lead text-fog [animation-delay:80ms] lg:mx-0">{texto}</p>
+          <Entrada etiqueta={etiqueta} texto={texto} className="mx-auto mt-6 lg:mx-0" />
           <div className="mt-8 flex animate-fade-up flex-col items-stretch gap-3 [animation-delay:140ms] sm:flex-row sm:justify-center lg:justify-start">
-            <Button href={enlace ?? agendarCon(tipo)} size="lg" arrow>
+            <Button href={enlace ?? agendarCon(tipo)} size="lg">
               {cta}
             </Button>
             <Button href="#casos" size="lg" variant="secondary">
@@ -70,20 +68,13 @@ export function ServiceHero({
 
         {/* Dos trabajos reales del servicio, enmarcados y superpuestos */}
         <div className="relative mx-auto w-full max-w-xl animate-fade-up [animation-delay:120ms] lg:max-w-none">
-          <Glow className="left-1/2 top-1/2 h-[24rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 opacity-80" />
           <div className="relative pb-[18%] pr-[14%]">
-            <div className="v2-card relative p-1.5 shadow-2xl">
-              <div className="v2-frame aspect-[16/10]">
-                <ProjectPreview proyecto={a} priority sizes="(min-width: 1024px) 480px, 86vw" />
-              </div>
+            <div className="v2-frame aspect-[16/10]">
+              <ProjectPreview proyecto={a} priority sizes="(min-width: 1024px) 480px, 86vw" />
             </div>
             {b && (
-              <div className="absolute bottom-0 right-0 w-[52%] rotate-[3deg]">
-                <div className="v2-card p-1.5 shadow-2xl">
-                  <div className="v2-frame aspect-[16/10]">
-                    <ProjectPreview proyecto={b} sizes="(min-width: 1024px) 260px, 46vw" />
-                  </div>
-                </div>
+              <div className="v2-frame absolute bottom-0 right-0 aspect-[16/10] w-[52%] outline outline-8 outline-noche">
+                <ProjectPreview proyecto={b} sizes="(min-width: 1024px) 260px, 46vw" />
               </div>
             )}
           </div>
@@ -93,70 +84,59 @@ export function ServiceHero({
   );
 }
 
-/* ── Para quién es ────────────────────────────────────────────────────── */
+/* ── Para quién es: bento con foto (D-224, referencia de Sergio) ──────── */
 
-export function ForWhoSection({ titulo, items }: { titulo: string; items: string[] }) {
+// Una lima y una blanca en diagonal; las otras dos, oscuras
+const TONOS = [
+  { caja: "bg-lime text-ink", raya: "bg-ink" },
+  { caja: "v2-card text-white", raya: "bg-lime" },
+  { caja: "v2-card text-white", raya: "bg-lime" },
+  { caja: "bg-white text-ink", raya: "bg-ink" },
+];
+
+export function ForWhoSection({
+  titulo,
+  items,
+  foto,
+  pie,
+}: {
+  titulo: string;
+  /** Cuatro frases, una por cuadro. */
+  items: string[];
+  foto: { src: string; foco?: string };
+  /** Para quien no es: lo lleva al servicio que sí le sirve. */
+  pie?: { texto: string; enlace: string; href: string };
+}) {
   return (
     <section aria-labelledby="para-quien" className="py-20 sm:py-24">
       <Container>
         <SectionHeader id="para-quien" title={titulo} />
-        <ul className="mt-10 grid gap-3 sm:grid-cols-2">
-          {items.map((t, i) => (
-            <Reveal as="li" key={t} delay={i * 70} className="h-full">
-              <div className="v2-card flex h-full gap-4 !rounded-frame p-5">
-                <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-white/60" />
-                <p className="leading-relaxed text-white">{t}</p>
-              </div>
-            </Reveal>
-          ))}
-        </ul>
-      </Container>
-    </section>
-  );
-}
-
-/* ── Qué incluye (grilla de valor apilado) ───────────────────────────── */
-
-
-export function IncludesSection({
-  id,
-  titulo,
-  items,
-  pie,
-  conRejilla = false,
-}: {
-  id: string;
-  titulo: string;
-  items: Incluye[];
-  pie?: React.ReactNode;
-  conRejilla?: boolean;
-}) {
-  return (
-    <section aria-labelledby={id} className="relative isolate py-20 sm:py-28">
-      {conRejilla && <GridBackground orb="50% 45%" />}
-      <Container>
-        <SectionHeader id={id} title={titulo} />
-        {/* 8 ítems → 4 columnas; 10 → 5 (sin filas a medias) */}
-        <ul className={cn("mt-10 grid gap-3 sm:grid-cols-2", items.length % 5 === 0 ? "lg:grid-cols-5" : "lg:grid-cols-4")}>
-          {items.map((it, i) => {
-            const clave = it.icono === "velocidad";
-            return (
-              <Reveal as="li" key={it.titulo} delay={(i % 4) * 70} className="h-full">
-                <Spotlight
-                  className={cn("h-full p-5", clave && "border-lime/30")}
-                >
-                  {/* D-147: número en vez de ícono */}
-                  <span aria-hidden className={cn("font-display text-sm font-bold tabular-nums", clave ? "text-lime" : "text-fog-dim")}>
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-3 font-display text-lg font-bold tracking-heading text-white">{it.titulo}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-fog">{it.texto}</p>
-                </Spotlight>
+        <div className="mt-10 grid gap-3 sm:gap-4 lg:grid-cols-2">
+          <Reveal className="relative aspect-[4/3] overflow-hidden rounded-card bg-surface-1 lg:aspect-auto lg:min-h-[31rem]">
+            <Image src={foto.src} alt="" fill sizes="(min-width: 1024px) 560px, 92vw" className="object-cover" style={{ objectPosition: foto.foco }} />
+          </Reveal>
+          <ul className="grid gap-3 min-[380px]:grid-cols-2 sm:gap-4">
+            {items.map((t, i) => (
+              <Reveal
+                as="li"
+                key={t}
+                delay={i * 70}
+                className={cn("flex min-h-[9rem] flex-col justify-between gap-6 rounded-card p-4 sm:min-h-[14rem] sm:p-6", TONOS[i % TONOS.length].caja)}
+              >
+                <span aria-hidden className={cn("block h-[3px] w-7 rounded-full", TONOS[i % TONOS.length].raya)} />
+                <p className="text-pretty text-base sm:text-v2-lead">{t}</p>
               </Reveal>
-            );
-          })}
-        </ul>
-        {pie}
+            ))}
+          </ul>
+        </div>
+        {pie && (
+          <p className="mt-6 text-fog">
+            {pie.texto}{" "}
+            <Link href={pie.href} className={ENLACE_TEXTO}>
+              {pie.enlace}
+            </Link>
+          </p>
+        )}
       </Container>
     </section>
   );
@@ -185,19 +165,19 @@ export function PriceBar({
   return (
     <div className="mt-6 flex flex-col gap-5 v2-destacada rounded-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
       <div>
-        <p className="font-display text-[2rem] font-extrabold leading-none tracking-display text-lime">
+        <p className="text-v2-h2 text-lime">
           {precio}{" "}
           {antes && (
             <>
               <span className="sr-only">, antes </span>
-              <s className="font-sans text-lg font-semibold tracking-normal text-fog-dim">{antes}</s>{" "}
+              <s className="text-lg font-medium tracking-normal text-fog-dim">{antes}</s>
             </>
           )}
-          <span className="font-sans text-base font-normal tracking-normal text-fog">· {nota}</span>
         </p>
+        <p className="mt-1.5 text-fog first-letter:uppercase">{nota}</p>
         <p className="mt-2 text-sm text-fog">{pago}</p>
       </div>
-      <Button href={enlace ?? agendarCon(tipo)} size="lg" arrow className="shrink-0">
+      <Button href={enlace ?? agendarCon(tipo)} size="lg" className="shrink-0">
         {boton}
       </Button>
     </div>
@@ -206,24 +186,18 @@ export function PriceBar({
 
 /* ── Adicional: panel ─────────────────────────────────────────────────── */
 
-export function AddonCallout({ etiqueta, titulo, texto }: { etiqueta: string; titulo: string; texto: string }) {
+export function AddonCallout({ etiqueta, titulo, texto, ejemplo }: { etiqueta: string; titulo: string; texto: string; ejemplo: string }) {
   return (
     <section aria-labelledby="adicional" className="py-6 sm:py-10">
       <Container>
-        <Reveal>
-          <div
-            className="v2-glass flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:p-8"
-            style={{ ["--glow" as string]: "rgba(125,83,255,0.35)" }}
-          >
-            <div className="flex-1">
-              <Eyebrow>{etiqueta}</Eyebrow>
-              <h2 id="adicional" className="mt-2 font-display text-v2-h3 font-bold tracking-heading text-white">
-                {titulo}
-              </h2>
-              <p className="mt-2 max-w-2xl text-fog">{texto}</p>
-            </div>
+        {/* Las piezas entran una tras otra mientras se baja y se devuelven al subir (.v2-escalera, D-223) */}
+        <div className="v2-card v2-escalera grid gap-8 p-5 sm:p-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-12 lg:p-10">
+          <div className="max-lg:px-1">
+            <Titulo id="adicional" texto={titulo} />
+            <Entrada etiqueta={etiqueta} texto={texto} className="mt-4 max-w-md" />
           </div>
-        </Reveal>
+          <EditorEjemplo titulo={ejemplo} />
+        </div>
       </Container>
     </section>
   );
@@ -249,7 +223,7 @@ export function CaseCard({
   /** La primera tarjeta visible al abrir la página es el LCP: se precarga. */
   priority?: boolean;
 }) {
-  const Titulo = nivel;
+  const Nivel = nivel;
   const clases = "flex h-full flex-col";
   const vista = (
     <ProjectPreview
@@ -265,21 +239,20 @@ export function CaseCard({
       ) : (
         <div className="v2-frame relative aspect-[16/10]">{vista}</div>
       )}
-      <div className="flex flex-1 flex-col px-3 pb-3 pt-4">
-        <p className="text-xs font-semibold text-fog">{proyecto.etiqueta}</p>
-        <Titulo className="mt-1.5 font-display text-xl font-bold tracking-heading text-white">{proyecto.nombre}</Titulo>
-        <p className="mt-1.5 flex-1 text-sm leading-relaxed text-fog">{frase ?? proyecto.frase}</p>
+      <div className="flex flex-1 flex-col pt-5">
+                <Nivel className="text-v2-h3 text-white">{proyecto.nombre}</Nivel>
+        <p className="text-fog-dim">{proyecto.etiqueta}</p>
+        <p className="mt-3 max-w-xl flex-1 text-fog">{frase ?? proyecto.frase}</p>
         {enlace && (
-          <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-white transition-colors group-hover:text-lime">
+          <span className="mt-4 w-fit font-medium text-white underline decoration-white/30 underline-offset-4 transition-colors group-hover:text-lime">
             Ver caso
-            <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </span>
         )}
       </div>
     </>
   );
   return (
-    <Spotlight as="article" className="group h-full p-2">
+    <article className="group h-full">
       {enlace ? (
         <Link href={`/portafolio/${proyecto.slug}`} className={clases}>
           {cuerpo}
@@ -287,7 +260,7 @@ export function CaseCard({
       ) : (
         <div className={clases}>{cuerpo}</div>
       )}
-    </Spotlight>
+    </article>
   );
 }
 
@@ -317,205 +290,12 @@ export function CasesSection({
             )
           }
         />
-        <div className={cn("mt-10 grid gap-4 sm:grid-cols-2", items.length > 2 && "lg:grid-cols-3")}>
+        <div className={cn("mt-10 grid gap-x-6 gap-y-12", items.length > 1 ? "sm:grid-cols-2" : "max-w-3xl", items.length > 2 && "lg:grid-cols-3")}>
           {items.map((c, i) => (
             <Reveal key={c.slug} delay={i * 80} className="h-full">
-              <CaseCard proyecto={porSlug(c.slug)} frase={c.frase} enlace={!sinEnlaces} />
+              <CaseCard proyecto={porSlug(c.slug)} frase={c.frase} enlace={!sinEnlaces} sizes={items.length > 1 ? undefined : "(min-width: 800px) 750px, 100vw"} />
             </Reveal>
           ))}
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-/* ── Qué necesitamos de ti ────────────────────────────────────────────── */
-
-export function NeedsSection({
-  titulo,
-  items,
-  nota,
-}: {
-  titulo: string;
-  items: { titulo: string; texto: string }[];
-  nota: string;
-}) {
-  // D-079: lista de chequeo. Al entrar en pantalla se marca cada cosa, una por una;
-  // con las 3 listas, el cronómetro arranca y los 5 días empiezan a llenarse.
-  const fin = 0.5 + items.length * 0.8; // segundo en que arranca el plazo
-  return (
-    <section aria-labelledby="necesitamos" className="py-20 sm:py-24">
-      <Container className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
-        <SectionHeader id="necesitamos" title={titulo} />
-        <Reveal variant="right">
-          <div className="nd rounded-[28px] border border-white/8 bg-surface-1 p-3 sm:p-4">
-            <ol className="space-y-2">
-              {items.map((it, i) => (
-                <li
-                  key={it.titulo}
-                  className="nd-row flex items-center gap-4 rounded-frame border border-white/6 bg-noche/60 p-4"
-                  style={{ ["--d" as string]: `${0.5 + i * 0.8}s` }}
-                >
-                  <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-white/20">
-                    <span aria-hidden className="nd-fill absolute inset-[-2px] rounded-full bg-lime" />
-                    <svg viewBox="0 0 20 20" className="relative h-4 w-4" aria-hidden>
-                      <path
-                        d="M4.5 10.5 l3.5 3.5 l7.5 -8"
-                        fill="none"
-                        stroke="#03010B"
-                        strokeWidth="2.6"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        pathLength={100}
-                        strokeDasharray="100"
-                        className="nd-check"
-                      />
-                    </svg>
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-display text-lg font-bold tracking-heading text-white">{it.titulo}</span>
-                    {it.texto && <span className="mt-0.5 block text-sm leading-relaxed text-fog">{it.texto}</span>}
-                  </span>
-                  <span aria-hidden className="nd-chip shrink-0 rounded-full bg-lime/10 px-2.5 py-1 text-xs font-semibold text-lime">
-                    Listo
-                  </span>
-                </li>
-              ))}
-            </ol>
-
-            {/* El plazo arranca */}
-            <div className="nd-plazo mt-3 rounded-frame border border-white/6 p-4 sm:p-5" style={{ ["--d" as string]: `${fin}s` }}>
-              <div className="flex items-center gap-3">
-                <svg viewBox="0 0 32 32" className="h-9 w-9 shrink-0" aria-hidden>
-                  <circle cx="16" cy="18" r="11" fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="2" />
-                  <circle
-                    cx="16"
-                    cy="18"
-                    r="11"
-                    fill="none"
-                    stroke="#B6FF00"
-                    strokeWidth="2"
-                    pathLength={100}
-                    strokeDasharray="100"
-                    transform="rotate(-90 16 18)"
-                    className="nd-ring"
-                  />
-                  <rect x="13" y="3" width="6" height="3" rx="1.5" fill="rgba(255,255,255,0.4)" />
-                  <line x1="16" y1="18" x2="16" y2="11" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" className="nd-hand" />
-                  <circle cx="16" cy="18" r="1.8" fill="#FFFFFF" />
-                </svg>
-                <p className="nd-nota font-medium">{nota}</p>
-              </div>
-              <div className="mt-4 grid grid-cols-5 gap-1.5" aria-hidden>
-                {[1, 2, 3, 4, 5].map((d) => (
-                  <div key={d}>
-                    <span className="block h-1.5 overflow-hidden rounded-full bg-white/10">
-                      <span className="nd-day block h-full rounded-full bg-lime" style={{ ["--k" as string]: d - 1 }} />
-                    </span>
-                    <span className="mt-1.5 block text-center text-[0.7rem] text-fog-dim">Día {d}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </Reveal>
-      </Container>
-    </section>
-  );
-}
-
-/* ── Precio + garantía ────────────────────────────────────────────────── */
-
-export function PriceSection({
-  paquete,
-  precio,
-  pago,
-  boton,
-  tipo,
-}: {
-  paquete: string;
-  precio: string;
-  pago: string;
-  boton: string;
-  tipo: string;
-}) {
-  return (
-    <section aria-labelledby="precio" className="relative isolate py-20 sm:py-28">
-      <GridBackground orb="50% 30%" />
-      <Container>
-        <Reveal>
-          <div className="relative mx-auto max-w-3xl v2-destacada rounded-card p-8 text-center sm:p-12">
-            <span className="v2-pildora absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 text-xs font-semibold">
-              {paquete}
-            </span>
-            <h2 id="precio" className="font-display text-[clamp(2.4rem,8vw,4rem)] font-extrabold leading-none tracking-display text-lime">
-              {precio}
-            </h2>
-            <p className="mx-auto mt-4 max-w-md text-fog">{pago}</p>
-            <div className="mt-8 flex justify-center">
-              <Button href={agendarCon(tipo)} size="lg" arrow>
-                {boton}
-              </Button>
-            </div>
-          </div>
-        </Reveal>
-        <Assurances className="mt-6" />
-      </Container>
-    </section>
-  );
-}
-
-/* ── Tu Negocio en Orden (sistema a medida) ──────────────────────────── */
-
-export function CustomSystemSection({
-  etiqueta,
-  titulo,
-  intro,
-  items,
-  cierreFuerte,
-  cierre,
-  boton,
-}: {
-  etiqueta: string;
-  titulo: string;
-  intro: string;
-  items: { titulo: string; texto: string }[];
-  cierreFuerte: string;
-  cierre: string;
-  boton: string;
-}) {
-  return (
-    <section aria-labelledby="sistema" className="py-20 sm:py-28">
-      <Container>
-        <div className="grid gap-10 rounded-[28px] border border-white/8 bg-surface-1 p-6 sm:p-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
-          <Reveal>
-            <Eyebrow>{etiqueta}</Eyebrow>
-            <h2 id="sistema" className="mt-3 font-display text-v2-h2 font-bold tracking-heading text-white">
-              <Acento texto={titulo} />
-            </h2>
-            <p className="mt-4 text-v2-lead text-fog">{intro}</p>
-            <p className="mt-8 text-fog">
-              <strong className="font-semibold text-white">{cierreFuerte}</strong> {cierre}
-            </p>
-            <div className="mt-8">
-              <Button href={agendarCon("sistema")} size="lg" variant="secondary" arrow>
-                {boton}
-              </Button>
-            </div>
-          </Reveal>
-          <Reveal variant="right">
-            <ul className="space-y-2">
-              {items.map((it) => (
-                <li key={it.titulo} className="flex items-start gap-4 rounded-frame border border-white/6 bg-noche/60 p-4">
-                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-fog" />
-                  <p className="text-fog">
-                    <span className="font-semibold text-white">{it.titulo}</span>
-                    {it.texto && `: ${it.texto}`}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
         </div>
       </Container>
     </section>

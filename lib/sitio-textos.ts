@@ -1,6 +1,6 @@
 import http from "node:http";
 import https from "node:https";
-import { AGENDAR, hero, menu, seoInicio } from "@/content/inicio";
+import { botonesInicio, hero, seoInicio } from "@/content/inicio";
 
 // Textos del Inicio que Sergio puede cambiar desde el panel (Mi sitio · D-117).
 //
@@ -27,10 +27,10 @@ export const textosBase: TextosSitio = {
     titulo: hero.titulo,
     tituloSigue: hero.tituloSigue,
     subtitulo: hero.subtitulo,
-    principal: { texto: hero.ctaPrincipal, enlace: AGENDAR },
-    secundario: { texto: hero.ctaSecundario, enlace: "/#trabajos" },
+    principal: botonesInicio.principal,
+    secundario: botonesInicio.secundario,
   },
-  menu: { texto: menu.cta, enlace: AGENDAR },
+  menu: botonesInicio.menu,
 };
 
 /** Primera frase en blanco, lo que sigue en lima (como el título actual). */
@@ -64,11 +64,13 @@ export function aplicarPublicado(p: Publicado | null): TextosSitio {
     const x = p.botones?.find((y) => y.id === id);
     return x ? { texto: texto(x.texto, base.texto, 40), enlace: enlaceSeguro(x.enlace, base.enlace) } : base;
   };
-  const tituloPortada = texto(p.portada?.titulo, `${b.portada.titulo} ${b.portada.tituloSigue}`, 90);
+  const tituloBase = `${b.portada.titulo} ${b.portada.tituloSigue}`;
+  const tituloPortada = texto(p.portada?.titulo, tituloBase, 90);
   return {
     seo: { titulo: texto(p.seo?.titulo, b.seo.titulo, 90), descripcion: texto(p.seo?.descripcion, b.seo.descripcion, 220) },
     portada: {
-      ...partirTitulo(tituloPortada),
+      // El título del sitio es una sola frase: si el panel publica ese mismo, conserva su parte en lima
+      ...(tituloPortada === tituloBase ? { titulo: b.portada.titulo, tituloSigue: b.portada.tituloSigue } : partirTitulo(tituloPortada)),
       subtitulo: texto(p.portada?.subtitulo, b.portada.subtitulo, 220),
       principal: boton("portada-principal", b.portada.principal),
       secundario: boton("portada-secundario", b.portada.secundario),

@@ -15,7 +15,7 @@ Fuente de verdad del contenido del portafolio. Cada caso sigue el formato **prob
 | Proyecto | Tipo | Servicio que prueba | URL | Testimonio |
 |---|---|---|---|---|
 | **Danrodedm** | Catálogo web (maquinaria) | Páginas web · Catálogos | https://danrodedm.com/ | No |
-| **Boost Your Menu** | Landing | Páginas web | https://boostyourmenu.com/ | No |
+| **Boost Your Menu** (oculto por ahora, D-218) | Landing | Páginas web | https://boostyourmenu.com/ | No |
 | **Ipol** | Catálogo + panel de tienda (local, web y mayoristas) | Catálogos y sistemas | https://www.ipol-accesorios.app/ | Pendiente |
 | **Arata Print** (oculto por ahora, D-208) | Catálogo + sistema (pedidos y datos) | Catálogos y sistemas | https://arata-print.vercel.app/ | Posible — pendiente |
 | **Caravana** | Catálogo + panel de tienda | Catálogos y sistemas | https://e-caravana.com/ | Posible — pendiente |

@@ -9,41 +9,23 @@ import { V2_PUBLICADO } from "@/lib/lanzamiento";
 import { agenciaV2 } from "@/lib/schema";
 import "./globals.css";
 
-// Fuentes de marca auto-hospedadas (sin dependencias de red en runtime).
-// D-156/D-158: una sola fuente VARIABLE por familia (antes 7 archivos, 87 KB → 2 archivos, 25 KB),
-// recortada a los caracteres del español (latín básico, vocales con tilde, ñ, ü, ¿ ¡, comillas, rayas, €)
-// y al rango de pesos que se usa. Menos archivos = cadena de carga más corta (Lighthouse:
-// "Árbol de dependencias de red"). Cómo regenerarlas: docs/blueprint/04-sistema-de-diseno.md §12.
-const display = localFont({
-  src: [{ path: "./fonts/funnel-display-wght-600-800.woff2", weight: "600 800", style: "normal" }],
-  variable: "--font-display",
-  display: "swap",
-});
-
-// D-164: cursiva con serifa para UNA palabra de los títulos (referencia Kept). Instrument Serif
-// Italic (OFL), recortada a los caracteres del español: 17 KB.
-const acento = localFont({
-  src: [{ path: "./fonts/instrument-serif-italic.woff2", weight: "400", style: "italic" }],
-  variable: "--font-acento",
-  display: "swap",
-});
-
-const body = localFont({
-  src: [{ path: "./fonts/plus-jakarta-sans-wght-400-700.woff2", weight: "400 700", style: "normal" }],
+// D-220: una sola familia para todo el sitio, Albert Sans (OFL), auto-hospedada. Un archivo variable de
+// 11 KB con dos pesos (400 para leer, 500 para títulos), recortado a los caracteres del español.
+// El panel conserva las suyas (app/(panel)/panel/layout.tsx). Cómo regenerarla: docs/sistema-de-diseno.md §3.
+const albert = localFont({
+  src: [{ path: "./fonts/albert-sans-wght-400-500.woff2", weight: "400 500", style: "normal" }],
   variable: "--font-body",
   display: "swap",
-  // D-158: también se precarga. Es un solo archivo de 14 KB (antes 4) y el subtítulo del hero
-  // la usa: precargada sale de la cadena "documento → CSS → fuente" que marcaba PageSpeed.
 });
 
 // Metadatos por defecto del sitio (v2, lanzado — D-091). Cada página v2 arma los
 // suyos con lib/seo.ts; estos aplican a la 404 y a cualquier ruta sin metadatos.
 const descripcionV2 =
-  "Diseñamos páginas, catálogos y sistemas para negocios que quieren clientes por internet. Listos en 5 días hábiles, desde 400 USD, con garantía de velocidad de 90 o más en Google.";
+  "Diseñamos páginas web y tiendas virtuales y desarrollamos aplicaciones a la medida para negocios. Páginas listas en 5 días hábiles, en pesos y con garantía.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "Arata San · Tu página lista en 5 días, hecha para vender desde el celular",
+  title: "Agencia de diseño web y desarrollo de aplicaciones en Bogotá | Arata San",
   description: descripcionV2,
   alternates: { canonical: "/" },
   keywords: [
@@ -51,21 +33,21 @@ export const metadata: Metadata = {
     "landing page en 5 días",
     "catálogo con pedidos por WhatsApp",
     "tienda por WhatsApp Colombia",
-    "sistemas a medida para negocios",
-    "agencia de páginas web Colombia",
+    "desarrollo de aplicaciones a la medida",
+    "agencia de diseño web Bogotá",
   ],
   openGraph: {
     type: "website",
     locale: "es_CO",
     url: site.url,
     siteName: site.name,
-    title: "Arata San · Tu página lista en 5 días",
+    title: "Arata San · Diseño web y desarrollo de aplicaciones",
     description: descripcionV2,
-    images: [{ url: "/og/og-v2.png", width: 1200, height: 630, alt: "Arata San · Páginas, catálogos y sistemas listos en 5 días" }],
+    images: [{ url: "/og/og-v2.png", width: 1200, height: 630, alt: "Arata San · Agencia de diseño web y desarrollo de aplicaciones en Bogotá" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arata San · Tu página lista en 5 días",
+    title: "Arata San · Diseño web y desarrollo de aplicaciones",
     description: descripcionV2,
     images: ["/og/og-v2.png"],
   },
@@ -129,7 +111,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es-CO" className={`${display.variable} ${body.variable} ${acento.variable}`}>
+    <html lang="es-CO" className={albert.variable}>
       {/* suppressHydrationWarning: extensiones del navegador (Grammarly, traductores…)
           agregan atributos al <body> antes de que cargue React. Solo ignora atributos
           del <body>, no su contenido. */}

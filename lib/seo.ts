@@ -13,7 +13,7 @@ export function paginaV2({
   title,
   description,
   image = OG_DEFAULT,
-  imageAlt = "Arata San · Páginas, catálogos y sistemas listos en 5 días",
+  imageAlt = "Arata San · Páginas web y tiendas virtuales para negocios que venden por WhatsApp",
 }: {
   path: string;
   title: string;

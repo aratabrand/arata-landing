@@ -24,7 +24,7 @@ export type CasoReel = {
   testimonio?: Testimonio;
   logo?: string;
   muestra?: boolean;
-  video: { mp4: string; poster: string; audio: boolean; ajuste?: "cover" | "contain" };
+  video: { mp4: string; poster: string; audio: boolean; desde?: number; ajuste?: "cover" | "contain" };
   datos: { valor: string; texto: string }[];
 };
 
@@ -132,10 +132,17 @@ export default function CasosReel({ items, textos }: { items: CasoReel[]; textos
     [items]
   );
 
+  const conSonido = useRef(false);
   const alternarSonido = () => {
     const ahora = !muted;
     setMuted(ahora);
-    if (!ahora) setPaused(false);
+    if (!ahora) {
+      setPaused(false);
+      // Sin sonido arranca donde ya se ve la tienda (`desde`); al activarlo se cuenta desde el principio (D-220)
+      const v = vids.current[i];
+      if (v && activo.video.desde && !conSonido.current) v.currentTime = 0;
+      conSonido.current = true;
+    }
     medir("caso_exito_sonido", { caso: activo.slug, sonido: ahora ? "no" : "si" });
   };
 
@@ -162,8 +169,6 @@ export default function CasosReel({ items, textos }: { items: CasoReel[]; textos
       {/* Celular + flechas */}
       <div className="flex items-center justify-center gap-3 sm:gap-5">
         <div className="relative">
-          {/* Atmósfera: anillos y luz morada detrás del celular */}
-          <div aria-hidden className="cx-anillos" />
 
           <div ref={phone} className="cx-phone">
             <div className="cx-screen">
@@ -178,7 +183,7 @@ export default function CasosReel({ items, textos }: { items: CasoReel[]; textos
                       vids.current[k] = el;
                     }}
                     className={`h-full w-full ${c.video.ajuste === "contain" ? "object-contain" : "object-cover"}`}
-                    src={near ? c.video.mp4 : undefined}
+                    src={near ? `${c.video.mp4}${c.video.desde ? `#t=${c.video.desde}` : ""}` : undefined}
                     poster={near ? c.video.poster : undefined}
                     muted
                     playsInline
@@ -231,8 +236,8 @@ export default function CasosReel({ items, textos }: { items: CasoReel[]; textos
               <div key={c.slug} className={`cx-grupo ${k === i ? "is-on" : ""}`}>
                 {c.datos.map((d, j) => (
                   <div key={j} className="cx-dato-in" style={{ animationDelay: `${j * -3}s` } as CSSProperties}>
-                      <span className="font-display text-lg font-bold leading-none text-lime">{d.valor}</span>
-                      <span className="text-[0.7rem] leading-tight text-fog">{d.texto}</span>
+                      <span className="text-v2-h3 text-lime">{d.valor}</span>
+                      <span className="text-sm leading-tight text-fog">{d.texto}</span>
                   </div>
                 ))}
               </div>
@@ -240,7 +245,7 @@ export default function CasosReel({ items, textos }: { items: CasoReel[]; textos
           </div>
 
           {activo.muestra && (
-            <span className="absolute -top-4 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-[0.6rem] font-bold uppercase tracking-wider text-ink">
+            <span className="absolute -top-4 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-xs font-medium text-ink">
               Muestra · solo preview
             </span>
           )}
@@ -251,7 +256,7 @@ export default function CasosReel({ items, textos }: { items: CasoReel[]; textos
             <button type="button" onClick={() => ir(-1, "flecha")} className="cx-flecha" aria-label={textos.anterior}>
               <ChevronUp className="h-5 w-5" aria-hidden />
             </button>
-            <p className="font-display text-sm font-bold tabular-nums text-white" aria-live="polite">
+            <p className="font-display text-sm font-medium tabular-nums text-white" aria-live="polite">
               <span className="sr-only">Caso </span>
               {i + 1}
               <span className="text-fog-dim"> / {items.length}</span>
@@ -285,11 +290,11 @@ export default function CasosReel({ items, textos }: { items: CasoReel[]; textos
                 style={{ "--d": 0 } as CSSProperties}
               />
             )}
-            <p className="cx-i text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-fog" style={{ "--d": 0 } as CSSProperties}>
+            <p className="cx-i text-fog-dim" style={{ "--d": 0 } as CSSProperties}>
               {c.logo ? c.lugar : `${c.nombre} · ${c.lugar}`}
             </p>
             <h3
-              className="cx-i mt-3 max-w-xl font-display text-v2-h3 font-bold tracking-heading text-white"
+              className="cx-i mt-3 max-w-xl text-v2-h3 text-white"
               style={{ "--d": 1 } as CSSProperties}
             >
               {c.titulo}
@@ -300,13 +305,13 @@ export default function CasosReel({ items, textos }: { items: CasoReel[]; textos
 
             {c.testimonio && (
               <figure
-                className="cx-i mt-8 max-w-lg rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-md sm:p-6"
+                className="cx-i mt-8 max-w-lg v2-card p-5 sm:p-6"
                 style={{ "--d": 3 } as CSSProperties}
               >
                 <Estrellas n={c.testimonio.estrellas} />
-                <blockquote className="mt-4 text-[0.98rem] leading-relaxed text-white">“{c.testimonio.texto}”</blockquote>
+                <blockquote className="mt-4 text-white">“{c.testimonio.texto}”</blockquote>
                 <figcaption className="mt-4 text-sm">
-                  <span className="font-semibold text-white">{c.testimonio.nombre}</span>
+                  <span className="font-medium text-white">{c.testimonio.nombre}</span>
                   <span className="text-fog"> · {c.testimonio.cargo}</span>
                 </figcaption>
               </figure>
@@ -314,12 +319,11 @@ export default function CasosReel({ items, textos }: { items: CasoReel[]; textos
 
             {textos.verCaso && <Link
               href={`/portafolio/${c.slug}`}
-              className="cx-i group mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-lime"
+              className="cx-i mt-5 inline-flex min-h-11 items-center font-medium text-white underline decoration-white/30 underline-offset-4 transition-colors hover:text-lime"
               style={{ "--d": 4 } as CSSProperties}
               tabIndex={k === i ? undefined : -1}
             >
               {textos.verCaso}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>}
           </article>
         ))}

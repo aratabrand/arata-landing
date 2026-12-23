@@ -15,16 +15,17 @@
   body {
     background-color: #ffffff;
     color: #03010b;
-    font-feature-settings: "ss01", "cv01";
+    font-synthesis: none;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  /* Titulares y números en Funnel Display: apretados y con carácter */
+  /* Títulos: la misma letra del cuerpo, un peso más (D-220). El panel trae su --font-display. */
   h1, h2, h3 {
-    font-family: var(--font-display), system-ui, sans-serif;
+    font-family: var(--font-display, var(--font-body)), system-ui, sans-serif;
+    font-weight: var(--h-peso, 500);
     letter-spacing: -0.02em;
-    line-height: 1.02;
+    line-height: var(--h-linea, 1.2);
     text-wrap: balance;
   }
 
@@ -76,32 +77,117 @@
    Todo lo animado usa solo transform/opacity (compuesto por GPU).
    ────────────────────────────────────────────────────────────────────── */
 @layer components {
-  /* Tarjeta base: superficie + borde fino de 1px + radio 24px */
-  /* Tarjeta (D-164, estilo Kept): LISA, sin humo, igual que la del panel. Borde blanco al 13 % y filo de luz arriba */
+  /* Tarjeta translúcida (D-221, referencia Obsydiq): blanco muy tenue que se apaga hacia abajo y borde fino.
+     Nunca una dentro de otra. */
   .v2-card {
-    background: #0f0f12;
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    border-radius: 24px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.022));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
   }
 
-  /* Destacada (paquete recomendado, precio de cada servicio): DEGRADADO LIMA con brillo blanco y texto
-     tinta (D-164, referencia Kept), igual que la destacada del panel. Una o dos por página. */
-  .v2-destacada {
+  /* Vidrio (D-221): solo para lo que flota sobre una foto o sobre el fondo animado. */
+  .v2-vidrio {
+    background: rgba(20, 20, 24, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    -webkit-backdrop-filter: blur(16px) saturate(1.25);
+    backdrop-filter: blur(16px) saturate(1.25);
+  }
+
+  /* Línea del carrusel (D-222): la primera tarjeta arranca alineada con el contenido y la tira llega a los bordes. */
+  .v2-tira {
+    --lado: max(1rem, calc((100vw - 1200px) / 2 + 2rem));
+    padding-inline: var(--lado);
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    /* Las tarjetas entran y salen difuminadas (D-223) */
+    --difumina: clamp(1.75rem, 11vw, 13rem);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--difumina), #000 calc(100% - var(--difumina)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--difumina), #000 calc(100% - var(--difumina)), transparent);
+  }
+  @media (prefers-reduced-motion: reduce) { .v2-tira { --difumina: 1rem; } }
+
+  /* Portada del Inicio (D-223): sombra detrás del título (arriba) y de los textos (abajo); el centro muestra el fondo */
+  .v2-sombra-portada {
     background:
-      radial-gradient(70% 60% at 92% 100%, rgba(255, 255, 255, 0.5), transparent 65%),
-      radial-gradient(60% 70% at 0% 0%, rgba(255, 255, 255, 0.3), transparent 60%),
-      linear-gradient(135deg, #e3ff8a 0%, #c8f53a 48%, #a8e33a 100%);
-    border: 1px solid rgba(120, 170, 0, 0.45);
+      linear-gradient(to bottom, rgba(2, 1, 4, 0.8), rgba(2, 1, 4, 0.55) 34%, transparent 56%),
+      linear-gradient(to top, #020104, rgba(2, 1, 4, 0.72) 22%, transparent 58%);
+  }
+  @media (max-width: 1023px) {
+    .v2-sombra-portada {
+      background:
+        linear-gradient(to bottom, rgba(2, 1, 4, 0.75), rgba(2, 1, 4, 0.45) 28%, transparent 38%),
+        linear-gradient(to top, #020104, rgba(2, 1, 4, 0.72) 45%, rgba(2, 1, 4, 0.6) 58%, transparent 72%);
+    }
+  }
+  .v2-tira::-webkit-scrollbar { display: none; }
+  @media (hover: hover) {
+    .v2-tira { cursor: grab; }
+    .v2-tira:active { cursor: grabbing; user-select: none; }
+  }
+  /* Tarjeta del carrusel al pasar por encima (o al pasar por el centro en celular): borde lima y la foto se acerca. */
+  .v2-pasa { transition: border-color 0.35s ease; }
+  .v2-pasa img { transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+  .v2-pasa:hover, .v2-pasa[data-activa] { border-color: #b6ff00; }
+  .v2-pasa:hover img, .v2-pasa[data-activa] img { transform: scale(1.07); }
+  @media (prefers-reduced-motion: reduce) { .v2-pasa img { transition: none; } }
+
+  /* Títulos que se despliegan (D-222, FoldText de React Bits) */
+  .fold-text-word { display: inline-block; white-space: nowrap; }
+  .fold-text-segment { display: inline-block; perspective: var(--fold-perspective, 700px); vertical-align: baseline; }
+  .fold-text-piece { position: relative; display: inline-block; backface-visibility: hidden; }
+  .fold-text-piece::after {
+    content: attr(data-fold-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    color: transparent;
+    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0.22) 42%, rgba(255, 255, 255, 0.26) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    opacity: var(--fold-crease, 0);
+  }
+  @media (min-width: 640px) and (max-width: 1263px) {
+    .v2-tira { --lado: 1.5rem; }
+  }
+
+  /* Tabla (D-221, referencia de Sergio): marco gris con la franja del título y, adentro, el cuerpo negro. */
+  .v2-tabla {
+    border-radius: 20px;
+    background: #17171a;
+    padding: 5px;
+  }
+  .v2-tabla-franja {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 1rem 0.95rem;
+    color: #f3f3f5;
+    font-weight: 500;
+  }
+  .v2-tabla-franja > :last-child:not(:first-child) { color: #ababb2; font-size: 0.875rem; font-weight: 400; }
+  .v2-tabla-cuerpo {
+    overflow: hidden;
+    border-radius: 15px;
+    background: #0a0a0c;
+  }
+
+  /* Destacada (paquete recomendado, precio de cada servicio): LIMA LISO con texto tinta
+     (D-220; antes degradado con brillos, D-164, que el panel conserva). Una o dos por página. */
+  .v2-destacada {
+    background: #b6ff00;
     color: #03010b;
-    box-shadow: 0 18px 40px -24px rgba(182, 255, 0, 0.5);
   }
   .v2-destacada .text-white, .v2-destacada .text-lime { color: #03010b; }
   .v2-destacada .text-fog { color: rgba(3, 1, 11, 0.72); }
   .v2-destacada .text-fog-dim { color: rgba(3, 1, 11, 0.62); }
-  .v2-destacada .v2-primario { background: #03010b; color: #fff; box-shadow: none; }
-  .v2-destacada .v2-primario:hover { filter: none; background: #1c1830; }
+  .v2-destacada .v2-primario { background: #03010b; color: #fff; }
+  .v2-destacada .v2-primario:hover { background: #1c1830; }
   .v2-destacada svg { color: #03010b; }
+  .v2-destacada .v2-primario svg { color: #fff; }
+  /* Segundo botón dentro de la destacada: solo borde tinta (D-212) */
+  .v2-destacada .v2-segundo { background: transparent; border-color: rgba(3, 1, 11, 0.35); color: #03010b; }
+  .v2-destacada .v2-segundo:hover { background: rgba(3, 1, 11, 0.08); border-color: rgba(3, 1, 11, 0.55); }
 
   /* Píldora (sistema de diseño; nació en D-150, archivada): etiquetas como "Recomendado", "Casos de éxito", filtros. Negra, borde gris claro. */
   .v2-pildora {
@@ -110,78 +196,21 @@
     gap: 0.5rem;
     border-radius: 9999px;
     border: 1px solid rgba(255, 255, 255, 0.24);
-    background: linear-gradient(180deg, #151517 0%, #070708 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    background: #0f0f12;
     color: #fff;
   }
 
   /* Botón principal = .pn-primario del panel (D-164, referencia Kept): LIMA con texto tinta (17:1).
      Igual en el sitio y en el panel, en oscuro y en claro. Dentro de la tarjeta destacada (lima) va negro. */
   .v2-primario {
-    background: linear-gradient(180deg, #ccff3d, #b6ff00);
+    background: #b6ff00; /* liso, sin degradado ni brillo (D-220) */
     color: #03010b;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 24px -14px rgba(182, 255, 0, 0.55);
-    transition: filter 0.2s, transform 0.15s;
+    transition: background-color 0.2s, transform 0.15s;
   }
-  .v2-primario:hover { filter: brightness(0.95); }
+  .v2-primario:hover { background: #c8ff3d; }
   .v2-primario:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   .v2-primario:active { transform: translateY(1px); }
-  .v2-primario:disabled { opacity: 0.5; cursor: not-allowed; filter: none; }
-
-  /* Haz de luz que baja por una línea del fondo (D-145). Va dentro de <GridBackground haces>.
-     Solo transform; con movimiento reducido no se muestra. */
-  .v2-haz {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    overflow: hidden;
-  }
-  .v2-haz::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 1px;
-    height: 22%;
-    background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.25) 70%, rgba(255, 255, 255, 0.8));
-    transform: translateY(-100%);
-    animation: v2-haz 7.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-    animation-delay: calc(var(--d, 0s) + 1.5s);
-  }
-  @keyframes v2-haz {
-    0% { transform: translateY(-100%); opacity: 0; }
-    10% { opacity: 1; }
-    70% { transform: translateY(460%); opacity: 1; }
-    80%, 100% { transform: translateY(460%); opacity: 0; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .v2-haz { display: none; }
-  }
-
-  /* Fondo continuo de toda la página (D-147): una línea vertical de 1 px cada 80 px, centradas,
-     blancas al 4,5 %; se desvanecen hacia los lados. Fijo detrás del contenido. */
-  .v2-fondo {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    overflow: hidden;
-    /* Sin mask-image (más barato de pintar): los lados se desvanecen con una capa del color del fondo */
-    background-image:
-      linear-gradient(90deg, #020104, rgba(2, 1, 4, 0) 12%, rgba(2, 1, 4, 0) 88%, #020104),
-      linear-gradient(
-        90deg,
-        transparent calc(50% - 0.5px),
-        rgba(255, 255, 255, 0.045) calc(50% - 0.5px),
-        rgba(255, 255, 255, 0.045) calc(50% + 0.5px),
-        transparent calc(50% + 0.5px)
-      );
-    background-size: 100% 100%, 80px 100%;
-    background-repeat: no-repeat, repeat-x;
-    background-position: 0 0, center top;
-  }
-
+  .v2-primario:disabled { opacity: 0.5; cursor: not-allowed; }
 
   /* Cuadrito con ícono (igual que .pn-icono del panel) */
   .v2-icono {
@@ -192,14 +221,13 @@
     color: rgba(255, 255, 255, 0.78); /* sin morado (antes morado, D-146) */
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
   }
 
   /* Vista previa enmarcada DENTRO de una tarjeta (ref. 21st.dev captura 01) */
   .v2-frame {
     background: #0e0e11;
     border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 16px;
+    border-radius: 12px;
     overflow: hidden;
   }
 
@@ -252,47 +280,6 @@
     transform: translateX(120%);
   }
 
-  /* Luces de fondo (atmósfera). Gradiente radial sin filter:blur → barato. */
-  .v2-glow {
-    position: absolute;
-    pointer-events: none;
-    border-radius: 9999px;
-    /* D-146: luz BLANCA muy suave (antes morada): da profundidad sin el "look de IA" */
-    background: radial-gradient(
-      closest-side,
-      rgba(255, 255, 255, 0.065),
-      rgba(255, 255, 255, 0.022) 45%,
-      transparent 100%
-    );
-  }
-  /* D-163: dentro de cada luz, un degradado LIMA muy tenue que se mueve despacio (referencia Kept).
-     Solo transform y opacity (lo pinta la tarjeta gráfica, sin JavaScript); quieto con movimiento reducido. */
-  .v2-glow::after {
-    content: "";
-    position: absolute;
-    inset: 10% 20%;
-    border-radius: inherit;
-    background: radial-gradient(closest-side, rgba(182, 255, 0, 0.11), rgba(182, 255, 0, 0.04) 50%, transparent 100%);
-    animation: v2-lima 24s ease-in-out infinite alternate;
-    will-change: transform, opacity;
-  }
-  @keyframes v2-lima {
-    0% { transform: translate3d(-16%, -6%, 0) scale(0.9); opacity: 0.7; }
-    50% { transform: translate3d(8%, 10%, 0) scale(1.08); opacity: 1; }
-    100% { transform: translate3d(18%, -4%, 0) scale(0.94); opacity: 0.8; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .v2-glow::after { animation: none; }
-  }
-
-  /* Rejilla muy sutil para superficies */
-  .v2-grid {
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-    background-size: 48px 48px;
-  }
-
   /* Acordeón con <details>: el ícono gira (transform) */
   .v2-faq summary::-webkit-details-marker {
     display: none;
@@ -323,34 +310,6 @@
   }
 }
 
-/* Problema (D-066): el resaltado recorre las tarjetas una por una.
-   Cada tarjeta ocupa 1/n del ciclo → solo una encendida a la vez. Solo opacidad. */
-.v2-problem-hl {
-  background: rgba(255, 255, 255, 0.045);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
-  opacity: 0;
-  animation: v2-problem-cycle calc(var(--n, 5) * 2.2s) infinite;
-  animation-delay: calc(var(--i, 0) * 2.2s);
-}
-.v2-problem-icon {
-  animation: v2-problem-icon calc(var(--n, 5) * 2.2s) infinite;
-  animation-delay: calc(var(--i, 0) * 2.2s);
-}
-.v2-problem:hover .v2-problem-hl {
-  animation: none;
-  opacity: 1;
-}
-@keyframes v2-problem-cycle {
-  0% { opacity: 0; }
-  4%, 16% { opacity: 1; }
-  20%, 100% { opacity: 0; }
-}
-@keyframes v2-problem-icon {
-  0% { color: rgba(255, 255, 255, 0.78); }
-  4%, 16% { color: #b6ff00; }
-  20%, 100% { color: rgba(255, 255, 255, 0.78); }
-}
-
 /* Tarjetas glass de garantía, pago y mantenimiento (D-068).
    Los SVG se dibujan al entrar en vista (clase .is-visible que pone <Reveal>). */
 .v2-glass {
@@ -358,10 +317,9 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  background: #0f0f12;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.022)); /* D-221 */
 }
 .v2-draw {
   transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
@@ -476,37 +434,6 @@
   .ib-needle { transform: rotate(72deg) !important; transition: none !important; }
   .ib-type, .ib-bar, .ib-pop, .ib-climb { transform: none !important; animation: none !important; }
   .ib-down { transform: translateY(26px) !important; animation: none !important; }
-}
-
-/* ── Lista "Para entregarte en 5 días" (D-079) ───────────────────────────
-   Cada fila se marca en su turno (--d); al final el cronómetro gira y los
-   5 días se llenan. Solo transform/opacity. */
-.nd-fill { transform: scale(0); transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.nd-check { stroke-dashoffset: 100; transition: stroke-dashoffset 0.35s ease 0.15s; }
-.nd-chip { opacity: 0; transform: translateX(6px); transition: opacity 0.3s ease, transform 0.3s ease; }
-.nd-row { transition: border-color 0.3s ease; }
-.is-visible .nd-row { border-color: rgba(182, 255, 0, 0.22); transition-delay: var(--d); }
-.is-visible .nd-fill { transform: scale(1); transition-delay: var(--d); }
-.is-visible .nd-check { stroke-dashoffset: 0; transition-delay: calc(var(--d) + 0.15s); }
-.is-visible .nd-chip { opacity: 1; transform: none; transition-delay: calc(var(--d) + 0.2s); }
-
-.nd-nota { color: rgba(184, 184, 190, 0.55); transition: color 0.4s ease; }
-.is-visible .nd-nota { color: #FFFFFF; transition-delay: var(--d); }
-.nd-plazo { transition: border-color 0.4s ease, background-color 0.4s ease; }
-.is-visible .nd-plazo { border-color: rgba(182, 255, 0, 0.3); background-color: rgba(182, 255, 0, 0.04); transition-delay: var(--d); }
-.nd-ring { stroke-dashoffset: 100; }
-.is-visible .nd-ring { animation: nd-ring 4s linear var(--d) both; }
-@keyframes nd-ring { to { stroke-dashoffset: 0; } }
-.nd-hand { transform-box: view-box; transform-origin: 16px 18px; }
-.is-visible .nd-hand { animation: v2-spin 1.6s linear var(--d) infinite; }
-.nd-day { transform-origin: left center; transform: scaleX(0); }
-.is-visible .nd-day { animation: ib-type 0.7s ease-out calc(var(--d) + var(--k) * 0.75s + 0.2s) both; }
-
-@media (prefers-reduced-motion: reduce) {
-  .nd-fill, .nd-day { transform: none !important; animation: none !important; transition: none !important; }
-  .nd-check, .nd-ring { stroke-dashoffset: 0 !important; animation: none !important; transition: none !important; }
-  .nd-chip { opacity: 1 !important; transform: none !important; }
-  .nd-hand { animation: none !important; }
 }
 
 /* Cápsula "Ver proyecto" que sigue al mouse (D-085). La capa externa solo se
@@ -678,6 +605,32 @@
   filter: none;
 }
 
+/* Entrada atada al scroll (D-223): cada pieza aparece poco a poco mientras se baja y se devuelve al subir.
+   La mueve el navegador fuera del hilo principal, sin JavaScript. Donde no existe (Firefox), queda la entrada de arriba.
+   --turno atrasa cada pieza de un grupo para que entren escalonadas. Ojo: view() busca el contenedor con scroll más
+   cercano, así que una sección con Reveal adentro usa overflow-clip, nunca overflow-hidden. */
+@keyframes v2-aparece {
+  from { opacity: 0; transform: translateY(56px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal,
+    .reveal.is-visible {
+      animation: v2-aparece linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--turno, 0) * 28px) entry calc(min(100%, 19rem) + var(--turno, 0) * 28px);
+      transition: none;
+    }
+    .v2-escalera { view-timeline: --escalera block; }
+    .v2-escalera .v2-pieza {
+      animation: v2-aparece linear both;
+      animation-timeline: --escalera;
+      animation-range: entry calc(20% + var(--turno, 0) * 22%) entry calc(60% + var(--turno, 0) * 22%);
+    }
+  }
+}
+
 /* Onda al hacer clic en el fondo del hero (compuesta: transform + opacity) */
 .ripple-ring {
   width: 380px;
@@ -812,9 +765,7 @@
   width: 56px;
   height: 56px;
   border-radius: 9999px;
-  background: rgba(3, 1, 11, 0.55);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(3, 1, 11, 0.8);
   opacity: 0;
   transform: translate(-50%, -50%) scale(0.8);
   transition: opacity 0.3s, transform 0.3s var(--ease);
@@ -852,22 +803,20 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
-  padding: 0 14px;
+  min-height: 44px;
+  padding: 0 16px;
   white-space: nowrap;
   border-radius: 9999px;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(3, 1, 11, 0.5);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(3, 1, 11, 0.82);
   color: #fff;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 500;
   transform: translateX(-50%);
   transition: background-color 0.2s, border-color 0.2s;
 }
 .cx-sonido:hover { border-color: rgba(182, 255, 0, 0.6); }
-.cx-sonido[aria-pressed="true"] { background: rgba(125, 83, 255, 0.55); }
+.cx-sonido[aria-pressed="true"] { background: #b6ff00; border-color: #b6ff00; color: #03010b; }
 .cx-ondas { display: inline-flex; align-items: center; gap: 2px; height: 12px; }
 .cx-ondas i { width: 2px; height: 100%; border-radius: 2px; background: currentColor; transform: scaleY(0.3); }
 .cx-ondas.is-on i { animation: cx-onda 0.9s ease-in-out infinite; }
@@ -889,29 +838,13 @@
 .cx-flecha:hover { background: #b6ff00; border-color: #b6ff00; color: #03010b; }
 .cx-flecha:active { transform: scale(0.92); }
 
-/* Anillos y luz detrás del celular (dato visual, no tapa nada) */
-.cx-anillos {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: calc(var(--w) * 1.9);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  border-radius: 9999px;
-  background:
-    radial-gradient(closest-side, rgba(255, 255, 255, 0.06), transparent 70%),
-    radial-gradient(closest-side, transparent 64%, rgba(255, 255, 255, 0.06) 64.4%, transparent 65%),
-    radial-gradient(closest-side, transparent 86%, rgba(255, 255, 255, 0.045) 86.3%, transparent 86.8%);
-  pointer-events: none;
-}
-
 /* Datos del caso: en fila debajo del celular (nunca tapan el video ni sus subtítulos); cambian con el caso */
 .cx-datos { position: relative; z-index: 2; display: grid; margin-top: 22px; pointer-events: none; }
 .cx-grupo {
   grid-area: 1 / 1;
   display: flex;
   justify-content: center;
-  gap: 8px;
+  gap: 24px;
   opacity: 0;
   transform: translateY(14px) scale(0.94);
   transition: opacity 0.5s, transform 0.6s var(--ease);
@@ -922,14 +855,6 @@
   flex-direction: column;
   gap: 4px;
   max-width: 9.5rem;
-  padding: 10px 14px;
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: linear-gradient(180deg, rgba(21, 21, 23, 0.95), rgba(7, 7, 8, 0.95)); /* píldora negra (nació en D-150, archivada) */
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7);
-  animation: cx-flota 6s ease-in-out infinite alternate;
 }
 
 
@@ -944,7 +869,6 @@
 .cx-txt.is-arriba .cx-i { transform: translateY(-22px); opacity: 0; transition-delay: 0s; }
 .cx-txt.is-abajo .cx-i { transform: translateY(22px); opacity: 0; transition-delay: 0s; }
 
-@keyframes cx-flota { to { transform: translateY(-8px); } }
 @keyframes cx-onda { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1008,23 +932,20 @@
   .bono-cuerpo { min-height: 210px; }
 }
 
-/* Variante lima: degradado de la tarjeta destacada (.v2-destacada), texto tinta */
+/* Variante lima: como la tarjeta destacada (.v2-destacada), texto tinta */
 .bono-v-lima {
-  --bono-fondo-texto: #c8f53a;
-  background:
-    radial-gradient(70% 60% at 92% 100%, rgba(255, 255, 255, 0.5), transparent 65%),
-    radial-gradient(60% 70% at 0% 0%, rgba(255, 255, 255, 0.3), transparent 60%),
-    linear-gradient(135deg, #e3ff8a 0%, #c8f53a 48%, #a8e33a 100%);
+  --bono-fondo-texto: #b6ff00;
+  background: #b6ff00;
   color: #03010b;
 }
 .bono-v-lima .bono-texto { color: rgba(3, 1, 11, 0.72); }
 .bono-v-lima .bono-pildora { background: #03010b; color: #b6ff00; }
 .bono-v-lima .bono-talon { color: #03010b; }
 
-/* Variante tinta: tarjeta lisa con una luz lima suave en el talón */
+/* Variante tinta: tarjeta lisa */
 .bono-v-tinta {
   --bono-fondo-texto: #0f0f12;
-  background: radial-gradient(70% 90% at 88% 50%, rgba(182, 255, 0, 0.2), transparent 70%), #0f0f12;
+  background: #0f0f12;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
   color: #ffffff;
 }
@@ -1033,12 +954,11 @@
 .bono-v-tinta .bono-pildora { background: #b6ff00; color: #03010b; }
 .bono-v-tinta .bono-talon { color: #b6ff00; }
 
-/* Variante talón: tarjeta lisa y el talón en degradado lima */
+/* Variante talón: tarjeta lisa y el talón en lima */
 .bono-v-talon {
-  --bono-fondo-texto: #c8f53a;
+  --bono-fondo-texto: #b6ff00;
   background:
-    linear-gradient(90deg, #0f0f12 0 66%, transparent 66%),
-    linear-gradient(135deg, #e3ff8a 0%, #c8f53a 48%, #a8e33a 100%);
+    linear-gradient(90deg, #0f0f12 0 66%, #b6ff00 66%);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
   color: #ffffff;
 }

@@ -1,18 +1,21 @@
 import type { ReactNode } from "react";
 import CasosReel, { type CasoReel } from "./CasosReel";
-import { Container, Eyebrow, Glow, Acento } from "./primitives";
+import { Container } from "./primitives";
 import Reveal from "@/components/Reveal";
+import Titulo from "@/components/v2/Titulo";
 import { casosExito, casosVisibles, datosDelCaso } from "@/content/casos-exito";
 import { proyectos } from "@/content/proyectos";
+import { cn } from "@/lib/utils";
 
 // Sección "Casos de éxito" del Inicio (D-128). Componente de servidor: arma los datos
 // y el celular con el reel es la única parte con JavaScript. Sin casos publicables, no se muestra.
-// En /catalogos-y-sistemas va con `servicio="catalogo"` (solo casos de catálogo) y la franja de precio en `pie` (D-129).
+// En /tienda-virtual va con `servicio="catalogo"` (solo casos de catálogo) y la franja de precio en `pie` (D-129).
 export default function CasosExito({
   id = "casos",
   servicio,
   pie,
   sinEnlaces = false,
+  sinTitulo = false,
   textos,
 }: {
   /** Etiqueta, título y texto propios (landing de campaña, D-192); si no, los de casosExito. */
@@ -20,6 +23,8 @@ export default function CasosExito({
   id?: string;
   /** Landings de campaña (D-190): sin enlace a la ficha del caso, nadie sale de la página. */
   sinEnlaces?: boolean;
+  /** Va pegada a la sección anterior, que ya tiene el título (Inicio, D-212). */
+  sinTitulo?: boolean;
   servicio?: "pagina" | "catalogo";
   pie?: ReactNode;
 } = {}) {
@@ -46,18 +51,20 @@ export default function CasosExito({
   if (items.length === 0) return null;
 
   return (
-    <section id={id} aria-labelledby={`${id}-titulo`} className="relative scroll-mt-20 overflow-hidden py-20 sm:py-28">
-      <Glow className="left-[-10%] top-[30%] h-[520px] w-[520px] opacity-60" />
+    <section
+      id={id}
+      {...(sinTitulo ? { "aria-label": casosExito.titulo } : { "aria-labelledby": `${id}-titulo` })}
+      className={cn("relative scroll-mt-20 overflow-clip", sinTitulo ? "pb-20 sm:pb-28" : "py-20 sm:py-28")}
+    >
       <Container className="relative">
-        <Reveal className="max-w-2xl">
-          <Eyebrow>{textos?.eyebrow ?? casosExito.eyebrow}</Eyebrow>
-          <h2 id={`${id}-titulo`} className="mt-3 font-display text-v2-h2 font-bold tracking-heading text-white">
-            <Acento texto={textos?.titulo ?? casosExito.titulo} />
-          </h2>
-          <p className="mt-3 max-w-xl text-v2-lead text-fog">{textos?.texto ?? casosExito.texto}</p>
-        </Reveal>
+        {!sinTitulo && (
+          <div className="max-w-2xl">
+            <Titulo id={`${id}-titulo`} texto={textos?.titulo ?? casosExito.titulo} />
+            <p className="mt-3 max-w-xl text-v2-lead text-fog">{textos?.texto ?? casosExito.texto}</p>
+          </div>
+        )}
 
-        <Reveal className="mt-14 sm:mt-16" variant="scale">
+        <Reveal className={sinTitulo ? undefined : "mt-14 sm:mt-16"} variant="scale">
           <CasosReel
             items={items}
             textos={{

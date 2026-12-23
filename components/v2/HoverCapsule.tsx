@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, type PointerEvent, type ReactNode } from "react";
-import { ArrowUpRight } from "./iconos";
 import { cn } from "@/lib/utils";
 
 // Cápsula lima "Ver proyecto" que sigue al mouse sobre la vista previa de un proyecto (D-085).
@@ -44,9 +43,8 @@ export default function HoverCapsule({
     <div ref={ref} className={cn("v2-capsule-zone relative", className)} onPointerMove={onMove} onPointerLeave={onLeave}>
       {children}
       <span aria-hidden className="v2-capsule">
-        <span className="v2-capsule-in inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-lime px-4 py-2 text-sm font-semibold text-ink shadow-[0_8px_30px_rgba(125,83,255,0.4)]">
+        <span className="v2-capsule-in inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-lime px-4 py-2 text-sm font-medium text-ink">
           {label}
-          <ArrowUpRight className="h-4 w-4" />
         </span>
       </span>
     </div>

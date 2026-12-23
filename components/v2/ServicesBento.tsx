@@ -3,46 +3,18 @@
 // Servicios como bento de diagramas vivos (D-065).
 // Adaptado de "ink-orbit-features" (21st.dev) al sistema v2 de Arata:
 // solo fondo oscuro, marca geométrica de Arata, lima para el movimiento y morado para los brillos.
-//  1. Catálogos y sistemas (ancha): clientes → tu catálogo → pedidos que llegan ordenados al WhatsApp.
-//  2. Páginas que venden: tu página conectada a Google, Google Business, la IA y WhatsApp.
-//  3. Tus datos: ventas en el panel (gráfica que se recorre con el mouse; marcada como ejemplo).
+//  1. Vender productos (ancha): clientes → tu catálogo → pedidos que llegan ordenados al WhatsApp.
+//  2. Que te encuentren: tu página conectada a Google, Google Business, la IA y WhatsApp.
+//  3. Ordenar tu negocio: ventas por semana en el gráfico ActivityRibbon de React Bits (D-222; marcado como ejemplo).
 // Sin dependencias ni imágenes. Respeta prefers-reduced-motion.
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type PointerEvent } from "react";
-import { ArrowRight } from "./iconos";
+import { useEffect, useId, useRef, useState } from "react";
+import ActivityRibbon from "@/components/ui/activity-ribbon";
 import { onInView } from "@/lib/inview";
 import { servicios } from "@/content/inicio";
 
 /* ───────────────────────────── utilidades ───────────────────────────── */
-
-function clamp(v: number, a: number, b: number) {
-  return Math.min(b, Math.max(a, v));
-}
-
-// Curva suave + área cerrada a través de los valores, dentro de una caja w×h.
-function chartPaths(values: number[], w: number, h: number, pad: number) {
-  const n = values.length;
-  const lo = Math.min(...values);
-  const hi = Math.max(...values);
-  const span = hi - lo || 1;
-  const pts = values.map(
-    (v, i) =>
-      [pad + (n < 2 ? 0 : (i / (n - 1)) * (w - pad * 2)), h - pad - ((v - lo) / span) * (h - pad * 2)] as [number, number]
-  );
-  let line = "";
-  pts.forEach(([x, y], i) => {
-    if (i === 0) {
-      line = `M${x.toFixed(1)},${y.toFixed(1)}`;
-      return;
-    }
-    const [px, py] = pts[i - 1];
-    const cx = (px + x) / 2;
-    line += ` C${cx.toFixed(1)},${py.toFixed(1)} ${cx.toFixed(1)},${y.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}`;
-  });
-  const area = `${line} L${pts[n - 1][0].toFixed(1)},${h - pad} L${pts[0][0].toFixed(1)},${h - pad} Z`;
-  return { line, area, points: pts };
-}
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(false);
@@ -66,6 +38,8 @@ function useInView<T extends Element>(threshold = 0.2) {
   }, [threshold]);
   return [ref, inView] as const;
 }
+
+const VENTAS = servicios.bento.sistema.valores.map((value, i) => ({ label: `Semana ${i + 1}`, value }));
 
 /* ───────────────────────────── piezas ───────────────────────────── */
 
@@ -175,7 +149,23 @@ function ToolGlyph({ index }: { index: number }) {
   );
 }
 
-/* ───────────────── 1. Catálogos y sistemas (tarjeta ancha) ───────────────── */
+/** Texto de cada camino: qué necesitas, cómo lo resolvemos, precio y enlace. */
+function Camino({ titulo, texto, precio, boton, href }: { titulo: string; texto: string; precio: string; boton: string; href: string }) {
+  return (
+    <>
+      <h3 className="text-v2-h3 text-white">{titulo}</h3>
+      <p className="mt-2 text-fog">{texto}</p>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+        <p className={/\d/.test(precio) ? "font-medium text-lime" : "font-medium text-white"}>{precio}</p>
+        <Link href={href} className="inline-flex h-11 items-center font-medium text-white underline decoration-white/30 underline-offset-4 hover:text-lime">
+          {boton}
+        </Link>
+      </div>
+    </>
+  );
+}
+
+/* ───────────────── 1. Vender productos (tarjeta ancha) ───────────────── */
 
 function FlowCard({ uid, reduced, inView }: { uid: string; reduced: boolean; inView: boolean }) {
   const [pedido, setPedido] = useState(128);
@@ -199,7 +189,6 @@ function FlowCard({ uid, reduced, inView }: { uid: string; reduced: boolean; inV
   const R2 = "M378,120 C412,120 418,134 450,134";
   const glow = `${uid}glow`;
   const rays = `${uid}rays`;
-  const c = servicios.bento;
 
   return (
     <div className="ab-frame ab-frame-hover md:col-span-2">
@@ -291,8 +280,8 @@ function FlowCard({ uid, reduced, inView }: { uid: string; reduced: boolean; inV
             <g transform="translate(12,12)">
               <Mark size={18} />
             </g>
-            <text x="37" y="25.5" fontSize="8" letterSpacing="1" fontWeight="700" fill="#FFFFFF" fontFamily="var(--font-body)">
-              TU CATÁLOGO
+            <text x="37" y="25.5" fontSize="8" fontWeight="500" fill="#FFFFFF" fontFamily="var(--font-body)">
+              Tu catálogo
             </text>
           </g>
 
@@ -304,8 +293,8 @@ function FlowCard({ uid, reduced, inView }: { uid: string; reduced: boolean; inV
                   <rect width="138" height="102" rx="5" fill="#111113" stroke="var(--ab-line-strong)" />
                   {k === 0 && (
                     <>
-                      <text x="10" y="16" fontSize="7" fill="#A1A1AA" fontFamily="ui-monospace,monospace">
-                        {`PEDIDO #${pedido}`}
+                      <text x="10" y="16" fontSize="7" fill="#A1A1AA" fontFamily="var(--font-body)">
+                        {`Pedido #${pedido}`}
                       </text>
                       <g transform="translate(112,8)" fill="none" stroke="#B6FF00" strokeWidth="1.2" strokeLinecap="round">
                         <path d="M1.5 9.5 2.4 7A5 5 0 1 1 4.6 9z" />
@@ -329,29 +318,15 @@ function FlowCard({ uid, reduced, inView }: { uid: string; reduced: boolean; inV
           </g>
         </svg>
 
-        <div className="grid gap-5 px-5 pb-5 sm:grid-cols-2 sm:gap-8 sm:px-6 sm:pb-6">
-          <div>
-            <p className="text-xs font-semibold text-lime">{c.catalogo.etiqueta}</p>
-            <h3 className="mt-1.5 font-display text-v2-h3 font-bold tracking-heading text-white">{c.catalogo.titulo}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-fog">{c.catalogo.texto}</p>
-          </div>
-          <div>
-            <p className="text-xs font-semibold text-fog">{c.sistema.etiqueta}</p>
-            <h3 className="mt-1.5 font-display text-v2-h3 font-bold tracking-heading text-white">{c.sistema.titulo}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-fog">{c.sistema.texto}</p>
-          </div>
-        </div>
-        <div className="border-t border-white/6 px-5 py-3 sm:px-6">
-          <Link href={c.catalogo.href} className="inline-flex h-11 items-center gap-1.5 text-sm font-semibold text-white hover:text-lime">
-            {c.catalogo.boton} <ArrowRight aria-hidden className="h-4 w-4" />
-          </Link>
+        <div className="px-5 pb-5 sm:px-6 sm:pb-6">
+          <Camino {...servicios.bento.tienda} />
         </div>
       </div>
     </div>
   );
 }
 
-/* ───────────────── 2. Páginas que venden: conexiones ───────────────── */
+/* ───────────────── 2. Que te encuentren: conexiones ───────────────── */
 
 function ConnectionsCard({ reduced }: { reduced: boolean }) {
   const [hover, setHover] = useState(-1);
@@ -423,87 +398,28 @@ function ConnectionsCard({ reduced }: { reduced: boolean }) {
               </text>
             </g>
           ))}
-          <text x="150" y="112" textAnchor="middle" fontSize="7" fill="#8E8E96" fontFamily="ui-monospace,monospace">
-            {on >= 0 ? `conectando · ${c.conexiones[on].toLowerCase()}` : "4 conectados"}
+          <text x="150" y="112" textAnchor="middle" fontSize="7" fill="#8E8E96" fontFamily="var(--font-body)">
+            {on >= 0 ? `Conectando ${c.conexiones[on]}` : "4 conectados"}
           </text>
         </svg>
         <div className="mt-auto">
-          <p className="text-xs font-semibold text-lime">{c.etiqueta}</p>
-          <h3 className="mt-1.5 font-display text-v2-h3 font-bold tracking-heading text-white">{c.titulo}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-fog">{c.texto}</p>
-          <Link href={c.href} className="mt-2 inline-flex h-11 items-center gap-1.5 text-sm font-semibold text-white hover:text-lime">
-            {c.boton} <ArrowRight aria-hidden className="h-4 w-4" />
-          </Link>
+          <Camino {...servicios.bento.paginas} />
         </div>
       </div>
     </div>
   );
 }
 
-/* ───────────────── 3. Tus datos: ventas en el panel ───────────────── */
+/* ───────────────── 3. Ordenar tu negocio: datos en el panel ───────────────── */
 
-function DataCard({ uid, reduced }: { uid: string; reduced: boolean }) {
-  const [ref, inView] = useInView<HTMLDivElement>(0.3);
-  const [hover, setHover] = useState(-1);
-  const c = servicios.bento.datos;
-  const W = 300;
-  const H = 130;
-  const vals = c.valores;
-  const { line, area, points } = chartPaths(vals, W, H, 14);
-  const fill = `${uid}area`;
-  const last = points[points.length - 1];
-  const i = hover >= 0 ? hover : points.length - 1;
-  const p = points[i];
-  const pct = Math.round(((vals[i] - vals[0]) / (vals[0] || 1)) * 100);
-  const onMove = (e: PointerEvent<SVGSVGElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - r.left) / r.width) * W;
-    let best = 0;
-    points.forEach((q, k) => {
-      if (Math.abs(q[0] - x) < Math.abs(points[best][0] - x)) best = k;
-    });
-    setHover(best);
-  };
+function DataCard() {
   return (
-    <div className="ab-frame ab-frame-hover" ref={ref} data-in={inView}>
+    <div className="ab-frame ab-frame-hover">
       <Brackets />
       <div className="ab-card">
-        <svg
-          className="ab-diagram ab-chart"
-          viewBox={`0 0 ${W} ${H + 6}`}
-          onPointerMove={onMove}
-          onPointerLeave={() => setHover(-1)}
-          role="img"
-          aria-label="Ejemplo de gráfica de ventas por semana en tu panel"
-        >
-          <defs>
-            <linearGradient id={fill} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#FFFFFF" stopOpacity=".12" />
-              <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <text x="14" y="10" fontSize="7" fill="#8E8E96" fontFamily="ui-monospace,monospace">
-            EJEMPLO · VENTAS POR SEMANA
-          </text>
-          {[0.3, 0.55, 0.8].map((g) => (
-            <line key={g} x1="14" x2={W - 14} y1={H * g} y2={H * g} stroke="var(--ab-line)" />
-          ))}
-          <path d={area} fill={`url(#${fill})`} />
-          <path d={line} fill="none" stroke="#E4E4E7" strokeWidth="1.6" pathLength={1} className="ab-line-draw" />
-          {hover >= 0 && <line x1={p[0]} x2={p[0]} y1="14" y2={H - 14} stroke="#FFFFFF" strokeOpacity=".3" />}
-          {!reduced && hover < 0 && <circle cx={last[0]} cy={last[1]} r="7" fill="#B6FF00" opacity=".25" className="ab-glow" />}
-          <circle cx={p[0]} cy={p[1]} r="3.4" fill="#B6FF00" stroke="#0B0B0D" strokeWidth="1.5" />
-          <g transform={`translate(${clamp(p[0], 40, W - 40)},${p[1] < 34 ? p[1] + 22 : p[1] - 12})`}>
-            <rect x="-30" y="-11" width="60" height="15" rx="3" fill="#B6FF00" />
-            <text x="0" y="-1" textAnchor="middle" fontSize="7.5" fill="#03010B" fontFamily="ui-monospace,monospace">
-              {`sem ${i + 1} ${pct >= 0 ? "+" : ""}${pct}%`}
-            </text>
-          </g>
-        </svg>
+        <ActivityRibbon label="Ejemplo: ventas por semana" unit="ventas" data={VENTAS} />
         <div className="mt-auto">
-          <p className="text-xs font-semibold text-fog">{c.etiqueta}</p>
-          <h3 className="mt-1.5 font-display text-v2-h3 font-bold tracking-heading text-white">{c.titulo}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-fog">{c.texto}</p>
+          <Camino {...servicios.bento.sistema} />
         </div>
       </div>
     </div>
@@ -521,7 +437,7 @@ export default function ServicesBento() {
       <style>{AB_CSS}</style>
       <FlowCard uid={uid} reduced={reduced} inView={inView} />
       <ConnectionsCard reduced={reduced} />
-      <DataCard uid={uid} reduced={reduced} />
+      <DataCard />
     </div>
   );
 }
@@ -541,7 +457,7 @@ const AB_CSS = `
 .ab-frame-hover:hover>.ab-c-bl{transform:translate(-3px,3px)}
 .ab-frame-hover:hover>.ab-c-br{transform:translate(3px,3px)}
 .ab-card{flex:1;display:flex;flex-direction:column;gap:14px;padding:clamp(14px,2vw,22px);background:#0f0f12;border:1px solid rgba(255,255,255,.13);border-radius:18px;overflow:hidden;transition:border-color .3s,box-shadow .35s}
-.ab-card:hover{border-color:var(--ab-line-strong);box-shadow:0 0 0 1px rgba(255,255,255,0.113),0 24px 60px -30px rgba(255,255,255,0.248)}
+.ab-card:hover{border-color:var(--ab-line-strong);box-shadow:0 0 0 1px rgba(255,255,255,0.113)}
 .ab-diagram{width:100%;height:auto;overflow:visible}
 .ab-flow{stroke:var(--ab-line-strong);fill:none;stroke-width:1.2;transition:stroke .3s}
 .ab-flow-on{stroke:#B6FF00}
@@ -557,13 +473,10 @@ const AB_CSS = `
 .ab-tool{cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
 .ab-tool:hover,.ab-tool-on{transform:translateY(-2px)}
 .ab-tool-on rect.ab-node{stroke:#B6FF00}
-.ab-chart{cursor:crosshair}
-.ab-line-draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.4,.1,.2,1)}
-[data-in="true"] .ab-line-draw{stroke-dashoffset:0}
 .ab-glow{animation:ab-pulse 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes ab-dash{to{stroke-dashoffset:-14}}
 @keyframes ab-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.35)}}
 @keyframes ab-sheet-in{from{opacity:0;transform:translate(14px,-10px) rotate(4deg)}to{opacity:1;transform:none}}
 .ab-root :focus-visible{outline:2px solid #B6FF00;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.ab-dash,.ab-presence,.ab-glow,.ab-sheet-new{animation:none}.ab-line-draw{transition:none;stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.ab-dash,.ab-presence,.ab-glow,.ab-sheet-new{animation:none}}
 `;

@@ -15,8 +15,8 @@ export const agenciaV2 = {
   name: site.name,
   alternateName: ["Arata San Web", "Arata San Agencia Digital"],
   description:
-    "Agencia en Bogotá que diseña páginas, catálogos y sistemas para negocios que quieren clientes por internet. Páginas listas en 5 días hábiles desde 400 USD y tiendas por WhatsApp desde 800 USD, con garantía de velocidad de 90 o más en Google.",
-  slogan: "Tu página lista en 5 días. Hecha para vender desde el celular.",
+    "Agencia de diseño web y desarrollo de aplicaciones en Bogotá: páginas web, tiendas virtuales y sistemas a la medida para negocios. Páginas listas en 5 días hábiles desde $ 1.400.000 y tiendas virtuales con pedidos por WhatsApp desde $ 2.800.000, con garantía de velocidad de 90 o más en Google.",
+  slogan: "Páginas web y aplicaciones hechas para tu negocio.",
   url: site.url,
   logo: abs("/icon.svg"),
   image: abs("/og/og-v2.png"),
@@ -24,12 +24,12 @@ export const agenciaV2 = {
   telephone: "+573134011189",
   areaServed: { "@type": "Country", name: "Colombia" },
   address: { "@type": "PostalAddress", addressLocality: "Bogotá", addressRegion: "Bogotá D.C.", addressCountry: "CO" },
-  priceRange: "USD 400+",
+  priceRange: "Desde $ 1.400.000 COP",
   knowsAbout: [
     "Diseño de páginas web",
     "Landing pages",
-    "Catálogos con pedido por WhatsApp",
-    "Sistemas a medida para negocios",
+    "Tiendas virtuales con pedidos por WhatsApp",
+    "Desarrollo de aplicaciones y sistemas a la medida",
     "Diseño mobile-first",
     "Velocidad web (PageSpeed)",
     "SEO y GEO",
@@ -42,12 +42,15 @@ export function servicio({
   descripcion,
   path,
   precioDesde,
+  moneda = "USD",
   tipo,
 }: {
   nombre: string;
   descripcion: string;
   path: string;
   precioDesde?: number;
+  /** COP en las páginas con precio en pesos (D-210). */
+  moneda?: "USD" | "COP";
   tipo: string;
 }) {
   return {
@@ -65,9 +68,9 @@ export function servicio({
           offers: {
             "@type": "Offer",
             url: abs("/agendar"),
-            priceCurrency: "USD",
+            priceCurrency: moneda,
             price: precioDesde,
-            priceSpecification: { "@type": "PriceSpecification", minPrice: precioDesde, priceCurrency: "USD" },
+            priceSpecification: { "@type": "PriceSpecification", minPrice: precioDesde, priceCurrency: moneda },
             availability: "https://schema.org/InStock",
           },
         }

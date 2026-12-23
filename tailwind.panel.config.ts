@@ -22,6 +22,29 @@ const config: Config = {
     ...base.theme,
     extend: {
       ...base.theme?.extend,
+      // D-220: el panel conserva su escala, sus radios y su espaciado; los del sitio cambiaron.
+      borderRadius: {
+        xl: "1.25rem",
+        "2xl": "1.75rem",
+        // v2
+        btn: "10px",
+        frame: "16px",
+        card: "24px",
+        foto: "clamp(28px, 3.4vw, 48px)", // D-219: fotos grandes
+      },
+      letterSpacing: {
+        // v2: títulos enormes y apretados (estilo de referencia 21st.dev)
+        display: "-0.04em",
+        heading: "-0.03em",
+      },
+      fontSize: {
+        // v2: escala mobile-first (360 px → crece con el viewport)
+        // medido: 3 líneas en 360–430 px y 2 en escritorio (regla CLAUDE.md: máx. 3)
+        "v2-hero": ["clamp(1.8rem, 5.8vw, 4.25rem)", { lineHeight: "1" }],
+        "v2-h2": ["clamp(1.9rem, 4.4vw, 3.4rem)", { lineHeight: "1.02" }],
+        "v2-h3": ["clamp(1.25rem, 2vw, 1.5rem)", { lineHeight: "1.15" }],
+        "v2-lead": ["clamp(1.05rem, 1.4vw, 1.25rem)", { lineHeight: "1.55" }],
+      },
       // D-149: colores que cambian con el tema (oscuro/claro) como variables de styles/panel.src.css.
       // `white` también: en claro, text-white / bg-white/5 / border-white/10 pasan a tinta.
       // Fijos: brand (botones), ink y `blanco` (texto sobre morado). `lime` cambia en claro a morado (D-151).

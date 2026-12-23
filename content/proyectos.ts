@@ -105,6 +105,7 @@ const todos: Proyecto[] = [
   },
   {
     slug: "boost-your-menu",
+    oculto: true, // D-218: su sitio está fuera de línea. Al volver: quitar esta línea y la redirección de next.config.mjs
     // Datos de Sergio (9 nov 2026). Pasos: redacción de Claude a partir de su relato, aprobada (D-100)
     ficha: { sector: "Menús digitales para restaurantes", ciudad: "New Jersey, EE. UU.", servicios: "Página que vende (landing)", duracion: "3 días" },
     proceso: [
@@ -266,7 +267,7 @@ export const portafolioPagina = {
   meta: {
     title: "Portafolio · Páginas, catálogos y sistemas reales · Arata San",
     description:
-      "Trabajos reales para negocios reales: Danrodedm, Boost Your Menu, Ipol y Caravana. Mira qué problema resolvió cada proyecto.",
+      "Trabajos reales para negocios reales: Danrodedm, Ipol y Caravana. Mira qué problema resolvió cada proyecto.",
   },
   titulo: "Trabajos reales, negocios reales.",
   texto: "Cada proyecto resolvió un problema concreto de un negocio. Mira cómo.",

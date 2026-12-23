@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, Check, MessageCircle } from "./iconos";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { ArrowLeft, Check } from "./iconos";
 import { agendar as c, calLinks, type TipoAgenda } from "@/content/agendar";
 import { site } from "@/lib/site";
 import { medir } from "@/lib/medir";
 import { cn } from "@/lib/utils";
-import { clasesBoton, FlechaBoton } from "./Button";
+import { clasesBoton } from "./Button";
 import Calendario from "./CalendarioCal";
 import {
   LIMITES,
@@ -25,18 +25,19 @@ import {
   whatsappValido,
 } from "@/lib/formulario";
 
-// Flujo de /agendar (02-arquitectura.md §2): 3 preguntas + datos + calendario.
+// Flujo de /agendar (02-arquitectura.md §2): 2 preguntas + datos + calendario (D-211: sin la de inversión).
 // - Tocar una opción la elige y pasa al siguiente paso (cómodo con el pulgar).
-// - En "auditoría" se pide la URL y se salta la pregunta de inversión (D-036).
+// - En "auditoría" se pide la URL (D-036).
 // - Las respuestas viajan con la cita en las notas de Cal.com (la reunión llega preparada).
 // - Cada paso manda un evento a GA4 y a GTM (lib/medir.ts) para medir dónde se sale la gente.
 // - Cal.com se carga SOLO al llegar al último paso (el script no pesa al abrir la página).
 
-type Paso = "tipo" | "cuando" | "inversion" | "datos" | "calendario";
+type Paso = "tipo" | "cuando" | "datos" | "calendario";
 
 type Datos = { nombre: string; whatsapp: string; correo: string; url: string; autoriza: boolean };
 type Freno = "rapido" | "trampa" | "intentos";
 
+const orden: Paso[] = ["tipo", "cuando", "datos", "calendario"];
 const TIPOS: TipoAgenda[] = ["pagina", "catalogo", "sistema", "auditoria"];
 
 // Medición: a GA4 directo (gtag) y a GTM (dataLayer). Ver lib/medir.ts.
@@ -62,7 +63,6 @@ export default function BookingFlow() {
 
   const [tipo, setTipo] = useState<TipoAgenda | null>(inicial && TIPOS.includes(inicial) ? inicial : null);
   const [cuando, setCuando] = useState<string | null>(null);
-  const [inversion, setInversion] = useState<string | null>(null);
   const [datos, setDatos] = useState<Datos>({ nombre: "", whatsapp: "", correo: "", url: "", autoriza: false });
   const [paso, setPaso] = useState<Paso>("tipo");
   const [errores, setErrores] = useState<Partial<Record<keyof Datos | "opcion", string>>>({});
@@ -74,13 +74,6 @@ export default function BookingFlow() {
   const primerRender = useRef(true);
 
   const auditoria = tipo === "auditoria";
-  const orden: Paso[] = useMemo(
-    () => (auditoria ? ["tipo", "cuando", "datos", "calendario"] : ["tipo", "cuando", "inversion", "datos", "calendario"]),
-    [auditoria]
-  );
-  // Rangos de inversión según el servicio elegido (D-143)
-  const opcionesInversion = tipo && tipo !== "auditoria" ? c.pasos.inversion.opciones[tipo] : [];
-  const menosInversion = tipo ? c.pasos.inversion.menos[tipo] : undefined;
   const idx = orden.indexOf(paso);
   const total = orden.length;
 
@@ -153,7 +146,6 @@ export default function BookingFlow() {
     `Necesito: ${tipoLabel}`,
     auditoria && datos.url ? `Mi página: ${normalizarUrl(datos.url) ?? "-"}` : null,
     `Cuándo empezar: ${cuando ?? "-"}`,
-    !auditoria ? `Inversión: ${inversion ?? "-"}` : null,
     `WhatsApp: ${datos.whatsapp.trim()}`,
     // Constancia de la autorización (Ley 1581: hay que poder probarla, D-099)
     datos.autoriza ? `Autorización de datos: sí, ${new Date().toLocaleString("es-CO", { timeZone: "America/Bogota" })} (hora de Bogotá)` : null,
@@ -167,7 +159,7 @@ export default function BookingFlow() {
       {/* Progreso */}
       <div className="flex items-center justify-between gap-4">
         <p className="text-sm text-fog-dim">
-          Paso <span className="font-semibold text-white">{idx + 1}</span> de {total}
+          Paso <span className="font-medium text-white">{idx + 1}</span> de {total}
         </p>
         {idx > 0 && paso !== "calendario" && (
           <button
@@ -200,8 +192,6 @@ export default function BookingFlow() {
               onElegir={(v) => {
                 const t = v as TipoAgenda;
                 setTipo(t);
-                // Si cambia de servicio, el rango elegido antes puede no existir en el nuevo (D-143)
-                if (t !== "auditoria" && inversion && !c.pasos.inversion.opciones[t].includes(inversion)) setInversion(null);
                 setErrores({});
                 if (t !== "auditoria") window.setTimeout(() => ir("cuando"), 180);
               }}
@@ -239,23 +229,6 @@ export default function BookingFlow() {
               valor={cuando}
               onElegir={(v) => elegir(setCuando, v)}
             />
-          </Pregunta>
-        )}
-
-        {paso === "inversion" && (
-          <Pregunta titulo={c.pasos.inversion.pregunta} tituloRef={tituloRef}>
-            <Opciones
-              opciones={opcionesInversion.map((o) => ({ valor: o, label: o }))}
-              valor={inversion}
-              // "Menos de 800 USD" (catálogo) no avanza solo: primero ve la facilidad de pago (D-041, D-143)
-              onElegir={(v) => elegir(setInversion, v, v !== menosInversion)}
-            />
-            {menosInversion && inversion === menosInversion && (
-              <div className="v2-step mt-5">
-                <p className="rounded-frame border border-white/15 bg-white/[0.04] p-4 text-white">{c.pasos.inversion.notaMenos}</p>
-                <Siguiente onClick={siguiente}>{c.botones.siguiente}</Siguiente>
-              </div>
-            )}
           </Pregunta>
         )}
 
@@ -322,7 +295,7 @@ export default function BookingFlow() {
                 <label
                   htmlFor="campo-autoriza"
                   className={cn(
-                    "flex cursor-pointer gap-3 rounded-frame border p-4 text-sm leading-relaxed text-fog transition-colors",
+                    "flex cursor-pointer gap-3 rounded-frame border p-4 text-sm text-fog transition-colors",
                     errores.autoriza ? "border-[#FF6B8A]/60" : "border-white/8 hover:border-white/16"
                   )}
                 >
@@ -337,7 +310,7 @@ export default function BookingFlow() {
                   />
                   <span>
                     {c.pasos.datos.autorizacion}{" "}
-                    <Link href="/privacidad" target="_blank" className="font-semibold text-white underline decoration-white/30 underline-offset-4 hover:text-lime">
+                    <Link href="/privacidad" target="_blank" className="font-medium text-white underline decoration-white/30 underline-offset-4 hover:text-lime">
                       {c.pasos.datos.autorizacionLink}
                     </Link>
                     .
@@ -358,7 +331,7 @@ export default function BookingFlow() {
                       href={`https://wa.me/${site.phone}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-lime underline underline-offset-4"
+                      className="font-medium text-lime underline underline-offset-4"
                     >
                       {c.freno.whatsapp}
                     </a>
@@ -370,7 +343,6 @@ export default function BookingFlow() {
                 className={cn("group mt-2 w-full", clasesBoton({ size: "lg" }))}
               >
                 {c.botones.elegirHora}
-                <FlechaBoton />
               </button>
             </form>
           </Pregunta>
@@ -423,7 +395,7 @@ function Pregunta({
         id={id}
         ref={tituloRef}
         tabIndex={-1}
-        className="font-display text-[1.6rem] font-bold leading-tight tracking-heading text-white outline-none sm:text-3xl"
+        className="text-v2-h3 text-white outline-none"
       >
         {titulo}
       </h2>
@@ -522,7 +494,6 @@ function Siguiente({ onClick, children }: { onClick: () => void; children: React
       className={cn("group mt-6 w-full sm:w-auto", clasesBoton({ variant: "secondary", size: "lg" }))}
     >
       {children}
-      <FlechaBoton />
     </button>
   );
 }
