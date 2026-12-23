@@ -1,4 +1,5 @@
-// Copy del Inicio — aprobado (D-212) en docs/blueprint/10-estructura-y-textos.md §3C.
+// Copy del Inicio (D-221): enfoque «agencia de diseño web y desarrollo de aplicaciones», pedido por Sergio.
+// Por aprobar en docs/blueprint/10-estructura-y-textos.md §3H (el anterior, D-212, está en §3C).
 // Para cambiar un texto, se cambia aquí (y en ese documento), no en los componentes.
 
 import { site } from "@/lib/site";
@@ -14,9 +15,9 @@ const cop = (n: string) => `$\u00A0${n}`;
 
 /** Título y descripción del Inicio para Google (los lee la página y el panel "Mi sitio"). */
 export const seoInicio = {
-  titulo: "Páginas web y tiendas virtuales en Bogotá | Arata San",
+  titulo: "Agencia de diseño web y desarrollo de aplicaciones en Bogotá | Arata San",
   descripcion:
-    "Hacemos páginas web y tiendas virtuales para negocios que venden por WhatsApp. Listas en 5 días hábiles, en pesos y con garantía. Cotiza por WhatsApp.",
+    "Diseñamos páginas web y tiendas virtuales y desarrollamos aplicaciones a la medida para negocios. Páginas listas en 5 días hábiles, en pesos y con garantía.",
 };
 
 /** Botones de la portada y del menú: los mismos que edita el panel en "Mi sitio" (D-117). */
@@ -28,10 +29,10 @@ export const botonesInicio = {
 
 export const hero = {
   badge: "Tomamos 4 proyectos nuevos al mes",
-  titulo: "Vende por WhatsApp",
-  tituloSigue: "sin mandar foto por foto.",
+  titulo: "Páginas web y aplicaciones",
+  tituloSigue: "hechas para tu negocio.",
   subtitulo:
-    "Te hacemos una tienda o una página conectada a tu WhatsApp. Tus clientes ven todo con precio, arman su pedido y te llega ordenado. Lista en 5 días hábiles.",
+    "Somos una agencia de diseño web y desarrollo de aplicaciones en Bogotá. Diseñamos y programamos la página, la tienda o el sistema que necesitas, hecho primero para el celular.",
   datos: [`Páginas desde ${cop("1.400.000")}`, `Tiendas desde ${cop("2.800.000")}`, "Pagas la mitad al entregar"],
   pruebas: [
     { valor: 5, sufijo: " días", texto: "hábiles para entregar" },
@@ -52,40 +53,40 @@ export const prueba = {
 };
 
 export const problema = {
-  titulo: "¿Tu negocio vive en el chat?",
+  titulo: "¿Te suena alguna de estas?",
   items: [
-    { icono: "fotos", texto: "Mandas foto por foto y respondes «¿precio?» todo el día." },
-    { icono: "pedidos", texto: "Los pedidos se pierden entre audios y mensajes." },
-    { icono: "datos", texto: "No sabes cuánto te queda ni qué se vende." },
     { icono: "google", texto: "Te buscan en Google y no apareces." },
+    { icono: "datos", texto: "Tu página es vieja, se demora en abrir o se ve mal en el celular." },
+    { icono: "fotos", texto: "Vendes por chat mandando foto por foto y respondiendo «¿precio?» todo el día." },
+    { icono: "pedidos", texto: "Llevas pedidos, clientes o inventario en cuadernos y Excel." },
   ],
   cierre: "Todo esto tiene arreglo, y no tarda meses.",
 };
 
-/** «¿Qué necesitas?»: los tres caminos, cada uno con su diagrama (ServicesBento). */
+/** «Lo que hacemos»: los tres servicios, cada uno con su diagrama (ServicesBento). */
 export const servicios = {
-  titulo: "¿Qué necesitas?",
+  titulo: "Lo que hacemos",
   bento: {
     tienda: {
-      titulo: "Vender productos",
-      texto: "Una tienda virtual con carrito, inventario y pedidos al WhatsApp.",
+      titulo: "Tiendas virtuales",
+      texto: "Catálogo con carrito, inventario y pedidos que llegan ordenados a tu WhatsApp.",
       precio: `Desde ${cop("2.800.000")}`,
       boton: "Ver tienda virtual",
       href: "/tienda-virtual",
     },
     paginas: {
-      titulo: "Que te encuentren y te escriban",
-      texto: "Una página web rápida y hecha para el celular.",
+      titulo: "Diseño de páginas web",
+      texto: "Para que te encuentren y te escriban. Rápida y hecha primero para el celular.",
       precio: `Desde ${cop("1.400.000")}`,
       boton: "Ver páginas web",
       href: "/paginas-web",
       conexiones: ["Google", "Google Business", "IA", "WhatsApp"],
     },
     sistema: {
-      titulo: "Ordenar tu negocio",
-      texto: "Reservas, menú digital o registro de clientes, a tu medida.",
+      titulo: "Aplicaciones a la medida",
+      texto: "Reservas, inventario, menú digital o registro de clientes, hechos para cómo trabajas.",
       precio: "Lo cotizamos contigo",
-      boton: "Ver sistemas a la medida",
+      boton: "Ver aplicaciones",
       href: "/sistemas-a-medida",
       // Valores ilustrativos (la gráfica dice "EJEMPLO"): no son datos de un cliente.
       valores: [12, 15, 13, 18, 17, 22, 21, 26, 25, 30, 33, 38],
@@ -114,12 +115,14 @@ export const velocidad = {
 
 /** Por qué nosotros. */
 export const nosotros = {
-  titulo: "Tú vendes. Nosotros la montamos.",
+  titulo: "Un solo equipo diseña, programa y te acompaña",
+  // Escena de ambiente (hecha con IA, sin caras): no se presenta como foto del equipo.
+  foto: { src: "/tarjetas/bosquejo.webp", foco: "50% 40%" },
   items: [
-    { titulo: "Te la hacemos", texto: "No armas nada. Nos mandas tus fotos, textos y precios." },
-    { titulo: "Se ajusta a cómo vendes", texto: "Con local, con bodega o con varias personas en el equipo." },
-    { titulo: "Es tuya", texto: "Tu dominio y tu marca." },
-    { titulo: "Hablas con nosotros", texto: "Una persona del equipo te responde y te enseña a manejarla." },
+    { titulo: "Diseño hecho para ti", texto: "Partimos de tu marca y de cómo vendes. No es una plantilla con tu logo encima." },
+    { titulo: "Lo programamos nosotros", texto: "Quien diseña y quien programa trabajan juntos, así lo que apruebas es lo que recibes." },
+    { titulo: "Queda a tu nombre", texto: "El dominio y la marca son tuyos." },
+    { titulo: "Te enseñamos a manejarlo", texto: "La capacitación va incluida y te responde una persona del equipo." },
   ],
 };
 
@@ -129,8 +132,8 @@ export const pasos = {
     { titulo: "Nos escribes o agendas", texto: "Nos cuentas tu negocio y qué necesitas." },
     { titulo: "Te mandamos la propuesta", texto: "Después de la reunión, en 48 horas: qué incluye, precio y fecha de entrega." },
     { titulo: "Apruebas y arrancamos", texto: "Pagas la mitad y nos mandas tu logo, tus fotos y la información de lo que vendes." },
-    { titulo: "La montamos en 5 días hábiles", texto: "Te la mostramos y hacemos tus ajustes." },
-    { titulo: "La probamos contigo", texto: "El mensaje te llega a tu WhatsApp, te enseñamos a manejarla y pagas la otra mitad." },
+    { titulo: "Diseñamos y programamos", texto: "Página y tienda: 5 días hábiles. Sitio para empresa: 10. Aplicación: el plazo de tu propuesta." },
+    { titulo: "Lo probamos contigo", texto: "Revisas que todo funcione, te enseñamos a manejarlo y pagas la otra mitad." },
   ],
 };
 
@@ -284,7 +287,9 @@ export const faq = {
   titulo: "Preguntas frecuentes",
   subtitulo: "Lo que casi todos nos preguntan antes de empezar.",
   items: [
-    { p: "¿Página o tienda, cuál necesito?", r: "Si vendes productos y la gente te pide precio y fotos, una tienda. Si vendes un servicio o algo que se cierra hablando, una página. Si dudas, escríbenos y te decimos." },
+    { p: "¿Página, tienda o aplicación: cuál necesito?", r: "Si vendes un servicio o algo que se cierra hablando, una página. Si vendes productos y la gente te pide precio y fotos, una tienda. Si quieres ordenar reservas, inventario o clientes, una aplicación. Si dudas, escríbenos y te decimos." },
+    { p: "¿Qué es una aplicación a la medida?", r: "Un sistema hecho para cómo trabaja tu negocio. Se abre en el navegador del celular o del computador, sin instalar nada, y cada persona del equipo entra con su usuario." },
+    { p: "¿Cuánto cuesta?", r: `Las páginas web empiezan en ${cop("1.400.000")}, los sitios para empresa en ${cop("2.450.000")} y las tiendas virtuales en ${cop("2.800.000")}, con IVA incluido. Las aplicaciones se cotizan: en 48 horas después de la reunión tienes el precio y el plazo.` },
     { p: "¿De verdad está en 5 días?", r: "Sí, la página y la tienda: 5 días hábiles desde que apruebas la propuesta y nos mandas tu información. El sitio para empresa toma 10." },
     { p: "¿Qué tengo que tener listo?", r: "Tu logo, tus fotos y la información de tu negocio. Para la tienda, también los nombres y precios de tus primeros 30 productos." },
     { p: "¿Puedo pagar por partes?", r: "Sí: 50 % para arrancar y 50 % cuando te entregamos." },
@@ -295,12 +300,12 @@ export const faq = {
 };
 
 export const ctaFinal = {
-  titulo: "Cuéntanos qué vendes y te decimos qué necesitas.",
+  titulo: "Cuéntanos qué necesitas y te decimos cómo hacerlo.",
   texto: "Tomamos 4 proyectos nuevos al mes, uno por semana.",
 };
 
 export const footer = {
-  frase: "Páginas web y tiendas virtuales para negocios que venden por WhatsApp.",
+  frase: "Agencia de diseño web y desarrollo de aplicaciones en Bogotá.",
   columnas: [
     {
       titulo: "Servicios",
@@ -308,7 +313,7 @@ export const footer = {
         { label: "Tienda virtual", href: "/tienda-virtual" },
         { label: "Páginas web", href: "/paginas-web" },
         { label: "Páginas para empresas", href: "/paginas-web-empresas" },
-        { label: "Sistemas a la medida", href: "/sistemas-a-medida" },
+        { label: "Aplicaciones a la medida", href: "/sistemas-a-medida" },
         { label: "Precios", href: PRECIOS },
       ],
     },
@@ -341,7 +346,7 @@ type Opcion = { label: string; titulo: string; texto: string; href: string; caso
 const tiendaMenu: Opcion = { label: "Tienda virtual", titulo: "Tienda virtual", texto: "Con carrito, inventario y pedidos a tu WhatsApp.", href: "/tienda-virtual", caso: "ipol" };
 const paginaMenu: Opcion = { label: "Páginas web", titulo: "Página para tu negocio", texto: `5 secciones, lista en 5 días. Desde ${cop("1.400.000")}.`, href: "/paginas-web", caso: "danrodedm" };
 const empresaMenu: Opcion = { label: "Empresas", titulo: "Sitio para tu empresa", texto: `Una página por servicio, blog y panel. Desde ${cop("2.450.000")}.`, href: "/paginas-web-empresas", caso: "danrodedm", captura: 1 };
-const sistemaMenu: Opcion = { label: "Sistemas", titulo: "Sistemas a la medida", texto: "Inventario, reservas, menú digital o clientes.", href: "/sistemas-a-medida", caso: "caravana" };
+const sistemaMenu: Opcion = { label: "Aplicaciones", titulo: "Aplicaciones a la medida", texto: "Inventario, reservas, menú digital o clientes.", href: "/sistemas-a-medida", caso: "caravana" };
 
 export const menu = {
   /** Celular: las cuatro tarjetas de servicio. */

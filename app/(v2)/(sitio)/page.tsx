@@ -5,14 +5,14 @@ import PortfolioShowcase from "@/components/v2/PortfolioShowcase";
 import CasosExito from "@/components/v2/CasosExito";
 import PricingSection from "@/components/v2/Pricing";
 import { CtaCard, FaqSection } from "@/components/v2/Closing";
-import { DosBotones, ListaPuntos } from "@/components/v2/Servicio";
+import { DosBotones, PuntosConFoto } from "@/components/v2/Servicio";
 import JsonLd from "@/components/JsonLd";
 import { paginaV2 } from "@/lib/seo";
 import { preguntas } from "@/lib/schema";
 import { faq, INICIO, nosotros } from "@/content/inicio";
 import { textosSitio } from "@/lib/sitio-textos";
 
-// Inicio. Estructura y copy (D-212): docs/blueprint/10-estructura-y-textos.md §3C, en content/inicio.ts. Es el Inicio desde el lanzamiento (D-091).
+// Inicio. Estructura y copy (D-221): docs/blueprint/10-estructura-y-textos.md §3H, en content/inicio.ts. Es el Inicio desde el lanzamiento (D-091).
 // Título/descripción de Google y textos de la portada: editables desde el panel (D-117).
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await textosSitio();
@@ -30,7 +30,7 @@ export default async function InicioV2() {
       <ServicesSection />
       <PortfolioShowcase />
       <CasosExito sinTitulo />
-      <ListaPuntos id="nosotros" {...nosotros} />
+      <PuntosConFoto id="nosotros" {...nosotros} />
       <PricingSection />
       <StepsSection />
       <FaqSection />

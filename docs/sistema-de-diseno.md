@@ -2,7 +2,7 @@
 
 | Estado | Versión | Última actualización | Aprueba |
 |---|---|---|---|
-| Vigente (hasta D-220) | 2.1 | 23 dic 2026 | Sergio |
+| Vigente (hasta D-221) | 2.2 | 23 dic 2026 | Sergio |
 
 **Es la fuente única para todos los productos de Arata San**: el sitio (aratasan.com) y el panel (`panel.aratasan.com`). Todo producto nuevo arranca de aquí. Este documento dice **solo lo que está vigente**; las decisiones reemplazadas están en [`decisiones-archivo.md`](decisiones-archivo.md).
 
@@ -38,8 +38,8 @@ Limpio, premium y hecho a mano (referencia: **Kept**, D-164). **Un solo estilo p
 - Cuadrícula de fondo.
 - Cuadritos con ícono en cada tarjeta.
 - Íconos de Lucide.
-- Vidrio borroso, grano, brillos que recorren los botones y sombras de color.
-- En el sitio (D-220): luces o brillos detrás de títulos, pasos y tarjetas; palabra en cursiva o de otro color en un título; etiqueta en píldora encima del título; punto que titila; tarjeta dentro de tarjeta; `01`, `02`… en listas que no son pasos; flechas en botones y enlaces; cifras inventadas en gráficas de ejemplo.
+- Grano, brillos que recorren los botones y sombras de color. Vidrio borroso solo en lo que flota sobre una foto (D-221).
+- En el sitio (D-220; la única excepción de fondo es la portada del Inicio, §5): luces o brillos detrás de títulos, pasos y tarjetas; palabra en cursiva o de otro color en un título; etiqueta en píldora encima del título; punto que titila; tarjeta dentro de tarjeta; `01`, `02`… en listas que no son pasos; flechas en botones y enlaces; cifras inventadas en gráficas de ejemplo.
 - Naranja.
 
 ---
@@ -60,7 +60,7 @@ Limpio, premium y hecho a mano (referencia: **Kept**, D-164). **Un solo estilo p
 |---|---|---|
 | `noche` | `#020104` | Fondo de página |
 | `canvas` | `#08080A` | Zona de contenido del panel |
-| Tarjeta | `#0F0F12` lisa. Sitio: borde blanco al 10 %. Panel: al 13 % con filo de luz arriba | `.v2-card` (sitio y panel) |
+| Tarjeta | Sitio: blanco translúcido, del 6 % arriba al 2 % abajo, con borde al 10 % (D-221). Panel: `#0F0F12` con borde al 13 % y filo de luz arriba | `.v2-card` (sitio y panel) |
 | `surface-1/2/3` | Sitio `#0B0B0D` · `#121215` · `#19191D`; panel `#0F0F12` · `#16161A` · `#1D1D22` | Menús, ventanas, botón secundario |
 | Texto | Sitio: `white` `#F3F3F5` · `fog` `#ABABB2` · `fog-dim` `#8E8E96`. Panel: `#FFFFFF` · `#B8B8BE` · `#8E8E96` | AA en todos. Grises **neutros**, nunca con tinte morado |
 | Semáforo | ámbar `#FFC76B` · verde `#4ADE80` · rojo `#FF9BB0` | Estados |
@@ -124,7 +124,7 @@ Todas las letras van auto-hospedadas con `next/font/local`. Los campos de formul
 | **Botón secundario** | Píldora de superficie con borde fino: oscura en oscuro, blanca en claro | `variant="secondary"` | `.pn-secundario`, `BotonSecundario` |
 | Botón de texto | Texto subrayado, sin flecha | `variant="ghost"` | enlaces |
 | **Opción elegida** (selector 7/30/90 días, filtros, pestañas, opciones del formulario, interruptor) | **Lima sólido** con texto tinta | `BookingFlow`, cookies | `.pn-pildora-activa`, `Segmentado` |
-| **Tarjeta** | **Lisa** con borde fino | `.v2-card`, `.v2-glass` | `.v2-card` |
+| **Tarjeta** | Sitio: **translúcida**. Panel: **lisa**. Siempre con borde fino | `.v2-card`, `.v2-glass` | `.v2-card` |
 | **Tarjeta destacada** | Sitio: **lima liso** con texto tinta. Panel: degradado lima con brillo. Una o dos por vista | `.v2-destacada` (paquete recomendado, precio de cada servicio) | `.v2-glass` (la cifra principal) |
 | **Píldora / etiqueta** | Oscuro: negra con borde; claro: blanca con borde | `.v2-pildora` («Recomendado») | `.pn-pildora`, `Pill tono="neutro"` |
 | **Estado** (semáforo) | **Ámbar** lo que pide atención (nuevo, por aceptar, por confirmar, en espera, hoy); **verde** lo que va bien (activo, cerrado, ya es cliente); **rojo** solo lo que salió mal (inactivo, tarde, plazo vencido, canceló). Siempre con palabra | — | `Pill` |
@@ -137,6 +137,10 @@ Todas las letras van auto-hospedadas con `next/font/local`. Los campos de formul
 | **Recuadro interno** | Superficie 2 suave con borde fino (formularios dentro de una tarjeta) | — | `.pn-interno` |
 | **Título de sección con número** | Punto (`dato`, o ámbar si hay que atender) + título + número en píldora | — | Interesados |
 | **Cifras grandes** | Panel: **lima** en oscuro, tinta en claro. Sitio: blanco; lima solo en datos cortos | precios, cifras | `.pn-cifra` |
+| **Tabla** | Marco gris `#17171A` de 20 px con franja (título a la izquierda, dato corto a la derecha) y cuerpo negro `#0A0A0C` de 15 px; filas con líneas muy finas; nuestro dato en ficha con borde. En celular cada fila se abre en bloque (D-221) | `.v2-tabla`, `.v2-tabla-franja`, `.v2-tabla-cuerpo`, `.v2-ficha` | — |
+| **Carrusel de tarjetas** | Foto a sangre, pieza de vidrio arriba, título y texto abajo; dos anchos (22 y 36 rem). Se desliza con el dedo o con dos flechas en computador, que aquí sí llevan ícono porque no tienen texto (D-221) | `Tarjetas`, `Carrusel`, `content/tarjetas.ts` | — |
+| **Vidrio** | Oscuro al 50 % con desenfoque de 16 px y borde al 18 %. Solo sobre una foto o una pantalla | `.v2-vidrio` | — |
+| **Fotos** | Un solo estilo: documental, luz cálida, sombras profundas, sin caras, textos ni marcas. Las hechas con IA solo ambientan: nunca se presentan como cliente, equipo o testimonio (D-221) | `public/tarjetas/` | — |
 | Lista | Título y texto separados por **líneas finas**, sin tarjetas ni números (D-220). Los números solo van en pasos | Problema, para quién es, por qué nosotros | — |
 | Pantalla de un trabajo | La captura sola, con esquina de 12 px. Sin marco de tarjeta ni inclinación | `.v2-frame` | — |
 | Íconos | **Phosphor** `light`, solo los que cumplen una función | `components/v2/iconos.tsx` | `components/panel/iconos.tsx` |
@@ -152,7 +156,7 @@ Las piezas que existen en los dos productos están **copiadas, no compartidas**:
 
 | | Sitio | Panel |
 |---|---|---|
-| Fondo | `#020104` liso: sin líneas, haces, luces ni degradados (D-220) | `noche` + `canvas` |
+| Fondo | `#020104` liso (D-220). Única excepción: «Ghost Fibers» en la portada del Inicio (`FondoFibras`), que se carga después de la página (D-221) | `noche` + `canvas` |
 | Luces | No | Brillo lima suave al pie de la barra lateral |
 
 ---
@@ -192,7 +196,7 @@ Las piezas que existen en los dos productos están **copiadas, no compartidas**:
 
 1. **Colores:** copiar los tokens de §2 y, si lleva modo claro, las variables `[data-tema]` de `styles/panel.src.css`.
 2. **Botones:** principal lima con texto tinta (`.pn-primario`) y secundario con borde. Opción elegida en lima sólido.
-3. **Tarjetas:** lisas con borde fino; la destacada, en lima.
+3. **Tarjetas:** con borde fino (translúcidas en el sitio, lisas en el panel); la destacada, en lima.
 4. **Tipografía:** Albert Sans con los seis tamaños de §3.1.
 5. **Íconos:** un `iconos.tsx` con Phosphor `light`, solo los que cumplen una función.
 6. **Revisar contra §1:** un solo estilo por componente y nada de la lista de «no se usa».

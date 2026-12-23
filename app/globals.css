@@ -77,11 +77,64 @@
    Todo lo animado usa solo transform/opacity (compuesto por GPU).
    ────────────────────────────────────────────────────────────────────── */
 @layer components {
-  /* Tarjeta: lisa, sin humo ni filo de luz (D-164, D-220). Nunca una dentro de otra. */
+  /* Tarjeta translúcida (D-221, referencia Obsydiq): blanco muy tenue que se apaga hacia abajo y borde fino.
+     Nunca una dentro de otra. */
   .v2-card {
-    background: #0f0f12;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.022));
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 20px;
+  }
+
+  /* Vidrio (D-221): solo para lo que flota sobre una foto o sobre el fondo animado. */
+  .v2-vidrio {
+    background: rgba(20, 20, 24, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    -webkit-backdrop-filter: blur(16px) saturate(1.25);
+    backdrop-filter: blur(16px) saturate(1.25);
+  }
+
+  /* Tira del carrusel: la primera tarjeta queda alineada con el contenido y la tira llega a los bordes. */
+  .v2-tira {
+    --lado: max(1rem, calc((100vw - 1200px) / 2 + 2rem));
+    padding-inline: var(--lado);
+    scroll-padding-inline: var(--lado);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .v2-tira::-webkit-scrollbar { display: none; }
+  @media (min-width: 640px) and (max-width: 1263px) {
+    .v2-tira { --lado: 1.5rem; }
+  }
+
+  /* Tabla (D-221, referencia de Sergio): marco gris con la franja del título y, adentro, el cuerpo negro. */
+  .v2-tabla {
+    border-radius: 20px;
+    background: #17171a;
+    padding: 5px;
+  }
+  .v2-tabla-franja {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 1rem 0.95rem;
+    color: #f3f3f5;
+    font-weight: 500;
+  }
+  .v2-tabla-franja > :last-child:not(:first-child) { color: #ababb2; font-size: 0.875rem; font-weight: 400; }
+  .v2-tabla-cuerpo {
+    overflow: hidden;
+    border-radius: 15px;
+    background: #0a0a0c;
+  }
+  .v2-ficha {
+    display: inline-block;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.07);
+    padding: 0.15rem 0.6rem;
+    color: #f3f3f5;
   }
 
   /* Destacada (paquete recomendado, precio de cada servicio): LIMA LISO con texto tinta
@@ -231,7 +284,7 @@
   overflow: hidden;
   border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  background: #0f0f12;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.022)); /* D-221 */
 }
 .v2-draw {
   transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;

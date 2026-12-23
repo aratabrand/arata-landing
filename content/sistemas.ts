@@ -2,12 +2,12 @@
 // Copy APROBADO (D-214): docs/blueprint/10-estructura-y-textos.md §3D. Parte del texto ya aprobado de «Tu Negocio en Orden».
 export const sistemas = {
   meta: {
-    title: "Sistemas a la medida para negocios | Arata San",
+    title: "Desarrollo de aplicaciones y sistemas a la medida | Arata San",
     description:
-      "Inventario, pedidos, reservas, menú digital o registro de clientes en un sistema hecho para cómo trabaja tu negocio. Lo cotizamos contigo en 48 horas.",
+      "Desarrollamos aplicaciones para tu negocio: inventario, pedidos, reservas, menú digital o registro de clientes. Te mandamos la propuesta en 48 horas.",
   },
   hero: {
-    etiqueta: "Sistemas a la medida para negocios",
+    etiqueta: "Desarrollo de aplicaciones y sistemas a la medida",
     titulo: "Tu negocio en orden,",
     tituloSigue: "sin cuadernos ni Excel.",
     texto: "Hacemos el sistema que necesitas para cómo trabajas hoy: inventario, pedidos, reservas o clientes, en un solo lugar y desde el celular.",
@@ -17,12 +17,12 @@ export const sistemas = {
   opciones: {
     titulo: "¿Qué quieres ordenar?",
     items: [
-      { titulo: "Inventario y pedidos", texto: "Un solo inventario para tu local y tu tienda en línea, y cada pedido por etapas." },
-      { titulo: "Reservas", texto: "Tus clientes apartan su cita o su mesa solos." },
-      { titulo: "Menú digital", texto: "Tu carta en el celular de tus clientes." },
-      { titulo: "Registro de clientes (CRM)", texto: "Quién te compra, cuándo y qué." },
-      { titulo: "Ventas por mayor", texto: "Pedidos y precios de mayoristas aparte de los del detal." },
-      { titulo: "O lo que tu negocio necesite", texto: "Nos cuentas cómo trabajas y te decimos si se puede y cómo." },
+      { icono: "inventario", titulo: "Inventario y pedidos", texto: "Un solo inventario para tu local y tu tienda en línea, y cada pedido por etapas." },
+      { icono: "reservas", titulo: "Reservas", texto: "Tus clientes apartan su cita o su mesa solos." },
+      { icono: "menu", titulo: "Menú digital", texto: "Tu carta en el celular de tus clientes." },
+      { icono: "clientes", titulo: "Registro de clientes (CRM)", texto: "Quién te compra, cuándo y qué." },
+      { icono: "mayor", titulo: "Ventas por mayor", texto: "Pedidos y precios de mayoristas aparte de los del detal." },
+      { icono: "otros", titulo: "O lo que tu negocio necesite", texto: "Nos cuentas cómo trabajas y te decimos si se puede y cómo." },
     ],
   },
   casos: {

@@ -17,7 +17,7 @@
 | Fondos | Alterna blanco `#FFFFFF` y oscuro `#03010B` | **Solo oscuro**: `#020104` (D-145) |
 | Colores de marca | Morado y lima como acentos | **Lima para actuar, elegir y destacar; morado para datos y gráficas** (D-164) |
 | Tipografía | Funnel Display + Plus Jakarta Sans | **Albert Sans**, una sola letra con dos pesos y seis tamaños (D-220) |
-| Estilo de componentes | Píldora glass, bento, timeline | **Estilo Kept**: un solo estilo por componente, todo lo que se toca es píldora, tarjetas lisas (D-164) |
+| Estilo de componentes | Píldora glass, bento, timeline | **Estilo Kept**: un solo estilo por componente, todo lo que se toca es píldora, tarjetas lisas (D-164), translúcidas desde D-221 |
 | Botón principal | Lima | **Lima con texto tinta** (`.v2-primario`, D-164) |
 | Trabajos | No había portafolio | Video en loop tipo GIF dentro de mockups + animaciones premium |
 
@@ -40,7 +40,7 @@ Todo está en [`docs/sistema-de-diseno.md`](../sistema-de-diseno.md) §1, §2 y 
 | Líneas de fondo | Verticales, continuas en toda la página (`.v2-fondo` en `app/(v2)/layout.tsx`, sin `mask-image`). Nunca cuadrícula |
 | Haces y luces | Haces finos por algunas líneas; luces blancas muy suaves con un **degradado lima tenue que se mueve** (`.v2-glow::after`, 24 s, solo `transform` y `opacity`; quieto con movimiento reducido, D-163). Nunca luces moradas |
 | Íconos | Sin íconos decorativos (números 01, 02… o un punto en su lugar, D-147). Los que cumplen una función, con **Phosphor `light`** (versión SSR) en `components/v2/iconos.tsx` |
-| No se usa | Grano (D-148), vidrio, humo en las tarjetas, tarjetas blancas sobre oscuro, naranja |
+| No se usa | Grano (D-148), vidrio que no flote sobre una foto (D-221), humo en las tarjetas, tarjetas blancas sobre oscuro, naranja |
 
 La regla de `CLAUDE.md` §3 ("sin degradados ni orbes") es para los slides de carruseles; en el sitio se permiten solo estas luces.
 

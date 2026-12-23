@@ -102,27 +102,20 @@ export default async function Caso({ params }: Props) {
           </div>
 
           {/* Datos del cliente (Sector · Ciudad · Servicios · Duración) */}
-          <dl
-            className={cn(
-              "mt-10 grid grid-cols-2 overflow-hidden rounded-card border border-white/8 bg-surface-1",
-              ficha.length === 4 ? "lg:grid-cols-4" : ficha.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2"
-            )}
-          >
-            {ficha.map(([k, val], n) => (
-              <div
-                key={k}
-                className={cn(
-                  "border-white/8 p-5",
-                  n % 2 === 1 && "border-l",
-                  n >= 2 && "border-t lg:border-t-0",
-                  n >= 1 && "lg:border-l"
-                )}
-              >
-                <dt className="text-sm text-fog-dim">{k}</dt>
-                <dd className="mt-1 text-white">{val}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="v2-tabla mt-10">
+            <p className="v2-tabla-franja" aria-hidden>
+              <span>Ficha del proyecto</span>
+              <span>{p.nombre}</span>
+            </p>
+            <dl className="v2-tabla-cuerpo px-4 sm:px-5">
+              {ficha.map(([k, val]) => (
+                <div key={k} className="grid grid-cols-[6.5rem_1fr] items-baseline gap-4 border-t border-white/8 py-4 first:border-t-0 sm:grid-cols-[14rem_1fr]">
+                  <dt className="text-sm text-fog-dim sm:text-base">{k}</dt>
+                  <dd className="text-white">{val}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
 
           <div className="v2-frame mt-10 aspect-[16/10]">
             <ProjectPreview proyecto={p} priority sizes="(min-width: 1200px) 1150px, calc(100vw - 2rem)" />
@@ -234,22 +227,26 @@ export default async function Caso({ params }: Props) {
       {/* Siguiente proyecto */}
       <section aria-label={t.siguiente} className="pb-8">
         <Container>
-          <Link
-            href={`/portafolio/${sig.slug}`}
-            className="group flex items-center justify-between gap-6 rounded-card border border-white/8 bg-surface-1 p-5 transition-colors hover:border-white/16 sm:p-6"
-          >
-            <span>
-              <span className="block text-sm text-fog-dim">{t.siguiente}</span>
-              <span className="mt-1 block text-v2-h3 text-white">{sig.nombre}</span>
-              <span className="mt-1 block text-fog">{sig.frase}</span>
-            </span>
-            <span className="hidden w-40 shrink-0 sm:block">
-              <span className="v2-frame block aspect-[16/10]">
-                <ProjectPreview proyecto={sig} sizes="160px" />
+          {/* Mismo marco de las tablas (D-221): dos casillas, el proyecto que sigue y todo el portafolio */}
+          <div className="v2-tabla">
+            <p className="v2-tabla-franja">
+              <span>{t.siguiente}</span>
+              <Link href="/portafolio" className="transition-colors hover:text-white">
+                Ver todo
+              </Link>
+            </p>
+            <Link href={`/portafolio/${sig.slug}`} className="v2-tabla-cuerpo group flex items-center justify-between gap-6 p-4 transition-colors hover:bg-surface-1 sm:p-5">
+              <span>
+                <span className="block text-v2-h3 text-white">{sig.nombre}</span>
+                <span className="mt-1 block text-fog">{sig.frase}</span>
               </span>
-            </span>
-            <ArrowRight aria-hidden className="h-6 w-6 shrink-0 text-fog transition-transform group-hover:translate-x-1 group-hover:text-lime" />
-          </Link>
+              <span className="w-28 shrink-0 sm:w-44">
+                <span className="v2-frame block aspect-[16/10]">
+                  <ProjectPreview proyecto={sig} sizes="176px" />
+                </span>
+              </span>
+            </Link>
+          </div>
         </Container>
       </section>
 

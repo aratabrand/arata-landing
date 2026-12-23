@@ -2,7 +2,7 @@
 
 | Estado | Versión | Última actualización | Aprueba |
 |---|---|---|---|
-| **Aprobados: estructura y Tienda virtual (D-211), Páginas web e Inicio (D-212), Sistemas (D-214), Empresas (D-215) y las dos guías (D-216).** Sigue el diseño | 0.6 | 22 dic 2026 | Sergio |
+| **Aprobados: estructura y Tienda virtual (D-211), Páginas web e Inicio (D-212), Sistemas (D-214), Empresas (D-215) y las dos guías (D-216).** Por aprobar: texto nuevo del Inicio (§3H, D-221) | 0.7 | 23 dic 2026 | Sergio |
 
 Fases 3 y 4 de `08-plan-seo-y-clientes.md`, con la oferta aprobada en `09-oferta-y-mensaje.md` (D-210). ★ = recomendada · `◻` = falta un dato. Cuando se apruebe cada página, su texto pasa a `03-copy.md` y su estructura a `02-arquitectura.md`. El sitio no cambia todavía.
 
@@ -22,7 +22,7 @@ Fases 3 y 4 de `08-plan-seo-y-clientes.md`, con la oferta aprobada en `09-oferta
 
 **Orden:** Tienda virtual → Páginas web → Inicio → Sistemas → Empresas → Guías. `/sistemas-a-medida` sale **a la vez** que la redirección de `/catalogos-y-sistemas`, para no dejar sin página ese servicio.
 
-**Menú:** Tienda virtual · Páginas web · Sistemas · Portafolio · Precios · botón «Cotizar por WhatsApp». «Empresas» va dentro de Páginas web.
+**Menú:** Tienda virtual · Páginas web · Aplicaciones (antes «Sistemas», D-221) · Portafolio · Precios · botón «Cotizar por WhatsApp». «Empresas» va dentro de Páginas web.
 
 No hay volumen de búsquedas (Sergio, 22 dic): las direcciones salen de cómo titulan las páginas que ya aparecen en Google. A los 2 o 3 meses de publicar, Search Console dice con qué palabras nos muestran y se ajustan **títulos y textos**, no direcciones.
 
@@ -269,7 +269,7 @@ No hay volumen de búsquedas (Sergio, 22 dic): las direcciones salen de cómo ti
 
 ---
 
-## 3C. Textos del Inicio — aprobados (D-212)
+## 3C. Textos del Inicio — aprobados (D-212), los reemplaza §3H cuando se apruebe
 
 **En Google:** «Páginas web y tiendas virtuales en Bogotá | Arata San» · «Hacemos páginas web y tiendas virtuales para negocios que venden por WhatsApp. Listas en 5 días hábiles, en pesos y con garantía. Cotiza por WhatsApp.»
 
@@ -598,6 +598,33 @@ Vistas en resultados de búsqueda; la red de la sesión no deja abrir las págin
 
 ---
 
+## 3H. Textos nuevos del Inicio — POR APROBAR (D-221)
+
+Enfoque: agencia de diseño web y desarrollo de aplicaciones. Ya está puesto en la vista previa con ★. Fuente: `content/inicio.ts`.
+
+**En Google:** «Agencia de diseño web y desarrollo de aplicaciones en Bogotá | Arata San». Descripción: «Diseñamos páginas web y tiendas virtuales y desarrollamos aplicaciones a la medida para negocios. Páginas listas en 5 días hábiles, en pesos y con garantía.»
+
+**Título:**
+
+- ★ A. «Páginas web y aplicaciones hechas para tu negocio.»
+- B. «Diseñamos tu página web y desarrollamos tu aplicación.»
+- C. «Agencia de diseño web y desarrollo de aplicaciones en Bogotá.»
+
+**Párrafo:** «Somos una agencia de diseño web y desarrollo de aplicaciones en Bogotá. Diseñamos y programamos la página, la tienda o el sistema que necesitas, hecho primero para el celular.»
+
+| Sección | Título | Qué dice |
+|---|---|---|
+| Problema | ¿Te suena alguna de estas? | No apareces en Google · página vieja o lenta · vendes foto por foto · cuadernos y Excel |
+| Servicios | Lo que hacemos | Tiendas virtuales · Diseño de páginas web · Aplicaciones a la medida |
+| Nosotros | Un solo equipo diseña, programa y te acompaña | Diseño hecho para ti · Lo programamos nosotros · Queda a tu nombre · Te enseñamos a manejarlo |
+| Paso 4 | Diseñamos y programamos | Página y tienda: 5 días hábiles. Sitio para empresa: 10. Aplicación: el plazo de tu propuesta |
+| Preguntas | Tres nuevas | ¿Página, tienda o aplicación: cuál necesito? · ¿Qué es una aplicación a la medida? · ¿Cuánto cuesta? |
+| Cierre | Cuéntanos qué necesitas y te decimos cómo hacerlo. | Botones de siempre |
+
+◻ Falta confirmar si también se hacen apps para App Store y Play Store. Hoy el texto dice que la aplicación se abre en el navegador, sin instalar nada.
+
+---
+
 ## 4. Lo que cambia por dentro al construir
 
 - Redirección permanente de `/catalogos-y-sistemas`; menú, pie, sitemap, `llms.txt`, datos estructurados (precio en pesos) e imagen para compartir, en el mismo cambio.
@@ -611,7 +638,7 @@ No va en la lista de lo que incluye la tienda ni en el precio desde $ 2.800.000.
 
 ## 6. Para aprobar
 
-Todos los textos están aprobados. Falta que Sergio vea el diseño de cada página antes de publicarla y confirmar en su fuente los precios de terceros de las guías.
+Falta aprobar el texto nuevo del Inicio (§3H); los demás están aprobados. Falta que Sergio vea el diseño de cada página antes de publicarla y confirmar en su fuente los precios de terceros de las guías.
 
 **Ya aprobado (D-211):** páginas y menú (§1), textos de la tienda (§3) con título A, y quitar la pregunta de inversión de `/agendar`.
 **Sigue:** el diseño (fase 5, pendientes en `08-plan-seo-y-clientes.md` §9). Tienda virtual y Sistemas se publican juntas.

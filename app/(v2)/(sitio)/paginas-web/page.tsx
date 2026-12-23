@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { StepsSection } from "@/components/v2/HomeSections";
 import { CtaCard, FaqSection } from "@/components/v2/Closing";
-import IncludesBento from "@/components/v2/IncludesBento";
+import Tarjetas from "@/components/v2/Tarjetas";
 import { Comparacion, DosBotones, DosTrabajos, HeroServicio, PrecioServicio } from "@/components/v2/Servicio";
 import { AddonCallout, CasesSection, ForWhoSection } from "@/components/v2/ServiceSections";
 import JsonLd from "@/components/JsonLd";
@@ -35,12 +35,7 @@ export default function PaginasWeb() {
         <DosTrabajos slugs={c.hero.casos} />
       </HeroServicio>
       <ForWhoSection {...c.paraQuien} />
-      <IncludesBento
-        id="incluye"
-        {...c.incluye}
-        // 8 puntos en 4 columnas: los dos primeros ocupan media fila y la grilla queda completa
-        celdas={{ secciones: { clase: "sm:col-span-2", alto: "h-36" } }}
-      />
+      <Tarjetas servicio="paginas" {...c.incluye} />
       <AddonCallout {...c.panel} />
       <Comparacion {...c.comparacion} />
       <CasesSection {...c.casos} />

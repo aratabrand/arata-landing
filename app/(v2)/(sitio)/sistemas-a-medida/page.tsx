@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { StepsSection } from "@/components/v2/HomeSections";
 import { CtaCard, FaqSection } from "@/components/v2/Closing";
-import { DosBotones, DosTrabajos, HeroServicio, ListaPuntos } from "@/components/v2/Servicio";
+import { DosBotones, DosTrabajos, HeroServicio } from "@/components/v2/Servicio";
+import Tarjetas from "@/components/v2/Tarjetas";
 import { CasesSection } from "@/components/v2/ServiceSections";
 import JsonLd from "@/components/JsonLd";
 import { INICIO } from "@/content/inicio";
@@ -25,15 +26,15 @@ export default function SistemasAMedida() {
     <>
       <JsonLd
         data={[
-          servicio({ nombre: "Tu Negocio en Orden", tipo: "Sistemas a la medida para negocios", descripcion: c.meta.description, path: PATH }),
+          servicio({ nombre: "Tu Negocio en Orden", tipo: "Desarrollo de aplicaciones y sistemas a la medida", descripcion: c.meta.description, path: PATH }),
           preguntas(c.faq.items),
-          migas([{ nombre: "Inicio", path: INICIO }, { nombre: "Sistemas a la medida", path: PATH }]),
+          migas([{ nombre: "Inicio", path: INICIO }, { nombre: "Aplicaciones a la medida", path: PATH }]),
         ]}
       />
       <HeroServicio {...c.hero} pagina="sistemas" tipo="sistema">
         <DosTrabajos slugs={c.hero.casos} />
       </HeroServicio>
-      <ListaPuntos {...c.opciones} />
+      <Tarjetas id="opciones" servicio="sistemas" {...c.opciones} />
       <CasesSection {...c.casos} />
       <StepsSection id="proceso" {...c.proceso} />
       <FaqSection titulo={c.faq.titulo} subtitulo="" items={c.faq.items} />

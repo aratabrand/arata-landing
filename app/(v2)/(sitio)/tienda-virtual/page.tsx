@@ -3,7 +3,7 @@ import { ProblemSection, StepsSection } from "@/components/v2/HomeSections";
 import { CtaCard, FaqSection } from "@/components/v2/Closing";
 import { Comparacion, DosBotones, HeroServicio, PrecioServicio, TiendaYPedido } from "@/components/v2/Servicio";
 import CasosExito from "@/components/v2/CasosExito";
-import IncludesBento from "@/components/v2/IncludesBento";
+import Tarjetas from "@/components/v2/Tarjetas";
 import JsonLd from "@/components/JsonLd";
 import { INICIO } from "@/content/inicio";
 import { PRECIO_TIENDA, tienda as c } from "@/content/tienda";
@@ -35,17 +35,7 @@ export default function TiendaVirtual() {
         <TiendaYPedido slug="ipol" pedido={c.hero.pedido} />
       </HeroServicio>
       <ProblemSection id="problema-tienda" titulo={c.problema.titulo} cierre="" items={c.problema.items} />
-      <IncludesBento
-        id="incluye"
-        titulo={c.incluye.titulo}
-        items={c.incluye.items}
-        // 11 puntos en 4 columnas: estos tres ocupan dos y la grilla queda completa
-        celdas={{
-          productos: { clase: "lg:col-span-2", alto: "my-auto h-28 max-h-36" },
-          kit: { clase: "lg:col-span-2", alto: "my-auto h-28 max-h-36" },
-          ajustes: { clase: "sm:col-span-2", alto: "my-auto h-28 max-h-36" },
-        }}
-      />
+      <Tarjetas servicio="tienda" {...c.incluye} />
       <Comparacion {...c.comparacion} />
       <CasosExito id="casos" servicio="catalogo" textos={c.casos} />
       <StepsSection id="proceso" {...c.proceso} />

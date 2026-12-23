@@ -1,6 +1,7 @@
 import CountUp from "@/components/CountUp";
 import { TiltedGridHero } from "@/components/ui/tilted-grid-hero";
 import BotonWhatsapp from "./BotonWhatsapp";
+import FondoFibras from "./FondoFibras";
 import { Button } from "./Button";
 import { Container } from "./primitives";
 import { DatosClave } from "./Servicio";
@@ -16,6 +17,7 @@ export default function Hero({ textos = textosBase.portada }: { textos?: TextosS
   const imagenes = capturasIntercaladas();
   return (
     <section className="relative isolate overflow-hidden pt-28 sm:pt-32">
+      <FondoFibras />
       <Container className="relative text-center">
         <h1 className="mx-auto max-w-6xl text-v2-hero text-white">
           {textos.titulo}{textos.tituloSigue && <> <span className="lg:block">{textos.tituloSigue}</span></>}

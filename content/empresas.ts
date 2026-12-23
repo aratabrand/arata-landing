@@ -121,7 +121,7 @@ export const empresas = {
       {
         p: "¿Pueden hacer algo más grande, con inventario o reservas?",
         r: "Sí, eso es un sistema a la medida y lo cotizamos contigo.",
-        enlace: { texto: "Ver sistemas a la medida", href: "/sistemas-a-medida" },
+        enlace: { texto: "Ver aplicaciones a la medida", href: "/sistemas-a-medida" },
       },
     ],
   },

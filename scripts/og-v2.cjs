@@ -66,9 +66,9 @@ const piezas = [
   {
     nombre: "og-v2",
     html: conCaptura({
-      etiqueta: "Páginas web y tiendas virtuales",
-      titulo: "Vende por WhatsApp",
-      sigue: "sin mandar foto por foto.",
+      etiqueta: "Agencia de diseño web y desarrollo de aplicaciones",
+      titulo: "Páginas web y aplicaciones",
+      sigue: "hechas para tu negocio.",
       pie: "<b>Desde $ 1.400.000</b>",
       img: captura("caravana"),
       img2: captura("ipol"),
@@ -121,7 +121,7 @@ const piezas = [
   {
     nombre: "og-sistemas-a-medida",
     html: conCaptura({
-      etiqueta: "Sistemas a la medida",
+      etiqueta: "Aplicaciones y sistemas a la medida",
       titulo: "Tu negocio en orden,",
       sigue: "sin cuadernos ni Excel.",
       pie: "Inventario · Pedidos · Reservas · Clientes",

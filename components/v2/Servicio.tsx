@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import BotonWhatsapp from "./BotonWhatsapp";
 import { Button } from "./Button";
@@ -100,7 +101,7 @@ export function TiendaYPedido({ slug, pedido }: { slug: string; pedido: Pedido }
       <div className="v2-frame aspect-[16/10]">
         <ProjectPreview proyecto={porSlug(slug)} priority sizes="(min-width: 1024px) 540px, 92vw" />
       </div>
-      <figure className="absolute bottom-0 right-3 w-[16.5rem] rounded-frame border border-white/15 bg-surface-2 p-4 text-left shadow-2xl sm:right-6 sm:w-[19rem]">
+      <figure className="absolute bottom-0 right-3 w-[16.5rem] v2-vidrio rounded-frame p-4 text-left shadow-2xl sm:right-6 sm:w-[19rem]">
         <div className="flex items-center gap-2.5">
           <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-lime text-ink">
             <MessageCircle className="h-5 w-5" />
@@ -177,49 +178,45 @@ export function Comparacion({
 
         {/* Una sola tabla: en celular cada fila se abre en bloque, con el nombre de la opción al lado del dato */}
         <Reveal className="mt-10">
-          <div className="v2-card overflow-hidden">
-            <table className="block w-full text-left sm:table sm:table-fixed">
-              <caption className="sr-only">{titulo}</caption>
-              <thead className="sr-only sm:not-sr-only sm:table-header-group">
-                <tr>
-                  <th scope="col" className="w-[19%] p-5">
-                    <span className="sr-only">Qué comparar</span>
-                  </th>
-                  {columnas.map((c, i) => (
-                    <th
-                      key={c}
-                      scope="col"
-                      className={cn("p-5 text-base font-medium", i === nuestra ? "bg-lime/[0.07] text-lime" : "text-white")}
-                    >
-                      {c}
+          <div className="v2-tabla">
+            <p className="v2-tabla-franja" aria-hidden>
+              <span>Comparación</span>
+              <span>{filas.length} diferencias</span>
+            </p>
+            <div className="v2-tabla-cuerpo">
+              <table className="block w-full text-left sm:table sm:table-fixed">
+                <caption className="sr-only">{titulo}</caption>
+                <thead className="sr-only sm:not-sr-only sm:table-header-group">
+                  <tr className="text-sm text-fog">
+                    <th scope="col" className="w-[24%] px-5 py-4 font-medium">
+                      Qué cambia
                     </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="block sm:table-row-group">
-                {filas.map((f) => (
-                  <tr key={f.que} className="block border-t border-white/8 px-2.5 py-4 first:border-t-0 sm:table-row sm:p-0 sm:first:border-t">
-                    <th scope="row" className="block px-2.5 pb-2 text-sm font-medium text-white sm:table-cell sm:border-t sm:border-white/8 sm:p-5 sm:align-top sm:font-medium sm:text-fog">
-                      {f.que}
-                    </th>
-                    {f.valores.map((v, i) => (
-                      <td
-                        key={i}
-                        className={cn(
-                          "grid grid-cols-[9.4rem_1fr] gap-2 rounded-[10px] px-2.5 py-2 sm:table-cell sm:rounded-none sm:border-t sm:border-white/8 sm:p-5 sm:align-top",
-                          i === nuestra ? "bg-lime/[0.07] font-medium text-white" : "text-fog"
-                        )}
-                      >
-                        <span aria-hidden className={cn("whitespace-nowrap text-sm font-normal sm:hidden", i === nuestra ? "text-lime" : "text-fog-dim")}>
-                          {columnas[i]}
-                        </span>
-                        {v}
-                      </td>
+                    {columnas.map((c, i) => (
+                      <th key={c} scope="col" className={cn("px-5 py-4 font-medium", i === nuestra && "text-lime")}>
+                        {c}
+                      </th>
                     ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="block sm:table-row-group">
+                  {filas.map((f) => (
+                    <tr key={f.que} className="block border-t border-white/8 px-4 py-5 first:border-t-0 sm:table-row sm:p-0 sm:first:border-t">
+                      <th scope="row" className="block pb-2.5 font-medium text-white sm:table-cell sm:px-5 sm:py-5 sm:align-top">
+                        {f.que}
+                      </th>
+                      {f.valores.map((v, i) => (
+                        <td key={i} className="grid grid-cols-[9.4rem_1fr] items-baseline gap-2 py-1.5 text-fog sm:table-cell sm:px-5 sm:py-5 sm:align-top">
+                          <span aria-hidden className={cn("whitespace-nowrap text-sm sm:hidden", i === nuestra ? "text-lime" : "text-fog-dim")}>
+                            {columnas[i]}
+                          </span>
+                          {i === nuestra ? <span className="v2-ficha w-fit">{v}</span> : <span>{v}</span>}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
           {nota && <p className="mt-4 text-sm text-fog-dim">{nota}</p>}
         </Reveal>
@@ -270,21 +267,28 @@ export function PrecioServicio({
   );
 }
 
-/* ── Lista de puntos a dos columnas: sistemas y «por qué nosotros» del Inicio ──────────────────────────────────── */
+/* ── Por qué nosotros (Inicio): foto a la izquierda y los puntos con líneas finas ─────────────────────────── */
 
-export function ListaPuntos({ id = "opciones", titulo, items }: { id?: string; titulo: string; items: { titulo: string; texto: string }[] }) {
+export function PuntosConFoto({ id, titulo, texto, foto, items }: { id: string; titulo: string; texto?: string; foto: { src: string; foco?: string }; items: { titulo: string; texto: string }[] }) {
   return (
     <section aria-labelledby={id} className="py-20 sm:py-28">
-      <Container>
-        <SectionHeader id={id} title={titulo} />
-        <ul className="mt-10 grid gap-x-10 sm:grid-cols-2">
-          {items.map((it, i) => (
-            <Reveal as="li" key={it.titulo} delay={(i % 2) * 70} className="border-t border-white/10 py-6">
-              <h3 className="text-v2-h3 text-white">{it.titulo}</h3>
-              <p className="mt-1.5 max-w-md text-fog">{it.texto}</p>
-            </Reveal>
-          ))}
-        </ul>
+      <Container className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <Reveal className="relative aspect-[4/5] overflow-hidden rounded-foto max-lg:aspect-[4/3]">
+          {/* Escena de ambiente, sin personas identificables: no es una foto del equipo */}
+          <Image src={foto.src} alt="" fill sizes="(min-width: 1024px) 500px, 92vw" className="object-cover" style={{ objectPosition: foto.foco }} />
+        </Reveal>
+        <div>
+          <h2 id={id} className="text-v2-h2 text-white">{titulo}</h2>
+          {texto && <p className="mt-4 max-w-lg text-v2-lead text-fog">{texto}</p>}
+          <ul className="mt-8 border-t border-white/12">
+            {items.map((it) => (
+              <li key={it.titulo} className="border-b border-white/12 py-5">
+                <h3 className="text-v2-h3 text-white">{it.titulo}</h3>
+                <p className="mt-1.5 max-w-lg text-fog">{it.texto}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Container>
     </section>
   );
