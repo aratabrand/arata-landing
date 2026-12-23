@@ -1,13 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { HandCoins, Landmark, PiggyBank, Scale, Target, TrendingUp } from "../iconos";
 import type { DatosFinanzas } from "@/lib/panel/finanzas/tipos";
 import { EMPRESA } from "@/lib/panel/finanzas/tipos";
 import { participacionHistorica, proyectar, resumenFinanzas } from "@/lib/panel/finanzas/calculo";
 import { numero, pesos, pesosCorto, porcentaje } from "@/lib/panel/formato";
 import { Anillo, BarrasVerticales } from "../graficos";
-import { PanelHeader, PanelPage, Pill, Tarjeta } from "../ui";
+import { PanelHeader, PanelPage, Pill, TablaPanel, Tarjeta } from "../ui";
 import { Segmentado } from "../Resumen";
 import { AvisoAcceso, COLOR_EMPRESA, colorPersona } from "./comun";
 import ProyectosFin from "./ProyectosFin";
@@ -58,7 +57,7 @@ export default function Finanzas({ datos, hoy }: { datos: DatosFinanzas; hoy: st
               aria-selected={vista === v.valor}
               onClick={() => setVista(v.valor)}
               className={cn(
-                "h-9 whitespace-nowrap rounded-full border px-3.5 text-sm font-semibold transition-colors",
+                "h-9 whitespace-nowrap rounded-full border px-3.5 text-sm font-medium transition-colors",
                 vista === v.valor ? "pn-pildora-activa" : "border-transparent text-fog-dim hover:text-white"
               )}
             >
@@ -119,16 +118,16 @@ function ResumenFin({ datos, hoy, irA }: { datos: DatosFinanzas; hoy: string; ir
 
       <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:gap-4 xl:grid-cols-4">
         {[
-          { k: "Ventas (proyectos cerrados)", v: pesos(r.ingresos), n: `${pesos(porCobrar)} en proyectos abiertos`, icon: TrendingUp, glass: true },
-          { k: "Gastos de proyectos", v: pesos(r.gastosProyectos), n: r.ingresos ? `${porcentaje(r.promedio.gastosPct, 0)} de las ventas` : "—", icon: HandCoins },
-          { k: "Ganancia", v: pesos(r.ganancia), n: `margen ${porcentaje(r.margenPct, 0)}`, icon: Scale },
-          { k: "Fondos de Arata", v: pesos(todo.fondos), n: `${pesos(todo.disponible)} disponibles para invertir`, icon: PiggyBank },
+          { k: "Ventas (proyectos cerrados)", v: pesos(r.ingresos), n: `${pesos(porCobrar)} en proyectos abiertos`, glass: true },
+          { k: "Gastos de proyectos", v: pesos(r.gastosProyectos), n: r.ingresos ? `${porcentaje(r.promedio.gastosPct, 0)} de las ventas` : "—" },
+          { k: "Ganancia", v: pesos(r.ganancia), n: `margen ${porcentaje(r.margenPct, 0)}` },
+          { k: "Fondos de Arata", v: pesos(todo.fondos), n: `${pesos(todo.disponible)} disponibles para invertir` },
         ].map((k) => (
           <article key={k.k} className={cn("v2-card p-4 sm:p-5", k.glass && "v2-glass")}>
             <div className="flex items-center gap-3">
               <p className="text-xs font-medium text-fog sm:text-sm">{k.k}</p>
             </div>
-            <p className="mt-4 font-display text-[clamp(1.35rem,2.4vw,1.85rem)] font-bold leading-none tracking-heading pn-cifra">{k.v}</p>
+            <p className="mt-4 text-v2-cifra pn-cifra">{k.v}</p>
             <p className="mt-2 text-xs text-fog-dim">{k.n}</p>
           </article>
         ))}
@@ -147,14 +146,14 @@ function ResumenFin({ datos, hoy, irA }: { datos: DatosFinanzas; hoy: string; ir
                       {f.nombre}
                       {esYo && <Pill>Tú</Pill>}
                     </span>
-                    <span className="font-display font-bold text-white">{pesos(f.total)}</span>
+                    <span className="font-medium text-white">{pesos(f.total)}</span>
                   </div>
                   <div className="flex h-2.5 overflow-hidden rounded-full bg-white/6" aria-hidden>
                     <div className="h-full" style={{ width: `${(Math.max(0, f.parteIgual) / maxFila) * 100}%`, background: f.color }} />
                     <div className="h-full opacity-50" style={{ width: `${(Math.max(0, f.porDias) / maxFila) * 100}%`, background: f.color }} />
                   </div>
                   {f.id !== EMPRESA && (
-                    <p className="mt-1 text-[0.72rem] text-fog-dim">
+                    <p className="mt-1 text-xs text-fog-dim">
                       Parte igual {pesos(f.parteIgual)} · Días {pesos(f.porDias)} ({numero(f.dias)} {f.dias === 1 ? "día" : "días"})
                     </p>
                   )}
@@ -194,8 +193,8 @@ function ResumenFin({ datos, hoy, irA }: { datos: DatosFinanzas; hoy: string; ir
               { k: "Disponible para invertir", v: todo.disponible, fuerte: true, lima: true },
             ].map((x) => (
               <div key={x.k} className="flex justify-between gap-3">
-                <dt className={cn(x.fuerte ? "font-semibold text-white" : "text-fog")}>{x.k}</dt>
-                <dd className={cn("tabular-nums", x.lima ? "font-display font-bold text-dato" : x.fuerte ? "font-display font-bold text-white" : "text-fog")}>{pesos(x.v)}</dd>
+                <dt className={cn(x.fuerte ? "font-medium text-white" : "text-fog")}>{x.k}</dt>
+                <dd className={cn("tabular-nums", x.lima ? "font-medium text-dato" : x.fuerte ? "font-medium text-white" : "text-fog")}>{pesos(x.v)}</dd>
               </div>
             ))}
           </dl>
@@ -217,8 +216,8 @@ function ResumenFin({ datos, hoy, irA }: { datos: DatosFinanzas; hoy: string; ir
                 <p className="text-sm text-fog">Con los días que se trabajan por proyecto a la empresa no le queda nada. Revisa los días o el valor del día.</p>
               ) : (
                 <>
-                  <p className="font-display text-3xl font-bold leading-none pn-cifra">
-                    {eq.equilibrio} {eq.equilibrio === 1 ? "proyecto" : "proyectos"} <span className="text-base font-semibold text-fog">al mes</span>
+                  <p className="text-v2-cifra pn-cifra">
+                    {eq.equilibrio} {eq.equilibrio === 1 ? "proyecto" : "proyectos"} <span className="text-base font-medium text-fog">al mes</span>
                   </p>
                   <p className="mt-2 text-sm text-fog">
                     Gastos fijos: <strong className="text-white">{pesos(todo.fijosMes)}</strong> al mes. Cada proyecto promedio ({pesosCorto(todo.promedio.valor || 2_000_000)}) le deja a Arata{" "}
@@ -226,8 +225,8 @@ function ResumenFin({ datos, hoy, irA }: { datos: DatosFinanzas; hoy: string; ir
                   </p>
                 </>
               )}
-              <button type="button" onClick={() => irA("proyeccion")} className="mt-3 text-sm font-semibold text-fog hover:text-white">
-                Hacer una proyección →
+              <button type="button" onClick={() => irA("proyeccion")} className="mt-3 text-sm font-medium text-fog hover:text-white">
+                Hacer una proyección
               </button>
             </div>
           </div>
@@ -235,7 +234,7 @@ function ResumenFin({ datos, hoy, irA }: { datos: DatosFinanzas; hoy: string; ir
       </div>
 
       <p className="flex items-center justify-center gap-2 pb-2 text-center text-xs text-fog-dim">
-        <Landmark aria-hidden className="h-3.5 w-3.5" /> Valores en pesos colombianos. Solo cuentan los proyectos cerrados.
+        Valores en pesos colombianos. Solo cuentan los proyectos cerrados.
       </p>
     </div>
   );
@@ -263,9 +262,9 @@ function ProyeccionFin({ datos }: { datos: DatosFinanzas }) {
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-5">
           <label className="block">
             <span className="mb-1.5 flex justify-between text-xs font-medium text-fog">
-              Proyectos al mes <strong className="font-display text-base text-white">{proyectosMes}</strong>
+              Proyectos al mes <strong className="text-white">{proyectosMes}</strong>
             </span>
-            <input type="range" min={0} max={12} value={proyectosMes} onChange={(e) => setProyectosMes(Number(e.target.value))} className="w-full accent-[#B6FF00]" />
+            <input type="range" min={0} max={12} value={proyectosMes} onChange={(e) => setProyectosMes(Number(e.target.value))} className="w-full pn-deslizador" />
           </label>
           <label className="block">
             <span className="mb-1.5 block text-xs font-medium text-fog">Valor promedio por proyecto</span>
@@ -275,13 +274,13 @@ function ProyeccionFin({ datos }: { datos: DatosFinanzas }) {
             <span className="mb-1.5 flex justify-between text-xs font-medium text-fog">
               Gastos por proyecto <strong className="text-white">{gastosPct} %</strong>
             </span>
-            <input type="range" min={0} max={80} value={gastosPct} onChange={(e) => setGastosPct(Number(e.target.value))} className="w-full accent-[#7D53FF]" />
+            <input type="range" min={0} max={80} value={gastosPct} onChange={(e) => setGastosPct(Number(e.target.value))} className="w-full pn-deslizador" />
           </label>
           <label className="block">
             <span className="mb-1.5 flex justify-between text-xs font-medium text-fog">
               Días trabajados por proyecto <strong className="text-white">{String(dias).replace(".", ",")}</strong>
             </span>
-            <input type="range" min={0} max={30} step={0.5} value={dias} onChange={(e) => setDias(Number(e.target.value))} className="w-full accent-[#7D53FF]" />
+            <input type="range" min={0} max={30} step={0.5} value={dias} onChange={(e) => setDias(Number(e.target.value))} className="w-full pn-deslizador" />
           </label>
           <label className="block">
             <span className="mb-1.5 block text-xs font-medium text-fog">Meta de inversión de Arata</span>
@@ -295,15 +294,15 @@ function ProyeccionFin({ datos }: { datos: DatosFinanzas }) {
 
       <div className="grid gap-4 xl:grid-cols-[1.3fr_1fr]">
         <Tarjeta titulo={`Con ${proyectosMes} ${proyectosMes === 1 ? "proyecto" : "proyectos"} al mes`}>
-          <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3">
             {[
               { k: "Ventas", v: p.ingresos },
               { k: "Gastos", v: p.gastos },
               { k: "Ganancia", v: p.ganancia },
             ].map((x) => (
-              <div key={x.k} className="rounded-frame border border-white/6 bg-surface-2/60 p-3">
-                <dt className="text-[0.72rem] text-fog-dim">{x.k}</dt>
-                <dd className="mt-1 font-display text-lg font-bold text-white">{pesosCorto(x.v)}</dd>
+              <div key={x.k}>
+                <dt className="text-xs text-fog-dim">{x.k}</dt>
+                <dd className="mt-1 text-v2-h3 text-white">{pesosCorto(x.v)}</dd>
               </div>
             ))}
           </dl>
@@ -316,8 +315,8 @@ function ProyeccionFin({ datos }: { datos: DatosFinanzas }) {
                   {x.persona.id === datos.miPersonaId && <Pill>Tú</Pill>}
                 </span>
                 <span className="text-right">
-                  <span className="block font-display font-bold text-white">{pesos(x.total)}</span>
-                  <span className="block text-[0.7rem] text-fog-dim">parte igual {pesosCorto(x.parteIgual)} · días {pesosCorto(x.porDias)}</span>
+                  <span className="block font-medium text-white">{pesos(x.total)}</span>
+                  <span className="block text-xs text-fog-dim">parte igual {pesosCorto(x.parteIgual)} · días {pesosCorto(x.porDias)}</span>
                 </span>
               </li>
             ))}
@@ -326,8 +325,8 @@ function ProyeccionFin({ datos }: { datos: DatosFinanzas }) {
                 <span className="h-2.5 w-2.5 rounded-full bg-lime" /> Arata San (empresa)
               </span>
               <span className="text-right">
-                <span className="block font-display font-bold text-white">{pesos(p.empresa)}</span>
-                <span className={cn("block text-[0.7rem]", p.empresaNeta >= 0 ? "text-dato" : "text-alerta")}>
+                <span className="block font-medium text-white">{pesos(p.empresa)}</span>
+                <span className={cn("block text-xs", p.empresaNeta >= 0 ? "text-dato" : "text-alerta")}>
                   {p.empresaNeta >= 0 ? "le quedan" : "le faltan"} {pesos(Math.abs(p.empresaNeta))} después de gastos fijos
                 </span>
               </span>
@@ -343,7 +342,7 @@ function ProyeccionFin({ datos }: { datos: DatosFinanzas }) {
               <p className="text-sm text-fog">Con estos valores a la empresa no le queda nada por proyecto.</p>
             ) : (
               <p className="text-sm text-fog">
-                Se necesitan <strong className="font-display text-2xl text-dato">{p.equilibrio}</strong> proyectos al mes para cubrir {pesos(todo.fijosMes)} de gastos fijos.
+                Se necesitan <strong className="text-v2-cifra text-dato">{p.equilibrio}</strong> proyectos al mes para cubrir {pesos(todo.fijosMes)} de gastos fijos.
                 {proyectosMes >= (p.equilibrio ?? 0) ? " Con este ritmo ya se cubren." : ` Faltan ${(p.equilibrio ?? 0) - proyectosMes} al mes.`}
               </p>
             )}
@@ -357,7 +356,7 @@ function ProyeccionFin({ datos }: { datos: DatosFinanzas }) {
                 "Con este ritmo la empresa no ahorra: no se llega a la meta."
               ) : (
                 <>
-                  Con este ritmo se llega a {pesos(meta)} en <strong className="font-display text-xl text-dato">{mesesMeta}</strong> {mesesMeta === 1 ? "mes" : "meses"}.
+                  Con este ritmo se llega a {pesos(meta)} en <strong className="text-dato">{mesesMeta}</strong> {mesesMeta === 1 ? "mes" : "meses"}.
                 </>
               )}
             </p>
@@ -365,8 +364,8 @@ function ProyeccionFin({ datos }: { datos: DatosFinanzas }) {
         </div>
       </div>
 
-      <Tarjeta titulo="¿Cuántos proyectos necesitamos?" bajada="Resultado por mes según la cantidad de proyectos">
-        <div className="overflow-x-auto">
+      <TablaPanel titulo="¿Cuántos proyectos necesitamos?" bajada="Resultado por mes según la cantidad de proyectos">
+        <div>
           <table className="w-full min-w-[560px] text-left text-sm">
             <thead>
               <tr className="border-b border-white/8 text-xs text-fog-dim">
@@ -381,7 +380,7 @@ function ProyeccionFin({ datos }: { datos: DatosFinanzas }) {
             <tbody>
               {filas.map((f) => (
                 <tr key={f.n} className={cn("border-b border-white/6 last:border-0", f.n === proyectosMes && "bg-white/[0.05]")}>
-                  <td className="py-2.5 pr-3 font-display font-bold text-white">
+                  <td className="py-2.5 pr-3 font-medium text-white">
                     {f.n}
                     {p.equilibrio !== null && f.n === p.equilibrio && <Pill tono="lima" className="ml-2">equilibrio</Pill>}
                   </td>
@@ -389,13 +388,13 @@ function ProyeccionFin({ datos }: { datos: DatosFinanzas }) {
                   {f.porPersona.map((x) => (
                     <td key={x.persona.id} className="py-2.5 pr-3 text-right tabular-nums text-white">{pesosCorto(x.total)}</td>
                   ))}
-                  <td className={cn("py-2.5 text-right tabular-nums font-semibold", f.empresaNeta >= 0 ? "text-dato" : "text-alerta")}>{pesosCorto(f.empresaNeta)}</td>
+                  <td className={cn("py-2.5 text-right tabular-nums font-medium", f.empresaNeta >= 0 ? "text-dato" : "text-alerta")}>{pesosCorto(f.empresaNeta)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      </Tarjeta>
+      </TablaPanel>
     </div>
   );
 }

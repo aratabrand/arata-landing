@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { ExternalLink, History, MapPin, MessageCircle, Phone, Plus, Search, Trash2 } from "./iconos";
+import { Search } from "./iconos";
 import type { ClienteAgencia, DatosClientes } from "@/lib/panel/clientes/datos";
 import type { EventoHistorial } from "@/lib/panel/historial";
 import { fechaCorta, numero, pesos } from "@/lib/panel/formato";
@@ -93,7 +93,7 @@ export default function ClientesAgencia({ datos, vistaInicial = "clientes" }: { 
         accion={
           datos.puedeEditar && vista !== "prospectos" ? (
             <BotonPrincipal type="button" onClick={() => setCreando(true)} className="inline-flex items-center gap-2">
-              <Plus aria-hidden className="h-4 w-4" /> Agregar cliente
+              Agregar cliente
             </BotonPrincipal>
           ) : undefined
         }
@@ -104,7 +104,7 @@ export default function ClientesAgencia({ datos, vistaInicial = "clientes" }: { 
         etiqueta="Ver"
         opciones={[
           { valor: "prospectos" as const, label: `Prospectos (${datos.prospectos.length})` },
-          { valor: "interesados" as const, label: pendientes > 0 ? `Interesados · ${pendientes} por atender` : "Interesados" },
+          { valor: "interesados" as const, label: pendientes > 0 ? `Interesados · ${pendientes}` : "Interesados" },
           { valor: "clientes" as const, label: `Clientes (${datos.clientes.length})` },
         ]}
         valor={vista}
@@ -138,7 +138,7 @@ export default function ClientesAgencia({ datos, vistaInicial = "clientes" }: { 
         ].map((s) => (
           <div key={s.k} className="v2-card p-4 sm:p-5">
             <p className="text-xs text-fog">{s.k}</p>
-            <p className="mt-2 truncate font-display text-[clamp(1.2rem,2.2vw,1.6rem)] font-bold leading-none pn-cifra">{s.v}</p>
+            <p className="mt-2 truncate text-v2-cifra pn-cifra">{s.v}</p>
           </div>
         ))}
       </div>
@@ -160,7 +160,7 @@ export default function ClientesAgencia({ datos, vistaInicial = "clientes" }: { 
                 type="button"
                 aria-pressed={filtro === f.v}
                 onClick={() => setFiltro(f.v)}
-                className={cn("h-9 rounded-full border px-3.5 text-xs font-semibold", filtro === f.v ? "pn-pildora-activa" : "pn-pildora hover:text-white")}
+                className={cn("h-9 rounded-full border px-3.5 text-xs font-medium", filtro === f.v ? "pn-pildora-activa" : "pn-pildora hover:text-white")}
               >
                 {f.l}
               </button>
@@ -190,7 +190,7 @@ export default function ClientesAgencia({ datos, vistaInicial = "clientes" }: { 
               return (
                 <li key={c.id}>
                   <button type="button" onClick={() => setAbierto(c.id)} className="flex w-full flex-wrap items-center gap-x-4 gap-y-2 py-3.5 text-left hover:bg-surface-2/40">
-                    <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/[0.08] font-display text-sm font-bold text-fog">
+                    <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-sm font-medium text-fog">
                       {titulo(c).slice(0, 1).toUpperCase()}
                     </span>
                     <span className="min-w-0 flex-1 basis-48">
@@ -205,12 +205,12 @@ export default function ClientesAgencia({ datos, vistaInicial = "clientes" }: { 
                     </span>
                     <span className="grid grid-cols-2 gap-4 text-right text-sm sm:w-72">
                       <span className="min-w-0">
-                        <span className="block text-[0.68rem] text-fog-dim">Último servicio</span>
+                        <span className="block text-xs text-fog-dim">Último servicio</span>
                         <span className="block truncate text-fog">{ultimo?.servicio ?? "—"}</span>
                       </span>
                       <span>
-                        <span className="block text-[0.68rem] text-fog-dim">Ha comprado</span>
-                        <span className="font-display font-bold text-white">{pesos(comprado(c))}</span>
+                        <span className="block text-xs text-fog-dim">Ha comprado</span>
+                        <span className="font-medium text-white">{pesos(comprado(c))}</span>
                       </span>
                     </span>
                   </button>
@@ -226,7 +226,7 @@ export default function ClientesAgencia({ datos, vistaInicial = "clientes" }: { 
       {confirmando && (
         <Hoja titulo={`Confirmar a ${confirmando.nombre}`} onClose={() => setConfirmando(null)}>
           <div className="mb-4 rounded-frame border border-lime/30 bg-lime/[0.05] p-3 text-sm text-fog">
-            <p className="font-semibold text-white">La reunión salió bien</p>
+            <p className="font-medium text-white">La reunión salió bien</p>
             <p className="mt-1">
               Revisa los datos y guarda: se crea el cliente y este interesado queda como cliente.
               {confirmando.necesita ? ` Pidió: ${confirmando.necesita.toLowerCase()}.` : ""} Reunión: {cuandoTexto(confirmando.inicio)}.
@@ -282,27 +282,27 @@ function Ficha({ c, datos, puedeEditar, puedeBorrar, onBorrado }: { c: ClienteAg
           { k: "Ha comprado", v: pesos(comprado(c)) },
           { k: "Cliente desde", v: fechaCorta(c.creado) },
         ].map((x) => (
-          <div key={x.k} className="rounded-frame border border-white/8 bg-surface-1 p-3">
-            <dt className="text-[0.7rem] text-fog-dim">{x.k}</dt>
-            <dd className="mt-1 truncate font-display text-sm font-bold text-white">{x.v}</dd>
+          <div key={x.k} className="pn-interno p-3">
+            <dt className="text-xs text-fog-dim">{x.k}</dt>
+            <dd className="mt-1 truncate text-sm font-medium text-white">{x.v}</dd>
           </div>
         ))}
       </dl>
 
-      <a href={wa(c)} target="_blank" rel="noopener noreferrer" className="flex h-11 w-full items-center justify-center gap-2 rounded-full pn-primario text-sm font-semibold">
-        <MessageCircle aria-hidden className="h-4 w-4" /> Escribirle por WhatsApp
+      <a href={wa(c)} target="_blank" rel="noopener noreferrer" className="flex h-11 w-full items-center justify-center gap-2 rounded-full pn-primario text-sm font-medium">
+        Escribirle por WhatsApp
       </a>
 
       <section>
-        <h3 className="mb-2 text-sm font-semibold text-white">Datos</h3>
+        <h3 className="mb-2 text-sm font-medium text-white">Datos</h3>
         <ul className="space-y-2 text-sm text-fog">
           <li className="text-white">{c.nombre}{c.empresa && <span className="text-fog"> · {c.empresa}</span>}</li>
-          <li className="flex items-center gap-2"><Phone aria-hidden className="h-4 w-4 text-fog" />{mascaraCelular(c.telefono, c.pais)}</li>
-          <li className="flex items-center gap-2"><MapPin aria-hidden className="h-4 w-4 text-fog" />{[c.ciudad, c.paisNombre].filter(Boolean).join(", ")}</li>
+          <li className="flex items-center gap-2">{mascaraCelular(c.telefono, c.pais)}</li>
+          <li className="flex items-center gap-2">{[c.ciudad, c.paisNombre].filter(Boolean).join(", ")}</li>
           {c.sitioWeb && (
             <li>
               <a href={c.sitioWeb} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-white">
-                <ExternalLink aria-hidden className="h-4 w-4 text-fog" /> {c.sitioWeb.replace(/^https:\/\//, "")}
+                {c.sitioWeb.replace(/^https:\/\//, "")}
               </a>
             </li>
           )}
@@ -311,29 +311,29 @@ function Ficha({ c, datos, puedeEditar, puedeBorrar, onBorrado }: { c: ClienteAg
       </section>
 
       <section>
-        <h3 className="mb-2 text-sm font-semibold text-white">De dónde llegó</h3>
+        <h3 className="mb-2 text-sm font-medium text-white">De dónde llegó</h3>
         <p className="text-sm text-fog">
-          {c.origen ? <strong className="font-semibold text-white">{c.origen}</strong> : "Sin registrar"}
+          {c.origen ? <strong className="font-medium text-white">{c.origen}</strong> : "Sin registrar"}
           {c.origenDetalle && <> — {c.origenDetalle}</>}
         </p>
       </section>
 
       <section>
-        <h3 className="mb-2 text-sm font-semibold text-white">Servicios y proyectos</h3>
+        <h3 className="mb-2 text-sm font-medium text-white">Servicios y proyectos</h3>
         {c.proyectos.length === 0 ? (
           <p className="text-sm text-fog-dim">Todavía no tiene proyectos. Se crean en Finanzas → Proyectos.</p>
         ) : (
-          <ul className="divide-y divide-white/6 rounded-frame border border-white/8 bg-surface-1">
+          <ul className="divide-y divide-white/6 pn-interno">
             {c.proyectos.map((p) => (
               <li key={p.id} className="flex items-center gap-3 px-3 py-2.5">
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm text-white">{p.servicio ?? p.nombre}</span>
-                  <span className="block truncate text-[0.7rem] text-fog-dim">
+                  <span className="block truncate text-xs text-fog-dim">
                     {p.nombre} · {p.fechaCierre ? `cerró ${fechaCorta(p.fechaCierre)}` : `desde ${fechaCorta(p.creado)}`}
                   </span>
                 </span>
                 <Pill tono={estadoP[p.estado].t}>{estadoP[p.estado].l}</Pill>
-                <span className="shrink-0 font-display text-sm font-bold text-white">{pesos(p.valor)}</span>
+                <span className="shrink-0 text-sm font-medium text-white">{pesos(p.valor)}</span>
               </li>
             ))}
           </ul>
@@ -342,14 +342,14 @@ function Ficha({ c, datos, puedeEditar, puedeBorrar, onBorrado }: { c: ClienteAg
 
       {c.notas && (
         <section>
-          <h3 className="mb-2 text-sm font-semibold text-white">Notas</h3>
+          <h3 className="mb-2 text-sm font-medium text-white">Notas</h3>
           <p className="whitespace-pre-line text-sm text-fog">{c.notas}</p>
         </section>
       )}
 
       <section>
-        <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-white">
-          <History aria-hidden className="h-4 w-4 text-fog" /> Historial
+        <h3 className="mb-2 flex items-center gap-2 text-sm font-medium text-white">
+          Historial
         </h3>
         {historial === null ? <p className="text-sm text-fog-dim">Cargando…</p> : <Historial eventos={historial} vacio="Sin cambios registrados todavía." />}
       </section>
@@ -363,7 +363,7 @@ function Ficha({ c, datos, puedeEditar, puedeBorrar, onBorrado }: { c: ClienteAg
               className="text-alerta"
               onClick={() => window.confirm(`¿Borrar a ${titulo(c)} para siempre? No se puede deshacer y queda en el historial quién lo borró.`) && acc.correr(() => borrarCliente(c.id), onBorrado)}
             >
-              <Trash2 aria-hidden className="h-4 w-4" /> Borrar
+              Borrar
             </BotonSecundario>
           )}
         </div>

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { AlarmClock, Bell, BellOff, BellRing, CalendarClock, Smartphone } from "./iconos";
 import type { EventoHistorial } from "@/lib/panel/historial";
 import type { TipoAlerta } from "@/lib/panel/alertas";
 import { guardarSuscripcion, marcarNotificacionesVistas, probarAviso, quitarSuscripcion } from "@/app/(panel)/panel/(app)/notificaciones/acciones";
@@ -61,7 +60,7 @@ export default function Notificaciones({
 
       <AvisosDispositivo push={push} demo={demo} />
 
-      <Tarjeta titulo="Alertas de entrega" bajada="2 días antes, el día de entrega y si va tarde" accion={<CalendarClock aria-hidden className="h-4 w-4 text-fog" />}>
+      <Tarjeta titulo="Alertas de entrega" bajada="2 días antes, el día de entrega y si va tarde">
         {alertas.length === 0 ? (
           <p className="text-sm text-fog">Ningún proyecto está por vencer ni va tarde.</p>
         ) : (
@@ -75,7 +74,6 @@ export default function Notificaciones({
                     a.tipo === "tarde" ? "border-alerta/40 bg-alerta/5" : a.tipo === "hoy" ? "border-ambar/40 bg-ambar/5" : "pn-interno"
                   )}
                 >
-                  <AlarmClock aria-hidden className={cn("h-4 w-4 shrink-0", a.tipo === "tarde" ? "text-alerta" : a.tipo === "hoy" ? "text-ambar" : "text-fog")} />
                   <span className="min-w-0 flex-1 text-sm text-white">{a.texto}</span>
                   <Pill tono={a.tipo === "tarde" ? "alerta" : a.tipo === "hoy" ? "ambar" : "neutro"}>{a.tipo === "tarde" ? "Va tarde" : a.tipo === "hoy" ? "Hoy" : "Por vencer"}</Pill>
                 </Link>
@@ -288,7 +286,7 @@ function AvisosDispositivo({ push, demo }: { push: { activo: boolean; clave: str
 
   const titulo = estado === "encendido" ? "Avisos activados en este dispositivo" : "Avisos al celular y al computador";
   return (
-    <Tarjeta titulo={titulo} bajada="Vencimientos (8 a. m.) y cambios clave: cierres, valores, gastos, días y borrados" accion={estado === "encendido" ? <BellRing aria-hidden className="h-4 w-4 text-dato" /> : <Bell aria-hidden className="h-4 w-4 text-fog" />}>
+    <Tarjeta titulo={titulo} bajada="Vencimientos (8 a. m.) y cambios clave: cierres, valores, gastos, días y borrados">
       {demo ? (
         <p className="text-sm text-fog">Disponible con el panel conectado.</p>
       ) : !push.activo ? (
@@ -297,7 +295,6 @@ function AvisosDispositivo({ push, demo }: { push: { activo: boolean; clave: str
         <p className="text-sm text-fog-dim">Revisando este dispositivo…</p>
       ) : estado === "iphone-instalar" ? (
         <div className="flex items-start gap-3 text-sm text-fog">
-          <Smartphone aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-fog" />
           <p>
             En iPhone los avisos solo llegan si el panel está instalado: toca <strong className="text-white">Compartir</strong> → <strong className="text-white">Agregar a inicio</strong>, abre el panel desde ese ícono y vuelve aquí a activarlos.
           </p>
@@ -306,23 +303,22 @@ function AvisosDispositivo({ push, demo }: { push: { activo: boolean; clave: str
         <p className="text-sm text-fog">Este navegador no recibe avisos. Usa Chrome, Edge, Firefox o Safari actualizados.</p>
       ) : estado === "bloqueado" ? (
         <div className="flex items-start gap-3 text-sm text-fog">
-          <BellOff aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-alerta" />
           <p>Los avisos están bloqueados para este sitio. Actívalos en la configuración del navegador (ícono del candado junto a la dirección → Notificaciones → Permitir) y recarga.</p>
         </div>
       ) : (
         <div className="space-y-3">
           <div className="flex flex-wrap gap-2">
             {estado === "apagado" ? (
-              <button type="button" onClick={activar} disabled={acc.pendiente} className="inline-flex h-11 items-center gap-2 rounded-full pn-primario px-5 text-sm font-semibold disabled:opacity-50">
-                <BellRing aria-hidden className="h-4 w-4" /> {acc.pendiente ? "Activando…" : "Activar avisos aquí"}
+              <button type="button" onClick={activar} disabled={acc.pendiente} className="inline-flex h-11 items-center gap-2 rounded-full pn-primario px-5 text-sm font-medium disabled:opacity-50">
+                {acc.pendiente ? "Activando…" : "Activar avisos aquí"}
               </button>
             ) : (
               <>
                 <BotonSecundario type="button" disabled={acc.pendiente} onClick={() => acc.correr(async () => { const r = await probarAviso(); if (r.ok) setProbado(true); return r; })} className="h-11">
-                  <Bell aria-hidden className="h-4 w-4" /> Mandar aviso de prueba
+                  Mandar aviso de prueba
                 </BotonSecundario>
                 <BotonSecundario type="button" disabled={acc.pendiente} onClick={apagar} className="h-11">
-                  <BellOff aria-hidden className="h-4 w-4" /> Apagar en este dispositivo
+                  Apagar en este dispositivo
                 </BotonSecundario>
               </>
             )}

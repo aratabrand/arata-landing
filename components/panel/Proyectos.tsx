@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState, type DragEvent, type FormEvent } from "react";
-import { Calendar, Check, ChevronLeft, ChevronRight, Plus, RotateCcw, Trash2 } from "./iconos";
+import { Check, ChevronLeft, ChevronRight, Plus, Trash2 } from "./iconos";
 import type { FaseProyecto, Prioridad, Proyecto } from "@/content/panel/tipos";
 import { fechaCorta } from "@/lib/panel/formato";
 import { nuevoId, useGuardado } from "@/lib/panel/guardado";
@@ -70,9 +70,9 @@ export default function Proyectos({ iniciales, hoy }: { iniciales: Proyecto[]; h
           <button
             type="button"
             onClick={() => setCreando("por-hacer")}
-            className="inline-flex h-11 items-center gap-2 rounded-full pn-primario px-5 text-sm font-semibold"
+            className="inline-flex h-11 items-center gap-2 rounded-full pn-primario px-5 text-sm font-medium"
           >
-            <Plus aria-hidden className="h-4 w-4" /> Nuevo proyecto
+            Nuevo proyecto
           </button>
         }
       />
@@ -81,14 +81,14 @@ export default function Proyectos({ iniciales, hoy }: { iniciales: Proyecto[]; h
       <div className="grid gap-3 sm:gap-4 lg:grid-cols-[1fr_1fr_1.4fr]">
         <div className="v2-card p-4 sm:p-5">
           <p className="text-xs text-fog">Avance de todas las tareas</p>
-          <p className="mt-2 font-display text-[1.75rem] font-bold leading-none pn-cifra">{resumen.pct} %</p>
+          <p className="mt-2 text-v2-cifra pn-cifra">{resumen.pct} %</p>
           <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/6">
             <div className={cn("h-full origin-left rounded-full transition-transform duration-700", resumen.pct >= 100 ? "bg-lime" : "bg-serie")} style={{ transform: `scaleX(${resumen.pct / 100})` }} />
           </div>
         </div>
         <div className="v2-card p-4 sm:p-5">
           <p className="text-xs text-fog">Proyectos en curso</p>
-          <p className="mt-2 font-display text-[1.75rem] font-bold leading-none pn-cifra">{resumen.activos}</p>
+          <p className="mt-2 text-v2-cifra pn-cifra">{resumen.activos}</p>
           <div className="mt-3 flex gap-1" aria-hidden>
             {fases.map((f) => (
               <span key={f.valor} className="h-2 flex-1 rounded-full" style={{ background: f.color, opacity: lista.some((p) => p.fase === f.valor) ? 1 : 0.15 }} />
@@ -96,7 +96,7 @@ export default function Proyectos({ iniciales, hoy }: { iniciales: Proyecto[]; h
           </div>
         </div>
         <div className="v2-card p-4 sm:p-5">
-          <p className="text-xs font-semibold text-fog">Te toca a ti</p>
+          <p className="text-xs font-medium text-fog">Te toca a ti</p>
           {resumen.teToca.length ? (
             <ul className="mt-2 space-y-1.5">
               {resumen.teToca.map((p) => (
@@ -126,7 +126,7 @@ export default function Proyectos({ iniciales, hoy }: { iniciales: Proyecto[]; h
               aria-selected={faseMovil === f.valor}
               onClick={() => setFaseMovil(f.valor)}
               className={cn(
-                "flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-xs font-semibold",
+                "flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-xs font-medium",
                 faseMovil === f.valor ? "pn-pildora-activa" : "pn-pildora hover:text-white"
               )}
             >
@@ -160,7 +160,7 @@ export default function Proyectos({ iniciales, hoy }: { iniciales: Proyecto[]; h
                 onDrop={(e) => soltar(e, f.valor)}
               >
                 <header className="mb-3 flex items-center justify-between px-1">
-                  <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
+                  <h2 className="flex items-center gap-2 text-sm font-medium text-white">
                     <span className="h-2 w-2 rounded-full" style={{ background: f.color }} />
                     {f.label}
                     <span className="text-xs font-normal text-fog-dim">{items.length}</span>
@@ -213,7 +213,7 @@ export default function Proyectos({ iniciales, hoy }: { iniciales: Proyecto[]; h
 
       <div className="flex justify-end text-xs text-fog-dim">
         <button type="button" onClick={restablecer} className="inline-flex items-center gap-1.5 hover:text-white">
-          <RotateCcw aria-hidden className="h-3.5 w-3.5" /> Volver a los datos de ejemplo
+          Volver a los datos de ejemplo
         </button>
       </div>
 
@@ -284,15 +284,14 @@ function TarjetaProyecto({
           <Pill tono={pr.tono}>{pr.label}</Pill>
           <Pill tono={p.responsable === "Tu equipo" ? "morado" : "neutro"}>{p.responsable}</Pill>
         </div>
-        <h3 className="text-sm font-semibold leading-snug text-white">{p.titulo}</h3>
+        <h3 className="text-sm font-medium leading-snug text-white">{p.titulo}</h3>
         <p className="mt-1 line-clamp-2 text-xs text-fog-dim">{p.descripcion}</p>
       </button>
 
       <div className="mt-3">
-        <div className="mb-1 flex justify-between text-[0.7rem] text-fog-dim">
+        <div className="mb-1 flex justify-between text-xs text-fog-dim">
           <span>{hechas}/{p.tareas.length} tareas</span>
           <span className={cn("inline-flex items-center gap-1", vencido && "text-alerta")}>
-            <Calendar aria-hidden className="h-3 w-3" />
             {vencido ? "Venció " : ""}{fechaCorta(p.fechaLimite)}
           </span>
         </div>
@@ -362,7 +361,7 @@ function DetalleProyecto({ p, onChange, onDelete }: { p: Proyecto; onChange: (c:
                 role="checkbox"
                 aria-checked={t.hecha}
                 onClick={() => onChange({ tareas: p.tareas.map((x) => (x.id === t.id ? { ...x, hecha: !x.hecha } : x)) })}
-                className="flex min-h-11 flex-1 items-center gap-3 rounded-btn border border-white/8 bg-surface-1 px-3 text-left text-sm"
+                className="flex min-h-11 flex-1 items-center gap-3 py-2 text-left text-sm"
               >
                 <span className={cn("flex h-5 w-5 shrink-0 items-center justify-center rounded-md border", t.hecha ? "border-lime bg-lime text-ink" : "border-white/20")}>
                   {t.hecha && <Check aria-hidden className="h-3.5 w-3.5" strokeWidth={3} />}
@@ -383,7 +382,7 @@ function DetalleProyecto({ p, onChange, onDelete }: { p: Proyecto; onChange: (c:
         <form onSubmit={agregar} className="mt-2 flex gap-2">
           <label className="sr-only" htmlFor="nueva-tarea">Nueva tarea</label>
           <input id="nueva-tarea" value={nueva} onChange={(e) => setNueva(e.target.value)} placeholder="Agregar una tarea" maxLength={120} className="pn-input" />
-          <button type="submit" className="h-11 shrink-0 rounded-full pn-secundario px-4 text-sm font-semibold text-white hover:border-white/20">
+          <button type="submit" className="h-11 shrink-0 rounded-full pn-secundario px-4 text-sm font-medium text-white hover:border-white/20">
             Agregar
           </button>
         </form>
@@ -394,7 +393,7 @@ function DetalleProyecto({ p, onChange, onDelete }: { p: Proyecto; onChange: (c:
         onClick={() => window.confirm(`¿Borrar "${p.titulo}"?`) && onDelete()}
         className="inline-flex items-center gap-2 text-sm text-alerta hover:text-white"
       >
-        <Trash2 aria-hidden className="h-4 w-4" /> Borrar proyecto
+        Borrar proyecto
       </button>
     </div>
   );
@@ -438,7 +437,7 @@ function NuevoProyecto({ fase, hoy, onSave }: { fase: FaseProyecto; hoy: string;
         </label>
       </div>
       {error && <p role="alert" className="text-sm text-alerta">{error}</p>}
-      <button type="submit" className="h-11 w-full rounded-full pn-primario text-sm font-semibold">Crear proyecto</button>
+      <button type="submit" className="h-11 w-full rounded-full pn-primario text-sm font-medium">Crear proyecto</button>
     </form>
   );
 }

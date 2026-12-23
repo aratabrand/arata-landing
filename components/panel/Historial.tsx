@@ -1,10 +1,8 @@
-import { ArrowRight, CircleCheck, Pencil, Plus, Send, Trash2, Lock } from "./iconos";
+import { ArrowRight } from "./iconos";
 import type { EventoHistorial } from "@/lib/panel/historial";
 import { cn } from "@/lib/utils";
 
 // Lista del historial (D-119): quién hizo qué y cuándo, con lo que cambió (antes → después).
-const icono = { crear: Plus, editar: Pencil, borrar: Trash2, marcar: CircleCheck, cerrar: Lock, publicar: Send } as const;
-const tono = { crear: "text-dato", editar: "text-fog", borrar: "text-alerta", marcar: "text-dato", cerrar: "text-dato", publicar: "text-dato" } as const;
 
 export function cuando(iso: string) {
   return new Date(iso).toLocaleString("es-CO", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "America/Bogota" });
@@ -13,24 +11,20 @@ export function cuando(iso: string) {
 export default function Historial({ eventos, vacio = "Todavía no hay cambios registrados.", compacto = false, nuevos }: { eventos: EventoHistorial[]; vacio?: string; compacto?: boolean; nuevos?: Set<number> }) {
   if (!eventos.length) return <p className="text-sm text-fog-dim">{vacio}</p>;
   return (
-    <ol className="space-y-3">
+    <ol className="divide-y divide-white/6">
       {eventos.map((e) => {
-        const I = icono[e.accion] ?? Pencil;
         return (
-          <li key={e.id} className="flex gap-3">
-            <span className={cn("mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface-2", tono[e.accion])}>
-              <I aria-hidden className="h-3.5 w-3.5" />
-            </span>
+          <li key={e.id} className="py-3 first:pt-0 last:pb-0">
             <div className="min-w-0 flex-1">
               <p className="text-sm text-white">
                 {nuevos?.has(e.id) && <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-lime align-middle" aria-label="Nuevo" />}
-                <strong className="font-semibold">{e.quien}</strong> · {e.titulo}
+                <strong className="font-medium">{e.quien}</strong> · {e.titulo}
               </p>
-              <p className="text-[0.72rem] text-fog-dim">
+              <p className="text-xs text-fog-dim">
                 <time dateTime={e.creado}>{cuando(e.creado)}</time>
               </p>
               {!compacto && e.cambios.length > 0 && (
-                <ul className="mt-1.5 space-y-0.5 rounded-frame border border-white/6 bg-surface-2/50 px-2.5 py-1.5 text-[0.75rem]">
+                <ul className="mt-1.5 space-y-0.5 pn-interno px-2.5 py-1.5 text-xs">
                   {e.cambios.map((c, i) => (
                     <li key={i} className="flex flex-wrap items-center gap-x-1.5 text-fog">
                       <span className="text-fog-dim">{c.campo}:</span>

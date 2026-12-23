@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Info, Lock } from "../iconos";
+import { Lock } from "../iconos";
 import { EMPRESA, type DatosFinanzas, type RegistroTrabajo } from "@/lib/panel/finanzas/tipos";
 import { calcularProyecto, partesActuales } from "@/lib/panel/finanzas/calculo";
 import { pesos } from "@/lib/panel/formato";
@@ -48,15 +48,15 @@ export default function RepartoFin({ datos }: { datos: DatosFinanzas }) {
         <div className="space-y-6">
           <ol className="space-y-3 text-sm">
             <li className="flex gap-3">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/[0.08] font-display text-xs font-bold text-fog">1</span>
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-xs font-medium text-fog">1</span>
               <span className="text-fog"><strong className="text-white">Ganancia</strong> = valor del proyecto − sus gastos.</span>
             </li>
             <li className="flex gap-3">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/[0.08] font-display text-xs font-bold text-fog">2</span>
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-xs font-medium text-fog">2</span>
               <span className="text-fog">Primero se pagan los <strong className="text-white">días trabajados</strong> de quien hizo cada actividad: días × valor del día (1 día = 8 horas).</span>
             </li>
             <li className="flex gap-3">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/[0.08] font-display text-xs font-bold text-fog">3</span>
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-xs font-medium text-fog">3</span>
               <span className="text-fog">
                 Lo que queda se reparte en <strong className="text-white">{partes.length} partes iguales</strong>: {partes.map((id) => nombreDe(id, datos.personas).replace(" (empresa)", "")).join(", ")}.
               </span>
@@ -65,7 +65,7 @@ export default function RepartoFin({ datos }: { datos: DatosFinanzas }) {
 
           <section className="flex flex-wrap items-end justify-between gap-3 border-t border-white/8 pt-5">
             <div className="max-w-xs">
-              <h3 className="flex items-center gap-1.5 text-sm font-semibold text-white">
+              <h3 className="flex items-center gap-1.5 text-sm font-medium text-white">
                 Valor del día {!datos.esDueno && <Lock aria-label="Solo Sergio" className="h-3.5 w-3.5 text-fog-dim" />}
               </h3>
               <p className="mt-0.5 text-xs text-fog-dim">Para todos los proyectos. Cada proyecto puede tener el suyo (en su ficha). Solo Sergio lo cambia.</p>
@@ -85,7 +85,7 @@ export default function RepartoFin({ datos }: { datos: DatosFinanzas }) {
 
           <section className="flex flex-wrap items-center justify-between gap-3">
             <div className="max-w-xs">
-              <h3 className="text-sm font-semibold text-white">Reserva de la empresa</h3>
+              <h3 className="text-sm font-medium text-white">Reserva de la empresa</h3>
               <p className="mt-0.5 text-xs text-fog-dim">Meses de gastos fijos que Arata guarda antes de considerar plata disponible para invertir.</p>
             </div>
             <div className="flex items-center gap-2">
@@ -94,8 +94,7 @@ export default function RepartoFin({ datos }: { datos: DatosFinanzas }) {
             </div>
           </section>
 
-          <p className="flex items-start gap-2 rounded-frame border border-white/8 bg-surface-2/60 p-3 text-xs text-fog">
-            <Info aria-hidden className="mt-0.5 h-3.5 w-3.5 shrink-0 text-fog" />
+          <p className="flex items-start gap-2 pn-interno p-3 text-xs text-fog">
             Quién recibe parte igual sale de Equipo (socios activos). Al cerrar un proyecto se guardan su valor del día y sus partes: cambiar algo después no altera lo ya cerrado. Si los días cuestan más que la ganancia, se pagan en proporción hasta la ganancia y no hay parte igual.
           </p>
 
@@ -141,7 +140,7 @@ export default function RepartoFin({ datos }: { datos: DatosFinanzas }) {
         <dl className="mt-4 space-y-1.5 text-sm">
           <div className="flex justify-between"><dt className="text-fog">Ganancia</dt><dd className="tabular-nums text-white">{pesos(ej.ganancia)}</dd></div>
           <div className="flex justify-between"><dt className="text-fog">− Días ({String(ejDias).replace(".", ",")} × {pesos(ej.tarifaDia)})</dt><dd className="tabular-nums text-white">{pesos(-ej.pagoDias)}</dd></div>
-          <div className="flex justify-between border-t border-white/8 pt-1.5"><dt className="text-fog">= Para repartir en {ej.numPartes} partes</dt><dd className="tabular-nums font-semibold text-white">{pesos(ej.paraRepartir)}</dd></div>
+          <div className="flex justify-between border-t border-white/8 pt-1.5"><dt className="text-fog">= Para repartir en {ej.numPartes} partes</dt><dd className="tabular-nums font-medium text-white">{pesos(ej.paraRepartir)}</dd></div>
         </dl>
         {ej.recortado && <p className="mt-2 text-xs text-ambar">Los días cuestan más que la ganancia: se pagan en proporción hasta {pesos(ej.ganancia)}.</p>}
         {ej.perdida && <p className="mt-2 text-xs text-alerta">El proyecto pierde plata: no se reparte y la pérdida la absorbe Arata.</p>}
@@ -152,14 +151,14 @@ export default function RepartoFin({ datos }: { datos: DatosFinanzas }) {
               <li key={x.personaId} className="flex items-center justify-between py-2.5 text-sm">
                 <span className="text-white">{nombreDe(x.personaId, datos.personas)}</span>
                 <span className="text-right">
-                  <span className="block font-display font-bold text-white">{pesos(x.total)}</span>
-                  <span className="block text-[0.7rem] text-fog-dim">parte igual {pesos(x.parteIgual)}{x.porDias > 0 && ` · días ${pesos(x.porDias)}`}</span>
+                  <span className="block font-medium text-white">{pesos(x.total)}</span>
+                  <span className="block text-xs text-fog-dim">parte igual {pesos(x.parteIgual)}{x.porDias > 0 && ` · días ${pesos(x.porDias)}`}</span>
                 </span>
               </li>
             ))}
           <li className={cn("flex items-center justify-between py-2.5 text-sm")}>
-            <span className="font-semibold text-dato">{nombreDe(EMPRESA, datos.personas)}</span>
-            <span className="font-display font-bold text-dato">{pesos(ej.empresa)}</span>
+            <span className="font-medium text-dato">{nombreDe(EMPRESA, datos.personas)}</span>
+            <span className="font-medium text-dato">{pesos(ej.empresa)}</span>
           </li>
         </ul>
       </Tarjeta>

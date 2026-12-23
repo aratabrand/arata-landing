@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { CircleCheck, Megaphone, Monitor, Plus, RotateCcw, Send, Smartphone, Trash2 } from "./iconos";
+import { Trash2 } from "./iconos";
 import type { BotonSitio, ConfigSitio as Config, Negocio } from "@/content/panel/tipos";
 import { nuevoId, useGuardado } from "@/lib/panel/guardado";
 import { LIM, enlaceValido, errores } from "@/lib/panel/sitio/reglas";
@@ -110,7 +110,7 @@ function EditorSitio({
         volver={{ href: "/panel/configuracion", texto: "Configuración" }}
         bajada="Cambia los textos y botones de tu página. Mira cómo queda a la derecha antes de guardar."
         accion={
-          <a href={negocio.sitio} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center rounded-full pn-secundario px-5 text-sm font-semibold text-white hover:bg-surface-3">
+          <a href={negocio.sitio} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center rounded-full pn-secundario px-5 text-sm font-medium text-white hover:bg-surface-3">
             Ver mi página
           </a>
         }
@@ -119,7 +119,7 @@ function EditorSitio({
       {remoto && (
         <>
           <AvisoAcceso demo={false} puedeEditar={remoto.puedeEditar} />
-          <div className="rounded-frame border border-white/8 bg-surface-1 px-4 py-3 text-sm text-fog">
+          <div className="pn-interno px-4 py-3 text-sm text-fog">
             {remoto.fuente === "sitio" && pendientes.length === 0 ? (
               <>Estos son los textos y botones que <strong className="text-white">hoy publica {negocio.sitio.replace(/^https:\/\//, "")}</strong>, tomados del sitio.</>
             ) : pendientes.length ? (
@@ -139,9 +139,8 @@ function EditorSitio({
                   type="button"
                   disabled={!remoto.puedePublicar || pub.pendiente || hayErrores}
                   onClick={() => pub.correr(() => publicarSitio(), () => setPublicando(true))}
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full pn-primario px-5 text-sm font-semibold disabled:opacity-30"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full pn-primario px-5 text-sm font-medium disabled:opacity-30"
                 >
-                  <Send aria-hidden className="h-4 w-4" />
                   {pub.pendiente ? "Publicando…" : `Publicar en ${dominioDe(negocio.sitio)}`}
                 </button>
                 {!remoto.puedePublicar && <span className="text-xs text-fog-dim">Falta conectar el panel con Vercel (SITIO_DEPLOY_HOOK).</span>}
@@ -150,7 +149,7 @@ function EditorSitio({
             )}
             {publicando && pendientes.length === 0 && (
               <p className="mt-3 inline-flex items-center gap-2 text-sm text-dato" aria-live="polite">
-                <CircleCheck aria-hidden className="h-4 w-4" /> Enviado. La página se actualiza en 1–2 minutos.
+                Enviado. La página se actualiza en 1–2 minutos.
               </p>
             )}
           </div>
@@ -175,7 +174,6 @@ function EditorSitio({
               <Campo label="Título *" usado={borrador.portada.titulo.length} limite={LIM.titulo} error={errs.titulo}>
                 <input value={borrador.portada.titulo} onChange={(e) => set("portada", { ...borrador.portada, titulo: e.target.value })} className="pn-input" maxLength={LIM.titulo} />
               </Campo>
-              {remoto && <p className="-mt-2 text-xs text-fog-dim">La primera frase sale en blanco y lo que sigue, en lima.</p>}
               <Campo label="Texto de apoyo" opcional usado={borrador.portada.subtitulo.length} limite={LIM.subtitulo}>
                 <textarea value={borrador.portada.subtitulo} onChange={(e) => set("portada", { ...borrador.portada, subtitulo: e.target.value })} rows={2} className="pn-input h-auto py-2.5" maxLength={LIM.subtitulo} />
               </Campo>
@@ -218,17 +216,17 @@ function EditorSitio({
               !remoto && <button
                 type="button"
                 onClick={() => set("botones", [...borrador.botones, { id: nuevoId("b"), ubicacion: "Portada · extra", texto: "", enlace: `https://wa.me/${negocio.whatsapp}`, estilo: "secundario" }])}
-                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/10 px-3 text-xs font-semibold text-white hover:border-white/20"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/10 px-3 text-xs font-medium text-white hover:border-white/20"
               >
-                <Plus aria-hidden className="h-3.5 w-3.5" /> Agregar
+                Agregar
               </button>
             }
           >
             <ul className="space-y-3">
               {borrador.botones.map((b) => (
-                <li key={b.id} className="rounded-frame border border-white/8 bg-surface-2/50 p-3 sm:p-4">
+                <li key={b.id} className="pn-interno p-3 sm:p-4">
                   <div className="mb-3 flex items-center justify-between gap-2">
-                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-fog">{b.ubicacion}</p>
+                    <p className="text-xs font-medium text-fog">{b.ubicacion}</p>
                     {!remoto && <button
                       type="button"
                       onClick={() => set("botones", borrador.botones.filter((x) => x.id !== b.id))}
@@ -267,8 +265,8 @@ function EditorSitio({
             accion={
               <div className="inline-flex rounded-full border border-white/8 bg-surface-2 p-1" role="radiogroup" aria-label="Vista previa">
                 {([
-                  { v: "celular", icon: Smartphone, l: "Celular" },
-                  { v: "google", icon: Monitor, l: "Google" },
+                  { v: "celular", l: "Celular" },
+                  { v: "google", l: "Google" },
                 ] as const).map((o) => (
                   <button
                     key={o.v}
@@ -276,9 +274,9 @@ function EditorSitio({
                     role="radio"
                     aria-checked={vista === o.v}
                     onClick={() => setVista(o.v)}
-                    className={cn("inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold", vista === o.v ? "bg-surface-3 text-white" : "text-fog-dim")}
+                    className={cn("inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium", vista === o.v ? "bg-surface-3 text-white" : "text-fog-dim")}
                   >
-                    <o.icon aria-hidden className="h-3.5 w-3.5" /> {o.l}
+                    {o.l}
                   </button>
                 ))}
               </div>
@@ -287,34 +285,34 @@ function EditorSitio({
             {vista === "google" ? (
               <div className="rounded-frame bg-white p-4 text-left font-[arial,sans-serif]">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F1F3F4] text-[0.7rem] font-bold text-[#202124]">{negocio.nombre[0]}</span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F1F3F4] text-xs font-medium text-[#202124]">{negocio.nombre[0]}</span>
                   <div className="min-w-0 leading-tight">
-                    <p className="truncate text-[0.8rem] text-[#202124]">{negocio.nombre}</p>
-                    <p className="truncate text-[0.72rem] text-[#4D5156]">https://{dominio}</p>
+                    <p className="truncate text-xs text-[#202124]">{negocio.nombre}</p>
+                    <p className="truncate text-xs text-[#4D5156]">https://{dominio}</p>
                   </div>
                 </div>
-                <p className="mt-2 text-[1.1rem] leading-snug text-[#1A0DAB]">{recortar(borrador.seo.titulo, LIM.seoTitulo) || "Título de tu página"}</p>
-                <p className="mt-1 text-[0.82rem] leading-relaxed text-[#4D5156]">{recortar(borrador.seo.descripcion, LIM.seoDesc) || "Descripción de tu página"}</p>
+                <p className="mt-2 text-base leading-snug text-[#1A0DAB]">{recortar(borrador.seo.titulo, LIM.seoTitulo) || "Título de tu página"}</p>
+                <p className="mt-1 text-sm leading-relaxed text-[#4D5156]">{recortar(borrador.seo.descripcion, LIM.seoDesc) || "Descripción de tu página"}</p>
               </div>
             ) : (
-              <div className="mx-auto w-full max-w-[300px] rounded-[34px] border border-white/12 bg-noche p-2.5 shadow-2xl">
+              <div data-tema="oscuro" className="mx-auto w-full max-w-[300px] rounded-[34px] border border-white/12 bg-noche p-2.5">
                 <div className="overflow-hidden rounded-[26px] bg-noche">
                   {borrador.anuncio.activo && borrador.anuncio.texto && (
-                    <p className="flex items-center justify-center gap-1.5 bg-lime px-3 py-1.5 text-center text-[0.65rem] font-semibold text-ink">
-                      <Megaphone aria-hidden className="h-3 w-3" /> {borrador.anuncio.texto}
+                    <p className="flex items-center justify-center gap-1.5 bg-lime px-3 py-1.5 text-center text-xs font-medium text-ink">
+                      {borrador.anuncio.texto}
                     </p>
                   )}
                   <div className="flex items-center justify-between px-4 py-3">
-                    <span className="font-display text-xs font-bold text-white">{negocio.nombre}</span>
+                    <span className="text-xs font-medium text-white">{negocio.nombre}</span>
                     {borrador.botones.find((b) => b.ubicacion === "Menú") && (
-                      <span className="rounded-full bg-white/10 px-2.5 py-1 text-[0.6rem] font-semibold text-white">
+                      <span className="rounded-full bg-white/10 px-2.5 py-1 text-xs font-medium text-white">
                         {borrador.botones.find((b) => b.ubicacion === "Menú")!.texto || "Botón"}
                       </span>
                     )}
                   </div>
                   <div className="px-4 pb-8 pt-6">
-                    <p className="font-display text-[1.45rem] font-bold leading-[1.05] tracking-heading text-white">{remoto ? <TituloDosColores texto={borrador.portada.titulo} /> : borrador.portada.titulo || "Título de la portada"}</p>
-                    <p className="mt-3 text-[0.78rem] leading-relaxed text-fog">{borrador.portada.subtitulo}</p>
+                    <p className="text-v2-h3 text-white">{borrador.portada.titulo || "Título de la portada"}</p>
+                    <p className="mt-3 text-xs leading-relaxed text-fog">{borrador.portada.subtitulo}</p>
                     <div className="mt-5 flex flex-col gap-2">
                       {borrador.botones
                         .filter((b) => b.ubicacion !== "Menú")
@@ -322,7 +320,7 @@ function EditorSitio({
                           <span
                             key={b.id}
                             className={cn(
-                              "flex h-10 items-center justify-center rounded-full text-[0.78rem] font-semibold",
+                              "flex h-10 items-center justify-center rounded-full text-xs font-medium",
                               b.estilo === "principal" ? "bg-lime text-ink" : "border border-white/12 bg-surface-2 text-white"
                             )}
                           >
@@ -331,7 +329,7 @@ function EditorSitio({
                         ))}
                     </div>
                   </div>
-                  <div className="mx-4 mb-4 h-24 rounded-[14px] bg-gradient-to-br from-white/15 to-surface-2" aria-hidden />
+                  <div className="mx-4 mb-4 h-24 rounded-[14px] bg-surface-2" aria-hidden />
                 </div>
               </div>
             )}
@@ -341,12 +339,12 @@ function EditorSitio({
 
       {/* Barra de guardado */}
       <div className="sticky bottom-20 z-20 lg:bottom-6">
-        <div className={cn("flex flex-col gap-3 rounded-card border p-3 backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between sm:p-4", sucio ? "border-white/30 bg-surface-3/90" : "border-white/8 bg-surface-1/90")}>
+        <div className={cn("flex flex-col gap-3 rounded-card border p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4", sucio ? "border-white/30 bg-surface-3" : "border-white/8 bg-surface-1")}>
           <p className="text-sm text-fog" aria-live="polite">
             {acc.error ? (
               <span className="text-alerta">{acc.error}</span>
             ) : aviso ? (
-              <span className="inline-flex items-center gap-2 text-dato"><CircleCheck aria-hidden className="h-4 w-4" /> Cambios guardados</span>
+              <span className="inline-flex items-center gap-2 text-dato">Cambios guardados</span>
             ) : hayErrores ? (
               <span className="text-alerta">Revisa los campos marcados antes de guardar.</span>
             ) : sucio ? (
@@ -362,7 +360,7 @@ function EditorSitio({
               type="button"
               disabled={!sucio}
               onClick={() => setBorrador(guardado)}
-              className="h-11 flex-1 rounded-full border border-white/10 px-4 text-sm font-semibold text-white disabled:opacity-30 sm:flex-none"
+              className="h-11 flex-1 rounded-full border border-white/10 px-4 text-sm font-medium text-white disabled:opacity-30 sm:flex-none"
             >
               Descartar
             </button>
@@ -370,7 +368,7 @@ function EditorSitio({
               type="button"
               disabled={!sucio || hayErrores || !edita || acc.pendiente}
               onClick={guardar}
-              className="h-11 flex-1 rounded-full pn-primario px-5 text-sm font-semibold disabled:opacity-30 sm:flex-none"
+              className="h-11 flex-1 rounded-full pn-primario px-5 text-sm font-medium disabled:opacity-30 sm:flex-none"
             >
               {acc.pendiente ? "Guardando…" : "Guardar cambios"}
             </button>
@@ -382,7 +380,7 @@ function EditorSitio({
         {remoto ? (
           edita && (
             <button type="button" onClick={() => setBorrador(remoto.publicado)} className="inline-flex items-center gap-1.5 hover:text-white">
-              <RotateCcw aria-hidden className="h-3.5 w-3.5" /> Volver a lo que publica el sitio
+              Volver a lo que publica el sitio
             </button>
           )
         ) : (
@@ -394,22 +392,11 @@ function EditorSitio({
             }}
             className="inline-flex items-center gap-1.5 hover:text-white"
           >
-            <RotateCcw aria-hidden className="h-3.5 w-3.5" /> Volver a los datos de ejemplo
+            Volver a los datos de ejemplo
           </button>
         )}
       </div>
     </PanelPage>
-  );
-}
-
-/** Igual que el sitio (lib/sitio-textos.ts · partirTitulo): primera frase en blanco, el resto en lima. */
-function TituloDosColores({ texto }: { texto: string }) {
-  const m = texto.trim().match(/^(.+?[.!?])\s+(.+)$/);
-  if (!m) return <>{texto || "Título de la portada"}</>;
-  return (
-    <>
-      {m[1]} <span className="text-dato">{m[2]}</span>
-    </>
   );
 }
 

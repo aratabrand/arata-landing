@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { ArrowLeft, Check, Clock, History, Plus, Trash2, Wallet } from "../iconos";
+import { Check, Trash2 } from "../iconos";
 import { nombreCliente, type DatosFinanzas, type FinProyecto } from "@/lib/panel/finanzas/tipos";
 import { avance, etapas, etiquetaEtapa, type Etapa } from "@/lib/panel/finanzas/procesos";
 import { fechaCorta, pesos } from "@/lib/panel/formato";
@@ -59,13 +59,13 @@ export default function DetalleProyectoAgencia({
   return (
     <PanelPage>
       <Link href="/panel/proyectos" className="inline-flex h-10 items-center gap-2 text-sm text-fog hover:text-white">
-        <ArrowLeft aria-hidden className="h-4 w-4" /> Proyectos
+        Volver a Proyectos
       </Link>
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
-          <p className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-fog">{servicio?.nombre ?? "Sin servicio"}</p>
-          <h1 className="mt-1 font-display text-[clamp(1.6rem,3.2vw,2.4rem)] font-bold leading-[1.05] tracking-heading text-white">{p.nombre}</h1>
+          <p className="text-xs font-medium text-fog">{servicio?.nombre ?? "Sin servicio"}</p>
+          <h1 className="mt-1 text-v2-h2 text-white">{p.nombre}</h1>
           <p className="mt-1 text-fog">{nombreCliente(cliente)}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             <Pill tono={comercial[p.estado].t}>{comercial[p.estado].l}</Pill>
@@ -94,7 +94,7 @@ export default function DetalleProyectoAgencia({
                 <div className="flex items-center gap-1.5">
                   <span
                     className={cn(
-                      "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-xs font-bold",
+                      "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-xs font-medium",
                       e.completa ? "border-lime bg-lime text-ink" : on ? "border-serie bg-serie text-noche" : "border-white/12 text-fog-dim",
                       e.total === 0 && "opacity-40"
                     )}
@@ -103,8 +103,8 @@ export default function DetalleProyectoAgencia({
                   </span>
                   <span className={cn("hidden h-px flex-1 sm:block", e.completa ? "bg-lime/60" : "bg-white/10")} aria-hidden />
                 </div>
-                <p className={cn("mt-2 truncate text-xs font-semibold sm:text-sm", on ? "text-white" : e.completa ? "text-dato" : "text-fog")}>{e.label}</p>
-                <p className="text-[0.68rem] text-fog-dim">{e.total ? `${e.hechas}/${e.total}` : "—"}</p>
+                <p className={cn("mt-2 truncate text-xs font-medium sm:text-sm", on ? "text-white" : e.completa ? "text-dato" : "text-fog")}>{e.label}</p>
+                <p className="text-xs text-fog-dim">{e.total ? `${e.hechas}/${e.total}` : "—"}</p>
               </li>
             );
           })}
@@ -112,14 +112,14 @@ export default function DetalleProyectoAgencia({
         <div className="mt-5">
           <div className="flex items-baseline justify-between text-sm">
             <span className="text-fog">{a.total ? `${a.hechas} de ${a.total} pasos` : "Sin pasos"}</span>
-            <span className="font-display text-xl font-bold text-white">{a.pct} %</span>
+            <span className="text-v2-h3 text-white">{a.pct} %</span>
           </div>
           <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-white/6" role="progressbar" aria-valuenow={a.pct} aria-valuemin={0} aria-valuemax={100} aria-label="Avance del proyecto">
-            <div className="h-full origin-left rounded-full transition-transform duration-700" style={{ transform: `scaleX(${a.pct / 100})`, background: a.entregado ? "#B6FF00" : "#7D53FF" }} />
+            <div className="h-full origin-left rounded-full transition-transform duration-700" style={{ transform: `scaleX(${a.pct / 100})`, background: a.entregado ? "#B6FF00" : "rgb(var(--pn-serie))" }} />
           </div>
         </div>
         {a.total === 0 && edita && (
-          <div className="mt-5 flex flex-wrap items-center gap-3 rounded-frame border border-white/8 bg-surface-2/60 p-4">
+          <div className="mt-5 flex flex-wrap items-center gap-3 pn-interno p-4">
             <p className="flex-1 text-sm text-fog">Este proyecto no tiene pasos.</p>
             <BotonPrincipal type="button" pendiente={acc.pendiente} onClick={() => acc.correr(() => cargarProceso(p.id))}>
               Cargar el proceso de {servicio?.nombre ?? "su servicio"}
@@ -179,8 +179,8 @@ export default function DetalleProyectoAgencia({
               <ul className="mb-3 space-y-2 text-sm">
                 {[...horasPor.entries()].map(([id, h]) => (
                   <li key={id} className="flex justify-between">
-                    <span className="flex items-center gap-2 text-white"><Clock aria-hidden className="h-4 w-4 text-fog" />{nombreDe(id, datos.personas)}</span>
-                    <span className="font-display font-bold text-white">{diasTxt(h)}</span>
+                    <span className="flex items-center gap-2 text-white">{nombreDe(id, datos.personas)}</span>
+                    <span className="font-medium text-white">{diasTxt(h)}</span>
                   </li>
                 ))}
               </ul>
@@ -193,8 +193,8 @@ export default function DetalleProyectoAgencia({
               onBorrar={edita ? (id) => borrarTrabajo(id) : undefined}
             />
             {edita && <FormTrabajo proyectoId={p.id} datos={datos} hoy={hoy} tarifa={p.tarifaDia ?? datos.config.tarifaDia} />}
-            <Link href="/panel/finanzas" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-fog hover:text-white">
-              <Wallet aria-hidden className="h-4 w-4" /> Gastos y reparto en Finanzas →
+            <Link href="/panel/finanzas" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-fog hover:text-white">
+              Gastos y reparto en Finanzas
             </Link>
           </Tarjeta>
         </div>
@@ -205,8 +205,8 @@ export default function DetalleProyectoAgencia({
           titulo="Tareas"
           bajada={tareasEquipo.length ? `${tareasEquipo.filter((t) => t.estado !== "hecha").length} pendientes de ${tareasEquipo.length}` : "Tareas del equipo ligadas a este proyecto"}
           accion={
-            <Link href={`/panel/tareas?nueva=1&proyecto=${p.id}`} className="inline-flex h-9 items-center gap-1.5 rounded-full pn-secundario px-3 text-xs font-semibold text-white">
-              <Plus aria-hidden className="h-3.5 w-3.5" /> Nueva tarea
+            <Link href={`/panel/tareas?nueva=1&proyecto=${p.id}`} className="inline-flex h-9 items-center gap-1.5 rounded-full pn-secundario px-3 text-xs font-medium text-white">
+              Nueva tarea
             </Link>
           }
         >
@@ -230,7 +230,7 @@ export default function DetalleProyectoAgencia({
         </Tarjeta>
       )}
 
-      <Tarjeta titulo="Historial" bajada="Quién hizo cada cambio y cuándo" accion={<History aria-hidden className="h-4 w-4 text-fog" />}>
+      <Tarjeta titulo="Historial" bajada="Quién hizo cada cambio y cuándo">
         <Historial eventos={historial} vacio="Sin cambios registrados todavía." />
       </Tarjeta>
 
@@ -277,12 +277,12 @@ function EtapaPasos({
   const quien = (id?: string | null) => (id ? personas.find((x) => x.id === id)?.nombre : null);
   return (
     <section>
-      <h3 className={cn("mb-2 flex items-center gap-2 text-sm font-semibold", actual ? "text-white" : "text-fog")}>
-        <span className="text-xs text-fog-dim">{numero}.</span> {label}
+      <h3 className={cn("mb-2 flex items-center gap-2 text-sm font-medium", actual ? "text-white" : "text-fog")}>
+        {numero}. {label}
         {actual && <Pill tono="morado">Aquí vas</Pill>}
       </h3>
       {tareas.length > 0 && (
-        <ul className="space-y-1.5">
+        <ul className="divide-y divide-white/6">
           {tareas.map((t) => (
             <li key={t.id} className="flex items-center gap-2">
               <button
@@ -291,7 +291,7 @@ function EtapaPasos({
                 aria-checked={t.hecha}
                 disabled={!marca || acc.pendiente}
                 onClick={() => acc.correr(() => marcarPaso(t.id, !t.hecha))}
-                className="flex min-h-11 flex-1 items-center gap-3 rounded-btn border border-white/8 bg-surface-1 px-3 text-left text-sm disabled:cursor-default"
+                className="flex min-h-12 flex-1 items-center gap-3 py-2 text-left text-sm disabled:cursor-default"
               >
                 <span className={cn("flex h-5 w-5 shrink-0 items-center justify-center rounded-md border", t.hecha ? "border-lime bg-lime text-ink" : "border-white/20")}>
                   {t.hecha && <Check aria-hidden className="h-3.5 w-3.5" strokeWidth={3} />}
@@ -299,7 +299,7 @@ function EtapaPasos({
                 <span className="min-w-0 flex-1">
                   <span className={cn("block", t.hecha ? "text-fog-dim line-through" : "text-white")}>{t.texto}</span>
                   {t.hecha && (quien(t.hechaPor) || t.hechaEn) && (
-                    <span className="block text-[0.68rem] text-fog-dim">
+                    <span className="block text-xs text-fog-dim">
                       {quien(t.hechaPor) ? `Lo marcó ${quien(t.hechaPor)}` : "Hecho"}
                       {t.hechaEn ? ` · ${fechaCorta(t.hechaEn)}` : ""}
                     </span>
@@ -328,8 +328,8 @@ function EtapaPasos({
             <BotonSecundario type="submit" disabled={acc.pendiente} className="h-11 shrink-0">Agregar</BotonSecundario>
           </form>
         ) : (
-          <button type="button" onClick={() => setAbierto(true)} className="mt-1.5 inline-flex h-9 items-center gap-1.5 text-xs font-semibold text-fog-dim hover:text-white">
-            <Plus aria-hidden className="h-3.5 w-3.5" /> Agregar paso
+          <button type="button" onClick={() => setAbierto(true)} className="mt-1.5 inline-flex h-9 items-center gap-1.5 text-xs font-medium text-fog-dim hover:text-white">
+            Agregar paso
           </button>
         ))}
       <MensajeError error={acc.error} />

@@ -1,19 +1,16 @@
-// Escena del login (D-136): una esfera de luz con los colores de Arata, hecha solo con CSS.
-// 0 KB de imagen, sin JavaScript. Decorativa: aria-hidden. Los estilos están en styles/panel.src.css (.pn-escena).
-// Morado para el cuerpo y la luz; lima solo en un filo y un reflejo pequeños.
+// Escena del acceso (D-226): el mismo fondo de la portada del sitio («Gradient Blinds», D-223) en imagen
+// fija (6 KB en celular, 20 KB en computador), con sombra detrás del logo y del texto. Sin JavaScript.
+// Las copias viven en public/panel/: en panel.aratasan.com lo que no es /panel se redirige al sitio (D-115).
+// Antes: esfera de luz con cuadrícula y halo (D-136), que el sistema de diseño ya no usa.
 export default function EscenaAcceso() {
   return (
-    <div aria-hidden="true" className="pn-escena">
-      <div className="pn-malla" />
-      <div className="pn-halo" />
-      <div className="pn-orbita" />
-      <div className="pn-orbe-caja">
-        <div className="pn-orbe" />
-        <div className="pn-reborde-luz" />
-        <div className="pn-reborde" />
-      </div>
-      <div className="pn-suelo" />
-      <div className="pn-polvo" />
+    <div aria-hidden="true" className="absolute inset-0 overflow-hidden bg-noche">
+      <picture>
+        <source media="(min-width: 1024px)" srcSet="/panel/acceso-pc.webp" />
+        {/* eslint-disable-next-line @next/next/no-img-element -- imagen fija de 6 KB, decorativa */}
+        <img src="/panel/acceso-cel.webp" alt="" decoding="async" className="h-full w-full object-cover" />
+      </picture>
+      <div className="pn-escena-sombra absolute inset-0" />
     </div>
   );
 }

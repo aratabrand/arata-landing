@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Plus, Trash2 } from "../iconos";
+import { Trash2 } from "../iconos";
 import { categoriasGasto, type DatosFinanzas } from "@/lib/panel/finanzas/tipos";
 import { totalGastosFijos } from "@/lib/panel/finanzas/calculo";
 import { fechaCorta, pesos } from "@/lib/panel/formato";
@@ -29,7 +29,7 @@ export default function GastosFin({ datos, hoy }: { datos: DatosFinanzas; hoy: s
         ].map((x) => (
           <div key={x.k} className="v2-card p-4 sm:p-5">
             <p className="text-xs text-fog">{x.k}</p>
-            <p className="mt-2 font-display text-[clamp(1.3rem,2.4vw,1.7rem)] font-bold leading-none pn-cifra">{pesos(x.v)}</p>
+            <p className="mt-2 text-v2-cifra pn-cifra">{pesos(x.v)}</p>
           </div>
         ))}
       </div>
@@ -61,11 +61,11 @@ export default function GastosFin({ datos, hoy }: { datos: DatosFinanzas; hoy: s
               <li key={g.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                 <span className="min-w-0">
                   <span className="block truncate text-white">{g.concepto}</span>
-                  <span className="block truncate text-[0.7rem] text-fog-dim">
+                  <span className="block truncate text-xs text-fog-dim">
                     {datos.proyectos.find((p) => p.id === g.proyectoId)?.nombre} · {fechaCorta(g.fecha)}
                   </span>
                 </span>
-                <span className="shrink-0 font-display font-bold text-white">{pesos(g.valor)}</span>
+                <span className="shrink-0 font-medium text-white">{pesos(g.valor)}</span>
               </li>
             ))}
           </ul>
@@ -88,11 +88,11 @@ function GastosFijos({ datos }: { datos: DatosFinanzas }) {
       {datos.gastosFijos.length === 0 ? (
         <p className="text-sm text-fog-dim">Sin gastos fijos registrados.</p>
       ) : (
-        <ul className="divide-y divide-white/6 rounded-frame border border-white/8 bg-surface-1">
+        <ul className="divide-y divide-white/6 pn-interno">
           {datos.gastosFijos.map((g) => (
             <li key={g.id} className={cn("flex items-center gap-3 px-3 py-2.5", !g.activo && "opacity-50")}>
               <span className="min-w-0 flex-1 truncate text-sm text-white">{g.concepto}</span>
-              <span className="shrink-0 font-display text-sm font-bold text-white">{pesos(g.valorMensual)}</span>
+              <span className="shrink-0 text-sm font-medium text-white">{pesos(g.valorMensual)}</span>
               {datos.puedeEditar && (
                 <>
                   <button
@@ -130,7 +130,7 @@ function GastosFijos({ datos }: { datos: DatosFinanzas }) {
           </div>
           <CampoPesos name="valor" etiqueta="Valor mensual (COP)" requerido />
           <BotonSecundario type="submit" disabled={acc.pendiente} className="h-11">
-            <Plus aria-hidden className="h-4 w-4" /> Agregar
+            Agregar
           </BotonSecundario>
         </form>
       )}

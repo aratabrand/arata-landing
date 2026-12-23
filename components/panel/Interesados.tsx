@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CalendarClock, Check, Clock, ExternalLink, Mail, MessageCircle, NotebookPen, RotateCcw, Trash2, Video, X } from "./iconos";
+import { Trash2 } from "./iconos";
 import { agregarNotaInteresado, borrarInteresado, descartarInteresado, ponerEnEspera, reabrirInteresado } from "@/app/(panel)/panel/(app)/clientes/acciones";
 import { CAL_POR_ACEPTAR, PLAZOS, cuandoTexto, diasParaPlazo, etiquetaTipo, fechaNota, mensajeSeguimiento, momentoDe, plazoDesde, relativo, type Interesado, type Momento } from "@/lib/panel/clientes/interesados";
 import { Pill } from "./ui";
@@ -83,8 +83,7 @@ export default function Interesados({
   if (interesados.length === 0) {
     return (
       <div className="v2-card px-5 py-12 text-center">
-        <CalendarClock aria-hidden className="mx-auto h-8 w-8 text-fog" />
-        <p className="mt-3 font-display text-lg font-bold text-white">Todavía nadie ha agendado</p>
+        <p className="mt-3 text-v2-h3 text-white">Todavía nadie ha agendado</p>
         <p className="mx-auto mt-1.5 max-w-md text-sm text-fog">
           Cuando alguien agende una reunión desde aratasan.com/agendar, aparece aquí con lo que respondió, y te llega un aviso al celular.
         </p>
@@ -134,7 +133,7 @@ export default function Interesados({
 
       {cerradas.length > 0 && (
         <details className="v2-card group px-4 py-3 sm:px-5">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-fog hover:text-white">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-medium text-fog hover:text-white">
             <span>
               Cerradas <span className="ml-1 font-normal text-fog-dim">({cerradas.length})</span>
             </span>
@@ -159,10 +158,10 @@ function Grupo({ titulo, detalle, cantidad, alerta, children }: { titulo: string
     <section>
       {/* Título de sección como en la referencia Kept (D-163): punto + título + número en píldora */}
       <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1">
-        <h2 className="flex items-center gap-2.5 font-display text-lg font-bold tracking-heading text-white">
+        <h2 className="flex items-center gap-2.5 text-v2-h3 text-white">
           <span aria-hidden className={cn("h-2 w-2 rounded-full", alerta ? "bg-ambar" : "bg-dato")} />
           {titulo}
-          <span className={cn("rounded-full border px-2 font-body text-xs font-semibold leading-5", alerta ? "border-ambar/40 bg-ambar/10 text-ambar" : "pn-pildora")}>{cantidad}</span>
+          <span className={cn("rounded-full border px-2 text-xs font-medium leading-5", alerta ? "border-ambar/40 bg-ambar/10 text-ambar" : "pn-pildora")}>{cantidad}</span>
         </h2>
         {detalle && <p className="text-sm text-fog">{detalle}</p>}
       </div>
@@ -224,9 +223,9 @@ function Fila({
   const toca = dPlazo !== null && dPlazo <= 0;
   const mensaje = mensajeSeguimiento(i, yo);
   const seguimiento = i.whatsapp
-    ? { href: `https://wa.me/${i.whatsapp}?text=${encodeURIComponent(mensaje)}`, texto: "Escribirle por WhatsApp", icono: MessageCircle }
+    ? { href: `https://wa.me/${i.whatsapp}?text=${encodeURIComponent(mensaje)}`, texto: "Escribirle por WhatsApp" }
     : i.correo
-      ? { href: `mailto:${i.correo}?subject=${encodeURIComponent("Seguimiento de nuestra reunión · Arata San")}&body=${encodeURIComponent(mensaje)}`, texto: "Escribirle por correo", icono: Mail }
+      ? { href: `mailto:${i.correo}?subject=${encodeURIComponent("Seguimiento de nuestra reunión · Arata San")}&body=${encodeURIComponent(mensaje)}`, texto: "Escribirle por correo" }
       : null;
   const [formulario, setFormulario] = useState<null | "espera" | "nota">(null);
   const [nota, setNota] = useState("");
@@ -250,17 +249,16 @@ function Fila({
     // D-165: tarjeta lisa como las demás (blanca en claro, negra en oscuro); el estado va en el borde
     <li className={cn("v2-card p-4 sm:p-5", dPlazo !== null && dPlazo < 0 ? "!border-alerta/45" : (m === "pasada" && pendiente) || toca ? "!border-ambar/50" : ahoraEs ? "!border-[#B6FF00]/60" : "")}>
       <div className="flex flex-wrap items-start gap-3">
-        <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#03010B] font-display text-sm font-bold text-[#B6FF00]">
+        <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#03010B] text-sm font-medium text-[#B6FF00]">
           {inicial(i.nombre)}
         </span>
         <div className="min-w-0 flex-1 basis-56">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="truncate font-display text-base font-bold text-white">{i.nombre}</h3>
+            <h3 className="truncate text-base font-medium text-white">{i.nombre}</h3>
             <Pill tono={p.tono}>{p.texto}</Pill>
             {i.tipo && <Pill>{etiquetaTipo[i.tipo]}</Pill>}
           </div>
           <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-sm text-fog">
-            <CalendarClock aria-hidden className="h-4 w-4 text-fog" />
             <span className="text-white">{cuandoTexto(i.inicio)}</span>
             <span className="text-fog-dim">· hora de Bogotá · {relativo(i.inicio, ahoraMs)}</span>
           </p>
@@ -303,27 +301,27 @@ function Fila({
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
         {wa && i.whatsapp && (
           <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-fog hover:text-white">
-            <MessageCircle aria-hidden className="h-4 w-4 text-fog" /> {verWhatsapp(i.whatsapp)}
+            {verWhatsapp(i.whatsapp)}
           </a>
         )}
         {i.correo && (
           <a href={`mailto:${i.correo}`} className="inline-flex min-w-0 items-center gap-1.5 text-fog hover:text-white">
-            <Mail aria-hidden className="h-4 w-4 shrink-0 text-fog" /> <span className="truncate">{i.correo}</span>
+            <span className="truncate">{i.correo}</span>
           </a>
         )}
       </div>
 
       {/* Seguimiento: notas de quien habló con la persona (la más reciente arriba) */}
       {i.notas.length > 0 && (
-        <div className="pn-cita mt-4 rounded-frame p-3 sm:p-4">
-          <p className="flex items-center gap-2 text-xs font-semibold text-fog">
-            <NotebookPen aria-hidden className="h-3.5 w-3.5 text-fog" /> Seguimiento
+        <div className="pn-interno mt-4 p-3 sm:p-4">
+          <p className="flex items-center gap-2 text-xs font-medium text-fog">
+            Seguimiento
             {enEspera && i.esperaHasta && <span className="font-normal text-fog-dim">· plazo: {fechaNota(i.esperaHasta)}</span>}
           </p>
           <ul className="mt-2 space-y-2">
             {notas.map((n, k) => (
               <li key={k} className="text-sm">
-                <p className="font-acento text-[1.05rem] italic leading-snug text-white">“{n.texto}”</p>
+                <p className="text-sm text-white">“{n.texto}”</p>
                 <p className="text-xs text-fog-dim">
                   {n.quien} · {fechaNota(n.creado)}
                 </p>
@@ -331,7 +329,7 @@ function Fila({
             ))}
           </ul>
           {i.notas.length > 3 && (
-            <button type="button" onClick={() => setTodas(!todas)} className="mt-2 text-xs font-semibold text-fog hover:text-white">
+            <button type="button" onClick={() => setTodas(!todas)} className="mt-2 text-xs font-medium text-fog hover:text-white">
               {todas ? "Ver menos" : `Ver todas (${i.notas.length})`}
             </button>
           )}
@@ -341,7 +339,7 @@ function Fila({
       {/* Mensaje que se manda al tocar "Escribirle" */}
       {enEspera && seguimiento && (
         <p className="mt-3 text-xs leading-relaxed text-fog-dim">
-          <span className="font-semibold text-fog">Mensaje:</span> {mensaje}
+          <span className="font-medium text-fog">Mensaje:</span> {mensaje}
         </p>
       )}
 
@@ -354,7 +352,7 @@ function Fila({
             guardar();
           }}
         >
-          <p className="text-sm font-semibold text-white">{formulario === "espera" ? (enEspera ? "Cambiar el plazo" : "Poner en espera") : "Agregar una nota"}</p>
+          <p className="text-sm font-medium text-white">{formulario === "espera" ? (enEspera ? "Cambiar el plazo" : "Poner en espera") : "Agregar una nota"}</p>
           <Campo etiqueta="Nota" obligatorio ayuda={`${nota.length}/500`}>
             <textarea
               value={nota}
@@ -384,7 +382,7 @@ function Fila({
             </Campo>
           )}
           <div className="flex flex-col gap-2 sm:flex-row">
-            <button type="submit" disabled={acc.pendiente} className="inline-flex h-11 items-center justify-center gap-2 rounded-full pn-primario px-5 text-sm font-semibold disabled:opacity-50">
+            <button type="submit" disabled={acc.pendiente} className="inline-flex h-11 items-center justify-center gap-2 rounded-full pn-primario px-5 text-sm font-medium disabled:opacity-50">
               {acc.pendiente ? "Guardando…" : formulario === "espera" ? (enEspera ? "Guardar el plazo" : "Poner en espera") : "Guardar nota"}
             </button>
             <BotonSecundario type="button" disabled={acc.pendiente} onClick={() => setFormulario(null)} className="h-11">
@@ -396,10 +394,10 @@ function Fila({
 
       {i.estado === "confirmada" && (
         <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-fog">
-          <Check aria-hidden className="h-4 w-4 text-dato" /> {cliente ? <>Cliente: <strong className="font-semibold text-white">{cliente}</strong></> : "Ya es cliente"}
+          {cliente ? <>Cliente: <strong className="font-medium text-white">{cliente}</strong></> : "Ya es cliente"}
           {i.clienteId && cliente && (
-            <button type="button" onClick={() => onVerCliente(i.clienteId!)} className="font-semibold text-fog hover:text-white">
-              Ver cliente →
+            <button type="button" onClick={() => onVerCliente(i.clienteId!)} className="font-medium text-fog hover:text-white">
+              Ver cliente
             </button>
           )}
         </div>
@@ -412,10 +410,9 @@ function Fila({
             href={CAL_POR_ACEPTAR}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-full pn-primario px-5 text-sm font-semibold sm:w-auto"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-full pn-primario px-5 text-sm font-medium sm:w-auto"
           >
-            <Check aria-hidden className="h-4 w-4" /> Aceptar o rechazar en Cal.com
-            <ExternalLink aria-hidden className="h-3.5 w-3.5 opacity-60" />
+            Aceptar o rechazar en Cal.com
           </a>
         )}
         {pendiente && llamada && (
@@ -424,12 +421,11 @@ function Fila({
             target="_blank"
             rel="noopener noreferrer"
             className={cn(
-              "inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold sm:w-auto",
+              "inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium sm:w-auto",
               ahoraEs ? "pn-primario" : "pn-secundario text-white hover:border-white/20"
             )}
           >
-            <Video aria-hidden className="h-4 w-4" /> {ahoraEs ? "Entrar ahora" : i.enlaceLlamada ? "Entrar a la llamada" : "Abrir la reserva en Cal"}
-            <ExternalLink aria-hidden className="h-3.5 w-3.5 opacity-60" />
+            {ahoraEs ? "Entrar ahora" : i.enlaceLlamada ? "Entrar a la llamada" : "Abrir la reserva en Cal"}
           </a>
         )}
         {pendiente && puedeEditar && (
@@ -439,19 +435,19 @@ function Fila({
               onClick={() => onConfirmar(i)}
               disabled={acc.pendiente}
               className={cn(
-                "inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold disabled:opacity-50 sm:w-auto",
+                "inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium disabled:opacity-50 sm:w-auto",
                 m === "pasada" ? "pn-primario" : "pn-secundario text-white hover:border-white/20"
               )}
             >
-              <Check aria-hidden className="h-4 w-4" /> Confirmar y pasar a cliente
+              Confirmar y pasar a cliente
             </button>
             {!formulario && (
               <BotonSecundario type="button" disabled={acc.pendiente} onClick={() => abrir("espera")} className="h-11 sm:w-auto">
-                <Clock aria-hidden className="h-4 w-4" /> Poner en espera
+                Poner en espera
               </BotonSecundario>
             )}
             <BotonSecundario type="button" disabled={acc.pendiente} onClick={() => acc.correr(() => descartarInteresado(i.id))} className="h-11 sm:w-auto">
-              <X aria-hidden className="h-4 w-4" /> No avanzó
+              No avanzó
             </BotonSecundario>
           </>
         )}
@@ -461,12 +457,11 @@ function Fila({
             target="_blank"
             rel="noopener noreferrer"
             className={cn(
-              "inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold sm:w-auto",
+              "inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium sm:w-auto",
               toca ? "pn-primario" : "pn-secundario text-white hover:border-white/20"
             )}
           >
-            <seguimiento.icono aria-hidden className="h-4 w-4" /> {seguimiento.texto}
-            <ExternalLink aria-hidden className="h-3.5 w-3.5 opacity-60" />
+            {seguimiento.texto}
           </a>
         )}
         {enEspera && puedeEditar && (
@@ -474,29 +469,29 @@ function Fila({
             {!formulario && (
               <>
                 <BotonSecundario type="button" disabled={acc.pendiente} onClick={() => abrir("nota")} className="h-11 sm:w-auto">
-                  <NotebookPen aria-hidden className="h-4 w-4" /> Agregar nota
+                  Agregar nota
                 </BotonSecundario>
                 <BotonSecundario type="button" disabled={acc.pendiente} onClick={() => abrir("espera")} className="h-11 sm:w-auto">
-                  <Clock aria-hidden className="h-4 w-4" /> Cambiar plazo
+                  Cambiar plazo
                 </BotonSecundario>
               </>
             )}
             <BotonSecundario type="button" disabled={acc.pendiente} onClick={() => onConfirmar(i)} className="h-11 sm:w-auto">
-              <Check aria-hidden className="h-4 w-4" /> Confirmar y pasar a cliente
+              Confirmar y pasar a cliente
             </BotonSecundario>
             <BotonSecundario type="button" disabled={acc.pendiente} onClick={() => acc.correr(() => descartarInteresado(i.id))} className="h-11 sm:w-auto">
-              <X aria-hidden className="h-4 w-4" /> No avanzó
+              No avanzó
             </BotonSecundario>
           </>
         )}
         {i.estado === "descartada" && puedeEditar && (
           <BotonSecundario type="button" disabled={acc.pendiente} onClick={() => acc.correr(() => reabrirInteresado(i.id))} className="h-11 sm:w-auto">
-            <RotateCcw aria-hidden className="h-4 w-4" /> Volver a pendiente
+            Volver a pendiente
           </BotonSecundario>
         )}
         {i.enlaceReserva && (pendiente || i.estado === "cancelada") && (
-          <a href={i.enlaceReserva} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-1.5 px-1 text-xs font-semibold text-fog-dim hover:text-white">
-            Ver o cambiar la reserva en Cal <ExternalLink aria-hidden className="h-3 w-3" />
+          <a href={i.enlaceReserva} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-1.5 px-1 text-xs font-medium text-fog-dim hover:text-white">
+            Ver o cambiar la reserva en Cal
           </a>
         )}
         {puedeBorrar && (

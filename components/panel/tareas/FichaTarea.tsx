@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Bell, CircleCheck, Send, Trash2, X } from "../iconos";
+import { X } from "../iconos";
 import {
   ESTADOS_TAREA,
   PRIORIDADES_TAREA,
@@ -35,7 +35,7 @@ const opciones = <T extends string>(o: Record<T, string>) => Object.entries(o) a
 
 function Pildora({ activa, onClick, children }: { activa: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
-    <button type="button" aria-pressed={activa} onClick={onClick} className={cn("min-h-9 rounded-full border px-3 py-1.5 text-xs font-semibold", activa ? "pn-pildora-activa" : "pn-pildora hover:text-white")}>
+    <button type="button" aria-pressed={activa} onClick={onClick} className={cn("min-h-9 rounded-full border px-3 py-1.5 text-xs font-medium", activa ? "pn-pildora-activa" : "pn-pildora hover:text-white")}>
       {children}
     </button>
   );
@@ -148,7 +148,7 @@ export default function FichaTarea({
               </Pildora>
             ))}
           </div>
-          <p className="text-[0.7rem] text-fog-dim">Toca para sumar o quitar. A cada persona le llega el aviso.</p>
+          <p className="text-xs text-fog-dim">Toca para sumar o quitar. A cada persona le llega el aviso.</p>
         </fieldset>
 
         <CampoArea areas={areas} area={area} onArea={setArea} puedeQuitar={puedeBorrar} />
@@ -162,18 +162,18 @@ export default function FichaTarea({
                 type="button"
                 aria-pressed={fecha === d}
                 onClick={() => setFecha(d)}
-                className={cn("h-9 min-w-[2.75rem] rounded-full border px-2.5 text-xs font-semibold", fecha === d ? "pn-pildora-activa" : "pn-pildora hover:text-white")}
+                className={cn("h-9 min-w-[2.75rem] rounded-full border px-2.5 text-xs font-medium", fecha === d ? "pn-pildora-activa" : "pn-pildora hover:text-white")}
                 title={`${partesDia(d).dia} ${partesDia(d).corto}`}
               >
                 {d === hoy ? "Hoy" : partesDia(d).dia.slice(0, 3)}
               </button>
             ))}
             {!semana.includes(proximoLunes) && (
-              <button type="button" aria-pressed={fecha === proximoLunes} onClick={() => setFecha(proximoLunes)} className={cn("h-9 rounded-full border px-2.5 text-xs font-semibold", fecha === proximoLunes ? "pn-pildora-activa" : "pn-pildora hover:text-white")}>
+              <button type="button" aria-pressed={fecha === proximoLunes} onClick={() => setFecha(proximoLunes)} className={cn("h-9 rounded-full border px-2.5 text-xs font-medium", fecha === proximoLunes ? "pn-pildora-activa" : "pn-pildora hover:text-white")}>
                 Próx. lunes
               </button>
             )}
-            <button type="button" aria-pressed={!fecha} onClick={() => setFecha("")} className={cn("h-9 rounded-full border px-2.5 text-xs font-semibold", !fecha ? "pn-pildora-activa" : "pn-pildora hover:text-white")}>
+            <button type="button" aria-pressed={!fecha} onClick={() => setFecha("")} className={cn("h-9 rounded-full border px-2.5 text-xs font-medium", !fecha ? "pn-pildora-activa" : "pn-pildora hover:text-white")}>
               Sin fecha
             </button>
           </div>
@@ -194,7 +194,7 @@ export default function FichaTarea({
               className="pn-input min-w-0 flex-1 disabled:opacity-50"
             />
             {fechaFin && (
-              <button type="button" onClick={() => setFechaFin("")} className="h-11 shrink-0 rounded-full border px-3 text-xs font-semibold pn-pildora hover:text-white">
+              <button type="button" onClick={() => setFechaFin("")} className="h-11 shrink-0 rounded-full border px-3 text-xs font-medium pn-pildora hover:text-white">
                 Mismo día
               </button>
             )}
@@ -211,8 +211,7 @@ export default function FichaTarea({
           }
         >
           <span className="relative block">
-            <Bell aria-hidden className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fog-dim" />
-            <select value={recordatorio} onChange={(e) => setRecordatorio(e.target.value as Recordatorio | "")} className="pn-input pl-9">
+            <select value={recordatorio} onChange={(e) => setRecordatorio(e.target.value as Recordatorio | "")} className="pn-input">
               <option value="">Sin recordatorio</option>
               {opciones(RECORDATORIOS).map(([k, l]) => (
                 <option key={k} value={k}>
@@ -257,7 +256,7 @@ export default function FichaTarea({
           </BotonPrincipal>
           {tarea && puedeBorrar && (
             <BotonSecundario type="button" className="text-alerta" onClick={() => window.confirm(`¿Borrar la tarea «${tarea.titulo}»? No se puede deshacer.`) && acc.correr(() => borrarTarea(tarea.id), onListo)}>
-              <Trash2 aria-hidden className="h-4 w-4" /> Borrar
+              Borrar
             </BotonSecundario>
           )}
         </div>
@@ -326,7 +325,7 @@ function CampoArea({ areas, area, onArea, puedeQuitar }: { areas: AreaTarea[]; a
         </select>
       </Campo>
       {agregando && (
-        <div className="space-y-3 rounded-2xl border border-white/8 p-3">
+        <div className="space-y-3 pn-interno p-3">
           <div className="flex items-center gap-2">
             <input
               aria-label="Nombre del área nueva"
@@ -353,10 +352,10 @@ function CampoArea({ areas, area, onArea, puedeQuitar }: { areas: AreaTarea[]; a
           </div>
           {agregadas.length > 0 && (
             <div className="space-y-1.5">
-              <p className="text-[0.7rem] text-fog-dim">Áreas agregadas{puedeQuitar ? " · quita las que ya no se usen" : ""}</p>
+              <p className="text-xs text-fog-dim">Áreas agregadas{puedeQuitar ? " · quita las que ya no se usen" : ""}</p>
               <ul className="flex flex-wrap gap-1.5">
                 {agregadas.map((a) => (
-                  <li key={a.clave} className="pn-pildora flex h-8 items-center gap-1 rounded-full border pl-3 pr-1 text-xs font-semibold">
+                  <li key={a.clave} className="pn-pildora flex h-8 items-center gap-1 rounded-full border pl-3 pr-1 text-xs font-medium">
                     {a.nombre}
                     {puedeQuitar ? (
                       <button
@@ -411,7 +410,7 @@ function ListaChequeo({ tarea }: { tarea: Tarea }) {
   };
   return (
     <section className="space-y-3 border-t border-white/8 pt-5">
-      <h3 className="flex items-center justify-between text-sm font-semibold text-white">
+      <h3 className="flex items-center justify-between text-sm font-medium text-white">
         Lista de chequeo
         {total > 0 && (
           <span className="text-xs font-normal text-fog-dim">
@@ -458,15 +457,15 @@ function Comentarios({ tarea }: { tarea: Tarea }) {
   const [texto, setTexto] = useState("");
   return (
     <section className="space-y-3 border-t border-white/8 pt-5">
-      <h3 className="text-sm font-semibold text-white">Comentarios</h3>
+      <h3 className="text-sm font-medium text-white">Comentarios</h3>
       {tarea.comentarios.length === 0 ? (
         <p className="text-sm text-fog-dim">Todavía no hay comentarios.</p>
       ) : (
         <ul className="space-y-2">
           {tarea.comentarios.map((c) => (
-            <li key={c.id} className="pn-cita rounded-frame p-3 text-sm">
+            <li key={c.id} className="pn-interno p-3 text-sm">
               <p className="whitespace-pre-line text-fog">{c.texto}</p>
-              <p className="mt-1.5 text-[0.7rem] text-fog-dim">
+              <p className="mt-1.5 text-xs text-fog-dim">
                 {c.quien.split(" ")[0]} · {new Date(c.creado).toLocaleString("es-CO", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "America/Bogota" })}
               </p>
             </li>
@@ -485,14 +484,14 @@ function Comentarios({ tarea }: { tarea: Tarea }) {
         <div className="flex items-center justify-between gap-2">
           <p className="text-xs text-fog-dim">{tarea.responsables.length ? (tarea.responsables.length === 1 ? "Le llega aviso a quien tiene la tarea." : "Les llega aviso a quienes tienen la tarea.") : ""}</p>
           <BotonSecundario type="submit" disabled={acc.pendiente || !texto.trim()}>
-            <Send aria-hidden className="h-4 w-4" /> Comentar
+            Comentar
           </BotonSecundario>
         </div>
       </form>
       <MensajeError error={acc.error} />
       {tarea.estado === "hecha" && (
         <p className="flex items-center gap-2 text-xs text-fog-dim">
-          <CircleCheck aria-hidden className="h-4 w-4" /> Tarea terminada.
+          Tarea terminada.
         </p>
       )}
     </section>

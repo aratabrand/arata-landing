@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { TriangleAlert, Trash2 } from "../iconos";
 import { borrarProyecto, verContenidoProyecto, type ContenidoProyecto } from "@/app/(panel)/panel/(app)/finanzas/acciones";
 import { pesos } from "@/lib/panel/formato";
 import { BotonSecundario, MensajeError, useAccion } from "./comun";
@@ -14,7 +13,7 @@ export default function BorrarProyecto({ proyectoId, nombre, onBorrado }: { proy
   return (
     <>
       <BotonSecundario type="button" className="text-alerta" onClick={() => setAbierto(true)}>
-        <Trash2 aria-hidden className="h-4 w-4" /> Borrar proyecto
+        Borrar proyecto
       </BotonSecundario>
       {abierto && <Alerta proyectoId={proyectoId} nombre={nombre} onCerrar={() => setAbierto(false)} onBorrado={onBorrado} />}
     </>
@@ -51,19 +50,16 @@ function Alerta({ proyectoId, nombre, onCerrar, onBorrado }: { proyectoId: strin
         aria-labelledby="borrar-titulo"
         aria-describedby="borrar-detalle"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-card border border-alerta/30 bg-surface-1 p-5 shadow-2xl"
+        className="w-full max-w-md rounded-card border border-alerta/30 bg-surface-1 p-5"
       >
         <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-alerta/15">
-            <TriangleAlert aria-hidden className="h-5 w-5 text-alerta" />
-          </span>
           <div>
-            <h2 id="borrar-titulo" className="font-display text-lg font-bold text-white">¿Borrar “{nombre}”?</h2>
+            <h2 id="borrar-titulo" className="text-v2-h3 text-white">¿Borrar “{nombre}”?</h2>
             <p className="mt-1 text-sm text-fog">Se borra para siempre, con todo lo que tiene. No se puede deshacer.</p>
           </div>
         </div>
 
-        <div id="borrar-detalle" className="mt-4 rounded-frame border border-white/8 bg-surface-2/60 p-3 text-sm">
+        <div id="borrar-detalle" className="mt-4 pn-interno p-3 text-sm">
           {errorCarga ? (
             <MensajeError error={errorCarga} />
           ) : !c ? (
@@ -96,7 +92,7 @@ function Alerta({ proyectoId, nombre, onCerrar, onBorrado }: { proyectoId: strin
             type="button"
             disabled={!coincide || !c || acc.pendiente}
             onClick={() => acc.correr(() => borrarProyecto(proyectoId, escrito), onBorrado)}
-            className="h-11 flex-1 rounded-full bg-alerta px-4 text-sm font-semibold text-noche hover:bg-alerta/85 disabled:opacity-40"
+            className="h-11 flex-1 rounded-full bg-alerta px-4 text-sm font-medium text-noche hover:bg-alerta/85 disabled:opacity-40"
           >
             {acc.pendiente ? "Borrando…" : "Borrar para siempre"}
           </button>

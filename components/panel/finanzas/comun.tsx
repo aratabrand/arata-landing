@@ -2,7 +2,7 @@
 
 import { useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { CircleAlert, Lock } from "../iconos";
+import { CircleAlert } from "../iconos";
 import type { Resultado } from "@/app/(panel)/panel/(app)/finanzas/acciones";
 import { EMPRESA, type Persona } from "@/lib/panel/finanzas/tipos";
 import { cn } from "@/lib/utils";
@@ -50,7 +50,6 @@ export function AvisoAcceso({ demo, puedeEditar, texto }: { demo: boolean; puede
   if (puedeEditar) return null;
   return (
     <div className="pn-aviso flex items-center gap-2 rounded-frame px-4 py-3 text-sm">
-      <Lock aria-hidden className="h-4 w-4" />
       {texto ?? "Puedes ver todo. Sergio y Andrés cambian los números; el valor del día, solo Sergio."}
     </div>
   );
@@ -113,7 +112,7 @@ export function Etiqueta({ texto, obligatorio }: { texto: string; obligatorio?: 
           </>
         )}
       </span>
-      {obligatorio === false && <span className="text-[0.68rem] font-normal text-fog-dim">Opcional</span>}
+      {obligatorio === false && <span className="text-xs font-normal text-fog-dim">Opcional</span>}
     </span>
   );
 }
@@ -121,7 +120,7 @@ export function Etiqueta({ texto, obligatorio }: { texto: string; obligatorio?: 
 /** Nota al inicio de cada formulario. */
 export function LeyendaObligatorios() {
   return (
-    <p className="text-[0.72rem] text-fog-dim">
+    <p className="text-xs text-fog-dim">
       Los campos con <span className="text-fog">*</span> son obligatorios.
     </p>
   );
@@ -132,7 +131,7 @@ export function Campo({ etiqueta, children, ayuda, obligatorio }: { etiqueta: st
     <label className="block min-w-0">
       <Etiqueta texto={etiqueta} obligatorio={obligatorio} />
       {children}
-      {ayuda && <span className="mt-1 block text-[0.7rem] text-fog-dim">{ayuda}</span>}
+      {ayuda && <span className="mt-1 block text-xs text-fog-dim">{ayuda}</span>}
     </label>
   );
 }
@@ -142,7 +141,7 @@ export function BotonPrincipal({ children, pendiente, className, ...p }: React.B
     <button
       {...p}
       disabled={pendiente || p.disabled}
-      className={cn("h-11 rounded-full pn-primario px-5 text-sm font-semibold disabled:opacity-50", className)}
+      className={cn("h-11 rounded-full pn-primario px-5 text-sm font-medium disabled:opacity-50", className)}
     >
       {pendiente ? "Guardando…" : children}
     </button>
@@ -153,7 +152,7 @@ export function BotonSecundario({ children, className, ...p }: React.ButtonHTMLA
   return (
     <button
       {...p}
-      className={cn("inline-flex h-10 items-center justify-center gap-1.5 rounded-full pn-secundario px-3.5 text-sm font-semibold text-white hover:border-white/20 disabled:opacity-40", className)}
+      className={cn("inline-flex h-10 items-center justify-center gap-1.5 rounded-full pn-secundario px-3.5 text-sm font-medium text-white hover:border-white/20 disabled:opacity-40", className)}
     >
       {children}
     </button>
