@@ -256,8 +256,8 @@ export default function SiteHeader({ cta = botonesInicio.menu }: { cta?: Boton }
                         <div className="v2-frame aspect-[4/3]">
                           {megaVisto && <ProjectPreview proyecto={caso(s.caso)} captura={s.captura} sizes="240px" />}
                         </div>
-                        <p className="mt-3 px-1.5 text-sm font-semibold text-white">{s.titulo}</p>
-                        <p className="mb-1 mt-1 px-1.5 text-xs leading-relaxed text-fog-dim">{s.texto}</p>
+                        <p className="mt-3 px-1.5 text-sm font-medium text-white">{s.titulo}</p>
+                        <p className="mb-1 mt-1 px-1.5 text-xs text-fog-dim">{s.texto}</p>
                       </Link>
                     ))}
                   </div>
@@ -335,7 +335,7 @@ export default function SiteHeader({ cta = botonesInicio.menu }: { cta?: Boton }
                     <ProjectPreview proyecto={caso(s.caso)} captura={s.captura} sizes="96px" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block font-display text-base font-bold leading-tight tracking-heading text-white min-[400px]:text-lg">{s.titulo}</span>
+                    <span className="block font-display text-base font-medium leading-tight tracking-heading text-white min-[400px]:text-lg">{s.titulo}</span>
                     <span className="mt-1 block text-[0.8rem] leading-snug text-fog min-[400px]:text-sm">{s.texto}</span>
                   </span>
                   <ChevronRight aria-hidden className="h-5 w-5 shrink-0 text-fog-dim transition-transform group-active:translate-x-0.5" />
@@ -350,7 +350,7 @@ export default function SiteHeader({ cta = botonesInicio.menu }: { cta?: Boton }
                 <Link
                   href={l.href}
                   onClick={closeAll}
-                  className="flex h-14 items-center justify-between px-1 font-display text-xl min-[400px]:h-16 min-[400px]:text-2xl font-bold tracking-heading text-white transition-colors active:text-lime"
+                  className="flex h-14 items-center justify-between px-1 font-display text-xl min-[400px]:h-16 min-[400px]:text-2xl font-medium tracking-heading text-white transition-colors active:text-lime"
                 >
                   {l.label}
                   <ArrowUpRight aria-hidden className="h-5 w-5 text-fog-dim" />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CtaCard } from "@/components/v2/Closing";
 import { Container } from "@/components/v2/primitives";
+import { TituloPortada } from "@/components/v2/Portada";
 import { TarjetaProyecto } from "@/components/v2/PortfolioShowcase";
 import PortfolioFilter from "@/components/v2/PortfolioFilter";
 import { filtroATipo, portafolioPagina as c, proyectos } from "@/content/proyectos";
@@ -21,19 +22,19 @@ export default function Portafolio() {
   return (
     <>
       <JsonLd data={[coleccion(proyectos), migas([{ nombre: "Inicio", path: INICIO }, { nombre: "Portafolio", path: "/portafolio" }])]} />
-      <section className="relative overflow-hidden pb-16 pt-28 sm:pb-24 sm:pt-32">
+      <section className="overflow-hidden pb-16 pt-28 sm:pb-24 lg:pt-36">
         <Container className="relative">
-          <h1 className="max-w-3xl font-display text-[clamp(2.1rem,7vw,4rem)] font-extrabold leading-[1.02] tracking-display text-white">
-            {c.titulo}
-          </h1>
-          <p className="mt-5 max-w-xl text-v2-lead text-fog">{c.texto}</p>
-          <div className="mt-10">
+          <div className="grid gap-6 lg:grid-cols-[1fr_24rem] lg:items-end lg:gap-16">
+            <TituloPortada titulo={c.titulo} className="max-w-3xl" />
+            <p className="max-w-xl text-v2-lead text-fog">{c.texto}</p>
+          </div>
+          <div className="mt-14 sm:mt-16">
             <PortfolioFilter
               filtros={c.filtros.map((label) => ({ label, tipo: filtroATipo[label] }))}
               cards={proyectos.map((p, i) => ({
                 key: p.slug,
                 tipos: p.tipos,
-                node: <TarjetaProyecto proyecto={p} nivel="h2" priority={i === 0} sizes="(min-width: 1200px) 1136px, 92vw" />,
+                node: <TarjetaProyecto proyecto={p} nivel="h2" priority={i === 0} />,
               }))}
             />
           </div>

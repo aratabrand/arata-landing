@@ -34,7 +34,7 @@ export default function AgendaDirecta({
 
   return (
     <div>
-      <p className="mb-4 text-xs leading-relaxed text-fog-dim">
+      <p className="mb-4 text-xs text-fog-dim">
         {aviso}{" "}
         <Link href="/privacidad" target="_blank" rel="noopener noreferrer" className="underline decoration-white/30 underline-offset-4 hover:text-white">
           {avisoLink}

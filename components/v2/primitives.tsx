@@ -26,7 +26,7 @@ export function Acento({ texto }: { texto: ReactNode }) {
 
 /** Encabezado de sección: título grande a la izquierda + subtítulo + acción a la derecha (ref. captura 01). */
 /** Enlace dentro de un párrafo. */
-export const ENLACE_TEXTO = "font-semibold text-white underline decoration-white/30 underline-offset-4 transition-colors hover:text-lime";
+export const ENLACE_TEXTO = "font-medium text-white underline decoration-white/30 underline-offset-4 transition-colors hover:text-lime";
 
 export function SectionHeader({
   title,
@@ -44,10 +44,10 @@ export function SectionHeader({
   return (
     <div className={cn("flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between", className)}>
       <div className="max-w-2xl">
-        <h2 id={id} className="font-display text-v2-h2 font-bold tracking-heading text-white">
+        <h2 id={id} className="text-v2-h2 text-white">
           <Acento texto={title} />
         </h2>
-        {subtitle && <p className="mt-3 max-w-xl text-v2-lead text-fog">{subtitle}</p>}
+        {subtitle && <p className="mt-4 max-w-xl text-v2-lead text-fog">{subtitle}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </div>

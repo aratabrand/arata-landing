@@ -13,7 +13,7 @@ export default function Agendar() {
   return (
     <section className="relative overflow-hidden pb-24 pt-28 sm:pt-32">
       <Container className="relative">
-        <h1 className="font-display text-[clamp(2.1rem,7vw,3.75rem)] font-extrabold leading-[1.02] tracking-display text-white">
+        <h1 className="font-display text-v2-hero text-white">
           {c.titulo}
         </h1>
         <p className="mt-4 max-w-xl text-v2-lead text-fog">{c.texto}</p>
@@ -26,11 +26,11 @@ export default function Agendar() {
           {/* Lateral (debajo en celular): qué pasa en la reunión, garantía y cupos */}
           <aside className="space-y-4 lg:sticky lg:top-24">
             <div className="rounded-card border border-white/8 bg-surface-1 p-6">
-              <h2 className="font-display text-lg font-bold tracking-heading text-white">{c.lateral.titulo}</h2>
+              <h2 className="font-display text-lg font-medium tracking-heading text-white">{c.lateral.titulo}</h2>
               <ol className="mt-4 space-y-3">
                 {c.lateral.pasos.map((p, i) => (
                   <li key={p} className="flex gap-3 text-sm leading-relaxed text-fog">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/[0.06] font-display text-xs font-bold text-fog">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/[0.06] font-display text-xs font-medium text-fog">
                       {i + 1}
                     </span>
                     {p}
@@ -40,7 +40,7 @@ export default function Agendar() {
             </div>
             <div className="v2-glass p-5">
               <p className="text-sm leading-relaxed text-fog">
-                <strong className="font-semibold text-white">{c.lateral.garantiaFuerte}</strong> · {c.lateral.garantia}
+                <strong className="font-medium text-white">{c.lateral.garantiaFuerte}</strong> · {c.lateral.garantia}
               </p>
             </div>
             <div className="px-1">

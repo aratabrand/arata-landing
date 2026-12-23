@@ -3,8 +3,9 @@ import { StepsSection } from "@/components/v2/HomeSections";
 import { CtaCard, FaqSection } from "@/components/v2/Closing";
 import { Comparacion, DosBotones, HeroServicio, IncluyeConFotos, PrecioServicio } from "@/components/v2/Servicio";
 import { AddonCallout, CasesSection, ForWhoSection } from "@/components/v2/ServiceSections";
+import { VistaDoble } from "@/components/v2/Portada";
 import JsonLd from "@/components/JsonLd";
-import { fotos } from "@/content/fotos";
+import { fotos, portadas } from "@/content/fotos";
 import { INICIO } from "@/content/inicio";
 import { paginasWeb as c, PRECIO_PAGINA } from "@/content/paginas-web";
 import { paginaV2 } from "@/lib/seo";
@@ -31,7 +32,7 @@ export default function PaginasWeb() {
           migas([{ nombre: "Inicio", path: INICIO }, { nombre: "Páginas web", path: PATH }]),
         ]}
       />
-      <HeroServicio {...c.hero} pagina="paginas" tipo="pagina" foto={fotos.paginas.portada} />
+      <HeroServicio {...c.hero} pagina="paginas" tipo="pagina" forma="abajo" vista={<VistaDoble {...portadas.paginas} priority />} />
       <ForWhoSection {...c.paraQuien} />
       <IncluyeConFotos {...c.incluye} fotos={fotos.paginas.incluye} />
       <AddonCallout {...c.panel} />

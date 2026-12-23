@@ -18,8 +18,8 @@ export default function NotFound() {
       <Link href="/" aria-label="Arata San — inicio">
         <Logo surface="dark" className="mb-12 h-7 w-auto" />
       </Link>
-      <p className="font-display text-[clamp(5rem,22vw,9rem)] font-extrabold leading-none tracking-display text-lime">404</p>
-      <h1 className="mt-4 font-display text-[clamp(1.75rem,5vw,2.5rem)] font-bold tracking-heading">Esta página no existe.</h1>
+      <p className="font-display text-[clamp(5rem,22vw,9rem)] font-medium leading-none tracking-display text-lime">404</p>
+      <h1 className="mt-4 font-display text-[clamp(1.75rem,5vw,2.5rem)] font-medium tracking-heading">Esta página no existe.</h1>
       <p className="mt-3 max-w-md text-fog">Puede que el enlace esté mal escrito o que la página ya no esté.</p>
 
       <div className="mt-9 flex w-full max-w-md flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row">

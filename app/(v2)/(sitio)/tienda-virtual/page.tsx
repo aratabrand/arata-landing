@@ -3,8 +3,9 @@ import { ProblemSection, StepsSection } from "@/components/v2/HomeSections";
 import { CtaCard, FaqSection } from "@/components/v2/Closing";
 import { Comparacion, DosBotones, HeroServicio, IncluyeConFotos, PrecioServicio } from "@/components/v2/Servicio";
 import CasosExito from "@/components/v2/CasosExito";
+import { VistaTienda } from "@/components/v2/Portada";
 import JsonLd from "@/components/JsonLd";
-import { fotos } from "@/content/fotos";
+import { fotos, portadas } from "@/content/fotos";
 import { INICIO } from "@/content/inicio";
 import { PRECIO_TIENDA, tienda as c } from "@/content/tienda";
 import { paginaV2 } from "@/lib/seo";
@@ -31,7 +32,7 @@ export default function TiendaVirtual() {
           migas([{ nombre: "Inicio", path: INICIO }, { nombre: "Tienda virtual", path: PATH }]),
         ]}
       />
-      <HeroServicio {...c.hero} pagina="tienda" tipo="catalogo" foto={fotos.tienda.portada} />
+      <HeroServicio {...c.hero} pagina="tienda" tipo="catalogo" forma="lado" vista={<VistaTienda pasos={portadas.tienda} />} />
       <ProblemSection id="problema-tienda" titulo={c.problema.titulo} cierre="" items={c.problema.items} />
       <IncluyeConFotos {...c.incluye} fotos={fotos.tienda.incluye} />
       <Comparacion {...c.comparacion} />

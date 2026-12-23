@@ -52,7 +52,7 @@ export default function LandingCatalogos() {
             {c.incluye.bonos && (
               <div className="pt-6">
                 <div className="mx-auto max-w-2xl text-center">
-                  <span className="inline-flex rounded-full bg-lime px-3 py-1 text-xs font-semibold text-ink">{c.incluye.bonos.etiqueta}</span>
+                  <span className="inline-flex rounded-full bg-lime px-3 py-1 text-xs font-medium text-ink">{c.incluye.bonos.etiqueta}</span>
                   <p className="mt-3 text-sm text-fog">{c.incluye.bonos.condicion}</p>
                 </div>
                 <div className="mx-auto mt-6 max-w-2xl">
@@ -70,8 +70,8 @@ export default function LandingCatalogos() {
               tipo="catalogo"
             />
             <article className="v2-card p-6">
-              <span className="inline-flex rounded-full bg-lime px-3 py-1 text-xs font-semibold text-ink">{c.garantia.etiqueta}</span>
-              <h3 className="mt-3 font-display text-xl font-bold tracking-heading text-white">{c.garantia.titulo}</h3>
+              <span className="inline-flex rounded-full bg-lime px-3 py-1 text-xs font-medium text-ink">{c.garantia.etiqueta}</span>
+              <h3 className="mt-3 font-display text-xl font-medium tracking-heading text-white">{c.garantia.titulo}</h3>
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-fog">{c.garantia.texto}</p>
             </article>
             <Assurances items={c.aseguramientos} />

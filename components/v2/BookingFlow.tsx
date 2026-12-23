@@ -159,7 +159,7 @@ export default function BookingFlow() {
       {/* Progreso */}
       <div className="flex items-center justify-between gap-4">
         <p className="text-sm text-fog-dim">
-          Paso <span className="font-semibold text-white">{idx + 1}</span> de {total}
+          Paso <span className="font-medium text-white">{idx + 1}</span> de {total}
         </p>
         {idx > 0 && paso !== "calendario" && (
           <button
@@ -295,7 +295,7 @@ export default function BookingFlow() {
                 <label
                   htmlFor="campo-autoriza"
                   className={cn(
-                    "flex cursor-pointer gap-3 rounded-frame border p-4 text-sm leading-relaxed text-fog transition-colors",
+                    "flex cursor-pointer gap-3 rounded-frame border p-4 text-sm text-fog transition-colors",
                     errores.autoriza ? "border-[#FF6B8A]/60" : "border-white/8 hover:border-white/16"
                   )}
                 >
@@ -310,7 +310,7 @@ export default function BookingFlow() {
                   />
                   <span>
                     {c.pasos.datos.autorizacion}{" "}
-                    <Link href="/privacidad" target="_blank" className="font-semibold text-white underline decoration-white/30 underline-offset-4 hover:text-lime">
+                    <Link href="/privacidad" target="_blank" className="font-medium text-white underline decoration-white/30 underline-offset-4 hover:text-lime">
                       {c.pasos.datos.autorizacionLink}
                     </Link>
                     .
@@ -331,7 +331,7 @@ export default function BookingFlow() {
                       href={`https://wa.me/${site.phone}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-lime underline underline-offset-4"
+                      className="font-medium text-lime underline underline-offset-4"
                     >
                       {c.freno.whatsapp}
                     </a>
@@ -396,7 +396,7 @@ function Pregunta({
         id={id}
         ref={tituloRef}
         tabIndex={-1}
-        className="font-display text-[1.6rem] font-bold leading-tight tracking-heading text-white outline-none sm:text-3xl"
+        className="font-display text-[1.6rem] font-medium leading-tight tracking-heading text-white outline-none sm:text-3xl"
       >
         {titulo}
       </h2>

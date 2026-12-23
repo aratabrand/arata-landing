@@ -3,8 +3,7 @@ import { tienda } from "./tienda";
 
 // Fotos del sitio (D-219). De dónde sale cada una (docs/blueprint/11-rediseno.md §3):
 // - local-ipol, productos-caravana, teclado-caravana, danrodedm: publicadas por el cliente en el sitio que le hicimos.
-// - celular-*, portatil-*, cierre y el video de la portada: render propio con las capturas reales de esos sitios.
-// - escritorio: Shixart1985, CC BY 2.0, Wikimedia Commons (el crédito va en el footer).
+// - celular-* y portatil-*: render propio con las capturas reales de esos sitios.
 // Regla: una foto de banco nunca hace de cliente, de equipo ni de testimonio.
 
 const pedido = { tipo: "pedido" as const, titulo: tienda.hero.pedido.titulo, lineas: tienda.hero.pedido.lineas.map((l) => ({ ...l, cantidad: `${l.cantidad} und.` })), entrega: tienda.hero.pedido.entrega };
@@ -24,7 +23,6 @@ export const fotos = {
     { ...celularIpol, pieza: { tipo: "chat", mensajes: [{ texto: "¿Cómo subo un producto nuevo?" }, { texto: "Entra a tu panel y te voy mostrando.", mio: true }] } },
   ] as FotoDef[],
   tienda: {
-    portada: { ...productos, pieza: pedido } as FotoDef,
     incluye: {
       carrito: celularCaravana,
       pedido: { ...local, pieza: pedido },
@@ -33,18 +31,33 @@ export const fotos = {
     } as Record<string, FotoDef>,
   },
   paginas: {
-    portada: portatil,
     incluye: {
       whatsapp: { ...celularIpol, pieza: { tipo: "chat", mensajes: [{ texto: "Hola, vi tu página. ¿Me cotizas?" }] } },
       dominio: { src: "/fotos/danrodedm.webp", alt: "Técnico revisando una pieza de metal, foto de la página de Danrodedm", foco: "78% 50%", pieza: { tipo: "direccion", url: "danrodedm.com" } },
     } as Record<string, FotoDef>,
   },
   empresas: {
-    portada: { src: "/fotos/danrodedm.webp", alt: "Técnico revisando una pieza de metal, foto de la página de Danrodedm", foco: "80% 50%", pieza: { tipo: "direccion", url: "danrodedm.com" } } as FotoDef,
     incluye: {
       servicios: portatil,
       contacto: { ...celularIpol, pieza: { tipo: "chat", mensajes: [{ texto: "Hola, vi su página. ¿Nos cotizan?" }] } },
     } as Record<string, FotoDef>,
   },
-  sistemas: { ...local, pieza: { tipo: "etapas", titulo: "Pedido para recoger", etapas: ["Nuevo", "Listo", "Entregado"], actual: 1 } } as FotoDef,
+};
+
+// Lo que muestra la portada de cada página de servicio (D-220): pantallas reales, tomadas el 23 dic 2026.
+// - tienda-*: la tienda de Caravana en el celular (catálogo, producto y pedido armado; no se envió).
+// - sistema-clientes: nuestro panel en modo ejemplo (negocio y clientes ficticios; el pie lo dice).
+export const portadas = {
+  tienda: [
+    { src: "/portadas/tienda-catalogo.webp", alt: "Catálogo de la tienda de Caravana en el celular", pie: "Ven todo con precio" },
+    { src: "/portadas/tienda-producto.webp", alt: "Un teclado de $ 120.000 en la tienda de Caravana", pie: "Escogen" },
+    { src: "/portadas/tienda-pedido.webp", alt: "El pedido armado en la tienda de Caravana, listo para enviarse por WhatsApp", pie: "Te mandan el pedido" },
+  ],
+  paginas: { pc: "/portafolio/capturas/danrodedm-pc.webp", celular: "/portafolio/capturas/danrodedm-cel.webp", alt: "La página de Danrodedm, vendedor de maquinaria en Bogotá" },
+  empresas: [
+    { src: "/portadas/empresa-inicio.webp", alt: "Inicio del sitio de Danrodedm" },
+    { src: "/portadas/empresa-servicios.webp", alt: "Líneas de maquinaria en el sitio de Danrodedm" },
+    { src: "/portadas/empresa-respaldo.webp", alt: "Respaldo y repuestos en el sitio de Danrodedm" },
+  ],
+  sistemas: { src: "/portadas/sistema-clientes.webp", alt: "Registro de clientes con estado, compras y total de cada uno", pie: "Registro de clientes en nuestro panel, con datos de ejemplo." },
 };

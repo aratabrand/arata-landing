@@ -230,8 +230,8 @@ export default function CasosReel({ items, textos }: { items: CasoReel[]; textos
               <div key={c.slug} className={`cx-grupo ${k === i ? "is-on" : ""}`}>
                 {c.datos.map((d, j) => (
                   <div key={j} className="cx-dato-in" style={{ animationDelay: `${j * -3}s` } as CSSProperties}>
-                      <span className="font-display text-lg font-bold leading-none text-lime">{d.valor}</span>
-                      <span className="text-[0.7rem] leading-tight text-fog">{d.texto}</span>
+                      <span className="text-v2-h3 text-lime">{d.valor}</span>
+                      <span className="text-sm leading-tight text-fog">{d.texto}</span>
                   </div>
                 ))}
               </div>
@@ -239,7 +239,7 @@ export default function CasosReel({ items, textos }: { items: CasoReel[]; textos
           </div>
 
           {activo.muestra && (
-            <span className="absolute -top-4 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-[0.6rem] font-bold uppercase tracking-wider text-ink">
+            <span className="absolute -top-4 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-[0.6rem] font-medium uppercase tracking-wider text-ink">
               Muestra · solo preview
             </span>
           )}
@@ -250,7 +250,7 @@ export default function CasosReel({ items, textos }: { items: CasoReel[]; textos
             <button type="button" onClick={() => ir(-1, "flecha")} className="cx-flecha" aria-label={textos.anterior}>
               <ChevronUp className="h-5 w-5" aria-hidden />
             </button>
-            <p className="font-display text-sm font-bold tabular-nums text-white" aria-live="polite">
+            <p className="font-display text-sm font-medium tabular-nums text-white" aria-live="polite">
               <span className="sr-only">Caso </span>
               {i + 1}
               <span className="text-fog-dim"> / {items.length}</span>
@@ -288,7 +288,7 @@ export default function CasosReel({ items, textos }: { items: CasoReel[]; textos
               {c.logo ? c.lugar : `${c.nombre} · ${c.lugar}`}
             </p>
             <h3
-              className="cx-i mt-3 max-w-xl font-display text-v2-h3 font-bold tracking-heading text-white"
+              className="cx-i mt-3 max-w-xl font-display text-v2-h3 text-white"
               style={{ "--d": 1 } as CSSProperties}
             >
               {c.titulo}
@@ -303,9 +303,9 @@ export default function CasosReel({ items, textos }: { items: CasoReel[]; textos
                 style={{ "--d": 3 } as CSSProperties}
               >
                 <Estrellas n={c.testimonio.estrellas} />
-                <blockquote className="mt-4 text-[0.98rem] leading-relaxed text-white">“{c.testimonio.texto}”</blockquote>
+                <blockquote className="mt-4 text-[0.98rem] text-white">“{c.testimonio.texto}”</blockquote>
                 <figcaption className="mt-4 text-sm">
-                  <span className="font-semibold text-white">{c.testimonio.nombre}</span>
+                  <span className="font-medium text-white">{c.testimonio.nombre}</span>
                   <span className="text-fog"> · {c.testimonio.cargo}</span>
                 </figcaption>
               </figure>
@@ -313,7 +313,7 @@ export default function CasosReel({ items, textos }: { items: CasoReel[]; textos
 
             {textos.verCaso && <Link
               href={`/portafolio/${c.slug}`}
-              className="cx-i group mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-lime"
+              className="cx-i group mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-white transition-colors hover:text-lime"
               style={{ "--d": 4 } as CSSProperties}
               tabIndex={k === i ? undefined : -1}
             >

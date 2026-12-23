@@ -1,15 +1,13 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Plus } from "./iconos";
 import Logo from "@/components/Logo";
 import { Button } from "./Button";
-import CreditoFoto from "./CreditoFoto";
 import { Container, ENLACE_TEXTO } from "./primitives";
 import { AbrirPreferenciasCookies } from "@/components/CookieBanner";
 import { cookies } from "@/content/cookies";
 import { AGENDAR, ctaFinal, faq, footer } from "@/content/inicio";
 
-// Cierre del Inicio: FAQ en dos columnas (captura 02), CTA en tarjeta grande con collage (captura 04) y footer.
+// Cierre del Inicio: FAQ en dos columnas (captura 02), cierre y footer.
 
 type Pregunta = { p: string; r: string; enlace?: { texto: string; href: string } };
 
@@ -20,10 +18,10 @@ export function FaqSection({
   items = faq.items,
 }: { titulo?: string; subtitulo?: string; items?: Pregunta[] } = {}) {
   return (
-    <section aria-labelledby="faq" className="v2-clara py-20 sm:py-28">
+    <section aria-labelledby="faq" className="py-20 sm:py-28">
       <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>
-          <h2 id="faq" className="font-display text-v2-h2 font-bold tracking-heading text-white">
+          <h2 id="faq" className="text-v2-h2 text-white">
             {titulo}
           </h2>
           {subtitulo && <p className="mt-4 max-w-sm text-fog">{subtitulo}</p>}
@@ -56,7 +54,7 @@ export function FaqSection({
 
 type Cta = { titulo: string; texto: string; boton?: string; nota?: string; href?: string };
 
-/** CTA final (D-219): foto a todo el ancho con el texto encima. */
+/** Cierre (D-220): solo letra, sin foto detrás. La línea de arriba lo separa de las preguntas. */
 export function CtaCard({
   cta = ctaFinal,
   antes,
@@ -68,26 +66,27 @@ export function CtaCard({
   botones?: React.ReactNode;
 } = {}) {
   return (
-    <section aria-labelledby="cta-final" className="relative isolate overflow-hidden bg-noche">
-      {/* En celular la foto ocupa solo la parte de arriba y el texto queda debajo */}
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[55%] md:h-full">
-        <Image src="/fotos/cierre.webp" alt="" fill sizes="(min-width: 768px) 100vw, 800px" className="object-cover object-[78%_50%] md:object-[70%_50%]" />
-      </div>
-      <div aria-hidden className="v2-velo absolute inset-0 -z-10" />
-      <Container className="flex min-h-[44rem] flex-col items-start justify-end py-16 sm:min-h-[46rem] sm:py-24">
-        {antes}
-        <h2 id="cta-final" className="max-w-3xl font-display text-[clamp(2.2rem,5.6vw,4.5rem)] font-bold leading-[1] tracking-display text-white">
-          {cta.titulo}
-        </h2>
-        <p className="mt-5 max-w-xl text-v2-lead text-white/85">{cta.texto}</p>
-        <div className="mt-8 w-full sm:w-auto">
-          {botones ?? (
-            <Button href={cta.href ?? AGENDAR} size="lg">
-              {cta.boton}
-            </Button>
-          )}
+    <section aria-labelledby="cta-final" className="py-20 sm:py-28">
+      <Container>
+        <div className="border-t border-white/12 pt-14 sm:pt-20">
+          {antes}
+          <h2 id="cta-final" className="max-w-[60rem] text-v2-hero text-white">
+            {cta.titulo}
+          </h2>
+          <div className="mt-8 flex flex-col gap-8 lg:mt-12 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <p className="max-w-xl text-v2-lead text-fog">{cta.texto}</p>
+              {cta.nota && <p className="mt-2 text-sm text-fog-dim">{cta.nota}</p>}
+            </div>
+            <div className="w-full shrink-0 sm:w-auto">
+              {botones ?? (
+                <Button href={cta.href ?? AGENDAR} size="lg" className="max-sm:w-full">
+                  {cta.boton}
+                </Button>
+              )}
+            </div>
+          </div>
         </div>
-        {cta.nota && <p className="mt-4 text-sm text-white/75">{cta.nota}</p>}
       </Container>
     </section>
   );
@@ -106,7 +105,7 @@ export function SiteFooter() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             {footer.columnas.map((col) => (
               <div key={col.titulo}>
-                <p className="text-sm font-semibold text-white">{col.titulo}</p>
+                <p className="text-sm font-medium text-white">{col.titulo}</p>
                 <ul className="mt-3 space-y-0.5 lg:mt-4 lg:space-y-2.5">
                   {col.links.map((l) => {
                     const externo = l.href.startsWith("http");
@@ -136,7 +135,6 @@ export function SiteFooter() {
             <AbrirPreferenciasCookies className="inline-flex min-h-10 items-center underline decoration-white/20 underline-offset-4 transition-colors hover:text-white sm:min-h-0">
               {cookies.footer}
             </AbrirPreferenciasCookies>
-            <CreditoFoto />
             <p>© {anio} Arata San</p>
           </div>
         </div>

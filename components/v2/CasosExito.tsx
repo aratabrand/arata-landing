@@ -58,7 +58,7 @@ export default function CasosExito({
       <Container className="relative">
         {!sinTitulo && (
           <Reveal className="max-w-2xl">
-            <h2 id={`${id}-titulo`} className="mt-3 font-display text-v2-h2 font-bold tracking-heading text-white">
+            <h2 id={`${id}-titulo`} className="mt-3 font-display text-v2-h2 text-white">
               <Acento texto={textos?.titulo ?? casosExito.titulo} />
             </h2>
             <p className="mt-3 max-w-xl text-v2-lead text-fog">{textos?.texto ?? casosExito.texto}</p>

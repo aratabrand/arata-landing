@@ -3,9 +3,10 @@ import { StepsSection } from "@/components/v2/HomeSections";
 import { CtaCard, FaqSection } from "@/components/v2/Closing";
 import { Comparacion, DosBotones, HeroServicio, IncluyeConFotos, PrecioServicio } from "@/components/v2/Servicio";
 import { CasesSection, ForWhoSection } from "@/components/v2/ServiceSections";
+import { VistaPaginas } from "@/components/v2/Portada";
 import JsonLd from "@/components/JsonLd";
 import { empresas as c, PRECIO_EMPRESA } from "@/content/empresas";
-import { fotos } from "@/content/fotos";
+import { fotos, portadas } from "@/content/fotos";
 import { INICIO } from "@/content/inicio";
 import { paginaV2 } from "@/lib/seo";
 import { migas, preguntas, servicio } from "@/lib/schema";
@@ -31,7 +32,7 @@ export default function PaginasWebEmpresas() {
           migas([{ nombre: "Inicio", path: INICIO }, { nombre: "Páginas web", path: "/paginas-web" }, { nombre: "Para empresas", path: PATH }]),
         ]}
       />
-      <HeroServicio {...c.hero} pagina="empresas" tipo="pagina" foto={fotos.empresas.portada} />
+      <HeroServicio {...c.hero} pagina="empresas" tipo="pagina" forma="abajo" vista={<VistaPaginas paginas={portadas.empresas} />} />
       <ForWhoSection {...c.paraQuien} />
       <IncluyeConFotos {...c.incluye} fotos={fotos.empresas.incluye} />
       <Comparacion {...c.comparacion} />

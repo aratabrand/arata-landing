@@ -3,8 +3,9 @@ import { StepsSection } from "@/components/v2/HomeSections";
 import { CtaCard, FaqSection } from "@/components/v2/Closing";
 import { DosBotones, HeroServicio, ListaPuntos } from "@/components/v2/Servicio";
 import { CasesSection } from "@/components/v2/ServiceSections";
+import { VistaSistema } from "@/components/v2/Portada";
 import JsonLd from "@/components/JsonLd";
-import { fotos } from "@/content/fotos";
+import { portadas } from "@/content/fotos";
 import { INICIO } from "@/content/inicio";
 import { sistemas as c } from "@/content/sistemas";
 import { paginaV2 } from "@/lib/seo";
@@ -31,7 +32,7 @@ export default function SistemasAMedida() {
           migas([{ nombre: "Inicio", path: INICIO }, { nombre: "Sistemas a la medida", path: PATH }]),
         ]}
       />
-      <HeroServicio {...c.hero} pagina="sistemas" tipo="sistema" foto={fotos.sistemas} />
+      <HeroServicio {...c.hero} pagina="sistemas" tipo="sistema" forma="lado" vista={<VistaSistema {...portadas.sistemas} />} />
       <ListaPuntos {...c.opciones} />
       <CasesSection {...c.casos} />
       <StepsSection id="proceso" {...c.proceso} />

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Hero from "@/components/v2/Hero";
 import { ProblemSection, ProofStrip, ServicesSection, StepsSection } from "@/components/v2/HomeSections";
-import PortfolioShowcase from "@/components/v2/PortfolioShowcase";
 import CasosExito from "@/components/v2/CasosExito";
 import PricingSection from "@/components/v2/Pricing";
 import { CtaCard, FaqSection } from "@/components/v2/Closing";
@@ -34,11 +33,10 @@ export default async function InicioV2() {
       <ProofStrip />
       <ProblemSection />
       <ServicesSection />
-      <PortfolioShowcase />
-      <CasosExito sinTitulo />
-      <section aria-labelledby="nosotros" className="v2-clara py-20 sm:py-28">
+      <CasosExito />
+      <section aria-labelledby="nosotros" className="py-20 sm:py-28">
         <Container>
-          <h2 id="nosotros" className="mb-10 max-w-2xl font-display text-v2-h2 font-bold tracking-heading text-white sm:mb-14">
+          <h2 id="nosotros" className="mb-10 max-w-2xl text-v2-h2 text-white sm:mb-14">
             {nosotros.titulo}
           </h2>
           <Vitrina items={nosotros.items} fotos={fotos.nosotros.map((f) => <Foto key={f.src} foto={f} />)} />

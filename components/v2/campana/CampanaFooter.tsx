@@ -1,5 +1,4 @@
 import Link from "next/link";
-import CreditoFoto from "../CreditoFoto";
 import Logo from "@/components/Logo";
 import { Container } from "../primitives";
 import { AbrirPreferenciasCookies } from "@/components/CookieBanner";
@@ -25,7 +24,6 @@ export default function CampanaFooter() {
             <AbrirPreferenciasCookies className="inline-flex min-h-10 items-center underline decoration-white/20 underline-offset-4 transition-colors hover:text-white sm:min-h-0">
               {cookies.footer}
             </AbrirPreferenciasCookies>
-            <CreditoFoto />
             <p>© 2026 Arata San</p>
           </div>
         </div>

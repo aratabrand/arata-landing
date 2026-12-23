@@ -15,18 +15,20 @@
   body {
     background-color: #ffffff;
     color: #03010b;
-    font-feature-settings: "ss01", "cv01";
+    font-synthesis: none;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  /* Titulares y números en Funnel Display: apretados y con carácter */
+  /* Títulos: mismo tipo de letra que el cuerpo, un peso más (D-220). El panel trae su --font-display. */
   h1, h2, h3 {
-    font-family: var(--font-display), system-ui, sans-serif;
+    font-family: var(--font-display, var(--font-body)), system-ui, sans-serif;
+    font-weight: var(--h-peso, 500);
     letter-spacing: -0.02em;
-    line-height: 1.02;
+    line-height: var(--h-linea, 1.2);
     text-wrap: balance;
   }
+
 
   ::selection {
     background: #b6ff00;
@@ -80,59 +82,14 @@
   /* Tarjeta (D-164, estilo Kept): LISA, sin humo, igual que la del panel. Borde blanco al 13 % y filo de luz arriba */
   .v2-card {
     background: #0f0f12;
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    border-radius: 24px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
   }
 
-  /* Destacada (paquete recomendado, precio de cada servicio): DEGRADADO LIMA con brillo blanco y texto
-     tinta (D-164, referencia Kept), igual que la destacada del panel. Una o dos por página. */
-  .v2-destacada {
-    background:
-      radial-gradient(70% 60% at 92% 100%, rgba(255, 255, 255, 0.5), transparent 65%),
-      radial-gradient(60% 70% at 0% 0%, rgba(255, 255, 255, 0.3), transparent 60%),
-      linear-gradient(135deg, #e3ff8a 0%, #c8f53a 48%, #a8e33a 100%);
-    border: 1px solid rgba(120, 170, 0, 0.45);
-    color: #03010b;
-    box-shadow: 0 18px 40px -24px rgba(182, 255, 0, 0.5);
-  }
-  .v2-destacada .text-white, .v2-destacada .text-lime { color: #03010b; }
-  .v2-destacada .text-fog { color: rgba(3, 1, 11, 0.72); }
-  .v2-destacada .text-fog-dim { color: rgba(3, 1, 11, 0.62); }
-  .v2-destacada .v2-primario { background: #03010b; color: #fff; box-shadow: none; }
-  .v2-destacada .v2-primario:hover { filter: none; background: #1c1830; }
-  .v2-destacada svg { color: #03010b; }
-  .v2-destacada .v2-primario svg { color: #fff; }
-  /* Segundo botón dentro de la destacada: solo borde tinta (D-212) */
-  .v2-destacada .v2-segundo { background: transparent; border-color: rgba(3, 1, 11, 0.35); color: #03010b; }
-  .v2-destacada .v2-segundo:hover { background: rgba(3, 1, 11, 0.08); border-color: rgba(3, 1, 11, 0.55); }
+  /* Destacada (precio de cada servicio, paquete cotizado): D-220, un paso más clara que la tarjeta y con el
+     único botón lima del bloque. Antes era un degradado lima (D-164); el panel lo conserva. */
+  .v2-destacada { background: #16161a; border: 1px solid rgba(255, 255, 255, 0.16); }
 
-  /* Sección clara (D-219): alterna con las oscuras. Vuelve tinta el texto y las líneas de las piezas
-     compartidas, para no tener dos versiones de cada una. */
-  .v2-clara { background: #f4f4f1; color: #03010b; }
-  .v2-clara .text-white { color: #03010b; }
-  .v2-clara .text-fog { color: #55555d; }
-  .v2-clara .text-fog-dim { color: #66666e; }
-  .v2-clara .border-white\/8, .v2-clara .border-white\/10, .v2-clara .border-white\/16 { border-color: rgba(3, 1, 11, 0.14); }
-  .v2-clara a.text-white:hover { color: #03010b; text-decoration-color: #03010b; }
-
-  .v2-clara :focus-visible { outline-color: #03010b; }
-
-  /* Portada con video (D-219): oscurece solo donde va el texto */
-  .v2-velo { background: linear-gradient(to top, #020104 0%, rgba(2, 1, 4, 0.96) 46%, rgba(2, 1, 4, 0.72) 56%, rgba(2, 1, 4, 0) 72%); }
-  @media (min-width: 768px) {
-    .v2-velo { background: linear-gradient(to top, rgba(2, 1, 4, 0.9) 0%, rgba(2, 1, 4, 0.45) 45%, rgba(2, 1, 4, 0) 75%), linear-gradient(to right, rgba(2, 1, 4, 0.82) 0%, rgba(2, 1, 4, 0.5) 42%, rgba(2, 1, 4, 0) 68%); }
-  }
-
-  /* Pista del carrusel del portafolio: empieza alineada con el contenedor y se sale por la derecha */
-  .v2-pista {
-    --orilla: max(1rem, calc((100vw - 1200px) / 2 + 2rem));
-    padding-inline: var(--orilla);
-    scroll-padding-inline: var(--orilla);
-    scrollbar-width: none;
-  }
-  .v2-pista::-webkit-scrollbar { display: none; }
-  .v2-pista:focus-visible { outline-offset: -3px; }
 
   /* Las piezas sobre las fotos llegan una tras otra al entrar en pantalla. Sin JS o con movimiento
      reducido se ven desde el principio. */
@@ -156,15 +113,14 @@
   /* Botón principal = .pn-primario del panel (D-164, referencia Kept): LIMA con texto tinta (17:1).
      Igual en el sitio y en el panel, en oscuro y en claro. Dentro de la tarjeta destacada (lima) va negro. */
   .v2-primario {
-    background: linear-gradient(180deg, #ccff3d, #b6ff00);
+    background: #b6ff00; /* liso, sin degradado ni brillo (D-220) */
     color: #03010b;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 24px -14px rgba(182, 255, 0, 0.55);
-    transition: filter 0.2s, transform 0.15s;
+    transition: background-color 0.2s, transform 0.15s;
   }
-  .v2-primario:hover { filter: brightness(0.95); }
+  .v2-primario:hover { background: #c8ff3d; }
   .v2-primario:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   .v2-primario:active { transform: translateY(1px); }
-  .v2-primario:disabled { opacity: 0.5; cursor: not-allowed; filter: none; }
+  .v2-primario:disabled { opacity: 0.5; cursor: not-allowed; }
 
   /* Cuadrito con ícono (igual que .pn-icono del panel) */
   .v2-icono {
@@ -253,10 +209,9 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   background: #0f0f12;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 .v2-draw {
   transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;

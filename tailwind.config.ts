@@ -20,9 +20,8 @@ const config: Config = {
         },
         lime: "#B6FF00",       // acento
         ink: "#03010B",        // texto principal / superficie oscura
-        claro: "#F4F4F1",      // D-219: fondo de las secciones claras
-        grafito: "#55555D",    // D-219: texto secundario sobre claro ≈7:1
         noche: "#020104",      // D-145: fondo del sitio v2 (negro casi neutro; el panel sigue en ink)
+        white: "#F3F3F5",      // D-220: texto principal; el blanco puro encandila sobre negro
         paper: "#FFFFFF",
         muted: "#615C77",      // gris de apoyo derivado de la marca
         line: "#ECEAF3",       // hairlines sobre claro
@@ -35,12 +34,12 @@ const config: Config = {
           3: "#19191D", // menús desplegables, modales
         },
         fog: {
-          DEFAULT: "#B8B8BE", // texto secundario, gris neutro (D-162; antes lila #B4AECB) ≈10:1 sobre ink
+          DEFAULT: "#ABABB2", // párrafos ≈9:1 sobre noche (D-220)
           dim: "#8E8E96",     // etiquetas y notas, gris neutro (D-162; antes #8A84A8) ≈6:1, AA
         },
       },
       fontFamily: {
-        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        display: ["var(--font-display, var(--font-body))", "system-ui", "sans-serif"],
         body: ["var(--font-body)", "system-ui", "sans-serif"],
         acento: ["var(--font-acento)", "Georgia", "serif"], // D-164: una palabra en cursiva con serifa
       },
@@ -57,24 +56,25 @@ const config: Config = {
       borderRadius: {
         xl: "1.25rem",
         "2xl": "1.75rem",
-        // v2
+        // v2 (D-220): esquinas más contenidas
         btn: "10px",
-        frame: "16px",
-        card: "24px",
-        foto: "clamp(28px, 3.4vw, 48px)", // D-219: fotos grandes
+        frame: "12px",
+        card: "20px",
+        foto: "20px",
       },
       letterSpacing: {
-        // v2: títulos enormes y apretados (estilo de referencia 21st.dev)
-        display: "-0.04em",
-        heading: "-0.03em",
+        display: "-0.035em",
+        heading: "-0.02em",
       },
+      // D-220: seis tamaños para todo el sitio y nada más: hero, h2, h3, lead, base (16) y sm (14).
+      // El espaciado y el peso de los títulos van con el tamaño: no se ponen a mano en cada página.
       fontSize: {
-        // v2: escala mobile-first (360 px → crece con el viewport)
-        // medido: 3 líneas en 360–430 px y 2 en escritorio (regla CLAUDE.md: máx. 3)
-        "v2-hero": ["clamp(1.8rem, 5.8vw, 4.25rem)", { lineHeight: "1" }],
-        "v2-h2": ["clamp(1.9rem, 4.4vw, 3.4rem)", { lineHeight: "1.02" }],
-        "v2-h3": ["clamp(1.25rem, 2vw, 1.5rem)", { lineHeight: "1.15" }],
-        "v2-lead": ["clamp(1.05rem, 1.4vw, 1.25rem)", { lineHeight: "1.55" }],
+        "v2-hero": ["clamp(2.5rem, 5.2vw, 4.5rem)", { lineHeight: "1.05", letterSpacing: "-0.035em", fontWeight: "500" }],
+        "v2-h2": ["clamp(1.875rem, 3.5vw, 3rem)", { lineHeight: "1.1", letterSpacing: "-0.03em", fontWeight: "500" }],
+        "v2-h3": ["clamp(1.25rem, 1.7vw, 1.5rem)", { lineHeight: "1.3", letterSpacing: "-0.015em", fontWeight: "500" }],
+        "v2-lead": ["clamp(1.0625rem, 1.35vw, 1.25rem)", { lineHeight: "1.6", letterSpacing: "-0.005em" }],
+        base: ["1rem", { lineHeight: "1.7" }],
+        sm: ["0.875rem", { lineHeight: "1.55" }],
       },
       boxShadow: {
         // v2: brillo morado de la tarjeta recomendada

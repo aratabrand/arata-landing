@@ -22,6 +22,7 @@ export default function PortfolioFilter({
         {filtros.map((f) => {
           const on = activo === f.tipo;
           const n = f.tipo ? cards.filter((c) => c.tipos.includes(f.tipo!)).length : cards.length;
+          if (n === 0) return null;
           return (
             <button
               key={f.label}
@@ -30,11 +31,11 @@ export default function PortfolioFilter({
               onClick={() => setActivo(f.tipo)}
               className={cn(
                 "inline-flex h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors",
-                on ? "border-white bg-white text-ink" : "border-white/20 bg-gradient-to-b from-[#151517] to-[#070708] text-fog hover:border-white/35 hover:text-white"
+                on ? "border-lime bg-lime text-ink" : "border-white/12 text-fog hover:border-white/30 hover:text-white"
               )}
             >
               {f.label}
-              <span className={cn("text-xs", on ? "text-ink/60" : "text-fog-dim")}>{n}</span>
+              <span className={cn("text-sm", on ? "text-ink/60" : "text-fog-dim")}>{n}</span>
             </button>
           );
         })}
