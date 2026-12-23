@@ -157,7 +157,7 @@ export default function SiteHeader({ cta = botonesInicio.menu }: { cta?: Boton }
         mobile
           ? "border-b border-white/6 bg-noche"
           : scrolled
-            ? "border-b border-white/6 bg-noche/80 backdrop-blur-xl"
+            ? "border-b border-white/6 bg-noche/95 backdrop-blur-xl"
             : "border-b border-transparent bg-transparent"
       )}
     >

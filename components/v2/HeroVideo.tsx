@@ -51,6 +51,7 @@ export default function HeroVideo() {
         aria-hidden
         tabIndex={-1}
         onPlaying={() => setVisible(true)}
+        onError={() => setSrc(null)}
         className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${visible ? "opacity-100" : "opacity-0"}`}
       />
       <button

@@ -15,7 +15,7 @@ function Retrato({ p, sizes }: { p: Persona; sizes: string }) {
   if (p.foto) return <Image src={p.foto} alt={`Foto de ${p.nombre}`} fill sizes={sizes} className="object-cover object-top" />;
   // Mientras llega la foto real (nunca se usa la cara de otra persona)
   return (
-    <span className="absolute inset-0 grid place-items-center bg-ink text-center text-sm font-medium text-white">
+    <span className="absolute inset-0 grid place-items-center bg-ink text-center text-sm font-medium text-[#fff]">
       Aquí va la
       <br />
       foto de {p.nombre}
@@ -44,7 +44,8 @@ export default function Equipo({ titulo, texto, personas }: { titulo: string; te
     };
     const mover = (e: MouseEvent) => {
       const r = ul.getBoundingClientRect();
-      mx = Math.min(r.width - 300, Math.max(r.width * 0.34, e.clientX - r.left + 36));
+      // Se queda entre el nombre y la presentación: nunca tapa el texto
+      mx = Math.min(r.width * 0.675 - 290, Math.max(r.width * 0.36, e.clientX - r.left + 36));
       my = e.clientY - r.top - 190;
       if (quieto) return void (t.style.transform = `translate3d(${mx}px, ${my}px, 0)`);
       if (!dentro) {

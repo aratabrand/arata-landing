@@ -53,7 +53,7 @@ export default function ShowcaseCarousel({ titulo, children, etiquetas }: { titu
       </ul>
       <div className="mt-6 flex justify-center gap-2 sm:hidden" aria-hidden>
         {children.map((_, i) => (
-          <span key={i} className={cn("h-1.5 rounded-full transition-all", i === actual ? "w-6 bg-white" : "w-1.5 bg-white/30")} />
+          <span key={i} className={cn("h-1.5 rounded-full transition-[width,background-color]", i === actual ? "w-6 bg-white" : "w-1.5 bg-white/30")} />
         ))}
       </div>
     </>

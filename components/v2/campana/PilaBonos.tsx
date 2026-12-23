@@ -154,7 +154,7 @@ export default function PilaBonos({ bonos, tope = 120, etiquetaPildora = "Inclui
               style={{ ["--giro" as string]: GIRO[i % GIRO.length] } as CSSProperties}
             >
               <div className="bono-info">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] opacity-75">Bono {i + 1}</p>
+                <p className="text-sm font-semibold opacity-75">Bono {i + 1}</p>
                 <h3 className="bono-grande mt-1 font-display font-extrabold leading-[1.02] tracking-display">{b.grande}</h3>
                 <p className="bono-texto mt-2 text-sm leading-relaxed">{b.texto}</p>
                 <span className="bono-pildora mt-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold">

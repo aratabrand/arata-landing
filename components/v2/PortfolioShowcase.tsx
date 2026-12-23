@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 export function VistaProyecto({ proyecto: p, sizes, priority = false, className }: { proyecto: Proyecto; sizes: string; priority?: boolean; className?: string }) {
   return (
     <div className={cn("relative aspect-[4/5] overflow-hidden rounded-foto bg-surface-2 sm:aspect-[16/10]", className)}>
-      <Image src={p.capturas[0].src} alt={p.capturas[0].alt} fill sizes={sizes} priority={priority} className="object-cover object-left-top transition-transform duration-700 ease-out group-hover:scale-[1.02]" />
+      <Image src={p.capturas[0].src} alt={p.capturas[0].alt} fill sizes={sizes} priority={priority} className="object-cover object-left-top" />
       {p.movil && <Celular src={p.movil} sizes="(min-width: 640px) 220px, 46vw" className="absolute -bottom-[7%] right-[6%] w-[46%] sm:-bottom-[14%] sm:w-[20%]" />}
     </div>
   );

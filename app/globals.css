@@ -116,6 +116,8 @@
   .v2-clara .border-white\/8, .v2-clara .border-white\/10, .v2-clara .border-white\/16 { border-color: rgba(3, 1, 11, 0.14); }
   .v2-clara a.text-white:hover { color: #03010b; text-decoration-color: #03010b; }
 
+  .v2-clara :focus-visible { outline-color: #03010b; }
+
   /* Portada con video (D-219): oscurece solo donde va el texto */
   .v2-velo { background: linear-gradient(to top, #020104 0%, rgba(2, 1, 4, 0.96) 46%, rgba(2, 1, 4, 0.72) 56%, rgba(2, 1, 4, 0) 72%); }
   @media (min-width: 768px) {
