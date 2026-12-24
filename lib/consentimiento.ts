@@ -63,6 +63,7 @@ type Ventana = Window & {
   __clarityCargado?: boolean;
   fbq?: (...a: unknown[]) => void;
   __pixelCargado?: boolean;
+  __medicionOk?: boolean;
 };
 
 export function guardarConsentimiento(medicion: boolean, navegacion = false, publicidad = false) {
@@ -80,6 +81,12 @@ export function guardarConsentimiento(medicion: boolean, navegacion = false, pub
   }
   const w = window as Ventana;
   w.gtag?.("consent", "update", { analytics_storage: medicion ? "granted" : "denied" });
+  // D-231: el arranque de Google («js») va DESPUÉS del permiso. Si queda antes en la cola, GA4 manda la primera
+  // página como «sin permiso» y esa visita entra sin página de llegada ni origen en los informes.
+  if (medicion && !w.__medicionOk) {
+    w.__medicionOk = true;
+    w.gtag?.("js", new Date());
+  }
   if (!medicion) borrarCookiesDeMedicion();
   window.dispatchEvent(new CustomEvent(EVENTO_CAMBIO, { detail: c }));
   // Retirar un permiso de una herramienta ya abierta: avisarle, borrar sus cookies y recargar para que su
@@ -136,10 +143,10 @@ function borrarCookies(filtro: string[] | ((n: string) => boolean)) {
  * Script en línea, lo primero del <body> (reemplaza al GtmInit de D-096):
  * crea la cola de gtag, fija el modo de consentimiento en "denegado" por defecto y,
  * si la persona ya aceptó antes, lo actualiza a "concedido" antes de que cargue nada.
+ * Sin permiso no se pone el arranque de Google («js»): lo pone guardarConsentimiento() al aceptar (D-231).
  */
 export const scriptInicioConsentimiento =
   "window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};" +
   "gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});" +
   `try{var c=JSON.parse(localStorage.getItem('${CLAVE}')||'null');` +
-  `if(c&&c.v===${VERSION}&&c.medicion===true&&Date.now()-new Date(c.fecha).getTime()<${VIGENCIA_MS}){gtag('consent','update',{analytics_storage:'granted'});window.__medicionOk=true}}catch(e){}` +
-  "gtag('js',new Date());";
+  `if(c&&c.v===${VERSION}&&c.medicion===true&&Date.now()-new Date(c.fecha).getTime()<${VIGENCIA_MS}){gtag('consent','update',{analytics_storage:'granted'});window.__medicionOk=true;gtag('js',new Date())}}catch(e){}`;

@@ -56,6 +56,8 @@ export const agendar = {
       autorizacionLink: "Política de tratamiento de datos",
     },
   },
+  // D-232: cuando el enlace ya trae lo que necesita («Necesitas: Un catálogo o tienda. Cambiar»)
+  elegido: { antes: "Necesitas:", cambiar: "Cambiar" },
   botones: { siguiente: "Siguiente", elegirHora: "Elegir hora", atras: "Atrás" },
   errores: {
     opcion: "Elige una opción para seguir.",
