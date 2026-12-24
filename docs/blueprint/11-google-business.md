@@ -11,7 +11,7 @@ Fase 6 de `08-plan-seo-y-clientes.md`. El perfil se edita a mano, desde la cuent
 | Qué | Estado |
 |---|---|
 | Perfil verificado, categoría «Diseñador web», teléfono igual al del sitio | ✅ |
-| Reseña de Danrodedm | ✅ Texto en §2b. ◻ Falta responderla en Google y el permiso para ponerla en el sitio |
+| Reseña de Danrodedm | ✅ Texto en §2b, con permiso para el sitio (24 dic 2026). ◻ Falta responderla en Google |
 | Reseñas de Ipol y Caravana | ◻ Pedirlas (§2) |
 | Descripción, «Ofrece citas en línea» y enlace de reservas | ✅ Sergio (24 dic 2026) |
 | Nombre: el perfil dice «Arata San web» y el sitio «Arata San» | ◻ Decide Sergio |
@@ -44,13 +44,13 @@ El enlace sale del perfil, en un computador: **Leer opiniones → Obtener más o
 
 ## 2b. Reseña de Danrodedm (Google, 5 estrellas, texto exacto)
 
-Firma: Daniel Rodriguez. Vista por Sergio el 24 dic 2026 («Hace 6 semanas»). **No va en el sitio hasta tener su permiso**; se cita tal cual, sin cambiar palabras.
+Firma: Daniel Rodriguez. Vista por Sergio el 24 dic 2026 («Hace 6 semanas»). Daniel dio permiso para mostrarla en el sitio (Sergio, 24 dic 2026); se cita tal cual, sin cambiar palabras.
 
 > Tuvimos una excelente experiencia trabajando con ellos. Queremos destacar su profesionalismo, agilidad y atención al detalle durante todo el proceso de desarrollo de nuestra página web. Su rapidez de respuesta, organización y pulcritud en cada etapa del trabajo reflejan el compromiso y la dedicación con la que asumen cada proyecto.
 >
 > El resultado fue impecable y superó nuestras expectativas. Es un equipo que transmite confianza, escucha las necesidades del cliente y trabaja con altos estándares de calidad. Sin duda, una experiencia muy satisfactoria y totalmente recomendados por su excelente servicio y calidad humana.
 
-**Dónde iría:** el caso de Danrodedm (completa) y `/paginas-web` (primera frase del segundo párrafo). Sin marcar estrellas en los datos estructurados: Google no las muestra cuando la reseña es del propio negocio.
+**Dónde va:** el caso de Danrodedm (completa) y `/paginas-web` (primera frase del segundo párrafo). Sin marcar estrellas en los datos estructurados: Google no las muestra cuando la reseña es del propio negocio.
 
 ## 3. Descripción (máximo 750 letras, sin precios ni enlaces)
 
