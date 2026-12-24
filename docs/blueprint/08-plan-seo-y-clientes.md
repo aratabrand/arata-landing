@@ -28,6 +28,8 @@ Orden: **datos → oferta y posición → palabras clave y estructura → textos
 
 Con 11 visitas, que nadie agende es lo esperable. **Falta ver Google Analytics:** cuánta gente llega por Instagram, WhatsApp, anuncios o directo, y en qué paso de `/agendar` se sale (evento `agendar_paso`). Analytics solo cuenta a quien acepta las cookies, así que muestra menos de lo real.
 
+**Analytics, 26 nov a 23 dic 2026 (capturas de Sergio):** 32 personas, 71 visitas, 6 eventos clave. Origen de las visitas: directo 39, Instagram (perfil) 9, Google 8, anuncios de Meta 6 o más. Entran por el Inicio (33), `/lp/catalogos` (18) y `/agendar` (9). 18 de las 32 personas, en Bogotá. Son datos incompletos: hasta D-231 no se contaba la primera página de quien aceptaba las cookies, y hay visitas del equipo. Falta ver los eventos por nombre (`clic_whatsapp`, `agendar_paso`, `cita_agendada`).
+
 ## 2. Lo que encontré en nuestro sitio
 
 | # | Hallazgo | Por qué importa |
