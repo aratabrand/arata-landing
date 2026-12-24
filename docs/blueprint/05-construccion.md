@@ -77,7 +77,7 @@ content/                    ← TODO el texto: se edita aquí, no en los compone
 
 | Evento | Cuándo |
 |---|---|
-| `agendar_paso` | Cada cambio de paso (`paso`, `tipo`) → embudo: dónde se sale la gente |
+| `agendar_paso` | Cada cambio de paso (`paso`, `tipo`; con `?tipo=` se empieza en la segunda pregunta, D-232) → embudo: dónde se sale la gente |
 | `agendar_datos_completos` | Datos válidos |
 | `agendar_calendario` | Se abrió el calendario |
 | `agendar_whatsapp` | Terminó por WhatsApp (sin Cal o Cal lento) |

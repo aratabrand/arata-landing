@@ -109,6 +109,16 @@ const nextConfig = {
       { source: "/portafolio/arata-print", destination: "/portafolio", permanent: false },
       // D-218: su sitio está fuera de línea
       { source: "/portafolio/boost-your-menu", destination: "/portafolio", permanent: false },
+      // D-232: el enlace del mensaje a un prospecto (D-174) trae ?p=código. Se marca aquí de dónde viene, para que
+      // Analytics no lo cuente como «directo»: el mensaje no cambia y los que ya se enviaron también quedan marcados.
+      // Conserva tipo y p; no lleva datos personales.
+      {
+        source: "/agendar",
+        has: [{ type: "query", key: "p", value: "[0-9a-f]{10}" }],
+        missing: [{ type: "query", key: "utm_source" }],
+        destination: "/agendar?utm_source=whatsapp&utm_medium=prospecto",
+        permanent: false,
+      },
       ...redireccionesPanel(),
     ];
   },

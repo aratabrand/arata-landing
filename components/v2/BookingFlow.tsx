@@ -28,6 +28,7 @@ import {
 // Flujo de /agendar (02-arquitectura.md §2): 2 preguntas + datos + calendario (D-211: sin la de inversión).
 // - Tocar una opción la elige y pasa al siguiente paso (cómodo con el pulgar).
 // - En "auditoría" se pide la URL (D-036).
+// - Si el enlace ya trae el tipo (?tipo=catalogo), arranca en la segunda pregunta y se puede cambiar (D-232).
 // - Las respuestas viajan con la cita en las notas de Cal.com (la reunión llega preparada).
 // - Cada paso manda un evento a GA4 y a GTM (lib/medir.ts) para medir dónde se sale la gente.
 // - Cal.com se carga SOLO al llegar al último paso (el script no pesa al abrir la página).
@@ -37,7 +38,7 @@ type Paso = "tipo" | "cuando" | "datos" | "calendario";
 type Datos = { nombre: string; whatsapp: string; correo: string; url: string; autoriza: boolean };
 type Freno = "rapido" | "trampa" | "intentos";
 
-const orden: Paso[] = ["tipo", "cuando", "datos", "calendario"];
+const PASOS: Paso[] = ["tipo", "cuando", "datos", "calendario"];
 const TIPOS: TipoAgenda[] = ["pagina", "catalogo", "sistema", "auditoria"];
 
 // Medición: a GA4 directo (gtag) y a GTM (dataLayer). Ver lib/medir.ts.
@@ -61,10 +62,13 @@ export default function BookingFlow() {
   // Llegó desde el mensaje de WhatsApp a un prospecto (D-174): el código viaja en las notas de la cita
   const referencia = (params.get("p") ?? "").toLowerCase();
 
-  const [tipo, setTipo] = useState<TipoAgenda | null>(inicial && TIPOS.includes(inicial) ? inicial : null);
+  const conTipo = inicial && TIPOS.includes(inicial) ? inicial : null;
+  const [tipo, setTipo] = useState<TipoAgenda | null>(conTipo);
+  // La auditoría no se salta: en ese paso se pide la dirección de la página
+  const [saltado, setSaltado] = useState(!!conTipo && conTipo !== "auditoria");
   const [cuando, setCuando] = useState<string | null>(null);
   const [datos, setDatos] = useState<Datos>({ nombre: "", whatsapp: "", correo: "", url: "", autoriza: false });
-  const [paso, setPaso] = useState<Paso>("tipo");
+  const [paso, setPaso] = useState<Paso>(saltado ? "cuando" : "tipo");
   const [errores, setErrores] = useState<Partial<Record<keyof Datos | "opcion", string>>>({});
   const tituloRef = useRef<HTMLHeadingElement>(null);
   // Anti-bot (D-131): hora en que abrió el flujo, campo trampa y freno visible
@@ -74,6 +78,7 @@ export default function BookingFlow() {
   const primerRender = useRef(true);
 
   const auditoria = tipo === "auditoria";
+  const orden = saltado ? PASOS.slice(1) : PASOS;
   const idx = orden.indexOf(paso);
   const total = orden.length;
 
@@ -224,6 +229,21 @@ export default function BookingFlow() {
 
         {paso === "cuando" && (
           <Pregunta titulo={c.pasos.cuando.pregunta} tituloRef={tituloRef}>
+            {saltado && (
+              <p className="-mt-3 mb-4 text-fog">
+                {c.elegido.antes} <span className="text-white">{tipoLabel}</span>.{" "}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSaltado(false);
+                    ir("tipo");
+                  }}
+                  className="-my-2 inline-flex h-10 items-center px-1 font-medium text-white underline decoration-white/30 underline-offset-4 transition-colors hover:text-lime"
+                >
+                  {c.elegido.cambiar}
+                </button>
+              </p>
+            )}
             <Opciones
               opciones={c.pasos.cuando.opciones.map((o) => ({ valor: o, label: o }))}
               valor={cuando}
