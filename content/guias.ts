@@ -3,7 +3,7 @@ import { PRECIO_EMPRESA } from "./empresas";
 import { PRECIO_PAGINA } from "./paginas-web";
 import { PRECIO_TIENDA } from "./tienda";
 
-// Guías (/guias) — copy APROBADO (D-216, D-233) en docs/blueprint/10-estructura-y-textos.md §3F y §3G,
+// Guías (/guias) — copy APROBADO (D-216, D-233, D-236) en docs/blueprint/10-estructura-y-textos.md §3F y §3G,
 // con los precios de terceros revisados el 24 dic 2026 (D-227; fuentes en ese documento).
 // Al revisar los precios: cambiar las cifras aquí, `revisada`, `revisadaTexto` y la tabla de fuentes.
 
@@ -39,7 +39,7 @@ export type Guia = {
   faq: { p: string; r: string }[];
   cta: { titulo: string; texto: string };
   /** Tipo que queda elegido en /agendar. */
-  tipo: "pagina" | "catalogo";
+  tipo: "pagina" | "catalogo" | "sistema";
   masTitulo: string;
   mas: { titulo: string; texto: string; href: string }[];
 };
@@ -427,6 +427,149 @@ export const guias: Guia[] = pegar<Guia[]>([
       { titulo: "Tienda virtual", texto: `Con carrito, inventario y pedidos a tu WhatsApp, desde ${PRECIO_TIENDA.texto}.`, href: "/tienda-virtual" },
       { titulo: "Guía de tiendas virtuales", texto: "Cuánto cuesta cada opción, con mensualidades y comisiones.", href: TIENDA },
       { titulo: "Caso de Ipol", texto: "El local y la tienda en línea, con un solo inventario.", href: "/portafolio/ipol" },
+    ],
+  },
+  {
+    // Copy APROBADO (D-236) en docs/blueprint/10-estructura-y-textos.md §3L; precios con fuente allá.
+    slug: "excel-programa-o-aplicacion-a-la-medida",
+    meta: {
+      title: "¿Excel, un programa o software a la medida? Cuál te sirve",
+      description: "Compara Excel, un programa con mensualidad y una aplicación a la medida: precios en pesos, cuándo te alcanza cada uno y qué tener claro antes de cotizar.",
+    },
+    imagen: "/og/og-guia-excel-aplicacion.png",
+    titulo: "¿Excel, un programa ya hecho o una aplicación a la medida?",
+    respuesta:
+      "Si manejas pocos datos y trabajas solo, quédate en Excel. Si necesitas algo que muchos negocios hacen igual, como facturar o dar citas, paga un programa ya hecho. Si ninguno encaja con tu forma de trabajar, o ya usas varios a la vez, te conviene una aplicación a la medida.",
+    resumen: "Cuándo te alcanza con Excel, cuándo pagar un programa y cuándo hacer el tuyo.",
+    publicada: "2026-12-24",
+    revisada: "2026-12-24",
+    tipo: "sistema",
+    secciones: [
+      {
+        id: "comparacion",
+        titulo: "Las tres opciones, lado a lado",
+        ancha: true,
+        contenido: {
+          tipo: "tabla",
+          primera: "Qué cambia",
+          franja: ["Comparación", "Diciembre de 2026"],
+          columnas: ["Excel", "Programa ya hecho", "Aplicación a la medida"],
+          filas: [
+            { que: "Cuánto cuesta", valores: ["Gratis con las hojas de cálculo de Google", "Una mensualidad", "Se cotiza y se paga en dos partes"] },
+            { que: "Cuándo empiezas", valores: ["Hoy", "Cuando lo configures", "En el plazo de la propuesta"] },
+            { que: "Quién se adapta", valores: ["Tú lo armas a mano", "Tú, a como funciona el programa", "Ella, a como trabajas"] },
+            { que: "Tu equipo", valores: ["Todos tocan el mismo archivo", "Según el plan que pagues", "Cada persona entra con su usuario"] },
+            { que: "Si algo te falta", valores: ["Lo agregas tú", "Esperas a que el programa lo saque", "Se agrega, cotizado aparte"] },
+          ],
+        },
+      },
+      {
+        id: "precios",
+        titulo: "Cuánto cuesta un programa ya hecho",
+        ancha: true,
+        contenido: {
+          tipo: "tabla",
+          primera: "Programa",
+          franja: ["Precio al mes", "Diciembre de 2026"],
+          columnas: ["Para qué sirve", "Pagando mes a mes"],
+          destacada: false,
+          anchoPrimera: "w-[24%]",
+          filas: [
+            { que: "Treinta", href: "https://treinta.co/planes-y-precios/", valores: ["Ventas, gastos e inventario", "$ 39.900 o $ 79.900"] },
+            { que: "Alegra", href: "https://www.alegra.com/colombia/contabilidad/precios/", valores: ["Contabilidad, factura electrónica e inventario", "$ 74.900 a $ 163.900"] },
+            { que: "AgendaPro", href: "https://agendapro.com/co/planes", valores: ["Citas y reservas", "$ 29.900 a $ 150.000"] },
+          ],
+        },
+        nota: "Son los planes para negocios pequeños que cada empresa publica en su página. Hay planes más caros y descuentos si pagas el año completo.",
+      },
+      {
+        id: "excel",
+        titulo: "Quédate en Excel si…",
+        contenido: {
+          tipo: "lista",
+          items: [
+            { titulo: "Trabajas solo o con una persona más" },
+            { titulo: "Manejas pocos productos, clientes o citas" },
+            { titulo: "Todavía estás cambiando la forma de trabajar" },
+          ],
+        },
+      },
+      {
+        id: "programa",
+        titulo: "Paga un programa ya hecho si…",
+        contenido: {
+          tipo: "lista",
+          items: [
+            { titulo: "Lo que necesitas lo hacen igual muchos negocios", texto: "Facturar, llevar la contabilidad o dar citas." },
+            { titulo: "Quieres empezar esta semana" },
+            { titulo: "Puedes cambiar tu forma de trabajar para usarlo" },
+          ],
+        },
+      },
+      {
+        id: "aplicacion",
+        titulo: "Haz una aplicación a la medida si…",
+        contenido: {
+          tipo: "lista",
+          items: [
+            { titulo: "Usas dos o tres programas y pasas datos de uno a otro a mano" },
+            { titulo: "Tienes precios, permisos o pasos que ningún programa maneja" },
+            { titulo: "Cada persona de tu equipo debe ver cosas distintas" },
+            { titulo: "Ya probaste un programa y terminaste otra vez en Excel" },
+          ],
+        },
+      },
+      {
+        id: "cuenta",
+        titulo: "Haz la cuenta a tres años",
+        contenido: {
+          tipo: "texto",
+          parrafos: [
+            "Un programa de $ 163.900 al mes son unos $ 5.900.000 en tres años. Si usas dos, súmalos.",
+            "Una aplicación a la medida se paga una vez, pero también tiene gastos después: el dominio, el hosting y el mantenimiento, si lo quieres. Pide que te digan esas cifras antes de decidir.",
+          ],
+        },
+      },
+      {
+        id: "antes",
+        titulo: "Qué tener claro antes de pedir una cotización",
+        contenido: {
+          tipo: "lista",
+          items: [
+            { titulo: "Qué haces hoy a mano, paso a paso" },
+            { titulo: "Qué es lo primero que quieres arreglar" },
+            { titulo: "Quién la va a usar y qué puede ver cada persona" },
+            { titulo: "Qué programas usas hoy y cuáles quieres dejar" },
+            { titulo: "Qué datos quieres ver cada semana" },
+          ],
+        },
+      },
+      {
+        id: "ejemplo",
+        titulo: "Un ejemplo nuestro",
+        contenido: {
+          tipo: "texto",
+          parrafos: [
+            "Ipol vende accesorios en el centro de Bogotá, al detal y por mayor. Necesitaba vender también por internet sin llevar dos inventarios ni mezclar los pedidos de mayoristas.",
+            "Hoy el local y la tienda en línea usan un solo inventario, los mayoristas van aparte con sus precios y cada persona entra con su usuario.",
+          ],
+        },
+        enlace: { texto: "Ver el caso", href: "/portafolio/ipol" },
+      },
+    ],
+    faq: [
+      { p: "¿Puedo empezar en Excel y pasarme después?", r: "Sí, es lo más común. Deja una fila por cada venta, producto o cliente, y pasarte será más fácil." },
+      { p: "¿Una aplicación a la medida reemplaza mi programa de facturación?", r: "Casi nunca conviene. Para la factura electrónica, sigue con un programa hecho para eso y deja que la aplicación ordene lo demás." },
+      { p: "¿Hay que instalar algo?", r: "Las nuestras no. Se abren en el navegador, desde el celular o el computador." },
+      { p: "¿Cuánto cuesta una aplicación con ustedes?", r: "Depende de lo que tenga que hacer. En la reunión vemos qué necesitas y en 48 horas te mandamos el precio y el plazo." },
+      { p: "¿Puedo empezar con algo pequeño?", r: "Sí. Empezamos por lo que más se te enreda y después agregamos lo demás, cotizado aparte." },
+    ],
+    cta: { titulo: "Cuéntanos qué haces hoy a mano y te decimos cuál de las tres te sirve.", texto: "Si te alcanza con Excel o con un programa ya hecho, también te lo decimos." },
+    masTitulo: "Sigue por aquí",
+    mas: [
+      { titulo: "Aplicaciones a la medida", texto: "Inventario, reservas, menú digital o clientes.", href: "/sistemas-a-medida" },
+      { titulo: "¿Catálogo de WhatsApp o tienda propia?", texto: "Cuándo te alcanza con el catálogo gratis y cuándo ya no.", href: COMPARAR },
+      { titulo: "Caso de Caravana", texto: "De la galería de fotos a una tienda con inventario y panel.", href: "/portafolio/caravana" },
     ],
   },
 ]);
