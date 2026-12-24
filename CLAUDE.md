@@ -20,7 +20,7 @@ Agencia digital en Bogotá, Colombia (`@arata.san.web`, sitio `aratasan.com`). D
 - **Garantía de velocidad:** 90 o más en PageSpeed móvil o se sigue ajustando gratis.
 - **Pago:** 50 % para arrancar y 50 % al entregar. **Mantenimiento opcional:** 15 % del valor del proyecto al mes (D-022). **Cupos:** 4 proyectos nuevos al mes, uno por semana (D-172).
 - **Adicional:** panel para editar la página y ver métricas (se cotiza aparte, D-034).
-- Portafolio real: Danrodedm, Ipol y Caravana (`docs/portafolio.md`; Arata Print y Boost Your Menu ocultos por ahora, D-208 y D-218).
+- Portafolio real: Danrodedm, Ipol y Caravana (`docs/portafolio.md`; Arata Print y Boost Your Menu ocultos por ahora, D-208 y D-218). **Reseña real de Danrodedm** en su caso y en `/paginas-web` (D-235, `components/v2/Resena.tsx`, texto exacto en `content/proyectos.ts`); solo se publican reseñas reales y con permiso, y nunca se ofrece algo a cambio.
 
 ### Equipo
 
@@ -36,7 +36,7 @@ Flujo típico: Sergio define el sistema/diseño (tokens Figma, marca) y lo const
 
 ## 2. Reglas de lenguaje y copy (CRÍTICO)
 
-Todo el copy (carruseles, landings, scripts del agente) va en **español colombiano plano**. Sin jerga de marketing. Sin voseo argentino.
+Todo el copy (sitio, panel, carruseles y anuncios) va en **español colombiano plano**. Sin jerga de marketing. Sin voseo argentino.
 
 Sustituciones obligatorias:
 
@@ -57,29 +57,28 @@ Principios de copy:
 
 ## 3. Sistema de marca
 
-### Tokens de color
+**Un solo sistema para todo (D-238): sitio, panel y carruseles.** La fuente única es [`docs/sistema-de-diseno.md`](docs/sistema-de-diseno.md); esto es el resumen.
 
-| Token | Valor |
+### Color
+
+| Para qué | Valor |
 |---|---|
-| Brand primary | `#7D53FF` (morado) |
-| Accent | `#B6FF00` (lima) |
-| Text primary | `#03010B` |
-| Text secondary | `#3B1D99` |
-| Text on-brand | `#FFFFFF` |
-| Surface subtle | `#FFFFFF` |
-| Surface brand | `#03010B` |
+| Fondo (`noche`) | `#020104`, liso |
+| Lima: actuar, elegir y destacar | `#B6FF00`, con texto tinta encima |
+| Tinta (texto sobre lima o blanco) | `#03010B` |
+| Blanco (títulos y texto) | `#F3F3F5` |
+| Grises (`fog`, `fog-dim`) | `#ABABB2`, `#8E8E96` |
+| Morado | `#7D53FF`. **Nunca en fondos lisos, botones ni carruseles**; solo queda en gráficas y datos del panel y en la animación de la portada del Inicio (D-223) |
 
-### Tipografía
-- **Sitio y panel (D-220, D-226): Albert Sans**, una sola letra, pesos 400 y 500, seis tamaños (`docs/sistema-de-diseno.md` §3.1). Lo de abajo es para los carruseles.
-- **Funnel Display Bold** → títulos y números.
-- **Plus Jakarta Sans Regular** → cuerpo y labels.
+### Letra
+- **Albert Sans**, pesos 400 y 500, sin negritas. Tamaños en `docs/sistema-de-diseno.md` §3.
+- Funnel Display y Plus Jakarta Sans ya no se usan.
 
-### Reglas visuales (carruseles de Instagram)
-> Para el sitio y el panel manda [`docs/sistema-de-diseno.md`](docs/sistema-de-diseno.md); estas reglas son para los carruseles (§5).
-
-- Slides con fondo morado `#7D53FF` = **color plano sólido**. Sin gradientes, sin orbes oscuros, sin overlays.
-- El espacio vacío se llena con **data útil** (stat pills, grids de sub-métricas), no con decoración.
-- Estética de charts: **dashboard-premium** — donuts/rings (número XL centrado + punta de arco con dot brillante), barras horizontales/verticales con endpoints redondeados, gauges de 180° con marcas de escala. Todo dentro de glass cards con `backdrop-filter: blur`, líneas de grid muy sutiles.
+### Carruseles
+- Fondo `#020104`; una lámina puede ir en lima liso con texto tinta. **Sin morado.**
+- Foto a todo el tamaño con el texto en un panel de vidrio, o foto arriba que se funde con el fondo. Las fotos hechas con IA solo ambientan, sin caras.
+- Listas con líneas finas, tabla con marco gris y gráficos con el dato en lima.
+- El espacio se llena con **datos útiles y reales**, no con decoración. Sin flechas, íconos, etiquetas ni numeración de láminas.
 
 ---
 
@@ -102,29 +101,20 @@ Se suman herramientas; no se deja ninguna. Cada proyecto usa la que mejor le sir
 
 ---
 
-## 5. Pipeline de carruseles (Instagram)
+## 5. Carruseles de Instagram
 
-Skill: `carrusel-studio`. Produce carruseles publicables de 8–12 slides.
+Skill: `carrusel-studio`, **siempre con el sistema de la §3** (no con los kits de letra de la skill). De 8 a 12 láminas.
 
-### Render
-- **Python + Playwright** (Chromium headless) para renderizar.
-- **Pillow** para montaje/ZIP.
-- Viewport **1080×1350px** con `device_scale_factor=2` → PNGs retina **2160×2700px**.
-- Output a `/mnt/user-data/outputs/` vía `present_files`.
+| Paso | Cómo |
+|---|---|
+| Texto | Parte de lo ya aprobado en el sitio (`content/`); se dan **tres portadas para elegir** |
+| Armado | Un HTML con la letra, las fotos y el logo adentro, sin depender de la red. **Base: `scripts/carrusel-excel.cjs`** (`node scripts/carrusel-excel.cjs [carpeta]`) |
+| Imágenes | Playwright a 1080 × 1350 px con `deviceScaleFactor: 2` → PNG de 2160 × 2700. Esperar `document.fonts.ready` y 2,5 s |
+| Gráficos | Funciones que devuelven SVG, sin librerías |
+| Entrega | ZIP con las láminas, HTML, vista general y texto de la publicación. Las imágenes no van al repositorio |
 
-### Fuentes
-- Funnel Display Bold + Plus Jakarta Sans Regular vía paquetes npm `@fontsource`.
-- Se extraen del tgz, se codifican base64 como bloques `@font-face` woff2 embebidos directamente en el `<style>` del HTML. **Sin dependencias de red.**
-
-### Detalles de rendering
-- `page.wait_for_timeout(2500)` después de `document.fonts.ready` (necesario para que carguen las fuentes).
-- Ocultar el botón de descarga con `page.evaluate` antes del screenshot.
-- Logo desde `/mnt/user-data/uploads/LOGO.png`, recortado por canal alpha con PIL y embebido en base64.
-
-### Charts
-- Todos los componentes (donuts, gauges, barras, tablas comparativas) son **funciones Python que devuelven SVG inline** usando `math.pi/cos/sin`. **Sin librerías de charting externas.**
-
-Series ya construidas: "7 Cifras de IA para tu negocio" y "Plantilla vs Profesional".
+- La letra es la del sitio (`app/fonts/albert-sans-wght-400-500.woff2`) y el logo sale de `components/Logo.tsx`.
+- Hechos con el estilo anterior: "7 Cifras de IA para tu negocio" y "Plantilla vs Profesional". Primero con el sistema nuevo: «¿Excel, un programa o una aplicación a la medida?» (dic 2026).
 
 ---
 
@@ -207,18 +197,19 @@ Estándar técnico para toda landing en Next.js. Todo esto quedó implementado y
 
 ---
 
-## 11. Proyecto en curso — sitio de agencia v2 (desde nov 2026)
+## 11. Sitio de agencia v2 (publicado desde nov 2026)
 
-La landing (secciones 9 y 10 = **v1**) se está reestructurando como **sitio de agencia** con un único objetivo: **agendar reuniones**. Servicios: (1) páginas que venden (desde $ 1.400.000, 5 días hábiles), (2) tienda virtual (desde $ 2.800.000, 5 días hábiles), (3) aplicaciones a la medida (cotizadas). Promesa central: mobile-first y optimización. Estrategia de captación: método Hormozi. **Diseño v2: solo fondo oscuro, `#020104` (token `noche`, D-145; antes `#03010B`)** (reemplaza la alternancia blanco/oscuro de la v1) y **paquetes con precio visibles** (reemplaza "sin precios" de la v1).
+Sitio de agencia con un único objetivo: **agendar reuniones**, y con foco en que lo encuentren en Google (`docs/blueprint/08-plan-seo-y-clientes.md`). Servicios y precios en la §1; las aplicaciones a la medida **se cotizan, sin precio publicado**. Promesa central: mobile-first y optimización. Estrategia de captación: método Hormozi. **Diseño v2: solo fondo oscuro, `#020104` (token `noche`, D-145; antes `#03010B`)** (reemplaza la alternancia blanco/oscuro de la v1) y **paquetes con precio visibles** (reemplaza "sin precios" de la v1).
 
 - **Antes de trabajar en el sitio, lee [`docs/README.md`](docs/README.md)** y el plan maestro en `docs/blueprint/00-plan-maestro.md` (fase actual, decisiones pendientes).
 - Toda decisión nueva se registra en `docs/decisiones.md`. **Número único para todo el proyecto (D-194):** pídelo con `npx -y tsx scripts/prueba-decisiones.ts --siguiente` (mira también `main`) y corre la prueba sin `--siguiente` antes de unir a `main`; si choca, se renumera la rama. En el código se cita la decisión vigente; una archivada solo como historia.
 - Solo se construye lo que está `Aprobado` en el blueprint. Orden: oferta → copy → diseño → construcción.
 - La base técnica de la sección 10 sigue vigente para la v2.
-- **Sistema de diseño: [`docs/sistema-de-diseno.md`](docs/sistema-de-diseno.md) (v2.7) es la fuente única** para el sitio, el panel y todo producto nuevo; vistas previas en el artefacto «Arata San» (https://claude.ai/artifact/GtT3zLjfseXgTcjeRkeyih). **No se lleva en la página `/sistema`** (D-219). Resumen del **sitio** (D-220 a D-224): fondo `#020104` liso (única excepción: «Gradient Blinds» en la portada del Inicio, `FondoPortada`, D-223); **Albert Sans** con dos pesos (400 y 500) y **seis tamaños** (`text-v2-hero`, `-h2`, `-h3`, `-lead`, base y sm); **lima para actuar, elegir y destacar** (botón principal lima con texto tinta `.v2-primario`, opción elegida lima sólido, tarjeta destacada lima liso `.v2-destacada` con botón negro adentro); blanco `#F3F3F5`, grises neutros (`fog` `#ABABB2`, `fog-dim` `#8E8E96`) y negro para lo demás; todo lo que se toca es **píldora** y va **solo con texto**; tarjetas translúcidas (`.v2-card`), tablas con marco gris y cuerpo negro (`.v2-tabla`), nuestra columna apenas más clara, sin lima (D-223); «lo que incluye» en carrusel de dos líneas con foto (`components/v2/Tarjetas.tsx`, imágenes en `content/tarjetas.ts`), listas que se tocan y cambian la foto (`components/v2/PuntosInteractivos.tsx`, `content/escenas.ts`), «Es para ti si…» en bento con foto, un cuadro lima y uno blanco (`ForWhoSection`, D-224), títulos de sección con `components/v2/Titulo.tsx` (se despliegan; D-222); las fotos hechas con IA solo ambientan, sin caras, listas con líneas finas; íconos Phosphor `light`, sin íconos decorativos. **No usar en el sitio:** palabra en cursiva o de otro color en un título, etiqueta en píldora encima del título, luces, brillos, haces, líneas o cuadrícula de fondo, degradados de color, vidrio que no flote sobre una foto, grano, tarjeta dentro de tarjeta, numeración `01` en listas, mayúsculas separadas, flechas en botones y enlaces, cifras inventadas, negritas, botones morados, naranja, dos estilos para un componente. El **panel** usa el mismo sistema (D-226). Las decisiones reemplazadas están en `docs/decisiones-archivo.md`.
-- **Guías (D-227, D-233):** `/guias` y `/guias/[slug]`, todo en `content/guias.ts` (tablas con `components/v2/Tabla.tsx`). Los precios de terceros llevan fuente en `docs/blueprint/10-estructura-y-textos.md` y se revisan cada 6 meses. Títulos de Google: máximo 60 letras; descripciones: 155.
+- **Sistema de diseño: [`docs/sistema-de-diseno.md`](docs/sistema-de-diseno.md) (v2.7) es la fuente única** para el sitio, el panel y todo producto nuevo; vistas previas en el artefacto «Arata San» (https://claude.ai/artifact/GtT3zLjfseXgTcjeRkeyih). **No se lleva en la página `/sistema`** (D-219). Resumen del **sitio** (D-220 a D-224 y D-237): fondo `#020104` liso (única excepción: «Gradient Blinds» en la portada del Inicio, `FondoPortada`, D-223); **Albert Sans** con dos pesos (400 y 500) y **seis tamaños** (`text-v2-hero`, `-h2`, `-h3`, `-lead`, base y sm); **lima para actuar, elegir y destacar** (botón principal lima con texto tinta `.v2-primario`, opción elegida lima sólido, tarjeta destacada lima liso `.v2-destacada` con botón negro adentro); blanco `#F3F3F5`, grises neutros (`fog` `#ABABB2`, `fog-dim` `#8E8E96`) y negro para lo demás; todo lo que se toca es **píldora** y va **solo con texto**; tarjetas translúcidas (`.v2-card`), tablas con marco gris y cuerpo negro (`.v2-tabla`), nuestra columna apenas más clara, sin lima (D-223); «lo que incluye» en carrusel de dos líneas con foto (`components/v2/Tarjetas.tsx`, imágenes en `content/tarjetas.ts`), listas que se tocan y cambian la foto (`components/v2/PuntosInteractivos.tsx`, `content/escenas.ts`), «Es para ti si…» en bento con foto, un cuadro lima y uno blanco (`ForWhoSection`, D-224), títulos de sección con `components/v2/Titulo.tsx` (se despliegan; D-222); las fotos hechas con IA solo ambientan, sin caras, listas con líneas finas; íconos Phosphor `light`, sin íconos decorativos. **No usar en el sitio:** palabra en cursiva o de otro color en un título, etiqueta en píldora encima del título, luces, brillos, haces, líneas o cuadrícula de fondo, degradados de color, vidrio que no flote sobre una foto, grano, tarjeta dentro de tarjeta, numeración `01` en listas, mayúsculas separadas, flechas en botones y enlaces, cifras inventadas, negritas, botones morados, naranja, dos estilos para un componente. El **panel** usa el mismo sistema (D-226). Las decisiones reemplazadas están en `docs/decisiones-archivo.md`.
+- **Guías (D-227, D-233, D-236):** `/guias` y `/guias/[slug]`, todo en `content/guias.ts` (tablas con `components/v2/Tabla.tsx`). Hay cuatro: precio de una página web, precio de una tienda virtual, catálogo de WhatsApp o tienda propia, y Excel, programa o aplicación a la medida (enlazada desde `/sistemas-a-medida`). Al agregar una: `lib/whatsapp.ts` (`PAGINA_POR_RUTA`), `content/llms.ts`, imagen en `scripts/og-v2.cjs` y foto en `fotosEnlaces` (`content/tarjetas.ts`). Los precios de terceros se leen en la página de cada empresa, llevan fuente en `docs/blueprint/10-estructura-y-textos.md` y se revisan cada 6 meses. Títulos de Google: máximo 60 letras; descripciones: 155.
+- **«Sigue por aquí» (D-237):** al final de cada guía, tarjetas con la foto de lo que se recomienda y un panel de vidrio con el **título en lima** (`MasGuia`, `components/v2/Guia.tsx`).
 - **Landings de campaña (D-189):** **en pausa desde dic 2026 (D-230): la campaña terminó, no trabajar en ellas sin que Sergio lo pida.** en `/lp/…` dentro del mismo sitio, grupo `app/(v2)/(campana)/` (sin menú, footer corto, siempre `noindex` y fuera del sitemap). Textos propios en `content/campanas/` que parten de los del sitio. Primera: `/lp/catalogos` (Meta, Tienda por WhatsApp). **Sus botones van directo al calendario** (`/lp/catalogos/agendar`, D-197): sin las preguntas de `/agendar` (son del sitio); el origen y el precio viajan en las notas de Cal.com («Necesito», «Inversión») y el WhatsApp lo pide Cal.com (pregunta `whatsapp`, lo lee `lib/panel/cal.ts`). Oferta de noviembre (D-198): «Todo lo que incluye tu tienda» antes del precio, bonos (te subimos tus primeros 30 productos, código QR para el local y los empaques, kit para compartir la tienda; D-201, como cupones que se recogen en un mazo al bajar, D-202), garantía «Te la dejamos funcionando» y máximo 8 tiendas al mes solo en esta campaña.
-- **Sitio v2 lanzado el 9 nov 2026 (D-091):** el Inicio v2 está en `/` y `/v2` redirige allí. Páginas en `app/(v2)/(sitio)/` (comparten menú y footer), componentes en `components/v2/`, contenido en `content/` (textos y portafolio se editan ahí), tokens v2 en `tailwind.config.ts`. Guía viva en `/sistema` (noindex). Interruptor de lanzamiento y SEO: `lib/lanzamiento.ts`, `lib/seo.ts`, `lib/schema.ts`; lista de lanzamiento en `docs/blueprint/06-seo-geo-velocidad.md` §6. Construcción y agenda: `docs/blueprint/05-construccion.md`. Reglas de velocidad aprendidas: `docs/blueprint/04-sistema-de-diseno.md` §12.
+- **Sitio v2 lanzado el 9 nov 2026 (D-091):** el Inicio v2 está en `/` y `/v2` redirige allí. Páginas en `app/(v2)/(sitio)/` (comparten menú y footer), componentes en `components/v2/`, contenido en `content/` (textos y portafolio se editan ahí), tokens v2 en `tailwind.config.ts`. Interruptor de lanzamiento y SEO: `lib/lanzamiento.ts`, `lib/seo.ts`, `lib/schema.ts`; lista de lanzamiento en `docs/blueprint/06-seo-geo-velocidad.md` §6. Construcción y agenda: `docs/blueprint/05-construccion.md`. Reglas de velocidad aprendidas: `docs/blueprint/04-sistema-de-diseno.md` §12.
 
 ---
 
@@ -247,4 +238,4 @@ Panel **primero para Arata San** y después **solo para clientes de página web 
 
 ---
 
-*Este archivo reemplaza cualquier versión previa del sistema de marca. Última consolidación de contexto.*
+*Este archivo reemplaza cualquier versión previa del sistema de marca. Última actualización: 24 dic 2026 (hasta D-238).*

@@ -2,7 +2,7 @@
 
 | Estado | Versión | Última actualización | Aprueba |
 |---|---|---|---|
-| Vigente (hasta D-237) | 2.7 | 24 dic 2026 | Sergio |
+| Vigente (hasta D-238) | 2.7 | 24 dic 2026 | Sergio |
 
 **Es la fuente única para todos los productos de Arata San**: el sitio (aratasan.com) y el panel (`panel.aratasan.com`). Todo producto nuevo arranca de aquí. Este documento dice **solo lo que está vigente**; las decisiones reemplazadas están en [`decisiones-archivo.md`](decisiones-archivo.md).
 
@@ -263,11 +263,25 @@ Las piezas que existen en los dos productos están **copiadas, no compartidas**:
 
 ---
 
-## 10. Historial
+## 10. Carruseles de Instagram (D-238)
+
+El mismo sistema del sitio, a 1080 × 1350 px. Base: `scripts/carrusel-excel.cjs`.
+
+| Pieza | Regla |
+|---|---|
+| Fondo | `#020104` liso; una lámina puede ir en lima liso con texto tinta. **Nunca morado** |
+| Letra | Albert Sans 400 y 500. Portada 92 a 148 px, título 84, listas 40 a 46, texto 33 a 48. La cifra de portada, 172 |
+| Margen | 80 px a los lados; el logo abajo a la izquierda, a 76 px del borde |
+| Portada y cierre | Foto a todo el tamaño y panel de vidrio con el título en lima |
+| Listas | Líneas finas; si llevan foto, va arriba y se funde con el fondo |
+| Datos | Tabla con marco gris o barras, con el dato en lima, su fecha y su fuente |
+| No usar | Flechas, íconos, etiquetas sobre el título, numeración de láminas, cifras sin fuente |
+
+## 11. Historial
 
 | Versión | Fecha | Qué |
 |---|---|---|
-| 2.7 | 24 dic 2026 | Tarjeta de enlace con foto y vidrio en las guías (D-237) |
+| 2.7 | 24 dic 2026 | Tarjeta de enlace con foto y vidrio en las guías (D-237); los carruseles de Instagram pasan a este sistema (D-238) |
 | 2.6 | 23 dic 2026 | El panel pasa al mismo sistema del sitio: letra, superficies, lima liso, botones solo con texto, tablas y acceso (D-226) |
 | 2.5 | 23 dic 2026 | Bento con foto en «Es para ti si…» (D-224), orden de cada página (§4.1), diferencias entre sitio y panel (§1) y tabla de movimiento (§7). Rediseño aprobado por Sergio |
 | 2.4 | 23 dic 2026 | Portada sin fotos con «Gradient Blinds», tarjeta de datos, equipo, tabla sobria y entradas con el scroll (D-223) |
