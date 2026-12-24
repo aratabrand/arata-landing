@@ -750,9 +750,9 @@ Tercera guía del plan (`08-plan-seo-y-clientes.md` §5, «Estoy comparando»). 
 - En Google: «Guías de páginas web y tiendas virtuales | Arata San»
 
 
-## 3K. `/sistemas-a-medida` reforzada — PROPUESTA (24 dic 2026)
+## 3K. `/sistemas-a-medida` reforzada — aprobada, título A (D-234)
 
-Falta que Sergio la apruebe. **No está en el sitio.** Hoy la página tiene unas 530 palabras y no dice qué clase de aplicación hacemos. Dato de Sergio: por ahora, solo aplicaciones que se abren en el navegador.
+Fuente viva: `content/sistemas.ts`. Antes tenía unas 530 palabras y no decía qué clase de aplicación hacemos. Dato de Sergio: por ahora, solo aplicaciones que se abren en el navegador.
 
 **Se queda igual:** «¿Qué quieres ordenar?», los casos de Ipol y Caravana, los 5 pasos y el cierre.
 
@@ -817,10 +817,12 @@ Falta que Sergio la apruebe. **No está en el sitio.** Hoy la página tiene unas
 | ¿Pueden pasar lo que ya tengo en Excel? | ◻ Falta que Sergio confirme |
 | ¿Hay que pagar algo cada mes? | ◻ Falta: ¿dominio y hosting el primer año van incluidos, como en los otros paquetes? El mantenimiento es opcional (D-031) |
 
-### Por decidir
+### Decidido
 
-- ◻ **Precio «desde».** Recomendado: es el único servicio sin precio. Sin una cifra, quien compara no sabe si le alcanza. El número lo pone Sergio.
-- **Promesas nuevas que se aprueban con el texto:** «qué no incluye» y «pantalla por pantalla» en la propuesta, y empezar con algo pequeño.
+Las dos preguntas con ◻ no están en el sitio hasta que Sergio responda.
+
+- [x] **Precio:** sin cifra, se cotiza (Sergio, 24 dic 2026).
+- [x] **Promesas nuevas aprobadas con el texto:** «qué no incluye» y «pantalla por pantalla» en la propuesta, y empezar con algo pequeño.
 
 ---
 
