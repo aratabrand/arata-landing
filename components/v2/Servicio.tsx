@@ -1,10 +1,11 @@
+import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import BotonWhatsapp from "./BotonWhatsapp";
 import { Button } from "./Button";
 import DatosPortada, { type Dato } from "./DatosPortada";
 import { MessageCircle } from "./iconos";
 import { Assurances } from "./Pricing";
-import { Container, Entrada, SectionHeader } from "./primitives";
+import { Container, ENLACE_TEXTO, Entrada, SectionHeader } from "./primitives";
 import ProjectPreview from "./ProjectPreview";
 import PuntosInteractivos, { type Punto } from "./PuntosInteractivos";
 import Tabla from "./Tabla";
@@ -139,6 +140,7 @@ export function Comparacion({
   columnas,
   filas,
   nota,
+  enlace,
 }: {
   titulo: string;
   texto?: string;
@@ -148,6 +150,8 @@ export function Comparacion({
   columnas: string[];
   filas: { que: string; valores: string[] }[];
   nota?: string;
+  /** Guía que amplía la comparación (D-233). */
+  enlace?: { texto: string; href: string };
 }) {
   const respuestas = [empiezas, creces].filter((x) => x !== undefined);
   return (
@@ -168,6 +172,13 @@ export function Comparacion({
         <Reveal className="mt-10">
           <Tabla titulo={titulo} primera="Qué cambia" franja={["Comparación", `${filas.length} diferencias`]} columnas={columnas} filas={filas} />
           {nota && <p className="mt-4 text-sm text-fog-dim">{nota}</p>}
+          {enlace && (
+            <p className="mt-5">
+              <Link href={enlace.href} className={ENLACE_TEXTO}>
+                {enlace.texto}
+              </Link>
+            </p>
+          )}
         </Reveal>
       </Container>
     </section>

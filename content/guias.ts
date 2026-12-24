@@ -3,7 +3,7 @@ import { PRECIO_EMPRESA } from "./empresas";
 import { PRECIO_PAGINA } from "./paginas-web";
 import { PRECIO_TIENDA } from "./tienda";
 
-// Guías de precios (/guias) — copy APROBADO (D-216) en docs/blueprint/10-estructura-y-textos.md §3F y §3G,
+// Guías (/guias) — copy APROBADO (D-216, D-233) en docs/blueprint/10-estructura-y-textos.md §3F y §3G,
 // con los precios de terceros revisados el 24 dic 2026 (D-227; fuentes en ese documento).
 // Al revisar los precios: cambiar las cifras aquí, `revisada`, `revisadaTexto` y la tabla de fuentes.
 
@@ -33,6 +33,8 @@ export type Guia = {
   resumen: string;
   publicada: string;
   revisada: string;
+  /** Si no es una guía de precios: reemplaza «Precios revisados en…». */
+  revisadaTexto?: string;
   secciones: SeccionGuia[];
   faq: { p: string; r: string }[];
   cta: { titulo: string; texto: string };
@@ -56,6 +58,7 @@ export const autorGuias = { nombre: "Sergio Cuevas", cargo: "Diseñador y desarr
 export const revisadaTexto = "Precios revisados en diciembre de 2026";
 
 const PAGINA_WEB = "/guias/cuanto-cuesta-una-pagina-web";
+const COMPARAR = "/guias/catalogo-de-whatsapp-o-tienda-virtual";
 const TIENDA = "/guias/cuanto-cuesta-una-tienda-virtual";
 
 export const guias: Guia[] = pegar<Guia[]>([
@@ -268,6 +271,7 @@ export const guias: Guia[] = pegar<Guia[]>([
             "Si vendes a otras ciudades y la gente compra sin preguntar, el pago en línea te ayuda. También puedes empezar con uno y agregar el otro después.",
           ],
         },
+        enlace: { texto: "¿Catálogo de WhatsApp o tienda propia?", href: COMPARAR },
       },
       {
         id: "ejemplo",
@@ -295,15 +299,145 @@ export const guias: Guia[] = pegar<Guia[]>([
       { titulo: "Guía de páginas web", texto: "Cuánto cuesta cada tipo de página y qué preguntar antes de contratar.", href: PAGINA_WEB },
     ],
   },
+  {
+    // Copy APROBADO (D-233) en docs/blueprint/10-estructura-y-textos.md §3J; datos de WhatsApp con fuente allá.
+    slug: "catalogo-de-whatsapp-o-tienda-virtual",
+    meta: {
+      title: "¿Catálogo de WhatsApp o tienda virtual? Cuál te conviene",
+      description: "Compara el catálogo gratis de WhatsApp Business con una tienda propia: pedidos, inventario, equipo y costo. Y qué cambió en WhatsApp en noviembre de 2026.",
+    },
+    imagen: "/og/og-guia-catalogo-whatsapp.png",
+    titulo: "¿Catálogo de WhatsApp o tienda propia?",
+    respuesta:
+      "Si apenas empiezas, tienes pocos productos y vendes solo, usa el catálogo gratis de WhatsApp Business. Si los pedidos se te pierden en el chat, no sabes qué te queda o ya vende más de una persona, te conviene una tienda propia.",
+    resumen: "Cuándo te alcanza con el catálogo gratis, cuándo ya no, y qué cambió en WhatsApp.",
+    publicada: "2026-12-24",
+    revisada: "2026-12-24",
+    revisadaTexto: "Información revisada en diciembre de 2026",
+    tipo: "catalogo",
+    secciones: [
+      {
+        id: "comparacion",
+        titulo: "Las dos opciones, lado a lado",
+        ancha: true,
+        contenido: {
+          tipo: "tabla",
+          primera: "Qué cambia",
+          franja: ["Comparación", "Diciembre de 2026"],
+          columnas: ["Catálogo de WhatsApp", "Tienda propia"],
+          anchoPrimera: "w-[26%]",
+          filas: [
+            { que: "Cuánto cuesta", valores: ["Gratis", `Con nosotros, desde ${PRECIO_TIENDA.texto}`] },
+            { que: "Quién la arma", valores: ["Tú, desde el celular", "Nosotros, en 5 días hábiles"] },
+            { que: "Cuántos productos", valores: ["Hasta 500, con 10 fotos cada uno", "Más de 100, por categorías"] },
+            { que: "Cómo te llega el pedido", valores: ["Como un mensaje en el chat", "Ordenado en tu WhatsApp y guardado en tu panel"] },
+            { que: "Inventario", valores: ["Lo llevas aparte. Si algo se agota, lo ocultas a mano", "Ves cuánto te queda de cada producto"] },
+            { que: "Tu equipo", valores: ["Todos usan la misma cuenta de WhatsApp", "Cada persona entra con su usuario"] },
+            { que: "Cómo te encuentran", valores: ["Cuando compartes el enlace o te escriben", "También por Google, con tu propio dominio"] },
+          ],
+        },
+        enlace: { texto: "Ver cómo funciona el catálogo en la ayuda de WhatsApp", href: "https://faq.whatsapp.com/493359721245754/?locale=es_ES" },
+      },
+      {
+        id: "que-cambio",
+        titulo: "Qué cambió en WhatsApp en noviembre de 2026",
+        contenido: {
+          tipo: "texto",
+          parrafos: [
+            "WhatsApp empezó a quitar las herramientas de pedidos de su app Business el 15 de noviembre de 2026: la pestaña Pedidos, los botones para aceptar un carrito y el estado de cada pedido. Dio plazo hasta el 28 de diciembre para terminar los pedidos que ya estaban activos.",
+            "El catálogo y el carrito siguen. Tu cliente todavía puede armar su pedido y mandártelo, pero te llega como un mensaje más: confirmarlo, anotarlo y hacerle seguimiento queda en tus manos.",
+          ],
+        },
+        enlace: { texto: "Ver el aviso de WhatsApp", href: "https://faq.whatsapp.com/945451233102323" },
+      },
+      {
+        id: "catalogo",
+        titulo: "Quédate con el catálogo de WhatsApp si…",
+        contenido: {
+          tipo: "lista",
+          items: [
+            { titulo: "Tienes pocos productos y casi no cambian" },
+            { titulo: "Vendes solo y alcanzas a responder todos los mensajes" },
+            { titulo: "Todavía estás probando qué se vende" },
+          ],
+        },
+      },
+      {
+        id: "tienda",
+        titulo: "Ya te conviene una tienda si…",
+        contenido: {
+          tipo: "lista",
+          items: [
+            { titulo: "Se te ha perdido un pedido en el chat" },
+            { titulo: "Has vendido algo que ya no tenías" },
+            { titulo: "Tienes local y también vendes por internet" },
+            { titulo: "Vende más de una persona" },
+            { titulo: "Respondes «¿precio?» y mandas fotos todo el día" },
+          ],
+        },
+        nota: "Si te pasan dos o más, ya estás pagando el desorden con tu tiempo.",
+      },
+      {
+        id: "los-dos",
+        titulo: "Puedes usar los dos",
+        contenido: {
+          tipo: "texto",
+          parrafos: [
+            "No tienes que escoger uno y botar el otro. Deja en el catálogo de WhatsApp los productos que más vendes y pon en cada uno el enlace a tu tienda.",
+            "El que te escribe los ve ahí mismo, y el que quiere ver todo entra a la tienda.",
+          ],
+        },
+      },
+      {
+        id: "que-tener-listo",
+        titulo: "Qué tener listo antes de pasarte",
+        contenido: {
+          tipo: "lista",
+          items: [
+            { titulo: "La lista de tus productos con precio" },
+            { titulo: "Una foto clara de cada uno", texto: "Empieza por los 30 que más vendes." },
+            { titulo: "Las categorías en que los organizarías" },
+            { titulo: "Cómo entregas y cómo te pagan" },
+            { titulo: "Cuánto tienes hoy de cada producto" },
+          ],
+        },
+      },
+      {
+        id: "ejemplo",
+        titulo: "Un ejemplo nuestro",
+        contenido: {
+          tipo: "texto",
+          parrafos: [
+            "Caravana vende tecnología en Bogotá. Antes mandaba fotos por WhatsApp, en una galería sin fin. Hoy tiene una tienda con los productos organizados, inventario y pedidos en su propio panel. La hicimos en 5 días.",
+          ],
+        },
+        enlace: { texto: "Ver el caso", href: "/portafolio/caravana" },
+      },
+    ],
+    faq: [
+      { p: "¿El catálogo de WhatsApp Business es gratis?", r: "Sí. Solo necesitas la app de WhatsApp Business." },
+      { p: "¿Todavía puedo recibir pedidos por el catálogo de WhatsApp?", r: "Sí. El carrito te llega como un mensaje y lo confirmas por el chat. Lo que WhatsApp retiró fue la pestaña para manejar los pedidos." },
+      { p: "Si tengo tienda, ¿sigo vendiendo por WhatsApp?", r: "Sí. En las que hacemos, tu cliente arma el pedido en la tienda y te llega a tu WhatsApp." },
+      { p: "¿Tengo que pagar cada mes por la tienda?", r: "Con nosotros no es obligatorio. El primer año, el dominio y el hosting van por nuestra cuenta; después los renuevas." },
+      { p: "¿Cuánto cuesta?", r: `Desde ${PRECIO_TIENDA.texto}, IVA incluido, con tus primeros 30 productos montados.` },
+    ],
+    cta: { titulo: "Cuéntanos cómo vendes hoy y te decimos si ya la necesitas.", texto: "Si con el catálogo de WhatsApp te alcanza, también te lo decimos." },
+    masTitulo: "Sigue por aquí",
+    mas: [
+      { titulo: "Tienda virtual", texto: `Con carrito, inventario y pedidos a tu WhatsApp, desde ${PRECIO_TIENDA.texto}.`, href: "/tienda-virtual" },
+      { titulo: "Guía de tiendas virtuales", texto: "Cuánto cuesta cada opción, con mensualidades y comisiones.", href: TIENDA },
+      { titulo: "Caso de Ipol", texto: "El local y la tienda en línea, con un solo inventario.", href: "/portafolio/ipol" },
+    ],
+  },
 ]);
 
 export const guiasPagina = {
   meta: {
-    title: "Guías de precios de páginas y tiendas | Arata San",
+    title: "Guías de páginas web y tiendas virtuales | Arata San",
     description: "Cuánto cuesta una página web o una tienda virtual en Colombia, con precios en pesos, lo que se paga cada año y qué preguntar antes de contratar.",
   },
-  titulo: "Cuánto cuesta estar en internet.",
-  texto: "Precios en pesos de lo que se consigue hoy en Colombia, con lo nuestro al lado, para que compares antes de escribirnos.",
+  titulo: "Compara antes de pagar.",
+  texto: "Precios en pesos y comparaciones claras de lo que se consigue hoy en Colombia, con lo nuestro al lado, para que decidas antes de escribirnos.",
   leer: "Leer la guía",
   cta: { titulo: "¿Prefieres que te lo digamos nosotros?", texto: "Cuéntanos qué necesitas y te damos el precio exacto." },
 };

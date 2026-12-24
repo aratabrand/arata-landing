@@ -10,7 +10,7 @@ import { INICIO } from "@/content/inicio";
 import { paginaV2 } from "@/lib/seo";
 import { articulo, migas, preguntas } from "@/lib/schema";
 
-// Guías de precios (D-216, D-227). Copy: docs/blueprint/10-estructura-y-textos.md §3F y §3G, en content/guias.ts.
+// Guías (D-216, D-227, D-233). Copy: docs/blueprint/10-estructura-y-textos.md §3F, §3G y §3J, en content/guias.ts.
 export const dynamicParams = false;
 export const generateStaticParams = () => guias.map((g) => ({ slug: g.slug }));
 
@@ -42,7 +42,7 @@ export default async function PaginaGuia({ params }: Props) {
           <h1 className="max-w-4xl text-v2-hero text-white">{g.titulo}</h1>
           <p className="mt-6 max-w-2xl text-v2-lead text-white">{g.respuesta}</p>
           <p className="mt-6 text-sm text-fog-dim">
-            Escrita por {autorGuias.nombre}, de Arata San. {revisadaTexto}.
+            Escrita por {autorGuias.nombre}, de Arata San. {g.revisadaTexto ?? revisadaTexto}.
           </p>
         </Container>
       </section>

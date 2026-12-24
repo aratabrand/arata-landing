@@ -179,4 +179,6 @@ Las metas con número se ponen al cerrar la fase 1, con datos.
 - [ ] Analytics, últimos 90 días: canales, páginas y el evento `agendar_paso`
 - [ ] (Opcional, no frena nada) Planificador de palabras clave de Google Ads. Sergio no tiene el dato: se ajusta con Search Console (D-211)
 - [ ] Preguntas que más hacen los clientes antes de comprar (Andrés)
-- [ ] Reseñas o testimonios de Ipol, Caravana, Danrodedm y Boost Your Menu
+- [x] Search Console (24 dic 2026): sitemap reenviado e indexación pedida para Inicio, Tienda virtual, Páginas web y las 2 guías. Tienda virtual y las guías todavía no estaban en Google: la última lectura del sitemap era del 18 dic, antes de publicarlas
+- [ ] Pedir indexación de `/paginas-web-empresas` y `/sistemas-a-medida`, y revisar todas hacia el 7 ene 2027
+- [ ] Reseñas de Ipol y Caravana (Danrodedm ya dejó la suya en Google, 24 dic 2026; textos en `11-google-business.md`)

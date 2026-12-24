@@ -5,7 +5,7 @@ import Tabla from "./Tabla";
 import Titulo from "./Titulo";
 import type { Guia, SeccionGuia } from "@/content/guias";
 
-// Piezas de las guías de precios (D-227): título a la izquierda y contenido a la derecha, como las preguntas frecuentes.
+// Piezas de las guías (D-227): título a la izquierda y contenido a la derecha, como las preguntas frecuentes.
 
 function Enlace({ texto, href }: { texto: string; href: string }) {
   if (href.startsWith("http"))

@@ -82,6 +82,7 @@ export const tienda = {
       { que: "Te conviene si", valores: ["Apenas empiezas", "Quieres armarla tú", "Quieres que quede lista sin armarla tú"] },
     ],
     nota: "Después del primer año renuevas el dominio y el hosting.",
+    enlace: { texto: "¿Catálogo de WhatsApp o tienda propia?", href: "/guias/catalogo-de-whatsapp-o-tienda-virtual" },
   },
   casos: {
     eyebrow: "Casos reales",
