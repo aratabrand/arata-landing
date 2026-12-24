@@ -13,10 +13,10 @@ Fase 6 de `08-plan-seo-y-clientes.md`. El perfil se edita a mano, desde la cuent
 | Perfil verificado, categoría «Diseñador web», teléfono igual al del sitio | ✅ |
 | Reseña de Danrodedm | ✅ (falta el texto para ponerla en el sitio) |
 | Reseñas de Ipol y Caravana | ◻ Pedirlas (§2) |
-| Descripción | ◻ Cambiar (§3) |
+| Descripción, «Ofrece citas en línea» y enlace de reservas | ✅ Sergio (24 dic 2026) |
 | Nombre: el perfil dice «Arata San web» y el sitio «Arata San» | ◻ Decide Sergio |
 | Servicios | ✅ Los completó Sergio (24 dic 2026), §4 |
-| Fecha de apertura, «Ofrece citas en línea», enlaces, fotos y publicaciones | ◻ §5 y §6 |
+| Fecha de apertura, enlace del sitio web con marca, fotos y publicaciones | ◻ §5 y §6 |
 
 ## 2. Mensajes para pedir la reseña
 
