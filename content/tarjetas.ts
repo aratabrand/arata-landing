@@ -97,3 +97,16 @@ export const tarjetas: Record<"tienda" | "paginas" | "empresas" | "sistemas", Re
 };
 
 export const notaTarjetas = "Fotos y datos de ejemplo. Las pantallas de tiendas y páginas son de clientes reales.";
+
+/** Foto de cada enlace de «Sigue por aquí» en las guías (D-237). Las de los casos son la tienda real; el resto, ambiente. */
+export const fotosEnlaces: Record<string, { src: string; foco?: string }> = {
+  "/paginas-web": { src: f("portatil-danrodedm") },
+  "/paginas-web-empresas": { src: f("oficina"), foco: "50% 100%" },
+  "/tienda-virtual": { src: f("celular-ipol") },
+  "/sistemas-a-medida": { src: f("equipo"), foco: "50% 75%" },
+  "/portafolio/ipol": { src: "/portafolio/capturas/ipol-2.webp", foco: "86% 0%" },
+  "/portafolio/caravana": { src: "/portafolio/capturas/caravana-1.webp", foco: "4% 0%" },
+  "/guias/cuanto-cuesta-una-pagina-web": { src: f("bosquejo"), foco: "50% 60%" },
+  "/guias/cuanto-cuesta-una-tienda-virtual": { src: f("empaque"), foco: "50% 100%" },
+  "/guias/catalogo-de-whatsapp-o-tienda-virtual": { src: f("cafe"), foco: "50% 100%" },
+};
