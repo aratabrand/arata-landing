@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 const FOTOS = [
   { src: "/tarjetas/cafe.webp", nombre: "la cafetería", foco: "50% 60%" },
-  { src: "/tarjetas/barberia.webp", nombre: "la barbería", foco: "50% 40%" },
+  { src: "/tarjetas/barbero.webp", nombre: "la barbería", foco: "46% 10%" },
   { src: "/tarjetas/carta.webp", nombre: "un plato", foco: "50% 60%" },
 ];
 const VISITAS = [34, 48, 42, 60, 55, 78, 100];
