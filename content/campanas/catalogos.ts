@@ -11,7 +11,7 @@ import { proveedoresDatos } from "@/lib/consentimiento";
 // D-197: desde la landing se va DIRECTO al calendario (sin las preguntas de /agendar, que son del sitio).
 export const AGENDAR_LP = "/lp/catalogos/agendar";
 
-// D-191: precio normal en pesos. 800 USD con la TRM del 24 nov 2026 ($ 3.505,92) = $ 2.804.736 → redondeado.
+// Precio normal: fijo en pesos con IVA incluido, el mismo de /tienda-virtual (D-210, D-228). Antes salía de 800 USD a la TRM (D-191).
 // Espacio que no se parte (\u00A0): el «$» nunca queda solo al final de una línea.
 export const PRECIO_COP = "$\u00A02.800.000";
 
@@ -103,19 +103,14 @@ export function textosLanding(conOferta: boolean) {
       pago: conOferta ? `Arrancas con ${OFERTA.arranque} y pagas el resto cuando te entregamos.` : catalogos.tienda.pago,
       precioNota: conOferta
         ? `para quien agende hasta el ${OFERTA.hastaTexto}.`
-        : "unos 800 USD. Depende del tamaño de tu tienda.",
+        : "IVA incluido. Depende de cuántos productos tengas y de cómo vendas.",
     },
     // D-198: la pila de valor visible antes del precio (auditoría, mejora 1). Lista aprobada de la tienda
-    // (content/servicios.ts); con la oferta, la entrega dice que los primeros 30 productos los subimos nosotros.
+    // (content/servicios.ts). Con una oferta que los da como bonos, los 30 productos, el QR y el kit no se repiten aquí.
     incluye: {
       titulo: "Todo lo que incluye tu tienda",
       // D-199: cada punto con su ilustración animada del bento (components/v2/IncludesBento.tsx)
-      items: catalogos.tienda.items.map((it) => {
-        const icono = ({ whatsapp: "pedido", panel: "panelTienda" } as Record<string, string>)[it.icono] ?? it.icono;
-        const texto =
-          conOferta && it.icono === "entrega" ? "Desde que apruebas la propuesta. Los primeros 30 productos los subimos nosotros." : it.texto;
-        return { ...it, icono, texto };
-      }),
+      items: catalogos.tienda.items.filter((it) => !conOferta || !["productos", "qr", "kit"].includes(it.icono)),
       bonos: conOferta ? { etiqueta: "Bonos de noviembre", condicion: `Gratis ${OFERTA.condicion}.`, items: OFERTA.bonos } : null,
     },
     // D-198: garantía elegida (auditoría, Copy B1), junto a la de velocidad
@@ -144,7 +139,7 @@ export function textosLanding(conOferta: boolean) {
       ...catalogos.faq,
       items: [
         { p: "¿Cómo me llegan los pedidos?", r: "El cliente arma su pedido en tu tienda y te llega ordenado a tu WhatsApp, con productos y cantidades." },
-        { p: "¿Me cobran comisión por cada venta?", r: "No. El pedido te llega directo a tu WhatsApp y el pago lo recibes tú completo." },
+        { p: "¿Me cobran comisión por cada venta?", r: "Nosotros no. El pedido te llega directo a tu WhatsApp y le cobras tú a tu cliente." },
         {
           p: "¿Por qué una tienda y no solo Instagram o el catálogo de WhatsApp?",
           r: "Porque es tuya: tu dominio, tus productos y tus pedidos. Si Instagram cambia o te cierran la cuenta, tu tienda sigue funcionando. Y se ve como un negocio serio, así tus clientes confían en comprarte.",
@@ -161,13 +156,13 @@ export function textosLanding(conOferta: boolean) {
           p: "¿Quién sube los productos y maneja el inventario?",
           r: conOferta
             ? "Los primeros 30 productos los subimos nosotros (bono de noviembre). Después, tú desde tu panel, también en el celular. Te enseñamos en la capacitación."
-            : "Tú, desde tu panel, también en el celular. Te enseñamos en la capacitación.",
+            : "Los primeros 30 productos los subimos nosotros. Los demás y el inventario los manejas tú desde tu panel, también en el celular. Te enseñamos en la capacitación.",
         },
         { p: "¿Puedo pagar por partes?", r: "Sí: 50 % para arrancar y 50 % cuando te entregamos." },
-        { p: "¿Mis clientes pueden pagar en línea?", r: "Por ahora no. El cliente arma su pedido, te llega por WhatsApp y cobras como siempre." },
+        { p: "¿Mis clientes pueden pagar en línea?", r: "Sí, se puede. La tienda viene con pedidos por WhatsApp y cobras como siempre. Si quieres recibir pagos en línea, lo vemos en la reunión y va en tu propuesta." },
         {
           p: "¿Hay que pagar algo cada mes?",
-          r: "No es obligatorio. El primer año el dominio y el hosting van por nuestra cuenta; después se renueva el contrato y se paga el dominio. El mantenimiento (15 % del valor del proyecto al mes) es opcional, por si quieres que nos encarguemos del soporte.",
+          r: "No es obligatorio. El primer año, el dominio y el hosting van por nuestra cuenta; después los renuevas. El mantenimiento (15 % del valor del proyecto al mes) es opcional, por si quieres que nos encarguemos del soporte.",
         },
       ],
     },
@@ -201,7 +196,8 @@ export function textosAgenda(conOferta: boolean) {
     aviso: `Al agendar autorizas a Arata San a usar tus datos para atender tu solicitud y a enviarlos a los proveedores que usa para agendar y medir el sitio (${proveedoresDatos()}), que pueden estar fuera de Colombia, según la`,
     avisoLink: agendar.pasos.datos.autorizacionLink,
     notas: [
-      "Necesito: Un catálogo o tienda · oferta de noviembre",
+      // Sin oferta vigente no se nombra ninguna: la persona lee estas notas al reservar (D-229)
+      `Necesito: Un catálogo o tienda · ${conOferta ? "oferta de noviembre" : "vengo del anuncio"}`,
       conOferta ? `Inversión: ${OFERTA.precio.replace("\u00A0", " ")}, precio de noviembre (agendé antes del 30)` : null,
     ]
       .filter(Boolean)
