@@ -55,7 +55,7 @@ export const tarjetas: Record<"tienda" | "paginas" | "empresas" | "sistemas", Re
       pieza: { tipo: "etapas", titulo: "Pedido de la web", etapas: ["Nuevo", "Empacado", "Entregado"], actual: 1 },
     },
     inventario: { src: f("bodega"), pieza: { tipo: "lista", titulo: "Inventario", filas: [["Cable tipo C", "48"], ["Cargador rápido", "12"], ["Audífonos", "3"]] } },
-    accesos: { src: f("equipo"), foco: "50% 60%", pieza: { tipo: "lista", titulo: "Quién entra al panel", filas: [["Tú", "Todo"], ["Bodega", "Inventario"], ["Ventas", "Pedidos"]] } },
+    accesos: { src: f("tienda"), foco: "50% 60%", pieza: { tipo: "lista", titulo: "Quién entra al panel", filas: [["Tú", "Todo"], ["Bodega", "Inventario"], ["Ventas", "Pedidos"]] } },
     productos: { src: f("producto"), pieza: { tipo: "lista", titulo: "Producto nuevo", estado: "Subido", filas: [["Audífonos inalámbricos", cop("89.000")]] } },
     qr: { src: f("empaque"), foco: "50% 70%", pieza: { tipo: "qr", texto: "Escanéalo: lleva a esta página" } },
     kit: { src: f("cafe"), pieza: { tipo: "chat", mensajes: [{ texto: "Ya tenemos tienda. Mira todo con precio aquí:", mio: true }, { texto: "tutienda.com", mio: true }] } },
@@ -88,12 +88,25 @@ export const tarjetas: Record<"tienda" | "paginas" | "empresas" | "sistemas", Re
   },
   sistemas: {
     inventario: { src: f("bodega"), ancha: true, foco: "50% 60%", pieza: { tipo: "lista", titulo: "Un solo inventario", filas: [["Local", "26"], ["Tienda en línea", "26"]], pie: "Se vende en uno y baja en los dos" } },
-    reservas: { src: f("barberia"), foco: "50% 60%", pieza: { tipo: "lista", titulo: "Cita apartada", estado: "Sábado", filas: [["Corte", "10:00 a. m."]] } },
+    reservas: { src: f("barbero-cita"), foco: "46% 50%", pieza: { tipo: "lista", titulo: "Cita apartada", estado: "Sábado", filas: [["Corte", "10:00 a. m."]] } },
     menu: { src: f("carta"), pieza: { tipo: "lista", titulo: "Tu carta", filas: [["Pasta de la casa", cop("32.000")], ["Lomo al carbón", cop("48.000")]] } },
-    clientes: { src: f("equipo"), foco: "50% 60%", pieza: { tipo: "lista", titulo: "Laura M.", estado: "Vuelve seguido", filas: [["Compras", "5"], ["Última", "Hace 6 días"]] } },
+    clientes: { src: f("tienda"), foco: "50% 60%", pieza: { tipo: "lista", titulo: "Laura M.", estado: "Vuelve seguido", filas: [["Compras", "5"], ["Última", "Hace 6 días"]] } },
     mayor: { src: f("mayor"), ancha: true, foco: "50% 70%", pieza: { tipo: "lista", titulo: "Pedido por mayor", filas: [["100 × Cable C", "Precio mayorista"]] } },
     otros: { src: f("vidrio-cubos") },
   },
 };
 
 export const notaTarjetas = "Fotos y datos de ejemplo. Las pantallas de tiendas y páginas son de clientes reales.";
+
+/** Foto de cada enlace de «Sigue por aquí» en las guías (D-237). Las de los casos son la tienda real; el resto, ambiente. */
+export const fotosEnlaces: Record<string, { src: string; foco?: string }> = {
+  "/paginas-web": { src: f("portatil-danrodedm") },
+  "/paginas-web-empresas": { src: f("oficina"), foco: "50% 100%" },
+  "/tienda-virtual": { src: f("celular-ipol") },
+  "/sistemas-a-medida": { src: f("tienda"), foco: "50% 75%" },
+  "/portafolio/ipol": { src: "/portafolio/capturas/ipol-2.webp", foco: "86% 0%" },
+  "/portafolio/caravana": { src: "/portafolio/capturas/caravana-1.webp", foco: "4% 0%" },
+  "/guias/cuanto-cuesta-una-pagina-web": { src: f("bosquejo"), foco: "50% 60%" },
+  "/guias/cuanto-cuesta-una-tienda-virtual": { src: f("empaque"), foco: "50% 100%" },
+  "/guias/catalogo-de-whatsapp-o-tienda-virtual": { src: f("cafe"), foco: "50% 100%" },
+};

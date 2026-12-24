@@ -2,7 +2,7 @@
 
 | Estado | Versión | Última actualización | Aprueba |
 |---|---|---|---|
-| Vigente (hasta D-226) | 2.6 | 23 dic 2026 | Sergio |
+| Vigente (hasta D-239) | 2.7 | 24 dic 2026 | Sergio |
 
 **Es la fuente única para todos los productos de Arata San**: el sitio (aratasan.com) y el panel (`panel.aratasan.com`). Todo producto nuevo arranca de aquí. Este documento dice **solo lo que está vigente**; las decisiones reemplazadas están en [`decisiones-archivo.md`](decisiones-archivo.md).
 
@@ -167,7 +167,8 @@ Todas las letras van auto-hospedadas con `next/font/local`. Los campos de formul
 | **Título de sección** | Se despliega letra por letra al llegar (45 ms entre letras, un segundo como máximo). El `h1` no se anima. Todo `h2` va con este componente (D-222) | `components/v2/Titulo.tsx` | — |
 | **Gráfico** | ActivityRibbon: curva y punto en lima sobre líneas punteadas, número grande que rueda. Datos inventados siempre con la palabra «Ejemplo» (D-222) | `components/ui/activity-ribbon.tsx` | — |
 | **Vidrio** | Oscuro al 50 % con desenfoque de 16 px y borde al 18 %. Solo sobre una foto o una pantalla | `.v2-vidrio` | — |
-| **Fotos** | Un solo estilo: documental, luz cálida, sombras profundas, sin caras, textos ni marcas. Las hechas con IA solo ambientan: nunca se presentan como cliente, equipo o testimonio (D-221). Antes de publicarlas se revisan en grande manos, pantallas y objetos (D-225) | `public/tarjetas/` (carrusel), `public/escenas/` (listas), `public/bento/`, `public/equipo/` (reales) | — |
+| **Fotos** | Un solo estilo: documental, luz cálida, sombras profundas, sin caras, textos ni marcas. Las hechas con IA solo ambientan: nunca se presentan como cliente, equipo o testimonio (D-221). Antes de publicarlas se revisan en grande manos, pantallas, objetos (D-225), hacia dónde mira cada persona y cómo le queda la ropa por detrás (D-239) | `public/tarjetas/` (carrusel), `public/escenas/` (listas), `public/bento/`, `public/equipo/` (reales) | — |
+| **Tarjeta de enlace** | «Sigue por aquí» en las guías: foto de lo que se recomienda a todo el tamaño y, abajo, un panel de vidrio al 64 % con el **título en lima** y una línea de texto. Toda la tarjeta es el enlace, sin botón. En los casos, la foto es la tienda real (D-237) | `MasGuia` en `components/v2/Guia.tsx`, fotos en `content/tarjetas.ts` (`fotosEnlaces`) | — |
 | **Bento con foto** | «Es para ti si…»: foto a la izquierda y cuatro cuadros a la derecha, en dos columnas. Uno lima y uno blanco en diagonal; los otros dos, `.v2-card`. Cada cuadro: raya corta de 28 × 3 px arriba (tinta sobre lima y blanco, lima sobre oscuro) y la frase abajo en `text-v2-lead`. Sin números, íconos ni cifras. En celular la foto va arriba y los cuadros de a dos; por debajo de 380 px, de a uno (D-224) | `ForWhoSection` en `ServiceSections.tsx`, fotos en `public/bento/` | — |
 | Lista | Título y texto separados por **líneas finas**, sin tarjetas ni números (D-220). Los números solo van en pasos | Lo que resuelve la tienda, pasos, preguntas | Clientes, notificaciones, historial, pasos |
 | Pantalla de un trabajo | La captura sola, con esquina de 12 px. Sin marco de tarjeta ni inclinación | `.v2-frame` | — |
@@ -262,10 +263,25 @@ Las piezas que existen en los dos productos están **copiadas, no compartidas**:
 
 ---
 
-## 10. Historial
+## 10. Carruseles de Instagram (D-238)
+
+El mismo sistema del sitio, a 1080 × 1350 px. Base: `scripts/carrusel-excel.cjs`.
+
+| Pieza | Regla |
+|---|---|
+| Fondo | `#020104` liso; una lámina puede ir en lima liso con texto tinta. **Nunca morado** |
+| Letra | Albert Sans 400 y 500. Portada 92 a 148 px, título 84, listas 40 a 46, texto 33 a 48. La cifra de portada, 172 |
+| Margen | 80 px a los lados; el logo abajo a la izquierda, a 76 px del borde |
+| Portada y cierre | Foto a todo el tamaño y panel de vidrio con el título en lima |
+| Listas | Líneas finas; si llevan foto, va arriba y se funde con el fondo |
+| Datos | Tabla con marco gris o barras, con el dato en lima, su fecha y su fuente |
+| No usar | Flechas, íconos, etiquetas sobre el título, numeración de láminas, cifras sin fuente |
+
+## 11. Historial
 
 | Versión | Fecha | Qué |
 |---|---|---|
+| 2.7 | 24 dic 2026 | Tarjeta de enlace con foto y vidrio en las guías (D-237); los carruseles de Instagram pasan a este sistema (D-238) |
 | 2.6 | 23 dic 2026 | El panel pasa al mismo sistema del sitio: letra, superficies, lima liso, botones solo con texto, tablas y acceso (D-226) |
 | 2.5 | 23 dic 2026 | Bento con foto en «Es para ti si…» (D-224), orden de cada página (§4.1), diferencias entre sitio y panel (§1) y tabla de movimiento (§7). Rediseño aprobado por Sergio |
 | 2.4 | 23 dic 2026 | Portada sin fotos con «Gradient Blinds», tarjeta de datos, equipo, tabla sobria y entradas con el scroll (D-223) |
