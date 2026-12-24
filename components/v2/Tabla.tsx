@@ -66,7 +66,7 @@ export default function Tabla({
                       i === nuestra && "-mx-2 mt-2 rounded-[10px] bg-white/[0.045] px-2 py-2.5 text-white sm:rounded-none sm:px-5"
                     )}
                   >
-                    <span aria-hidden className={cn("whitespace-nowrap text-sm sm:hidden", i !== nuestra && "text-fog-dim")}>
+                    <span aria-hidden className={cn("text-sm sm:hidden", i !== nuestra && "text-fog-dim")}>
                       {columnas[i]}
                     </span>
                     <span>{v}</span>

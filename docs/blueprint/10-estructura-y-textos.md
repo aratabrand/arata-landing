@@ -749,6 +749,83 @@ Tercera guía del plan (`08-plan-seo-y-clientes.md` §5, «Estoy comparando»). 
 - Texto: «Precios en pesos y comparaciones claras de lo que se consigue hoy en Colombia, con lo nuestro al lado, para que decidas antes de escribirnos.»
 - En Google: «Guías de páginas web y tiendas virtuales | Arata San»
 
+
+## 3K. `/sistemas-a-medida` reforzada — aprobada, título A (D-234)
+
+Fuente viva: `content/sistemas.ts`. Antes tenía unas 530 palabras y no decía qué clase de aplicación hacemos. Dato de Sergio: por ahora, solo aplicaciones que se abren en el navegador.
+
+**Se queda igual:** «¿Qué quieres ordenar?», los casos de Ipol y Caravana, los 5 pasos y el cierre.
+
+### En Google
+
+- **Título (se queda):** «Aplicaciones a la medida para negocios en Bogotá | Arata San»
+- **Descripción:** «Hacemos aplicaciones para tu negocio que se abren en el navegador: inventario, pedidos, reservas o clientes. Te mandamos la propuesta en 48 horas.»
+
+### 1. Primer pantallazo
+
+| Versión | Título | Por qué |
+|---|---|---|
+| A ★ | **Tu negocio en orden, sin cuadernos ni Excel.** (el de hoy) | Dice el resultado; «aplicaciones a la medida en Bogotá» ya va en la línea de arriba |
+| B | **Una aplicación hecha para cómo trabaja tu negocio.** | Dice qué es, pero no qué cambia |
+| C | **Todo tu negocio en una sola aplicación.** | Corto, pero promete de más si solo necesita reservas |
+
+**Texto:** «Hacemos la aplicación que necesitas para cómo trabajas hoy: inventario, pedidos, reservas o clientes en un solo lugar. Se abre en el navegador, desde el celular o el computador, sin instalar nada.»
+
+### 2. Es para ti si… (nueva)
+
+- Anotas las citas en un cuaderno y a veces se cruzan.
+- El inventario está en un Excel que solo entiende una persona.
+- Para saber cuánto vendiste, tienes que sentarte a sumar.
+- Preguntas todo el día en qué va cada pedido.
+- Pagas un programa y usas solo una parte.
+
+### 3. ¿Excel, un programa ya hecho o una aplicación a la medida? (nueva, tabla)
+
+| Qué cambia | Excel o cuaderno | Programa con mensualidad | Aplicación a la medida |
+|---|---|---|---|
+| Cuánto cuesta | Gratis o casi | Un pago cada mes | Se cotiza según lo que necesites |
+| Quién se adapta | Tú lo armas a mano | Tú, a como funciona el programa | Ella, a como trabajas |
+| Tu equipo | Todos tocan el mismo archivo | Según el plan que pagues | Cada persona entra con su usuario |
+| Cuándo empiezas | Hoy | Cuando lo configures | En el plazo que va en la propuesta |
+| Te conviene si | Apenas empiezas y manejas pocos datos | Necesitas algo común, como facturar o llevar la contabilidad | Trabajas de una forma que ningún programa cubre |
+
+**Nota:** «Si un programa ya hecho te sirve, te lo decimos en la reunión.»
+
+### 4. Se abre en el navegador, sin descargar nada (nueva)
+
+- Abres un enlace y entras con tu usuario.
+- Sirve en iPhone, Android y computador.
+- Si cambiamos algo, le llega a todo tu equipo a la vez.
+- Puedes dejarla en la pantalla de inicio de tu celular, con su ícono.
+
+### 5. Qué trae la propuesta (nueva)
+
+«Antes de pagar sabes qué vas a recibir.»
+
+- Qué hace la aplicación, pantalla por pantalla.
+- Quién entra y qué puede ver cada persona.
+- El precio total y el plazo.
+- Qué no incluye.
+
+### 6. Preguntas que se suman
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿La aplicación sale en App Store o Google Play? | No. Se abre en el navegador con un enlace, así que tu equipo no tiene que descargar nada. |
+| ¿Necesita internet? | Sí. Funciona con wifi o con los datos del celular. |
+| ¿Puedo empezar con algo pequeño? | Sí. Empezamos por lo que más se te enreda y después agregamos lo demás, cotizado aparte. |
+| ¿Pueden pasar lo que ya tengo en Excel? | ◻ Falta que Sergio confirme |
+| ¿Hay que pagar algo cada mes? | ◻ Falta: ¿dominio y hosting el primer año van incluidos, como en los otros paquetes? El mantenimiento es opcional (D-031) |
+
+### Decidido
+
+Las dos preguntas con ◻ no están en el sitio hasta que Sergio responda.
+
+- [x] **Precio:** sin cifra, se cotiza (Sergio, 24 dic 2026).
+- [x] **Promesas nuevas aprobadas con el texto:** «qué no incluye» y «pantalla por pantalla» en la propuesta, y empezar con algo pequeño.
+
+---
+
 ## 4. Lo que cambia por dentro al construir
 
 - Redirección permanente de `/catalogos-y-sistemas`; menú, pie, sitemap, `llms.txt`, datos estructurados (precio en pesos) e imagen para compartir, en el mismo cambio.

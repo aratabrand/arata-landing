@@ -101,7 +101,7 @@ export function ForWhoSection({
   pie,
 }: {
   titulo: string;
-  /** Cuatro frases, una por cuadro. */
+  /** Cuatro frases, una por cuadro. Si son cinco, la última va a lo ancho (D-234). */
   items: string[];
   foto: { src: string; foco?: string };
   /** Para quien no es: lo lleva al servicio que sí le sirve. */
@@ -121,9 +121,9 @@ export function ForWhoSection({
                 as="li"
                 key={t}
                 delay={i * 70}
-                className={cn("flex min-h-[9rem] flex-col justify-between gap-6 rounded-card p-4 sm:min-h-[14rem] sm:p-6", TONOS[i % TONOS.length].caja)}
+                className={cn("flex min-h-[9rem] flex-col justify-between gap-6 rounded-card p-4 sm:min-h-[14rem] sm:p-6", (TONOS[i] ?? TONOS[1]).caja, i > 0 && "last:odd:min-h-0 last:odd:min-[380px]:col-span-2")}
               >
-                <span aria-hidden className={cn("block h-[3px] w-7 rounded-full", TONOS[i % TONOS.length].raya)} />
+                <span aria-hidden className={cn("block h-[3px] w-7 rounded-full", (TONOS[i] ?? TONOS[1]).raya)} />
                 <p className="text-pretty text-base sm:text-v2-lead">{t}</p>
               </Reveal>
             ))}
