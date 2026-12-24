@@ -632,7 +632,7 @@ Enfoque: agencia de diseño web y desarrollo de aplicaciones. ★ = el que qued�
 
 ---
 
-## 3I. Títulos de Google, auditoría y `/guias` (D-227) ◻ por aprobar
+## 3I. Títulos de Google, auditoría y `/guias` — aprobados (D-227)
 
 | Página | Título (máx. 60) | Descripción (máx. 155) |
 |---|---|---|
@@ -659,7 +659,7 @@ No va en la lista de lo que incluye la tienda ni en el precio desde $ 2.800.000.
 
 ## 6. Para aprobar
 
-Textos y diseño aprobados (D-224). ◻ De D-227: títulos de Google, bloque de la auditoría gratis y página `/guias`.
+Textos y diseño aprobados (D-224, D-227).
 
 **Ya aprobado (D-211):** páginas y menú (§1), textos de la tienda (§3) con título A, y quitar la pregunta de inversión de `/agendar`.
 **Sigue:** el diseño (fase 5, pendientes en `08-plan-seo-y-clientes.md` §9). Tienda virtual y Sistemas se publican juntas.
