@@ -79,6 +79,8 @@ const directa = leerAviso(base({}, { additionalNotes: notasLp, responses: { what
 if (directa.accion !== "ignorar") {
   ok(directa.tipo === "catalogo" && /oferta de noviembre/.test(directa.necesita ?? ""), "landing: llega como catálogo y con la oferta de noviembre");
   ok(/precio de noviembre/.test(directa.inversion ?? "") && /2\.200\.000/.test(directa.inversion ?? ""), "landing: la inversión trae el precio de noviembre (D-195)");
+  const sinOferta = textosAgenda(false);
+  ok(!/noviembre|2\.200\.000/.test(JSON.stringify(sinOferta)) && tipoDe(sinOferta.notas) === "catalogo", "landing: sin oferta vigente no se nombra ninguna y sigue llegando como catálogo (D-229)");
   ok(directa.whatsapp === "573105551234", "landing: el WhatsApp sale de la pregunta «whatsapp» de Cal.com");
   ok(/^sí, casilla en Cal\.com/.test(directa.autorizacion ?? ""), "landing: con casilla en Cal.com, esa es la constancia");
 }
