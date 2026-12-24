@@ -15,7 +15,8 @@ Fase 6 de `08-plan-seo-y-clientes.md`. El perfil se edita a mano, desde la cuent
 | Reseñas de Ipol y Caravana | ◻ Pedirlas (§2) |
 | Descripción | ◻ Cambiar (§3) |
 | Nombre: el perfil dice «Arata San web» y el sitio «Arata San» | ◻ Decide Sergio |
-| Fecha de apertura, servicios, enlaces, fotos y publicaciones | ◻ §4 a §6 |
+| Servicios | ✅ Los completó Sergio (24 dic 2026), §4 |
+| Fecha de apertura, «Ofrece citas en línea», enlaces, fotos y publicaciones | ◻ §5 y §6 |
 
 ## 2. Mensajes para pedir la reseña
 
@@ -47,15 +48,19 @@ El enlace sale del perfil, en un computador: **Leer opiniones → Obtener más o
 
 ## 4. Servicios (Editar servicios)
 
-El precio va en su casilla, no en el nombre ni en la descripción.
+Con los nombres que ya tenía el perfil. El precio va en su casilla, no en el nombre ni en la descripción. Si cambia un precio en el sitio, se cambia aquí también.
 
-| Servicio | Precio | Descripción |
+| Servicio en el perfil | Precio | Descripción |
 |---|---|---|
-| Diseño de páginas web | Desde $ 1.400.000 | Página de 5 secciones para tu negocio, lista en 5 días hábiles. Hecha para el celular y conectada a tu WhatsApp. Incluye dominio y hosting el primer año, 2 rondas de ajustes y capacitación. |
-| Tienda virtual con pedidos por WhatsApp | Desde $ 2.800.000 | Catálogo con carrito, inventario y panel, lista en 5 días hábiles. Cada pedido te llega ordenado a tu WhatsApp. Subimos tus primeros 30 productos. |
-| Página web para empresas | Desde $ 2.450.000 | Sitio con hasta 4 servicios, blog y un panel para manejarlo tú. Listo en 10 días hábiles. |
-| Aplicaciones y sistemas a la medida | Sin precio | Reservas, menú digital, registro de clientes, pedidos e inventario. Primero entendemos cómo trabajas y te enviamos una propuesta. |
+| Diseño web | Desde $ 1.400.000 | Página de 5 secciones para tu negocio, lista en 5 días hábiles. Hecha para el celular y conectada a tu WhatsApp. Incluye dominio y hosting el primer año, 2 rondas de ajustes y capacitación. |
+| Páginas de destino | Desde $ 1.400.000 | Una sola página para presentar tu servicio o tu campaña y llevar a la gente a escribirte por WhatsApp. Rápida, hecha para el celular y lista en 5 días hábiles. |
+| Sitios web corporativos | Desde $ 2.450.000 | Sitio con hasta 4 servicios, blog y un panel para manejarlo tú. Listo en 10 días hábiles. |
+| Tiendas en línea | Desde $ 2.800.000 | Catálogo con carrito, inventario y panel, lista en 5 días hábiles. Cada pedido te llega ordenado a tu WhatsApp. Subimos tus primeros 30 productos. |
+| Desarrollo de apps | Sin precio | Aplicaciones a la medida que se abren en el navegador, sin instalar nada: reservas, menú digital y registro de clientes. Primero entendemos cómo trabajas y te enviamos una propuesta. |
+| Desarrollo de software | Sin precio | Sistemas a la medida para ordenar tu negocio: pedidos, inventario, clientes y un acceso para cada persona de tu equipo. |
 | Auditoría gratis de tu página web | Gratis | Miramos cómo se ve en el celular, qué tan rápido abre y si Google la encuentra. Te la entregamos en 48 horas y la vemos juntos en una reunión. |
+
+Se recomendó quitar Marketing digital, Servicios de SEO y Agentes de IA (no se venden en el sitio), y dejar «apps para dispositivos móviles» solo si se publican en App Store o Play Store.
 
 ## 5. Enlaces y datos
 
