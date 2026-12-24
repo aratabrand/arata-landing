@@ -6,6 +6,8 @@ import { site } from "@/lib/site";
 import { AGENDAR_REUNION, COTIZAR, enlaceWhatsapp, type PaginaWhatsapp } from "@/lib/whatsapp";
 
 export const AGENDAR = "/agendar";
+/** Agendar con la auditoría ya elegida. */
+export const AUDITORIA = `${AGENDAR}?tipo=auditoria`;
 // Inicio del sitio (lanzado, D-091). /v2 redirige aquí.
 export const INICIO = "/";
 export const PRECIOS = `${INICIO}#precios`;
@@ -15,9 +17,9 @@ const cop = (n: string) => `$\u00A0${n}`;
 
 /** Título y descripción del Inicio para Google (los lee la página y el panel "Mi sitio"). */
 export const seoInicio = {
-  titulo: "Agencia de diseño web y desarrollo de aplicaciones en Bogotá | Arata San",
+  titulo: "Agencia de diseño web y aplicaciones en Bogotá | Arata San",
   descripcion:
-    "Diseñamos páginas web y tiendas virtuales y desarrollamos aplicaciones a la medida para negocios. Páginas listas en 5 días hábiles, en pesos y con garantía.",
+    "Hacemos páginas web, tiendas virtuales y aplicaciones a la medida para negocios. Páginas listas en 5 días hábiles, con precios en pesos y garantía.",
 };
 
 /** Botones de la portada y del menú: los mismos que edita el panel en "Mi sitio" (D-117). */
@@ -31,7 +33,7 @@ export const hero = {
   titulo: "Páginas web y aplicaciones",
   tituloSigue: "hechas para tu negocio.",
   subtitulo:
-    "Somos una agencia de diseño web y desarrollo de aplicaciones en Bogotá. Diseñamos y programamos la página, la tienda o el sistema que necesitas, hecho primero para el celular.",
+    "Somos una agencia de diseño web y desarrollo de aplicaciones en Bogotá. Hacemos la página, la tienda o el sistema que necesitas, pensado primero para el celular.",
   // Tarjeta debajo de los botones (D-223): los mismos datos de siempre, con su explicación
   datos: [
     { titulo: `Páginas desde ${cop("1.400.000")}`, texto: "IVA incluido, lista en 5 días hábiles y con el dominio y el hosting del primer año." },
@@ -305,6 +307,14 @@ export const faq = {
   ],
 };
 
+/** Auditoría gratis (D-014), con lugar propio en el Inicio y en las páginas web (D-227). */
+export const auditoria = {
+  titulo: "¿Ya tienes página? Te\u00A0la\u00A0revisamos gratis.",
+  texto: "Miramos cómo se ve en el celular, qué tan rápido abre y si Google la encuentra. Te la entregamos en 48 horas y la vemos juntos en la reunión.",
+  boton: "Pedir auditoría gratis",
+  enlace: AUDITORIA,
+};
+
 export const ctaFinal = {
   titulo: "Cuéntanos qué necesitas y te decimos cómo hacerlo.",
   texto: "Tomamos 4 proyectos nuevos al mes, uno por semana.",
@@ -328,7 +338,8 @@ export const footer = {
       links: [
         { label: "Portafolio", href: "/portafolio" },
         { label: "Agendar reunión", href: AGENDAR },
-        { label: "Auditoría gratis", href: AGENDAR },
+        { label: "Auditoría gratis", href: AUDITORIA },
+        { label: "Guías de precios", href: "/guias" },
       ],
     },
     {

@@ -2,7 +2,7 @@ import { site } from "@/lib/site";
 
 // D-210: «Cotizar por WhatsApp» es el primer botón. Cada página abre el chat con su propio mensaje
 // (docs/blueprint/09-oferta-y-mensaje.md §9) y manda el evento `clic_whatsapp` con la página y el lugar.
-export type PaginaWhatsapp = "inicio" | "tienda" | "paginas" | "empresas" | "sistemas";
+export type PaginaWhatsapp = "inicio" | "tienda" | "paginas" | "empresas" | "sistemas" | "guias";
 
 export const MENSAJES: Record<PaginaWhatsapp, string> = {
   inicio: "Hola, Arata. Vengo de su página y quiero cotizar: ",
@@ -10,6 +10,7 @@ export const MENSAJES: Record<PaginaWhatsapp, string> = {
   paginas: "Hola, Arata. Quiero cotizar una página web para mi negocio: ",
   empresas: "Hola, Arata. Quiero cotizar el sitio de mi empresa: ",
   sistemas: "Hola, Arata. Quiero ordenar esto en mi negocio: ",
+  guias: "Hola, Arata. Leí la guía de precios y quiero cotizar: ",
 };
 
 /** Páginas que ya usan los dos botones (barra fija del celular incluida). */
@@ -19,6 +20,9 @@ export const PAGINA_POR_RUTA: Record<string, { pagina: PaginaWhatsapp; tipo?: st
   "/paginas-web": { pagina: "paginas", tipo: "pagina" },
   "/paginas-web-empresas": { pagina: "empresas", tipo: "pagina" },
   "/sistemas-a-medida": { pagina: "sistemas", tipo: "sistema" },
+  "/guias": { pagina: "guias" },
+  "/guias/cuanto-cuesta-una-pagina-web": { pagina: "guias", tipo: "pagina" },
+  "/guias/cuanto-cuesta-una-tienda-virtual": { pagina: "guias", tipo: "catalogo" },
 };
 
 export const enlaceWhatsapp = (p: PaginaWhatsapp) => `https://wa.me/${site.phone}?text=${encodeURIComponent(MENSAJES[p])}`;

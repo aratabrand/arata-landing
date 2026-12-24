@@ -2,12 +2,12 @@
 // Copy APROBADO (D-214): docs/blueprint/10-estructura-y-textos.md §3D. Parte del texto ya aprobado de «Tu Negocio en Orden».
 export const sistemas = {
   meta: {
-    title: "Desarrollo de aplicaciones y sistemas a la medida | Arata San",
+    title: "Aplicaciones a la medida para negocios en Bogotá | Arata San",
     description:
       "Desarrollamos aplicaciones para tu negocio: inventario, pedidos, reservas, menú digital o registro de clientes. Te mandamos la propuesta en 48 horas.",
   },
   hero: {
-    etiqueta: "Desarrollo de aplicaciones y sistemas a la medida",
+    etiqueta: "Desarrollo de aplicaciones a la medida en Bogotá",
     titulo: "Tu negocio en orden,",
     tituloSigue: "sin cuadernos ni Excel.",
     texto: "Hacemos el sistema que necesitas para cómo trabajas hoy: inventario, pedidos, reservas o clientes, en un solo lugar y desde el celular.",

@@ -41,6 +41,8 @@ export type Proyecto = {
   /** true = no sale en ninguna parte del sitio (los datos se guardan para volver a mostrarlo). */
   oculto?: boolean;
   nombre: string;
+  /** Título (máx. 60) y descripción (máx. 155) para Google (D-227). */
+  meta?: { title: string; description: string };
   tipos: TipoProyecto[];
   etiqueta: string; // texto corto que va sobre el título del caso
   frase: string; // frase de la tarjeta
@@ -81,8 +83,12 @@ const todos: Proyecto[] = [
     servicio: "pagina",
     puntajes: { celular: { rendimiento: 79, accesibilidad: 93, buenasPracticas: 96, seo: 100 }, escritorio: { rendimiento: 97 }, abreEnCelular: "5,2 s", fecha: FECHA_MEDICION, mostrar: "fuerte" },
     nombre: "Danrodedm",
+    meta: {
+      title: "Página web con catálogo de maquinaria: Danrodedm | Arata San",
+      description: "Danrodedm vende maquinaria de electroerosión en Bogotá. Pasamos sus fichas en PDF a un catálogo por líneas que lleva a pedir una reunión. Mira cómo quedó.",
+    },
     tipos: ["Catálogo"],
-    etiqueta: "Catálogo · Maquinaria",
+    etiqueta: "Página con catálogo · Maquinaria",
     frase: "De PDF interminables a un catálogo de maquinaria que lleva a agendar.",
     titulo: "De PDF interminables a un catálogo que lleva a agendar.",
     url: "https://danrodedm.com/",
@@ -185,12 +191,16 @@ const todos: Proyecto[] = [
     slug: "ipol",
     // Datos del repositorio y de la tienda en vivo (22 dic 2026). Copy, permiso y duración confirmados por Sergio (D-208).
     // Sin proceso propio hasta que Sergio lo cuente: sale el proceso estándar.
-    ficha: { sector: "Accesorios de tecnología", ciudad: "Bogotá", servicios: "Catálogo + panel de tienda", duracion: "5 días" },
+    ficha: { sector: "Accesorios de tecnología", ciudad: "Bogotá", servicios: "Tienda virtual + panel", duracion: "5 días" },
     servicio: "catalogo",
     puntajes: { celular: { rendimiento: 92, accesibilidad: 100, buenasPracticas: 100, seo: 100 }, escritorio: { rendimiento: 100 }, abreEnCelular: "3,3 s", fecha: FECHA_MEDICION_DIC, mostrar: "todo" },
     nombre: "Ipol",
+    meta: {
+      title: "Tienda virtual de accesorios en Bogotá: Ipol | Arata San",
+      description: "Ipol vende accesorios al detal y por mayor en Bogotá. Hoy su local y su tienda virtual usan un solo inventario, con pedidos por WhatsApp. Lista en 5 días.",
+    },
     tipos: ["Catálogo", "Sistema"],
-    etiqueta: "Catálogo · Sistema · Accesorios",
+    etiqueta: "Tienda virtual · Sistema · Accesorios",
     frase: "El local y la tienda en línea, con un solo inventario.",
     titulo: "El local y la tienda en línea, con un solo inventario.",
     url: "https://www.ipol-accesorios.app/",
@@ -217,7 +227,7 @@ const todos: Proyecto[] = [
   {
     slug: "caravana",
     // Datos de Sergio (9 nov 2026): "igual que Arata Print" (ciudad, duración y proceso). Pasos aprobados (D-100)
-    ficha: { sector: "Tecnología y accesorios", ciudad: "Bogotá", servicios: "Catálogo + panel de tienda", duracion: "5 días" },
+    ficha: { sector: "Tecnología y accesorios", ciudad: "Bogotá", servicios: "Tienda virtual + panel", duracion: "5 días" },
     proceso: [
       { titulo: "Primero, el flujo", texto: "Antes de lo visual, definimos cómo debía funcionar la venta." },
       { titulo: "Orden en la venta", texto: "Resolvimos la venta por WhatsApp con fotos y más fotos, que no dejaba medir nada." },
@@ -228,8 +238,12 @@ const todos: Proyecto[] = [
     servicio: "catalogo",
     puntajes: { celular: { rendimiento: 92, accesibilidad: 98, buenasPracticas: 100, seo: null }, escritorio: { rendimiento: 99 }, abreEnCelular: "3,4 s", fecha: FECHA_MEDICION_DIC, mostrar: "todo" },
     nombre: "Caravana",
+    meta: {
+      title: "Tienda virtual de tecnología en Bogotá: Caravana | Arata San",
+      description: "Caravana pasó de mandar fotos por WhatsApp a una tienda virtual con inventario, pedidos y datos de venta en su propio panel. La hicimos en 5 días.",
+    },
     tipos: ["Catálogo", "Sistema"],
-    etiqueta: "Catálogo · Sistema · Tecnología",
+    etiqueta: "Tienda virtual · Sistema · Tecnología",
     frase: "De la galería de fotos a una tienda con inventario y panel.",
     titulo: "De la galería de fotos a una tienda con panel.",
     url: "https://e-caravana.com/",
@@ -265,7 +279,7 @@ export function capturasIntercaladas() {
 /* ── Textos de /portafolio y de los casos (03-copy.md, D-052) ─────────── */
 export const portafolioPagina = {
   meta: {
-    title: "Portafolio · Páginas, catálogos y sistemas reales · Arata San",
+    title: "Portafolio de páginas web, tiendas y sistemas | Arata San",
     description:
       "Trabajos reales para negocios reales: Danrodedm, Ipol y Caravana. Mira qué problema resolvió cada proyecto.",
   },

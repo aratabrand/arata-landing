@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { V2_PUBLICADO } from "@/lib/lanzamiento";
 import { INICIO } from "@/content/inicio";
+import { guias } from "@/content/guias";
 import { proyectos } from "@/content/proyectos";
 
 // Antes de lanzar: solo la v1. Con V2_PUBLICADO: todas las páginas públicas de la v2
@@ -26,6 +27,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: ahora,
       changeFrequency: "monthly" as const,
       priority: 0.7,
+    })),
+    { url: url("/guias"), lastModified: ahora, changeFrequency: "monthly", priority: 0.6 },
+    ...guias.map((g) => ({
+      url: url(`/guias/${g.slug}`),
+      lastModified: new Date(g.revisada),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
     })),
     { url: url("/privacidad"), lastModified: ahora, changeFrequency: "yearly", priority: 0.3 },
   ];

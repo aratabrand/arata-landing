@@ -140,6 +140,14 @@ const piezas = [
       img2: captura("danrodedm"),
     }),
   },
+  {
+    nombre: "og-guia-pagina-web",
+    html: conCaptura({ etiqueta: "Guía de precios en pesos", titulo: "¿Cuánto cuesta una página web en Colombia?", pie: "Precios revisados en diciembre de 2026", img: captura("danrodedm"), img2: captura("danrodedm", 2) }),
+  },
+  {
+    nombre: "og-guia-tienda-virtual",
+    html: conCaptura({ etiqueta: "Guía de precios en pesos", titulo: "¿Cuánto cuesta una tienda virtual en Colombia?", pie: "Precios revisados en diciembre de 2026", img: captura("ipol"), img2: captura("caravana") }),
+  },
   ...proyectos.map((p) => ({
     nombre: `og-caso-${p.slug}`,
     html: conCaptura({ etiqueta: `${p.nombre} · ${p.etiqueta}`, titulo: p.titulo, pie: "Caso de Arata San", img: captura(p.slug), img2: captura(p.slug, 2) }),

@@ -7,6 +7,7 @@ import { Assurances } from "./Pricing";
 import { Container, Entrada, SectionHeader } from "./primitives";
 import ProjectPreview from "./ProjectPreview";
 import PuntosInteractivos, { type Punto } from "./PuntosInteractivos";
+import Tabla from "./Tabla";
 import Titulo from "./Titulo";
 import { notaEscenas, type Escena } from "@/content/escenas";
 import { agendarCon } from "./ServiceSections";
@@ -148,7 +149,6 @@ export function Comparacion({
   filas: { que: string; valores: string[] }[];
   nota?: string;
 }) {
-  const nuestra = columnas.length - 1;
   const respuestas = [empiezas, creces].filter((x) => x !== undefined);
   return (
     <section aria-labelledby="comparacion" className="py-20 sm:py-28">
@@ -165,53 +165,8 @@ export function Comparacion({
           </div>
         )}
 
-        {/* Una sola tabla: en celular cada fila se abre en bloque, con el nombre de la opción al lado del dato */}
         <Reveal className="mt-10">
-          <div className="v2-tabla">
-            <p className="v2-tabla-franja" aria-hidden>
-              <span>Comparación</span>
-              <span>{filas.length} diferencias</span>
-            </p>
-            <div className="v2-tabla-cuerpo">
-              <table className="block w-full text-left sm:table sm:table-fixed">
-                <caption className="sr-only">{titulo}</caption>
-                <thead className="sr-only sm:not-sr-only sm:table-header-group">
-                  <tr className="text-sm text-fog">
-                    <th scope="col" className="w-[22%] px-5 py-4 font-medium">
-                      Qué cambia
-                    </th>
-                    {columnas.map((c, i) => (
-                      <th key={c} scope="col" className={cn("px-5 py-4 font-medium", i === nuestra && "w-[30%] bg-white/[0.045] text-white")}>
-                        {c}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody className="block sm:table-row-group">
-                  {filas.map((f) => (
-                    <tr key={f.que} className="block border-t border-white/8 px-4 py-5 first:border-t-0 sm:table-row sm:p-0 sm:first:border-t">
-                      <th scope="row" className="block pb-2.5 font-medium text-white sm:table-cell sm:px-5 sm:py-5 sm:align-top">
-                        {f.que}
-                      </th>
-                      {f.valores.map((v, i) => (
-                        <td key={i} className={cn(
-                            "grid grid-cols-[9.4rem_1fr] items-baseline gap-2 py-1.5 text-fog sm:table-cell sm:px-5 sm:py-5 sm:align-top",
-                            // Nuestra columna: apenas más clara y con el texto en blanco (D-223); en celular, el renglón
-                            i === nuestra && "-mx-2 mt-2 rounded-[10px] bg-white/[0.045] px-2 py-2.5 text-white sm:rounded-none sm:px-5"
-                          )}
-                        >
-                          <span aria-hidden className={cn("whitespace-nowrap text-sm sm:hidden", i !== nuestra && "text-fog-dim")}>
-                            {columnas[i]}
-                          </span>
-                          <span>{v}</span>
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
+          <Tabla titulo={titulo} primera="Qué cambia" franja={["Comparación", `${filas.length} diferencias`]} columnas={columnas} filas={filas} />
           {nota && <p className="mt-4 text-sm text-fog-dim">{nota}</p>}
         </Reveal>
       </Container>

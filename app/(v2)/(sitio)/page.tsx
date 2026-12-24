@@ -7,6 +7,7 @@ import CasosExito from "@/components/v2/CasosExito";
 import PricingSection from "@/components/v2/Pricing";
 import { CtaCard, FaqSection } from "@/components/v2/Closing";
 import { DosBotones, PuntosConFoto } from "@/components/v2/Servicio";
+import { AuditoriaGratis } from "@/components/v2/ServiceSections";
 import JsonLd from "@/components/JsonLd";
 import { paginaV2 } from "@/lib/seo";
 import { preguntas } from "@/lib/schema";
@@ -37,6 +38,7 @@ export default async function InicioV2() {
       <PuntosConFoto id="nosotros" {...nosotros} escenas={escenasNosotros} />
       <Equipo {...equipo} />
       <PricingSection />
+      <AuditoriaGratis />
       <StepsSection />
       <FaqSection />
       <CtaCard botones={<DosBotones pagina="inicio" lugar="cierre" />} />
