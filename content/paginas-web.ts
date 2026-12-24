@@ -75,6 +75,7 @@ export const paginasWeb = {
       { slug: "danrodedm", frase: "De PDF interminables a un catálogo por líneas que lleva a pedir una reunión." },
     ],
   },
+  resena: { titulo: "Lo que dice un cliente", slug: "danrodedm", enlace: { texto: "Leer la reseña completa", href: "/portafolio/danrodedm#resena" } },
   dias: {
     titulo: "Cómo son los 5 días",
     texto: "Antes de empezar nos mandas tus textos, tu logo y tus fotos. Con eso listo, empieza a correr el plazo.",

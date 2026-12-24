@@ -826,6 +826,107 @@ Las dos preguntas con ◻ no están en el sitio hasta que Sergio responda.
 
 ---
 
+## 3L. Guía «¿Excel, un programa ya hecho o una aplicación a la medida?» — PROPUESTA (24 dic 2026)
+
+Falta que Sergio elija el título y apruebe el texto. **No está en el sitio.**
+
+- **Dirección:** `/guias/excel-programa-o-aplicacion-a-la-medida`
+- **Título en Google:** «¿Excel, un programa o software a la medida? Cuál te sirve»
+- **Descripción:** «Compara Excel, un programa con mensualidad y una aplicación a la medida: precios en pesos, cuándo te alcanza cada uno y qué tener claro antes de cotizar.»
+
+| Versión | Título | Por qué |
+|---|---|---|
+| A ★ | **¿Excel, un programa ya hecho o una aplicación a la medida?** | Nombra las tres opciones, como se busca |
+| B | **¿Cuándo dejar Excel en tu negocio?** | Corto, pero deja por fuera a quien ya paga un programa |
+| C | **¿Tu negocio ya necesita su propio sistema?** | Directo, pero suena a que ya decidimos la respuesta |
+
+### 1. Respuesta corta
+
+> Si manejas pocos datos y trabajas solo, quédate en Excel. Si necesitas algo que muchos negocios hacen igual, como facturar o dar citas, paga un programa ya hecho. Si ninguno encaja con tu forma de trabajar, o ya usas varios a la vez, te conviene una aplicación a la medida.
+
+### 2. Las tres opciones, lado a lado
+
+| Qué cambia | Excel | Programa ya hecho | Aplicación a la medida |
+|---|---|---|---|
+| Cuánto cuesta | Gratis con las hojas de cálculo de Google | Una mensualidad | Se cotiza y se paga en dos partes |
+| Cuándo empiezas | Hoy | Cuando lo configures | En el plazo de la propuesta |
+| Quién se adapta | Tú lo armas a mano | Tú, a como funciona el programa | Ella, a como trabajas |
+| Tu equipo | Todos tocan el mismo archivo | Según el plan que pagues | Cada persona entra con su usuario |
+| Si algo te falta | Lo agregas tú | Esperas a que el programa lo saque | Se agrega, cotizado aparte |
+
+### 3. Cuánto cuesta un programa ya hecho (tabla, pagando mes a mes)
+
+| Programa | Para qué sirve | Precio al mes |
+|---|---|---|
+| Treinta | Ventas, gastos e inventario | $ 39.900 o $ 79.900 |
+| Alegra | Contabilidad, factura electrónica e inventario | $ 74.900 a $ 163.900 |
+| AgendaPro | Citas y reservas | $ 29.900 a $ 150.000 |
+
+**Nota:** «Son los planes para negocios pequeños que cada empresa publica en su página. Hay planes más caros y descuentos si pagas el año completo.»
+
+### 4. Quédate en Excel si…
+
+- Trabajas solo o con una persona más.
+- Manejas pocos productos, clientes o citas.
+- Todavía estás cambiando la forma de trabajar.
+
+### 5. Paga un programa ya hecho si…
+
+- Lo que necesitas lo hacen igual muchos negocios: facturar, llevar la contabilidad o dar citas.
+- Quieres empezar esta semana.
+- Puedes cambiar tu forma de trabajar para usarlo.
+
+### 6. Haz una aplicación a la medida si…
+
+- Usas dos o tres programas y pasas datos de uno a otro a mano.
+- Tienes precios, permisos o pasos que ningún programa maneja.
+- Cada persona de tu equipo debe ver cosas distintas.
+- Ya probaste un programa y terminaste otra vez en Excel.
+
+### 7. Haz la cuenta a tres años
+
+«Un programa de $ 163.900 al mes son unos $ 5.900.000 en tres años. Si usas dos, súmalos.»
+
+«Una aplicación a la medida se paga una vez, pero también tiene gastos después: el dominio, el hosting y el mantenimiento, si lo quieres. Pide que te digan esas cifras antes de decidir.»
+
+### 8. Qué tener claro antes de pedir una cotización
+
+- Qué haces hoy a mano, paso a paso.
+- Qué es lo primero que quieres arreglar.
+- Quién la va a usar y qué puede ver cada persona.
+- Qué programas usas hoy y cuáles quieres dejar.
+- Qué datos quieres ver cada semana.
+
+### 9. Un ejemplo nuestro
+
+«Ipol vende accesorios en el centro de Bogotá, al detal y por mayor. Necesitaba vender también por internet sin llevar dos inventarios ni mezclar los pedidos de mayoristas. Hoy el local y la tienda en línea usan un solo inventario, los mayoristas van aparte con sus precios y cada persona entra con su usuario.» → «Ver el caso» (`/portafolio/ipol`)
+
+### 10. Preguntas
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿Puedo empezar en Excel y pasarme después? | Sí, es lo más común. Deja una fila por cada venta, producto o cliente, y pasarte será más fácil. |
+| ¿Una aplicación a la medida reemplaza mi programa de facturación? | Casi nunca conviene. Para la factura electrónica, sigue con un programa hecho para eso y deja que la aplicación ordene lo demás. |
+| ¿Hay que instalar algo? | Las nuestras no. Se abren en el navegador, desde el celular o el computador. |
+| ¿Cuánto cuesta una aplicación con ustedes? | Depende de lo que tenga que hacer. En la reunión vemos qué necesitas y en 48 horas te mandamos el precio y el plazo. |
+| ¿Puedo empezar con algo pequeño? | Sí. Empezamos por lo que más se te enreda y después agregamos lo demás, cotizado aparte. |
+
+### 11. Cierre
+
+**Título:** «Cuéntanos qué haces hoy a mano y te decimos cuál de las tres te sirve.»
+**Texto:** «Si te alcanza con Excel o con un programa ya hecho, también te lo decimos.»
+**Enlaces:** Aplicaciones a la medida · Guía de catálogo o tienda · Caso de Caravana
+
+### Fuentes (24 dic 2026, con el buscador limitado al sitio de cada empresa; no se abrieron las páginas)
+
+- [Treinta](https://treinta.co/planes-y-precios/): Esencial $ 39.900 y Pro $ 79.900 al mes. Otras páginas suyas muestran $ 34.900 y $ 69.900: **confirmar antes de publicar**.
+- [Alegra, contabilidad](https://www.alegra.com/colombia/contabilidad/precios/): Emprendedor $ 74.900 y Pyme $ 163.900 al mes, según lo que factura el negocio.
+- [AgendaPro](https://agendapro.com/co/planes): Individual $ 29.900, Básico $ 99.000, Premium $ 150.000 y Pro $ 510.000 al mes.
+- Siigo queda por fuera: sus páginas muestran precios distintos entre sí.
+- Los precios de terceros se revisan cada 6 meses, como en las otras guías.
+
+---
+
 ## 4. Lo que cambia por dentro al construir
 
 - Redirección permanente de `/catalogos-y-sistemas`; menú, pie, sitemap, `llms.txt`, datos estructurados (precio en pesos) e imagen para compartir, en el mismo cambio.

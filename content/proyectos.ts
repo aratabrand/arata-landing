@@ -36,6 +36,15 @@ const FECHA_MEDICION = "noviembre de 2026";
 // Ipol y Caravana: mismo método, 22 dic 2026.
 const FECHA_MEDICION_DIC = "diciembre de 2026";
 
+/** Reseña real, con permiso del cliente. El texto va tal cual, sin cambiar palabras (D-235). */
+export type Resena = {
+  parrafos: string[];
+  /** Frase suelta para las páginas de servicio, también exacta. */
+  frase: string;
+  nombre: string;
+  origen: string;
+};
+
 export type Proyecto = {
   slug: string;
   /** true = no sale en ninguna parte del sitio (los datos se guardan para volver a mostrarlo). */
@@ -57,6 +66,7 @@ export type Proyecto = {
   /** Puntajes de Google (Lighthouse, la medición detrás de PageSpeed) del sitio en vivo. Datos reales medidos. */
   puntajes?: Puntajes;
   ficha: Ficha;
+  resena?: Resena;
   /** Proceso real del proyecto (lo cuenta Sergio). Sin esto, va el proceso estándar del servicio. */
   proceso?: PasoProyecto[];
   /** Qué preguntas frecuentes muestra el caso: las de páginas o las de catálogos y sistemas. */
@@ -80,6 +90,16 @@ const todos: Proyecto[] = [
       { titulo: "Construcción", texto: "La hicimos para celular y computador, con lo básico de SEO y GEO, y optimizada para que abra rápido." },
       { titulo: "Entrega", texto: "Entregada en el plazo acordado: 5 días." },
     ],
+    // Google, 5 estrellas. Permiso de Daniel confirmado por Sergio (24 dic 2026).
+    resena: {
+      parrafos: [
+        "Tuvimos una excelente experiencia trabajando con ellos. Queremos destacar su profesionalismo, agilidad y atención al detalle durante todo el proceso de desarrollo de nuestra página web. Su rapidez de respuesta, organización y pulcritud en cada etapa del trabajo reflejan el compromiso y la dedicación con la que asumen cada proyecto.",
+        "El resultado fue impecable y superó nuestras expectativas. Es un equipo que transmite confianza, escucha las necesidades del cliente y trabaja con altos estándares de calidad. Sin duda, una experiencia muy satisfactoria y totalmente recomendados por su excelente servicio y calidad humana.",
+      ],
+      frase: "El resultado fue impecable y superó nuestras expectativas.",
+      nombre: "Daniel Rodriguez, de Danrodedm",
+      origen: "Reseña en Google, 5 de 5 estrellas",
+    },
     servicio: "pagina",
     puntajes: { celular: { rendimiento: 79, accesibilidad: 93, buenasPracticas: 96, seo: 100 }, escritorio: { rendimiento: 97 }, abreEnCelular: "5,2 s", fecha: FECHA_MEDICION, mostrar: "fuerte" },
     nombre: "Danrodedm",
@@ -321,6 +341,7 @@ export const casoTextos = {
     medido: "Medido en",
     sinSeo: "Este sitio todavía está cerrado a Google; por eso no mostramos su SEO.",
   },
+  resena: "Lo que dice el cliente",
   siguiente: "Siguiente proyecto",
   cta: {
     titulo: "¿Tu negocio tiene un problema parecido?",

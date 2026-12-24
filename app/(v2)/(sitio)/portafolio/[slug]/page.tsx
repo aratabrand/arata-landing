@@ -9,6 +9,7 @@ import { CtaCard, FaqSection } from "@/components/v2/Closing";
 import { StepsSection } from "@/components/v2/HomeSections";
 import { Container } from "@/components/v2/primitives";
 import { clasesBoton } from "@/components/v2/Button";
+import Resena from "@/components/v2/Resena";
 import ProjectPreview from "@/components/v2/ProjectPreview";
 import { cn } from "@/lib/utils";
 import { casoTextos as t, proyectos } from "@/content/proyectos";
@@ -155,6 +156,8 @@ export default async function Caso({ params }: Props) {
           )}
         </Container>
       </section>
+
+      {p.resena && <Resena titulo={t.resena} resena={p.resena} />}
 
       {/* Cómo fue el proceso (o, mientras no lo tengamos, cómo trabajamos un proyecto así) */}
       <StepsSection id="proceso" titulo={p.proceso ? t.proceso : t.procesoEstandar} items={p.proceso ?? estandar} />

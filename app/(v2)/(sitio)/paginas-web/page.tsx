@@ -4,6 +4,8 @@ import { CtaCard, FaqSection } from "@/components/v2/Closing";
 import Tarjetas from "@/components/v2/Tarjetas";
 import { Comparacion, DosBotones, DosTrabajos, HeroServicio, PrecioServicio } from "@/components/v2/Servicio";
 import { AddonCallout, AuditoriaGratis, CasesSection, ForWhoSection } from "@/components/v2/ServiceSections";
+import Resena from "@/components/v2/Resena";
+import { proyectos } from "@/content/proyectos";
 import JsonLd from "@/components/JsonLd";
 import { INICIO } from "@/content/inicio";
 import { paginasWeb as c, PRECIO_PAGINA } from "@/content/paginas-web";
@@ -22,6 +24,7 @@ export const metadata: Metadata = paginaV2({
 });
 
 export default function PaginasWeb() {
+  const resena = proyectos.find((p) => p.slug === c.resena.slug)?.resena;
   return (
     <>
       <JsonLd
@@ -39,6 +42,7 @@ export default function PaginasWeb() {
       <AddonCallout {...c.panel} />
       <Comparacion {...c.comparacion} />
       <CasesSection {...c.casos} />
+      {resena && <Resena titulo={c.resena.titulo} resena={resena} parrafos={[resena.frase]} enlace={c.resena.enlace} />}
       <StepsSection id="dias" {...c.dias} />
       <PrecioServicio {...c.precio} pagina="paginas" tipo="pagina" />
       <AuditoriaGratis />
