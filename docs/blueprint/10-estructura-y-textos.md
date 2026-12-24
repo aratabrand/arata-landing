@@ -646,6 +646,111 @@ Enfoque: agencia de diseño web y desarrollo de aplicaciones. ★ = el que qued�
 
 ---
 
+## 3J. Guía «¿Catálogo de WhatsApp o tienda propia?» — PROPUESTA (24 dic 2026)
+
+Tercera guía del plan (`08-plan-seo-y-clientes.md` §5, «Estoy comparando»). Falta que Sergio elija el título y apruebe el texto. No está en el sitio.
+
+**Dirección:** `/guias/catalogo-de-whatsapp-o-tienda-virtual`
+
+### En Google
+
+- **Título:** «¿Catálogo de WhatsApp o tienda virtual? Cuál te conviene»
+- **Descripción:** «Compara el catálogo gratis de WhatsApp Business con una tienda propia: pedidos, inventario, equipo y costo. Y qué cambió en WhatsApp en noviembre de 2026.»
+
+### 1. Título y respuesta corta
+
+- **★ A:** «¿Catálogo de WhatsApp o tienda propia?»
+- **B:** «¿Te sirve el catálogo de WhatsApp o ya necesitas tu tienda?»
+- **C:** «Vendes por WhatsApp: ¿cuándo te conviene tener tu tienda?»
+
+> Si apenas empiezas, tienes pocos productos y vendes solo, usa el catálogo gratis de WhatsApp Business. Si los pedidos se te pierden en el chat, no sabes qué te queda o ya vende más de una persona, te conviene una tienda propia.
+
+**Firma:** igual que las otras guías, con «Información revisada en diciembre de 2026».
+
+### 2. Las dos opciones, lado a lado
+
+| | Catálogo de WhatsApp | Tienda propia |
+|---|---|---|
+| Cuánto cuesta | Gratis | Con nosotros, desde $ 2.800.000 |
+| Quién la arma | Tú, desde el celular | Nosotros, en 5 días hábiles |
+| Cuántos productos | Hasta 500, con 10 fotos cada uno | Más de 100, por categorías |
+| Cómo te llega el pedido | Como un mensaje en el chat | Ordenado en tu WhatsApp y guardado en tu panel |
+| Inventario | Lo llevas aparte. Si algo se agota, lo ocultas a mano | Ves cuánto te queda de cada producto |
+| Tu equipo | Todos usan la misma cuenta de WhatsApp | Cada persona entra con su usuario |
+| Cómo te encuentran | Cuando compartes el enlace o te escriben | También por Google, con tu propio dominio |
+
+### 3. Qué cambió en WhatsApp en noviembre de 2026
+
+«WhatsApp empezó a quitar las herramientas de pedidos de su app Business el 15 de noviembre de 2026: la pestaña Pedidos, los botones para aceptar un carrito y el estado de cada pedido. Quien tenía pedidos activos puede terminarlos hasta el 28 de diciembre.»
+
+«El catálogo y el carrito siguen. Tu cliente todavía puede armar su pedido y mandártelo, pero te llega como un mensaje más: confirmarlo, anotarlo y hacerle seguimiento queda en tus manos.» → «Ver el aviso de WhatsApp»
+
+### 4. Quédate con el catálogo de WhatsApp si…
+
+- Tienes pocos productos y casi no cambian.
+- Vendes solo y alcanzas a responder todos los mensajes.
+- Todavía estás probando qué se vende.
+
+### 5. Ya te conviene una tienda si…
+
+- Se te ha perdido un pedido en el chat.
+- Has vendido algo que ya no tenías.
+- Tienes local y también vendes por internet.
+- Vende más de una persona.
+- Respondes «¿precio?» y mandas fotos todo el día.
+
+**Debajo:** «Si te pasan dos o más, ya estás pagando el desorden con tu tiempo.»
+
+### 6. Puedes usar los dos
+
+«No tienes que escoger uno y botar el otro. Deja en el catálogo de WhatsApp los productos que más vendes y pon en cada uno el enlace a tu tienda. El que te escribe los ve ahí mismo, y el que quiere ver todo entra a la tienda.»
+
+### 7. Qué tener listo antes de pasarte
+
+- La lista de tus productos con precio.
+- Una foto clara de cada uno. Empieza por los 30 que más vendes.
+- Las categorías en que los organizarías.
+- Cómo entregas y cómo te pagan.
+- Cuánto tienes hoy de cada producto.
+
+### 8. Un ejemplo nuestro
+
+«Caravana vende tecnología en Bogotá. Antes mandaba fotos por WhatsApp, en una galería sin fin. Hoy tiene una tienda con los productos organizados, inventario y pedidos en su propio panel. La hicimos en 5 días.» → «Ver el caso»
+
+### 9. Preguntas
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿El catálogo de WhatsApp Business es gratis? | Sí. Solo necesitas la app de WhatsApp Business. |
+| ¿Todavía puedo recibir pedidos por el catálogo de WhatsApp? | Sí. El carrito te llega como un mensaje y lo confirmas por el chat. Lo que WhatsApp retiró fue la pestaña para manejar los pedidos. |
+| Si tengo tienda, ¿sigo vendiendo por WhatsApp? | Sí. En las que hacemos, tu cliente arma el pedido en la tienda y te llega a tu WhatsApp. |
+| ¿Tengo que pagar cada mes por la tienda? | Con nosotros no es obligatorio. El primer año, el dominio y el hosting van por nuestra cuenta; después los renuevas. |
+| ¿Cuánto cuesta? | Desde $ 2.800.000, IVA incluido, con tus primeros 30 productos montados. |
+
+### 10. Cierre
+
+**Título:** «Cuéntanos cómo vendes hoy y te decimos si ya la necesitas.»
+**Texto:** «Si con el catálogo de WhatsApp te alcanza, también te lo decimos.»
+**Enlaces:** Tienda virtual · Guía de tiendas («Cuánto cuesta cada opción, con mensualidades y comisiones.») · Caso de Ipol
+
+### Fuentes (24 dic 2026, con el buscador limitado al sitio de WhatsApp)
+
+| Dato | Fuente |
+|---|---|
+| Hasta 500 productos | [Información sobre el catálogo](https://faq.whatsapp.com/493359721245754/?locale=es_ES) |
+| 10 fotos, enlace al sitio en cada producto y ocultar un agotado | [Cómo crear y mantener un catálogo](https://faq.whatsapp.com/480956762806891/?locale=es_ES) |
+| El carrito llega como mensaje | [Información acerca del carrito](https://faq.whatsapp.com/1184376605821468/?locale=es_LA) |
+| Retiro de las herramientas de pedidos: 15 nov 2026; pedidos activos hasta el 28 dic | [Aviso de WhatsApp](https://faq.whatsapp.com/945451233102323) |
+| Lo de Caravana y lo que incluye la tienda | `content/proyectos.ts`, `content/tienda.ts` |
+
+**Al construirla:** pasado el 28 de diciembre, quitar la frase de los pedidos activos.
+
+**La página `/guias` hoy solo habla de precios. Con esta guía quedaría así:**
+
+- Título: «Compara antes de pagar.» (hoy: «Cuánto cuesta estar en internet.»)
+- Texto: «Precios en pesos y comparaciones claras de lo que se consigue hoy en Colombia, con lo nuestro al lado, para que decidas antes de escribirnos.»
+- En Google: «Guías de páginas web y tiendas virtuales | Arata San»
+
 ## 4. Lo que cambia por dentro al construir
 
 - Redirección permanente de `/catalogos-y-sistemas`; menú, pie, sitemap, `llms.txt`, datos estructurados (precio en pesos) e imagen para compartir, en el mismo cambio.
