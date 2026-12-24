@@ -56,6 +56,7 @@ export const sistemas = {
       },
     ],
     nota: "Si un programa ya hecho te sirve, te lo decimos en la reunión.",
+    enlace: { texto: "Ver la guía con precios", href: "/guias/excel-programa-o-aplicacion-a-la-medida" },
   },
   navegador: {
     id: "navegador",

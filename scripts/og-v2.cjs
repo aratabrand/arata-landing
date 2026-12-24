@@ -152,6 +152,10 @@ const piezas = [
     nombre: "og-guia-catalogo-whatsapp",
     html: conCaptura({ etiqueta: "Guía para vender por WhatsApp", titulo: "¿Catálogo de WhatsApp o tienda propia?", pie: "Revisada en diciembre de 2026", img: captura("caravana"), img2: captura("ipol") }),
   },
+  {
+    nombre: "og-guia-excel-aplicacion",
+    html: conCaptura({ etiqueta: "Guía para ordenar tu negocio", titulo: "¿Excel, un programa ya hecho o una aplicación a la medida?", pie: "Precios revisados en diciembre de 2026", img: captura("ipol", 2), img2: captura("caravana", 2) }),
+  },
   ...proyectos.map((p) => ({
     nombre: `og-caso-${p.slug}`,
     html: conCaptura({ etiqueta: `${p.nombre} · ${p.etiqueta}`, titulo: p.titulo, pie: "Caso de Arata San", img: captura(p.slug), img2: captura(p.slug, 2) }),

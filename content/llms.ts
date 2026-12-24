@@ -54,6 +54,7 @@ Se cotiza por WhatsApp o en una reunión de 30 minutos, sin costo, en la que el 
 - [Cuánto cuesta una página web en Colombia](https://www.aratasan.com/guias/cuanto-cuesta-una-pagina-web): precios en pesos por tipo de página, lo que se paga cada año y qué preguntar antes de contratar.
 - [Cuánto cuesta una tienda virtual en Colombia](https://www.aratasan.com/guias/cuanto-cuesta-una-tienda-virtual): catálogo de WhatsApp, apps, Tiendanube, Shopify o agencia, con mensualidades y comisiones.
 - [Catálogo de WhatsApp o tienda propia](https://www.aratasan.com/guias/catalogo-de-whatsapp-o-tienda-virtual): comparación de pedidos, inventario, equipo y costo, y lo que WhatsApp quitó de su app Business en noviembre de 2026.
+- [Excel, un programa ya hecho o una aplicación a la medida](https://www.aratasan.com/guias/excel-programa-o-aplicacion-a-la-medida): cuándo conviene cada uno, precios mensuales de Treinta, Alegra y AgendaPro, y qué tener claro antes de cotizar.
 - [Agendar reunión](https://www.aratasan.com/agendar): 2 preguntas, tus datos y calendario. También se puede pedir una [auditoría gratis](https://www.aratasan.com/agendar?tipo=auditoria) de la página actual, con entrega en 48 horas.
 - [Política de datos](https://www.aratasan.com/privacidad): tratamiento de datos personales (Ley 1581 de 2012).
 

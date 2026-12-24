@@ -826,9 +826,9 @@ Las dos preguntas con ◻ no están en el sitio hasta que Sergio responda.
 
 ---
 
-## 3L. Guía «¿Excel, un programa ya hecho o una aplicación a la medida?» — PROPUESTA (24 dic 2026)
+## 3L. Guía «¿Excel, un programa ya hecho o una aplicación a la medida?» — aprobada, título A (D-236)
 
-Falta que Sergio elija el título y apruebe el texto. **No está en el sitio.**
+Fuente viva: `content/guias.ts`.
 
 - **Dirección:** `/guias/excel-programa-o-aplicacion-a-la-medida`
 - **Título en Google:** «¿Excel, un programa o software a la medida? Cuál te sirve»
@@ -917,10 +917,10 @@ Falta que Sergio elija el título y apruebe el texto. **No está en el sitio.**
 **Texto:** «Si te alcanza con Excel o con un programa ya hecho, también te lo decimos.»
 **Enlaces:** Aplicaciones a la medida · Guía de catálogo o tienda · Caso de Caravana
 
-### Fuentes (24 dic 2026, con el buscador limitado al sitio de cada empresa; no se abrieron las páginas)
+### Fuentes (leídas en la página de cada empresa, 24 dic 2026)
 
-- [Treinta](https://treinta.co/planes-y-precios/): Esencial $ 39.900 y Pro $ 79.900 al mes. Otras páginas suyas muestran $ 34.900 y $ 69.900: **confirmar antes de publicar**.
-- [Alegra, contabilidad](https://www.alegra.com/colombia/contabilidad/precios/): Emprendedor $ 74.900 y Pyme $ 163.900 al mes, según lo que factura el negocio.
+- [Treinta](https://treinta.co/planes-y-precios/): Básico $ 39.900 y Pro $ 79.900 al mes. Otras páginas suyas muestran $ 34.900 y $ 69.900; se usa la de planes y precios.
+- [Alegra, contabilidad](https://www.alegra.com/colombia/contabilidad/precios/): Emprendedor $ 74.900 y Pyme $ 163.900 mes a mes, según los ingresos del negocio. La página abre con el pago anual ($ 56.175 y $ 122.925, 25 % menos); el valor mes a mes sale de sumar el ahorro que ella misma muestra.
 - [AgendaPro](https://agendapro.com/co/planes): Individual $ 29.900, Básico $ 99.000, Premium $ 150.000 y Pro $ 510.000 al mes.
 - Siigo queda por fuera: sus páginas muestran precios distintos entre sí.
 - Los precios de terceros se revisan cada 6 meses, como en las otras guías.

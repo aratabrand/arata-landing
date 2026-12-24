@@ -24,6 +24,7 @@ export const PAGINA_POR_RUTA: Record<string, { pagina: PaginaWhatsapp; tipo?: st
   "/guias/cuanto-cuesta-una-pagina-web": { pagina: "guias", tipo: "pagina" },
   "/guias/cuanto-cuesta-una-tienda-virtual": { pagina: "guias", tipo: "catalogo" },
   "/guias/catalogo-de-whatsapp-o-tienda-virtual": { pagina: "guias", tipo: "catalogo" },
+  "/guias/excel-programa-o-aplicacion-a-la-medida": { pagina: "guias", tipo: "sistema" },
 };
 
 export const enlaceWhatsapp = (p: PaginaWhatsapp) => `https://wa.me/${site.phone}?text=${encodeURIComponent(MENSAJES[p])}`;
