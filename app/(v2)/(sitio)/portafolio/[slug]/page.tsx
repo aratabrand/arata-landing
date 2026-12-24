@@ -35,8 +35,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   return paginaV2({
     path: `/portafolio/${p.slug}`,
-    title: `${p.nombre} · ${p.etiqueta} · Caso de Arata San`,
-    description: `${p.titulo} ${p.problema}`.slice(0, 158),
+    title: p.meta?.title ?? `${p.nombre} · Caso de Arata San`,
+    description: p.meta?.description ?? p.titulo,
     image: `/og/og-caso-${p.slug}.png`,
     imageAlt: `${p.nombre}: ${p.titulo}`,
   });

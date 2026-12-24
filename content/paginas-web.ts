@@ -115,7 +115,11 @@ export const paginasWeb = {
   faq: {
     titulo: "Preguntas frecuentes",
     items: [
-      { p: "¿Cuánto cuesta una página web?", r: `Con nosotros, desde ${PRECIO_PAGINA.texto} con 5 secciones. Si necesitas más, te damos el precio en la propuesta.` },
+      {
+        p: "¿Cuánto cuesta una página web?",
+        r: `Con nosotros, desde ${PRECIO_PAGINA.texto} con 5 secciones. Si necesitas más, te damos el precio en la propuesta.`,
+        enlace: { texto: "Compara los precios en Colombia", href: "/guias/cuanto-cuesta-una-pagina-web" },
+      },
       { p: "¿Qué son las 5 secciones?", r: "Las partes de tu página: por ejemplo, inicio, qué ofreces, trabajos, preguntas y contacto. Las definimos contigo." },
       { p: "¿Tengo que escribir los textos?", r: "Tú nos cuentas qué haces y qué ofreces, y nosotros lo organizamos para que se lea fácil." },
       { p: "¿Voy a salir de primero en Google?", r: "Nadie te lo puede garantizar. Te la entregamos rápida, bien configurada y con tu perfil de Google Business, que es la base para que te encuentren." },

@@ -429,18 +429,20 @@ Ninguno de los dos es un sitio corporativo con blog y panel, así que el título
 
 ## 3F. Guía «Cuánto cuesta una página web en Colombia» — aprobada (D-216)
 
+Fuente viva: `content/guias.ts` (construida en D-227, precios de terceros revisados el 24 dic 2026).
+
 **Dirección:** `/guias/cuanto-cuesta-una-pagina-web`
 
 ### En Google
 
-- **Título:** «¿Cuánto cuesta una página web en Colombia en 2026? | Arata San»
-- **Descripción:** «Precios reales en pesos: página sencilla, sitio para empresa y tienda virtual. Qué hace subir el precio, qué se paga cada año y qué preguntar antes de contratar.»
+- **Título:** «¿Cuánto cuesta una página web en Colombia en 2026?»
+- **Descripción:** «Precios en pesos de una página sencilla, un sitio para empresa y una tienda. Qué hace subir el precio, qué pagas cada año y qué preguntar antes.»
 
 ### 1. Respuesta corta
 
 **Título de la página:** ¿Cuánto cuesta una página web en Colombia?
 
-> Una página web sencilla cuesta entre $ 400.000 y $ 1.500.000 con una agencia que publica sus precios. Un sitio para empresa, entre $ 1.300.000 y $ 3.700.000 en su versión básica. Una tienda virtual arranca entre $ 1.700.000 y $ 3.500.000. Aparte se pagan cada año el dominio y el hosting.
+> Una página web sencilla cuesta entre $ 400.000 y $ 1.500.000 con una agencia que publica sus precios. Un sitio para empresa, entre $ 1.300.000 y $ 3.700.000 en su versión básica. Una tienda virtual arranca entre $ 1.700.000 y $ 4.000.000. Aparte se pagan cada año el dominio y el hosting.
 
 **Firma:** «Escrita por Sergio, de Arata San · Precios revisados en diciembre de 2026»
 
@@ -450,7 +452,7 @@ Ninguno de los dos es un sitio corporativo con blog y panel, así que el título
 |---|---|---|
 | Página sencilla, para presentar tu negocio | $ 399.000 a $ 1.490.000 | $ 1.400.000 |
 | Sitio para empresa, con varias páginas | $ 1.300.000 a $ 3.690.000 | $ 2.450.000 |
-| Tienda virtual | $ 1.700.000 a $ 3.500.000 | $ 2.800.000 |
+| Tienda virtual | $ 1.700.000 a $ 4.000.000 | $ 2.800.000 |
 | Sistema a la medida | Se cotiza | Se cotiza |
 
 **Debajo:** «Son precios "desde" que cada agencia publica en su página. No todos incluyen lo mismo, y algunos no incluyen el IVA. Los nuestros sí.»
@@ -488,13 +490,13 @@ Ninguno de los dos es un sitio corporativo con blog y panel, así que el título
 
 ### 7. Un ejemplo nuestro
 
-◻ Por escribir con Danrodedm (Boost Your Menu salió del sitio, D-218).
+«Danrodedm vende maquinaria de alto valor en Bogotá. Quien entraba a su página se encontraba con PDF interminables. Pasamos esas fichas a un catálogo organizado por línea, con un botón para pedir reunión. La hicimos en 5 días.» → «Ver el caso» (D-227)
 
 ### 8. Preguntas
 
 | Pregunta | Respuesta |
 |---|---|
-| ¿Cuánto cuesta una página web al mes? | Si la pagas completa, solo renuevas dominio y hosting cada año. Algunas agencias trabajan por suscripción: vimos una desde $ 233.000 al mes. Pregunta qué pasa con tu página si dejas de pagar. |
+| ¿Cuánto cuesta una página web al mes? | Si la pagas completa, solo renuevas dominio y hosting cada año. Algunas agencias trabajan por suscripción: vimos una de $ 2.800.000 al año más IVA, unos $ 233.000 al mes. Pregunta qué pasa con tu página si dejas de pagar. |
 | ¿Cuánto se demora? | Una página sencilla, con nosotros, 5 días hábiles. Un sitio para empresa, 10. |
 | ¿Es mejor una página o Instagram? | Sirven para cosas distintas. En Instagram te ven los que te siguen; en Google te encuentra quien ya está buscando lo que vendes. |
 | ¿Por qué hay páginas gratis? | Porque traen la marca de la plataforma, una dirección que no es tuya o menos funciones. Para probar, alcanzan. |
@@ -510,18 +512,20 @@ Ninguno de los dos es un sitio corporativo con blog y panel, así que el título
 
 ## 3G. Guía «Cuánto cuesta una tienda virtual en Colombia» — aprobada (D-216)
 
+Fuente viva: `content/guias.ts` (D-227).
+
 **Dirección:** `/guias/cuanto-cuesta-una-tienda-virtual`
 
 ### En Google
 
-- **Título:** «¿Cuánto cuesta una tienda virtual en Colombia en 2026? | Arata San»
+- **Título:** «¿Cuánto cuesta una tienda virtual en Colombia en 2026?»
 - **Descripción:** «Compara en pesos: catálogo gratis, app, Tiendanube, Shopify o tienda hecha por una agencia. Mensualidades, comisiones y cuál te conviene.»
 
 ### 1. Respuesta corta
 
 **Título de la página:** ¿Cuánto cuesta una tienda virtual en Colombia?
 
-> Depende de quién la arme. Si la armas tú, va de gratis a unos $ 250.000 al mes. Si te la hace una agencia, arranca entre $ 1.700.000 y $ 3.500.000. Y si recibes pagos en línea, la pasarela cobra una comisión por cada venta.
+> Depende de quién la arme. Si la armas tú, va de gratis a unos $ 250.000 al mes. Si te la hace una agencia, arranca entre $ 1.700.000 y $ 4.000.000. Y si recibes pagos en línea, la pasarela cobra una comisión por cada venta.
 
 **Firma:** igual que la otra guía.
 
@@ -532,8 +536,8 @@ Ninguno de los dos es un sitio corporativo con blog y panel, así que el título
 | Catálogo de WhatsApp Business | Gratis, hasta 500 productos | Apenas empiezas y vendes solo |
 | App de catálogo | Gratis con pocos productos; vimos planes pagos de $ 299.000 al año a $ 79.900 al mes | Quieres armarla tú, con carrito y enlace |
 | Tiendanube | $ 33.900, $ 74.900 o $ 249.900 al mes | Quieres armarla tú y recibir pagos en línea |
-| Shopify | Desde unos USD 25 al mes ◻, más 2 % por venta en el plan básico si cobras con una pasarela externa | Vendes bastante y manejas varios canales |
-| Tienda hecha por una agencia | Desde $ 1.700.000 a $ 3.500.000 | Quieres que quede lista sin armarla tú |
+| Shopify | Unos USD 25 al mes en el plan básico, más 2 % por venta porque en Colombia cobras con una pasarela externa | Vendes bastante y manejas varios canales |
+| Tienda hecha por una agencia | Desde $ 1.700.000 a $ 4.000.000 | Quieres que quede lista sin armarla tú |
 
 ### 3. Haz la cuenta a un año
 
@@ -582,18 +586,19 @@ Ninguno de los dos es un sitio corporativo con blog y panel, así que el título
 
 ### Fuentes de las dos guías (22 dic 2026)
 
-Vistas en resultados de búsqueda; la red de la sesión no deja abrir las páginas. **Antes de publicar se abre cada una y se confirma la cifra.** En la guía se enlazan las plataformas (Tiendanube, Shopify, Wompi, WhatsApp); las agencias quedan como rango, sin nombre, para no mandarles clientes.
+**Revisadas el 24 dic 2026 (D-227)** con el buscador, limitado al sitio de cada empresa: la red de la sesión no deja abrir las páginas directamente. Coinciden todas, con tres cambios: hay una tienda desde $ 4.000.000 (Pixel), Nova Web subió el sitio para empresa a $ 1.800.000 (dentro del rango) y la suscripción de Creativos Web se paga al año ($ 2.800.000 más IVA). En la guía se enlazan las plataformas (Tiendanube, Shopify, Wompi, WhatsApp); las agencias quedan como rango, sin nombre, para no mandarles clientes. **Revisar cada 6 meses** y cambiar `revisada` en `content/guias.ts`.
 
 | Dato | Fuente |
 |---|---|
 | Página sencilla | [Nova Web](https://novawebcolombia.com/precio-pagina-web) $ 399.000 · [Altavista](https://altavistadigital.com/) $ 700.000 · [Codwelt](https://codwelt.com/paginas-web-en-bogota/) $ 905.000 · [Zcalaris](https://zcalaris.com/diseno-de-paginas-web) $ 1.000.000 · [Pixel](https://www.agenciadigitalpixel.com/paginas-web-en-bogota/) $ 1.200.000 · [Adictiva Media](https://adictivamedia.com/diseno-de-paginas-web-bogota) $ 1.490.000 |
 | Sitio para empresa | Altavista $ 1.300.000 · Pixel $ 2.000.000 · Codwelt $ 2.320.000 · Adictiva Media $ 3.690.000 |
-| Tienda virtual | [Codwelt](https://codwelt.com/diseno-de-tiendas-virtuales-en-bogota/) $ 1.700.000 (en otra página dice $ 1.600.000) · [ToGrow](https://togrowagencia.com/diseno-de-tiendas-online/) $ 2.490.000 + IVA · Altavista $ 2.500.000 · [Zcalaris](https://zcalaris.com/tienda-virtual) $ 3.500.000 |
+| Tienda virtual | [Codwelt](https://codwelt.com/diseno-de-tiendas-virtuales-en-bogota/) $ 1.700.000 (en otra página dice $ 1.600.000) · [ToGrow](https://togrowagencia.com/diseno-de-tiendas-online/) $ 2.490.000 + IVA · Altavista $ 2.500.000 · [Zcalaris](https://zcalaris.com/tienda-virtual) $ 3.500.000 · Pixel $ 4.000.000 |
 | Suscripción | [Creativos Web](https://creativosweb.com.co/diseno-de-paginas-web-bogota/) $ 233.000 al mes |
 | Dominio y hosting | [Vokko](https://vokkoagency.com/blog/cuanto-cuesta-mantener-una-pagina-web-en-colombia/) |
 | Tiendanube | [Tiendanube](https://www.tiendanube.com/blog/tiendanube-costos/) |
-| Shopify | ◻ USD 25 según varias guías para Colombia ([Skytienda](https://www.skytienda.co/blog/shopify-colombia)); la [página general](https://www.shopify.com/pricing) dice USD 39. La comisión del 2 % sí coincide |
-| Wompi | [Orbit Lab](https://orbitlabco.com/recursos/cuanto-cuesta-shopify-colombia/); confirmar en wompi.co |
+| Shopify | USD 25 al mes, según guías colombianas que citan la página de Shopify para Colombia ([Webmarketerpro](https://webmarketerpro.com/blog/shopify-en-colombia/), nov 2026); pagando el año dicen USD 19 o 22. La [página general](https://www.shopify.com/pricing) dice USD 39. La guía pide confirmarlo allá. La comisión del 2 % coincide |
+| Wompi | [Planes y tarifas de Wompi](https://wompi.com/es/co/planes-tarifas/) |
+| Apps de catálogo | [Captálogo](https://captalogo.com/) $ 299.000 al año · [Comerciaya](https://www.comerciaya.com/) $ 79.900 al mes |
 | Catálogo de WhatsApp | [Ayuda de WhatsApp](https://faq.whatsapp.com/493359721245754/?locale=es_ES) |
 
 ---
@@ -627,6 +632,20 @@ Enfoque: agencia de diseño web y desarrollo de aplicaciones. ★ = el que qued�
 
 ---
 
+## 3I. Títulos de Google, auditoría y `/guias` (D-227) ◻ por aprobar
+
+| Página | Título (máx. 60) | Descripción (máx. 155) |
+|---|---|---|
+| Inicio | Agencia de diseño web y aplicaciones en Bogotá \| Arata San | Hacemos páginas web, tiendas virtuales y aplicaciones a la medida para negocios. Páginas listas en 5 días hábiles, con precios en pesos y garantía. |
+| Aplicaciones | Aplicaciones a la medida para negocios en Bogotá \| Arata San | (la misma) |
+| Danrodedm, Ipol, Caravana | campo `meta` en `content/proyectos.ts` | ídem |
+| Portafolio | Portafolio de páginas web, tiendas y sistemas \| Arata San | (la misma) |
+| `/guias` | Guías de precios de páginas y tiendas \| Arata San | `guiasPagina` en `content/guias.ts` |
+
+**Auditoría gratis** (Inicio, Páginas web y Empresas, después de los precios): «¿Ya tienes página? Te la revisamos gratis.» · «Miramos cómo se ve en el celular, qué tan rápido abre y si Google la encuentra. Te la entregamos en 48 horas y la vemos juntos en la reunión.» · botón «Pedir auditoría gratis» → `/agendar?tipo=auditoria`.
+
+---
+
 ## 4. Lo que cambia por dentro al construir
 
 - Redirección permanente de `/catalogos-y-sistemas`; menú, pie, sitemap, `llms.txt`, datos estructurados (precio en pesos) e imagen para compartir, en el mismo cambio.
@@ -640,7 +659,7 @@ No va en la lista de lo que incluye la tienda ni en el precio desde $ 2.800.000.
 
 ## 6. Para aprobar
 
-Textos y diseño aprobados (D-224). Falta confirmar en su fuente los precios de terceros de las guías.
+Textos y diseño aprobados (D-224). ◻ De D-227: títulos de Google, bloque de la auditoría gratis y página `/guias`.
 
 **Ya aprobado (D-211):** páginas y menú (§1), textos de la tienda (§3) con título A, y quitar la pregunta de inversión de `/agendar`.
 **Sigue:** el diseño (fase 5, pendientes en `08-plan-seo-y-clientes.md` §9). Tienda virtual y Sistemas se publican juntas.

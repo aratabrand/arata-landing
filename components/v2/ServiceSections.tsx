@@ -10,7 +10,7 @@ import ProjectPreview from "./ProjectPreview";
 import Spotlight from "./Spotlight";
 import HoverCapsule from "./HoverCapsule";
 import { Assurances } from "./Pricing";
-import { AGENDAR } from "@/content/inicio";
+import { AGENDAR, auditoria } from "@/content/inicio";
 import { proyectos, type Proyecto } from "@/content/proyectos";
 import type { Incluye } from "@/content/servicios";
 import { cn } from "@/lib/utils";
@@ -197,6 +197,27 @@ export function AddonCallout({ etiqueta, titulo, texto, ejemplo }: { etiqueta: s
             <Entrada etiqueta={etiqueta} texto={texto} className="mt-4 max-w-md" />
           </div>
           <EditorEjemplo titulo={ejemplo} />
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/* ── Auditoría gratis (D-227) ─────────────────────────────────────────── */
+
+/** Franja para quien ya tiene página: lleva a /agendar con la auditoría elegida. */
+export function AuditoriaGratis() {
+  return (
+    <section aria-labelledby="auditoria" className="py-6 sm:py-10">
+      <Container>
+        <div className="v2-card flex flex-col gap-7 p-6 sm:p-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:p-10">
+          <div className="max-w-2xl">
+            <Titulo id="auditoria" texto={auditoria.titulo} />
+            <p className="mt-4 max-w-xl text-v2-lead text-fog">{auditoria.texto}</p>
+          </div>
+          <Button href={auditoria.enlace} size="lg" variant="secondary" className="shrink-0">
+            {auditoria.boton}
+          </Button>
         </div>
       </Container>
     </section>

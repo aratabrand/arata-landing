@@ -128,7 +128,11 @@ export const tienda = {
   faq: {
     titulo: "Preguntas frecuentes",
     items: [
-      { p: "¿Cuánto cuesta una tienda virtual?", r: `Con nosotros, desde ${PRECIO_TIENDA.texto}, IVA incluido. Depende de cuántos productos tengas y de si necesitas algo a tu medida. Te damos el precio exacto en la propuesta.` },
+      {
+        p: "¿Cuánto cuesta una tienda virtual?",
+        r: `Con nosotros, desde ${PRECIO_TIENDA.texto}, IVA incluido. Depende de cuántos productos tengas y de si necesitas algo a tu medida. Te damos el precio exacto en la propuesta.`,
+        enlace: { texto: "Compara los precios en Colombia", href: "/guias/cuanto-cuesta-una-tienda-virtual" },
+      },
       { p: "¿Mis clientes pueden pagar en línea?", r: "Sí, se puede. La tienda viene con pedidos por WhatsApp y cobras como siempre. Si quieres recibir pagos en línea, lo vemos en la reunión y va en tu propuesta." },
       { p: "¿Me cobran comisión por venta?", r: "Nosotros no. El pedido te llega directo a tu WhatsApp y le cobras tú a tu cliente." },
       { p: "¿Necesito saber de tecnología?", r: "No. Te la entregamos funcionando y te enseñamos a manejarla desde el celular." },

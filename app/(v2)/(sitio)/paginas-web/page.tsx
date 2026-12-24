@@ -3,7 +3,7 @@ import { StepsSection } from "@/components/v2/HomeSections";
 import { CtaCard, FaqSection } from "@/components/v2/Closing";
 import Tarjetas from "@/components/v2/Tarjetas";
 import { Comparacion, DosBotones, DosTrabajos, HeroServicio, PrecioServicio } from "@/components/v2/Servicio";
-import { AddonCallout, CasesSection, ForWhoSection } from "@/components/v2/ServiceSections";
+import { AddonCallout, AuditoriaGratis, CasesSection, ForWhoSection } from "@/components/v2/ServiceSections";
 import JsonLd from "@/components/JsonLd";
 import { INICIO } from "@/content/inicio";
 import { paginasWeb as c, PRECIO_PAGINA } from "@/content/paginas-web";
@@ -41,6 +41,7 @@ export default function PaginasWeb() {
       <CasesSection {...c.casos} />
       <StepsSection id="dias" {...c.dias} />
       <PrecioServicio {...c.precio} pagina="paginas" tipo="pagina" />
+      <AuditoriaGratis />
       <FaqSection titulo={c.faq.titulo} subtitulo="" items={c.faq.items} />
       <CtaCard cta={c.cta} botones={<DosBotones pagina="paginas" tipo="pagina" lugar="cierre" />} />
     </>

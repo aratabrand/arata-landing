@@ -133,3 +133,22 @@ export function coleccion(items: Proyecto[]) {
     },
   };
 }
+
+/** Guía escrita por una persona del equipo (D-227). */
+export function articulo({ titulo, descripcion, path, imagen, autor, cargo, publicada, revisada }: { titulo: string; descripcion: string; path: string; imagen: string; autor: string; cargo: string; publicada: string; revisada: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${abs(path)}#articulo`,
+    headline: titulo,
+    description: descripcion,
+    url: abs(path),
+    mainEntityOfPage: abs(path),
+    image: abs(imagen),
+    inLanguage: "es-CO",
+    datePublished: publicada,
+    dateModified: revisada,
+    author: { "@type": "Person", name: autor, jobTitle: cargo, worksFor: { "@id": AGENCIA_ID } },
+    publisher: { "@id": AGENCIA_ID },
+  };
+}
