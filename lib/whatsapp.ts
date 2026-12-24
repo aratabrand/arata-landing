@@ -10,7 +10,7 @@ export const MENSAJES: Record<PaginaWhatsapp, string> = {
   paginas: "Hola, Arata. Quiero cotizar una página web para mi negocio: ",
   empresas: "Hola, Arata. Quiero cotizar el sitio de mi empresa: ",
   sistemas: "Hola, Arata. Quiero ordenar esto en mi negocio: ",
-  guias: "Hola, Arata. Leí la guía de precios y quiero cotizar: ",
+  guias: "Hola, Arata. Leí la guía y quiero cotizar: ",
 };
 
 /** Páginas que ya usan los dos botones (barra fija del celular incluida). */
@@ -23,6 +23,7 @@ export const PAGINA_POR_RUTA: Record<string, { pagina: PaginaWhatsapp; tipo?: st
   "/guias": { pagina: "guias" },
   "/guias/cuanto-cuesta-una-pagina-web": { pagina: "guias", tipo: "pagina" },
   "/guias/cuanto-cuesta-una-tienda-virtual": { pagina: "guias", tipo: "catalogo" },
+  "/guias/catalogo-de-whatsapp-o-tienda-virtual": { pagina: "guias", tipo: "catalogo" },
 };
 
 export const enlaceWhatsapp = (p: PaginaWhatsapp) => `https://wa.me/${site.phone}?text=${encodeURIComponent(MENSAJES[p])}`;

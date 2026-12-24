@@ -148,6 +148,10 @@ const piezas = [
     nombre: "og-guia-tienda-virtual",
     html: conCaptura({ etiqueta: "Guía de precios en pesos", titulo: "¿Cuánto cuesta una tienda virtual en Colombia?", pie: "Precios revisados en diciembre de 2026", img: captura("ipol"), img2: captura("caravana") }),
   },
+  {
+    nombre: "og-guia-catalogo-whatsapp",
+    html: conCaptura({ etiqueta: "Guía para vender por WhatsApp", titulo: "¿Catálogo de WhatsApp o tienda propia?", pie: "Revisada en diciembre de 2026", img: captura("caravana"), img2: captura("ipol") }),
+  },
   ...proyectos.map((p) => ({
     nombre: `og-caso-${p.slug}`,
     html: conCaptura({ etiqueta: `${p.nombre} · ${p.etiqueta}`, titulo: p.titulo, pie: "Caso de Arata San", img: captura(p.slug), img2: captura(p.slug, 2) }),

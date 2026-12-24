@@ -339,7 +339,7 @@ export const footer = {
         { label: "Portafolio", href: "/portafolio" },
         { label: "Agendar reunión", href: AGENDAR },
         { label: "Auditoría gratis", href: AUDITORIA },
-        { label: "Guías de precios", href: "/guias" },
+        { label: "Guías", href: "/guias" },
       ],
     },
     {

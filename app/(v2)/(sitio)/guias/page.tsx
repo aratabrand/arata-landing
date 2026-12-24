@@ -20,7 +20,7 @@ export default function Guias() {
         <Container>
           <h1 className="max-w-3xl text-v2-hero text-white">{c.titulo}</h1>
           <p className="mt-5 max-w-xl text-v2-lead text-fog">{c.texto}</p>
-          <ul className="mt-12 grid gap-4 lg:grid-cols-2">
+          <ul className="mt-12 grid gap-4 lg:grid-cols-3">
             {guias.map((g) => (
               <li key={g.slug}>
                 <Link href={`/guias/${g.slug}`} className="v2-card group flex h-full flex-col p-6 sm:p-8">

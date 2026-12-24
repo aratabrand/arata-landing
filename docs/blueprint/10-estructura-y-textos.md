@@ -646,9 +646,9 @@ Enfoque: agencia de diseño web y desarrollo de aplicaciones. ★ = el que qued�
 
 ---
 
-## 3J. Guía «¿Catálogo de WhatsApp o tienda propia?» — PROPUESTA (24 dic 2026)
+## 3J. Guía «¿Catálogo de WhatsApp o tienda propia?» — aprobada, título A (D-233)
 
-Tercera guía del plan (`08-plan-seo-y-clientes.md` §5, «Estoy comparando»). Falta que Sergio elija el título y apruebe el texto. No está en el sitio.
+Tercera guía del plan (`08-plan-seo-y-clientes.md` §5, «Estoy comparando»). Fuente viva: `content/guias.ts`.
 
 **Dirección:** `/guias/catalogo-de-whatsapp-o-tienda-virtual`
 
@@ -681,7 +681,7 @@ Tercera guía del plan (`08-plan-seo-y-clientes.md` §5, «Estoy comparando»). 
 
 ### 3. Qué cambió en WhatsApp en noviembre de 2026
 
-«WhatsApp empezó a quitar las herramientas de pedidos de su app Business el 15 de noviembre de 2026: la pestaña Pedidos, los botones para aceptar un carrito y el estado de cada pedido. Quien tenía pedidos activos puede terminarlos hasta el 28 de diciembre.»
+«WhatsApp empezó a quitar las herramientas de pedidos de su app Business el 15 de noviembre de 2026: la pestaña Pedidos, los botones para aceptar un carrito y el estado de cada pedido. Dio plazo hasta el 28 de diciembre para terminar los pedidos que ya estaban activos.»
 
 «El catálogo y el carrito siguen. Tu cliente todavía puede armar su pedido y mandártelo, pero te llega como un mensaje más: confirmarlo, anotarlo y hacerle seguimiento queda en tus manos.» → «Ver el aviso de WhatsApp»
 
@@ -743,11 +743,9 @@ Tercera guía del plan (`08-plan-seo-y-clientes.md` §5, «Estoy comparando»). 
 | Retiro de las herramientas de pedidos: 15 nov 2026; pedidos activos hasta el 28 dic | [Aviso de WhatsApp](https://faq.whatsapp.com/945451233102323) |
 | Lo de Caravana y lo que incluye la tienda | `content/proyectos.ts`, `content/tienda.ts` |
 
-**Al construirla:** pasado el 28 de diciembre, quitar la frase de los pedidos activos.
+**Página `/guias` (aprobado con la guía):**
 
-**La página `/guias` hoy solo habla de precios. Con esta guía quedaría así:**
-
-- Título: «Compara antes de pagar.» (hoy: «Cuánto cuesta estar en internet.»)
+- Título: «Compara antes de pagar.» (antes: «Cuánto cuesta estar en internet.»)
 - Texto: «Precios en pesos y comparaciones claras de lo que se consigue hoy en Colombia, con lo nuestro al lado, para que decidas antes de escribirnos.»
 - En Google: «Guías de páginas web y tiendas virtuales | Arata San»
 
