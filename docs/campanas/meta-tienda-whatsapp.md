@@ -4,7 +4,7 @@
 |---|---|---|---|
 | Copy aprobado (D-193) | 0.4 | 2026-11-24 | Sergio (copy y oferta) · Andrés (público y presupuesto) |
 
-**Landing:** `aratasan.com/lp/catalogos` (D-189, D-190) · **Objetivo:** reuniones agendadas para *Tienda por WhatsApp en 5 Días* (desde 800 USD).
+**Landing:** `aratasan.com/lp/catalogos` (D-189, D-190) · **Objetivo:** reuniones agendadas para *Tienda por WhatsApp en 5 Días* (desde $ 2.800.000, IVA incluido).
 **Regla:** primero se aprueba el copy (§5) y después se construye (§4). Ya construido (D-191): sin *Tu Negocio en Orden*, precio en pesos y las respuestas de productos y primer año. Los dolores de §2 marcados como *por validar* se confirman en las llamadas antes de volverlos titulares.
 
 ---
@@ -176,7 +176,7 @@ Cifras de referencia para empezar (se reemplazan por las propias después de 2 s
 | 9 | **Testimonio de Caravana** (texto o video corto del dueño) | Única pieza de prueba que falta y la más fuerte para tráfico frío |
 | 10 | **Preguntas que faltan** (§5.4). ✅ Ya están: cuántos productos caben y qué pasa después del primer año (D-191) | Son las objeciones de §2-F |
 | 11 | **Página más corta:** de 13 a 8 o 9 pantallas (sin *Tu Negocio en Orden*, casos en una fila deslizable) | Tráfico frío lee poco |
-| 12 | ✅ **Precio en pesos:** «Desde $ 2.800.000 · unos 800 USD» (D-191) | El comerciante colombiano piensa en pesos |
+| 12 | ✅ **Precio en pesos:** «Desde $ 2.800.000 · IVA incluido» (D-191; sin la referencia en dólares desde D-228) | El comerciante colombiano piensa en pesos |
 
 ### P2 — Pruebas A/B (una a la vez, con al menos 2 semanas de datos)
 

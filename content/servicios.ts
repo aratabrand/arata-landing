@@ -9,12 +9,12 @@ export const catalogos = {
   meta: {
     title: "Catálogos y sistemas a medida · Tienda por WhatsApp en 5 días · Arata San",
     description:
-      "Catálogo con carrito, inventario y un panel para manejar tu negocio desde el celular. Los pedidos te llegan al WhatsApp. Desde 800 USD, en 5 días hábiles.",
+      "Catálogo con carrito, inventario y un panel para manejar tu negocio desde el celular. Los pedidos te llegan al WhatsApp. Desde $\u00A02.800.000, en 5 días hábiles.",
   },
   hero: {
     etiqueta: "Tienda por WhatsApp en 5 Días",
     titulo: "Tu tienda lista en 5 días. Los pedidos te llegan al WhatsApp.",
-    texto: "Catálogo con carrito, inventario y un panel para manejar tu negocio desde el celular. Desde 800 USD.",
+    texto: "Catálogo con carrito, inventario y un panel para manejar tu negocio desde el celular. Desde $\u00A02.800.000.",
     cta: "Agenda tu reunión gratis",
     ctaSecundario: "Ver trabajos",
     casos: ["caravana", "ipol"],
@@ -44,7 +44,7 @@ export const catalogos = {
       { icono: "capacitacion", titulo: "Capacitación", texto: "Te enseñamos a usar todo, también a subir tus productos." },
       { icono: "entrega", titulo: "Entrega en 5 días hábiles", texto: "Desde que apruebas la propuesta. Tus productos los subes tú desde el panel." },
     ] satisfies Incluye[],
-    precio: "Desde 800 USD",
+    precio: "Desde $\u00A02.800.000",
     precioNota: "el precio depende del tamaño de tu tienda.",
     pago: "Paga por partes: 50 % para arrancar y 50 % al entregar.",
     boton: "Agenda tu reunión gratis",

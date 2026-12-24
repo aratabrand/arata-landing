@@ -11,7 +11,7 @@ import { proveedoresDatos } from "@/lib/consentimiento";
 // D-197: desde la landing se va DIRECTO al calendario (sin las preguntas de /agendar, que son del sitio).
 export const AGENDAR_LP = "/lp/catalogos/agendar";
 
-// D-191: precio normal en pesos. 800 USD con la TRM del 24 nov 2026 ($ 3.505,92) = $ 2.804.736 → redondeado.
+// Precio normal: fijo en pesos con IVA incluido, el mismo de /tienda-virtual (D-210, D-228). Antes salía de 800 USD a la TRM (D-191).
 // Espacio que no se parte (\u00A0): el «$» nunca queda solo al final de una línea.
 export const PRECIO_COP = "$\u00A02.800.000";
 
@@ -103,7 +103,7 @@ export function textosLanding(conOferta: boolean) {
       pago: conOferta ? `Arrancas con ${OFERTA.arranque} y pagas el resto cuando te entregamos.` : catalogos.tienda.pago,
       precioNota: conOferta
         ? `para quien agende hasta el ${OFERTA.hastaTexto}.`
-        : "unos 800 USD. Depende del tamaño de tu tienda.",
+        : "IVA incluido. Depende de cuántos productos tengas y de cómo vendas.",
     },
     // D-198: la pila de valor visible antes del precio (auditoría, mejora 1). Lista aprobada de la tienda
     // (content/servicios.ts); con la oferta, la entrega dice que los primeros 30 productos los subimos nosotros.
