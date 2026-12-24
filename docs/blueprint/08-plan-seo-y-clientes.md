@@ -179,4 +179,4 @@ Las metas con número se ponen al cerrar la fase 1, con datos.
 - [ ] Analytics, últimos 90 días: canales, páginas y el evento `agendar_paso`
 - [ ] (Opcional, no frena nada) Planificador de palabras clave de Google Ads. Sergio no tiene el dato: se ajusta con Search Console (D-211)
 - [ ] Preguntas que más hacen los clientes antes de comprar (Andrés)
-- [ ] Reseñas o testimonios de Ipol, Caravana, Danrodedm y Boost Your Menu
+- [ ] Reseñas de Ipol y Caravana (Danrodedm ya dejó la suya en Google, 24 dic 2026; textos en `11-google-business.md`)
